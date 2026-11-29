@@ -59,7 +59,7 @@ window.NL_TRAVEL_ATLAS = [
           { num: 1, x: 101, y: 375, kr: "리스항구", en: "Lith Harbor (السفينة + VIP Cab 10k)", color: "#f59e0b", dx: 45, dy: 26 },
           { num: 2, x: 96, y: 184, kr: "커닝시티", en: "Kerning (Dark Lord + الأنبوبة الوسطانية)", color: "#a855f7", dx: 0, dy: -28 },
           { num: 3, x: 169, y: 192, kr: "방황의 늪 2", en: "Swamp 2 (أقصى يمين Tulkas 100% DEX!)", color: "#a855f7", dx: 65, dy: -24 },
-          { num: 4, x: 217, y: 259, kr: "위험한 크로코 2", en: "Croco 2 (حبل فوق شمال → Monkey Swamp 2!)", color: "#10b981", dx: -55, dy: 28 },
+          { num: 4, x: 217, y: 259, kr: "위험한 크로코 2", en: "Croco 2 (حبل أقصى الشمال فوق → Monkey Swamp 2!)", color: "#10b981", dx: -55, dy: 28 },
           { num: 5, x: 292, y: 377, kr: "헤네시스", en: "Henesys (HHG1 & Pig Farm ☆)", color: "#f59e0b", dx: 0, dy: 28 },
           { num: 6, x: 506, y: 224, kr: "엘리니아 정거장", en: "Ellinia Station (سفينة Orbis)", color: "#38bdf8", dx: 0, dy: -26 }
         ]
@@ -88,8 +88,8 @@ window.NL_TRAVEL_ATLAS = [
       {
         title: "طريق Tulkas (전민 100%) و طريق Monkey Swamp 2 (التحول التالت Clone)",
         steps: [
-          { fromKr: "커닝시티", fromEn: "Kerning City", fromMinimap: "assets/maps/kerning_city_minimap.png", toMinimap: "assets/maps/swamp_2_minimap.png", portalHint: "انزل تحت نص المدينة عند الـ 3 أنابيب ← ادخل الأنبوبة اللي في النص", toKr: "방황의 늪 1 · 2", toEn: "Swamp of Despair 1 & 2", text: "تحت الخريطة في وسط Kerning City فيه 3 أنابيب مجاري: ادخل الأنبوبة الوسطانية تدخلك Swamp 1! امشي يمين لـ Swamp 2 ← أقصى اليمين خالص فوق أنبوبة اضغط (↑) تدخل أوضة Tulkas بتاع Overall DEX 100% (بـ 35,000 ميزو)." },
-          { fromKr: "위험한 크로코 2", fromEn: "Dangerous Croco 2 (بعد Swamp 3)", fromMinimap: "assets/maps/croco_2_minimap.png", toMinimap: "assets/maps/monkey_swamp_2_minimap.png", portalHint: "اطلع أعلى الشمال خالص ← حبل نباتات مخفي!", toKr: "원숭이의 늪 1 · 2", toEn: "Monkey Swamp 2 (3rd Job Dimension Door)", text: "كمل من Swamp 1 ← 2 ← 3 ← Croco 1 ← Croco 2. في أقصى أعلى شمال Croco 2 فيه حبل متداري وسط النباتات — اطلعه يدخلك خريطة أكواخ Monkey Swamp 1 ← كمل للخريطة اللي بعدها توصل Monkey Swamp 2 مكان بوابة قتال Clone التحول التالت!" }
+          { fromKr: "커닝시티", fromEn: "Kerning City", fromMinimap: "assets/maps/kerning_city_minimap.png", toMinimap: "assets/maps/swamp_2_minimap.png", fromPortal: { w: 344, h: 125, x: 108, y: 101, label: "الأنبوبة الوسطانية شمال تحت ↑" }, toPortal: { w: 240, h: 79, x: 176, y: 47, label: "تاجر Tulkas يمين فوق" }, portalHint: "انزل الشارع تحت نص المدينة (يمين الـ Construction) عند الـ 3 أنابيب ← الأنبوبة اللي في النص", toKr: "방황의 늪 1 · 2", toEn: "Swamp of Despair 1 & 2", text: "تحت الخريطة في Kerning City (جهة الشمال تحت عند X=108) فيه 3 أنابيب مجاري: ادخل الأنبوبة الوسطانية تدخلك Swamp 1! امشي يمين تحت لـ Swamp 2 ← أقصى اليمين فوق أنبوبة اضغط (↑) تدخل أوضة Tulkas بتاع Overall DEX 100% (بـ 35,000 ميزو)." },
+          { fromKr: "위험한 크로코 2", fromEn: "Dangerous Croco 2 (بعد Swamp 3)", fromMinimap: "assets/maps/croco_2_minimap.png", toMinimap: "assets/maps/monkey_swamp_2_minimap.png", fromPortal: { w: 226, h: 99, x: 23, y: 16, label: "حبل النباتات أقصى الشمال فوق ↑" }, portalHint: "اطلع أقصى الشمال فوق خالص (يدك الشمال فوق) ← حبل نباتات مخفي!", toKr: "원숭이의 늪 1 · 2", toEn: "Monkey Swamp 2 (3rd Job Dimension Door)", text: "كمل من Swamp 1 ← 2 ← 3 ← Croco 1 ← Croco 2. في أقصى الشمال فوق خالص في Croco 2 (يدك الشمال فوق عند X=23, Y=16) فيه حبل متداري وسط النباتات — اطلعه يدخلك خريطة أكواخ Monkey Swamp 1 ← كمل يمين للخريطة اللي بعدها توصل Monkey Swamp 2 مكان بوابة قتال Clone التحول التالت!" }
         ]
       }
     ]
@@ -101,7 +101,7 @@ window.NL_TRAVEL_ATLAS = [
     annotatedMaps: [
       {
         title: "خريطة ماليزيا كاملة (WorldMap166) — كل خطوة من لحظة وصولك عبر Spinel",
-        subtitle: "اتبع الخط الأحمر/الذهبي: يمين 5 خرائط لحد قرية Kampung، وبعدين انزل جنوب للـ Theme Park 3",
+        subtitle: "اتبع الخط: يمين 5 خرائط لحد قرية Kampung ← ثم اخرج من أقصى اليمين تحت لـ Theme Park 3 ← ثم أقصى اليمين تحت لـ Spooky World Ent.",
         image: "assets/worldmaps/WorldMap166.png",
         width: 640,
         height: 470,
@@ -125,8 +125,8 @@ window.NL_TRAVEL_ATLAS = [
       {
         title: "الطريق بالتفصيل لـ Baichrola Lv.87 و Gallopera Lv.94",
         steps: [
-          { fromKr: "أي مدينة", fromEn: "Henesys / Kerning / Orbis / Ludi", fromMinimap: "assets/maps/henesys_minimap.png", toMinimap: "assets/maps/malaysia_trend_minimap.png", portalHint: "كلّم Spinel ← اختار 말레이시아", toKr: "트렌드 존 메트로폴리스", toEn: "Trend Zone Metropolis", npcImg: "assets/npcs/spinel.png", npcName: "Spinel (بـ 3,000 ميزو)", text: "اقف عند Spinel في أي مدينة رئيسية وادفع 3,000 ميزو تلاقي نفسك فوراً في أول خريطة لماليزيا." },
-          { fromKr: "트렌드 존 → 캄풍 마을", fromEn: "Trend Zone → Kampung Village", fromMinimap: "assets/maps/malaysia_kampung_minimap.png", toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png", portalHint: "بوابات اليمين على طول ← بعد Kampung انزل تحت", toKr: "테마파크 3 / 스푸키 월드 입구", toEn: "Theme Park 3 / Spooky World Ent.", text: "امشي يمين: Outskirts → Muddy Banks 1 → 2 → 3 → Kampung Village. بعدين انزل البوابة اليمين تحت (Hibiscus Road 1 → 2) ← كمل يسار لـ Fantasy Theme Park 1 → 2 → 3 (Baichrola Lv.87) ← وكمل شمال تحت توصل Spooky World Ent. (Gallopera Lv.94)." }
+          { fromKr: "أي مدينة", fromEn: "Henesys / Kerning / Orbis / Ludi", fromMinimap: "assets/maps/henesys_minimap.png", toMinimap: "assets/maps/malaysia_trend_minimap.png", toPortal: { w: 306, h: 89, x: 299, y: 73, label: "أقصى اليمين تحت ← Muddy Banks" }, portalHint: "كلّم Spinel ← اختار 말레이시아", toKr: "트렌드 존 메트로폴리스", toEn: "Trend Zone Metropolis", npcImg: "assets/npcs/spinel.png", npcName: "Spinel (بـ 3,000 ميزو)", text: "اقف عند Spinel في أي مدينة رئيسية وادفع 3,000 ميزو تلاقي نفسك فوراً في أول خريطة لماليزيا (Trend Zone ← اخرج أقصى اليمين تحت)." },
+          { fromKr: "트렌드 존 → 캄풍 마을", fromEn: "Trend Zone → Kampung Village", fromMinimap: "assets/maps/malaysia_kampung_minimap.png", toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png", fromPortal: { w: 153, h: 87, x: 143, y: 70, label: "Kampung أقصى اليمين تحت ↑" }, toPortal: { w: 138, h: 79, x: 130, y: 62, label: "Theme Park 3 أقصى اليمين تحت ← Spooky Ent." }, portalHint: "أقصى اليمين تحت من Kampung (Hibiscus 1→2) ← Theme Park 1→2→3 ← أقصى اليمين تحت لـ Spooky Ent.", toKr: "테마파크 3 / 스푸키 월드 입구", toEn: "Theme Park 3 / Spooky World Ent.", text: "امشي أقصى اليمين تحت في كل خريطة: Outskirts → Muddy Banks 1 → 2 → 3 → Kampung Village. في قرية Kampung اخرج من أقصى اليمين تحت (X=143 → Hibiscus Road 1 → 2) ← ثم ادخل Fantasy Theme Park 1 → 2 → 3 (Baichrola Lv.87). ولو عايز Gallopera: في Theme Park 3 امشي «أقصى اليمين تحت» (X=130) تدخل Spooky World Ent.!" }
         ]
       }
     ]
@@ -149,11 +149,11 @@ window.NL_TRAVEL_ATLAS = [
         ],
         nodes: [
           { num: 1, x: 162, y: 275, kr: "아리안트", en: "Ariant (سفينة Orbis)", color: "#f59e0b", dx: 0, dy: 28 },
-          { num: 2, x: 99, y: 193, kr: "아리안트 북쪽 입구", en: "North Gate (تطلع شمال)", color: "#38bdf8", dx: 0, dy: -22 },
+          { num: 2, x: 99, y: 193, kr: "아리안트 북쪽 입구", en: "Outside Ariant Gate (تخرج أقصى اليمين تحت!)", color: "#38bdf8", dx: 0, dy: -22 },
           { num: 3, x: 368, y: 97, kr: "사헬지대 2", en: "Sahel 2 (Hill of Sandstorms ☆ Lv.20–30)", color: "#f59e0b", dx: -25, dy: -26 },
           { num: 4, x: 511, y: 94, kr: "마가티아", en: "Magatia (بالـ Camel Cab أو يمين Sahel 1)", color: "#10b981", dx: 10, dy: -26 },
-          { num: 5, x: 530, y: 280, kr: "알카드노 C-2", en: "Lab C-2 (بوابة يمين Magatia!)", color: "#10b981", dx: 10, dy: -22 },
-          { num: 6, x: 390, y: 384, kr: "제뉴미스트 201 · 202", en: "Lab 201 / 202 (بوابة شمال Magatia!)", color: "#38bdf8", dx: -55, dy: 24 }
+          { num: 5, x: 530, y: 280, kr: "알카드노 C-2", en: "Lab C-2 (المبنى اليمين في Magatia!)", color: "#10b981", dx: 10, dy: -22 },
+          { num: 6, x: 390, y: 384, kr: "제뉴미스트 201 · 202", en: "Lab 201 / 202 (أقصى الشمال في Magatia!)", color: "#38bdf8", dx: -55, dy: 24 }
         ]
       }
     ],
@@ -162,8 +162,8 @@ window.NL_TRAVEL_ATLAS = [
       {
         title: "من Ariant لـ Sahel 2 وللمعامل C-2 و 201/202",
         steps: [
-          { fromKr: "오르비스 → 아리안트", fromEn: "Orbis → Ariant", fromMinimap: "assets/maps/ariant_minimap.png", toMinimap: "assets/maps/sahel_2_minimap.png", portalHint: "رصيف <To Ariant>", toKr: "사헬지대 2", toEn: "Sahel 2", text: "من Orbis Station اركب سفينة Ariant. جوه Ariant اطلع البوابة الشمال فوق ← كمل يمين على طول توصل Sahel 3 ← Sahel 2 (فوسطها بوابة Hill of Sandstorms ☆!)." },
-          { fromKr: "사헬지대 2 / 아리안트", fromEn: "Sahel / Ariant", fromMinimap: "assets/maps/sahel_1_minimap.png", toMinimap: "assets/maps/magatia_town_minimap.png", portalHint: "Camel Cab أو امشي يمين لـ Sahel 1 ثم يمين", toKr: "마가티아 C-2 / 201호", toEn: "Magatia Labs", npcImg: "assets/npcs/camel_cab.png", npcName: "Camel Cab", text: "للمعامل (Lv.55–75): خش Magatia ← المبنى اليمين Alcadno يدخلك B-1 → C-1 → C-2! والمبنى الشمال Zenumist يدخلك الدور التاني ← 201 & 202!" }
+          { fromKr: "오르비스 → 아리안트", fromEn: "Orbis → Ariant", fromMinimap: "assets/maps/ariant_minimap.png", toMinimap: "assets/maps/sahel_2_minimap.png", fromPortal: { w: 367, h: 57, x: 302, y: 39, label: "مخرج الصحراء يمين تحت ↑" }, toPortal: { w: 124, h: 77, x: 59, y: 20, label: "بوابة ☆ في النص فوق ↑" }, portalHint: "في Ariant أقصى اليمين تحت (X=302) ← ثم كمل يمين لـ Sahel 2", toKr: "사헬지대 2", toEn: "Sahel 2", text: "من Orbis Station اركب سفينة Ariant. جوه مدينة Ariant امشي لأقصى اليمين تحت (X=302 — اسمها North Entrance لكن مكانها يمين القصر!) واضغط (↑) ← ثم كمل يمين على طول توصل Sahel 3 ← Sahel 2 (فوسطها فوق بوابة Hill of Sandstorms ☆!)." },
+          { fromKr: "사헬지대 2 / 아리안트", fromEn: "Sahel / Ariant", fromMinimap: "assets/maps/sahel_1_minimap.png", toMinimap: "assets/maps/magatia_town_minimap.png", fromPortal: { w: 107, h: 58, x: 99, y: 40, label: "أقصى اليمين تحت ← Magatia (والجمل 79,21)" }, toPortal: { w: 456, h: 88, x: 368, y: 57, label: "Alcadno يمين (و Zenumist أقصى الشمال 28,57)" }, portalHint: "Camel Cab يمين فوق أو امشي أقصى اليمين ← Magatia", toKr: "마가티아 C-2 / 201호", toEn: "Magatia Labs", npcImg: "assets/npcs/camel_cab.png", npcName: "Camel Cab", text: "للمعامل (Lv.55–75): خش Magatia ← المبنى اللي عاليمين Alcadno (X=368) يدخلك Center Gate ومن النص تحت مباشرة C-2! والمبنى اللي في أقصى الشمال Zenumist (X=28) يدخلك الدور التاني ← 201 & 202!" }
         ]
       }
     ]
@@ -218,8 +218,8 @@ window.NL_TRAVEL_ATLAS = [
       {
         title: "طريق الـ Danger Zone Bullet Taxi لـ Holy Ground (التحول التالت)",
         steps: [
-          { fromKr: "엘나스", fromEn: "El Nath (تحت يمين المدينة)", fromMinimap: "assets/maps/el_nath_minimap.png", toMinimap: "assets/maps/ice_valley_2_minimap.png", portalHint: "تاكسي 45,000 ميزو", toKr: "얼음골짜기 2 (제프)", toEn: "Ice Valley 2", npcImg: "assets/npcs/danger_taxi.png", npcName: "Danger Zone Bullet Taxi (45k)", text: "أقصى يمين مدينة El Nath كلّم التاكسي وادفع 45,000 ينزلك في Ice Valley 2. اطلع الحبل اللي فوق على الشمال وكلّم Jeff (제프) ← يعديك لـ Sharp Cliff 1!" },
-          { fromKr: "날카로운 절벽 1 → 2", fromEn: "Sharp Cliff 1 → 2", fromMinimap: "assets/maps/sharp_cliff_1_minimap.png", toMinimap: "assets/maps/sharp_cliff_2_minimap.png", portalHint: "اطلع أقصى قمة اليمين ← باب خشب/حجر اضغط (↑)", toKr: "설원의 성지 (성스러운 돌)", toEn: "Holy Ground", npcImg: "assets/npcs/jeff.png", npcName: "Jeff + نصيحة Eisen Speed", text: "البس Eisen عشان متزحلقش، اطلع لفوق لحد Sharp Cliff 2، وفوق أقصى اليمين خالص هتلاقي بوابة سرية عند شجرة/باب خشب اضغط (↑) ← انزل للقاع عند الصخرة الكبيرة بالـ 2x Refined Dark Crystals!" }
+          { fromKr: "엘나스", fromEn: "El Nath (أقصى اليمين تحت في المدينة)", fromMinimap: "assets/maps/el_nath_minimap.png", toMinimap: "assets/maps/ice_valley_2_minimap.png", fromPortal: { w: 377, h: 113, x: 346, y: 94, label: "تاكسي 45k أقصى اليمين تحت" }, toPortal: { w: 73, h: 201, x: 21, y: 33, label: "حبل Jeff أقصى الشمال فوق ↑" }, portalHint: "تاكسي 45,000 ميزو أقصى يمين El Nath تحت", toKr: "얼음골짜기 2 (제프)", toEn: "Ice Valley 2", npcImg: "assets/npcs/danger_taxi.png", npcName: "Danger Zone Bullet Taxi (45k)", text: "أقصى يمين مدينة El Nath تحت كلّم التاكسي وادفع 45,000 ينزلك في Ice Valley 2. اطلع الحبل اللي في أقصى الشمال فوق (يدك الشمال فوق عند X=21, Y=33) وكلّم Jeff (제프) ← يعديك لـ Sharp Cliff 1!" },
+          { fromKr: "날카로운 절벽 1 → 2", fromEn: "Sharp Cliff 1 → 2", fromMinimap: "assets/maps/sharp_cliff_1_minimap.png", toMinimap: "assets/maps/sharp_cliff_2_minimap.png", fromPortal: { w: 68, h: 169, x: 63, y: 15, label: "أقصى اليمين فوق ↑" }, toPortal: { w: 69, h: 145, x: 62, y: 22, label: "الباب السري أقصى اليمين فوق ↑" }, portalHint: "اطلع أقصى اليمين فوق ← ثم باب خشب/حجر أقصى اليمين فوق اضغط (↑)", toKr: "설원의 성지 (성스러운 돌)", toEn: "Holy Ground", npcImg: "assets/npcs/jeff.png", npcName: "Jeff + نصيحة Eisen Speed", text: "البس Eisen عشان متزحلقش، اطلع أقصى اليمين فوق لحد Sharp Cliff 2، وفوق أقصى اليمين خالص (X=62, Y=22) هتلاقي بوابة سرية عند شجرة/باب خشب اضغط (↑) ← تنزل للقاع عند الصخرة الكبيرة بالـ 2x Refined Dark Crystals!" }
         ]
       }
     ]
@@ -231,7 +231,7 @@ window.NL_TRAVEL_ATLAS = [
     annotatedMaps: [
       {
         title: "خريطة 1: Ludibrium برج الساعة (Warped Path 4 / Lost Time / Saitgil)",
-        subtitle: "للتلفيل في 70–82 انزل تحت تحت Path of Time ← شمال لـ Warped Path 4 (Lost Time)",
+        subtitle: "للتلفيل في 70–82 انزل تحت تحت من نص برج الساعة ← Whirlpool لـ Lost Time | أو أقصى اليمين تحت في Path of Time لـ Forgotten Path → Saitgil",
         image: "assets/worldmaps/WorldMap031.png",
         width: 640,
         height: 470,
@@ -239,9 +239,9 @@ window.NL_TRAVEL_ATLAS = [
           { points: [[321, 74], [93, 75], [94, 183], [93, 291], [92, 397]], color: "#a855f7", dashed: false }
         ],
         nodes: [
-          { num: 1, x: 321, y: 74, kr: "시간의 길 (من أعلى)", en: "Path of Time (النزول من Ludi)", color: "#f59e0b", dx: 0, dy: 28 },
-          { num: 2, x: 93, y: 75, kr: "뒤틀린 시간의 길 1", en: "Warped Path of Time 1 (شمال)", color: "#38bdf8", dx: 85, dy: 0 },
-          { num: 3, x: 92, y: 397, kr: "사라진 시간 / 사잇길 (Dual Pirates)", en: "Warped Path 4 / Lost Time (Lv.70–82!)", color: "#10b981", dx: 115, dy: -10 }
+          { num: 1, x: 321, y: 74, kr: "시간의 길 (من نص Ludi تحت)", en: "Path of Time (النزول من Ludi)", color: "#f59e0b", dx: 0, dy: 28 },
+          { num: 2, x: 93, y: 75, kr: "뒤틀린/잊혀진 시간의 길", en: "Whirlpool (Lost Time) & أقصى اليمين تحت (Saitgil)", color: "#38bdf8", dx: 85, dy: 0 },
+          { num: 3, x: 92, y: 397, kr: "사라진 시간 / 사잇길 (Dual Pirates)", en: "Lost Time / Saitgil (Lv.70–82!)", color: "#10b981", dx: 115, dy: -10 }
         ]
       },
       {
@@ -267,8 +267,8 @@ window.NL_TRAVEL_ATLAS = [
       {
         title: "اختصارات السفر السريع جوه Ludibrium و Aquarium",
         steps: [
-          { fromKr: "루디브리엄", fromEn: "Eos Tower 100F → 44F", fromMinimap: "assets/maps/ludibrium_minimap.png", toMinimap: "assets/maps/eos_44_minimap.png", portalHint: "استعمل Eos Activation Scrolls عند 71F & 41F!", toKr: "에오스 탑 44층 (미르겔)", toEn: "Eos Tower 44F (Mirgel)", text: "لما تنزل لـ Mirgel (في 44F — خد بالك مش 66F!)، استخدم أحجار الاختصار عند الدور 71 و 41 عشان توصل في دقيقة واحدة! هناك Shoes Speed 100% بـ 34k و الأسلحة بـ 69k و Secret Spell Scroll بـ 10M." },
-          { fromKr: "아쿠아리움 ↔ 백초마을", fromEn: "Aquarium ↔ Herb Town", fromMinimap: "assets/maps/aquarium_minimap.png", toMinimap: "assets/maps/herb_town_minimap.png", portalHint: "الدولفين بـ 10,000 ميزو", toKr: "الانتقال الفوري بين القاعتين", toEn: "Fast Dolphin", text: "لو خلصت Red-Nose Pirates (Lv.60–75) في Herb Town وعايز تروح Aquarium أو Orbis، ادفع 10k للدولفين يطيرك في ثانية!" }
+          { fromKr: "루디브리엄", fromEn: "Eos Tower 100F → 44F", fromMinimap: "assets/maps/ludibrium_minimap.png", toMinimap: "assets/maps/eos_44_minimap.png", fromPortal: { w: 403, h: 101, x: 10, y: 85, label: "برج Eos أقصى الشمال تحت ↑" }, portalHint: "امشي أقصى الشمال تحت في Ludi ← استعمل أحجار الاختصار عند 71F & 41F!", toKr: "에오스 탑 44층 (미르겔)", toEn: "Eos Tower 44F (Mirgel)", text: "من وسط Ludibrium امشي لأقصى الشمال تحت (يدك الشمال X=10) وادخل برج Eos 100F! لما تنزل لـ Mirgel (في 44F — خد بالك مش 66F!)، استخدم أحجار الاختصار عند الدور 71 و 41 عشان توصل في دقيقة واحدة! هناك Shoes Speed 100% بـ 34k و الأسلحة بـ 69k و Secret Spell Scroll بـ 10M." },
+          { fromKr: "아쿠아리움 ↔ 백초마을", fromEn: "Aquarium ↔ Herb Town", fromMinimap: "assets/maps/aquarium_minimap.png", toMinimap: "assets/maps/herb_town_minimap.png", fromPortal: { w: 197, h: 94, x: 189, y: 73, label: "أقصى اليمين تحت ← طريق الحبار" }, toPortal: { w: 274, h: 72, x: 222, y: 57, label: "Herb Town أقصى اليمين تحت ← Red-Nose!" }, portalHint: "الدولفين بـ 10,000 ميزو (أو مخرج الحبار/القراصنة أقصى اليمين تحت)", toKr: "الانتقال الفوري بين القاعتين", toEn: "Fast Dolphin", text: "لو خلصت Red-Nose Pirates (دخول المزارع في Herb Town أقصى اليمين تحت X=222) وعايز تروح Aquarium أو Orbis، امشي لأقصى شمال رصيف Herb Town وادفع 10k للدولفين يطيرك في ثانية!" }
         ]
       }
     ]
@@ -280,7 +280,7 @@ window.NL_TRAVEL_ATLAS = [
     annotatedMaps: [
       {
         title: "خريطة 1: Minar Forest / Leafre (WorldMap050) — 4th Job + Kentaurus ☆ + Newts ☆ + Skelegons ☆",
-        subtitle: "كل مناطق النصف التاني من اللعبة موجودة هنا: يمين للـ 4th Job، وشمال للـ Canyon وعشاش التنانين",
+        subtitle: "كل مناطق التلفيل والـ 4th Job تخرج لها من قرية Leafre أقصى الشمال تحت (يدك الشمال تحت)! أما أقصى اليمين فوق يوديك محطة Corba فقط",
         image: "assets/worldmaps/WorldMap050.png",
         width: 640,
         height: 470,
@@ -321,14 +321,14 @@ window.NL_TRAVEL_ATLAS = [
       { src: "assets/blog/1375_2.png", caption: "فتحة الشجرة السرية في Valley of the Antelope المؤدية لغابة الكهنة (Hellin — 4th Job)" },
       { src: "assets/blog/1377_1.png", caption: "أماكن Manon (마뇽의 숲) و Griffey (그리프의 숲) على خريطة Leafre" },
       { src: "assets/blog/1377_4.png", caption: "عمدة Leafre Tatamo بيطلب Secret Spell Scroll (بديل قتل التنين والنسر)" },
-      { src: "assets/blog/868_5.png", caption: "Norman في Sky Nest Entrance (أعلى شمال)" }
+      { src: "assets/blog/868_5.png", caption: "Norman في Sky Nest Entrance (المنصة الخشبية اللي فوق على يدك الشمال)" }
     ],
     routes: [
       {
         title: "دخول Leafre والطيران مع Corba لـ Temple of Time",
         steps: [
-          { fromKr: "오르비스 정거장", fromEn: "Orbis Station", fromMinimap: "assets/maps/orbis_station_minimap.png", toMinimap: "assets/maps/leafre_minimap.png", portalHint: "رصيف <리프레행 / To Leafre>", toKr: "리프레", toEn: "Leafre", text: "من Orbis Station اختار سفينة Leafre — وللتحول الرابع افتكر تبدأ عند Arec في El Nath الأول قبل ما تيجي هنا!" },
-          { fromKr: "리프레 (정거장)", fromEn: "Leafre (Corba)", fromMinimap: "assets/maps/leafre_minimap.png", toMinimap: "assets/maps/tot_three_doors_minimap.png", portalHint: "كلّم Corba (من Lv.90+) يطيرك فوراً", toKr: "시간의 신전", toEn: "Temple of Time", npcImg: "assets/npcs/corba.png", npcName: "Corba (التحول للتنين)", text: "أقصى يمين محطة Leafre كلم Corba (من Lv.90+) عشان تطير لمدخل Temple of Time، وجوه استخدم البوابات السرية في نص الدور 1 و 3 لتختصر الحركة!" }
+          { fromKr: "오르비스 정거장", fromEn: "Orbis Station", fromMinimap: "assets/maps/orbis_station_minimap.png", toMinimap: "assets/maps/leafre_minimap.png", toPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (للـ 4th Job / Newts)" }, portalHint: "رصيف <리프레행 / To Leafre> ← في القرية أقصى الشمال تحت للغابات | أقصى اليمين فوق لـ Corba", toKr: "리프레", toEn: "Leafre", text: "من Orbis Station اختار سفينة Leafre — وللتحول الرابع افتكر تبدأ عند Arec في El Nath الأول! لما تنزل قرية Leafre: كل خرائط الغابة والـ Crossroad والـ 4th Job تخرجلها من «أقصى الشمال تحت (X=11)»." },
+          { fromKr: "리프레 (정거장)", fromEn: "Leafre Station (أقصى اليمين فوق — Corba)", fromMinimap: "assets/maps/leafre_minimap.png", toMinimap: "assets/maps/tot_three_doors_minimap.png", fromPortal: { w: 336, h: 102, x: 322, y: 31, label: "رصيف Corba أقصى اليمين فوق ↑" }, toPortal: { w: 281, h: 59, x: 166, y: 47, label: "بوابة Memory في النص تحت ↑" }, portalHint: "أقصى اليمين فوق في Leafre Station ← كلّم Corba (Lv.90+)", toKr: "시간의 신전", toEn: "Temple of Time", npcImg: "assets/npcs/corba.png", npcName: "Corba (التحول للتنين)", text: "أقصى اليمين فوق في Leafre (X=322) ادخل المحطة وكلّم Corba (من Lv.90+) عشان تطير لمدخل Temple of Time! ومن Three Doors اضغط (↑) في النص تحت (X=166)، وجوه الخرائط استخدم البوابات السرية في نص الدور 1 و 3 لتختصر الحركة!" }
         ]
       }
     ]

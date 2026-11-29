@@ -172,12 +172,58 @@
           </div>
           <span class="map-badge badge-primary">اضغط على الخريطة للتكبير بالأسهم</span>
         </div>
-        <div class="wm-canvas-wrap" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
-          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" />
+        <div class="wm-canvas-wrap" style="aspect-ratio:${esc(wm.width || 640)} / ${esc(wm.height || 470)};" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
+          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" width="${esc(wm.width || 640)}" height="${esc(wm.height || 470)}" />
           ${svgHtml}
           <span class="wm-zoom-hint">🔍 تكبير الخريطة والخطوط</span>
         </div>
         <div class="wm-legend-grid">${legendHtml}</div>
+      </div>
+    `;
+  }
+
+  function buildMinimapPortalSvg(p) {
+    if (!p || !p.w || !p.h) return "";
+    const W = p.w;
+    const H = p.h;
+    const x = p.x;
+    const y = p.y;
+    const minDim = Math.min(W, H);
+    const rOuter = Math.max(5.5, Math.min(12, minDim * 0.14));
+    const rInner = Math.max(2.6, rOuter * 0.48);
+    const cross = rOuter + Math.max(3.5, rOuter * 0.45);
+    const sw = Math.max(1.2, rOuter * 0.22);
+    const arrowY = y - rOuter - Math.max(4, rOuter * 0.55) > 7 ? y - rOuter - 2 : y + rOuter + 9;
+    const arrowPts =
+      arrowY < y
+        ? `${x},${y - rOuter - 1} ${x - 4.5},${y - rOuter - 8} ${x + 4.5},${y - rOuter - 8}`
+        : `${x},${y + rOuter + 1} ${x - 4.5},${y + rOuter + 8} ${x + 4.5},${y + rOuter + 8}`;
+
+    return `
+      <svg class="wm-overlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+        <circle cx="${x}" cy="${y}" r="${(rOuter * 1.45).toFixed(1)}" fill="rgba(239, 68, 68, 0.24)" stroke="#fde047" stroke-width="${(sw * 0.7).toFixed(2)}" stroke-dasharray="2.5 2" />
+        <circle cx="${x}" cy="${y}" r="${rOuter.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="${sw.toFixed(2)}" />
+        <circle cx="${x}" cy="${y}" r="${rInner.toFixed(1)}" fill="#fef08a" stroke="#991b1b" stroke-width="${(sw * 0.6).toFixed(2)}" />
+        <line x1="${x - cross}" y1="${y}" x2="${x + cross}" y2="${y}" stroke="#ffffff" stroke-width="${(sw * 0.55).toFixed(2)}" opacity="0.9" />
+        <line x1="${x}" y1="${y - cross}" x2="${x}" y2="${y + cross}" stroke="#ffffff" stroke-width="${(sw * 0.55).toFixed(2)}" opacity="0.9" />
+        <polygon points="${arrowPts}" fill="#fef08a" stroke="#b91c1c" stroke-width="0.9" />
+      </svg>
+    `;
+  }
+
+  function renderMiniMapThumb(src, prefixLabel, kr, en, portalObj) {
+    if (!src) return "";
+    const portalSvg = buildMinimapPortalSvg(portalObj);
+    const noteText = portalObj && portalObj.label ? portalObj.label : "";
+    const capText = noteText ? `${en} · علامة البوابة: ${noteText}` : `${en} — اضغط للتكبير`;
+    return `
+      <div class="mini-map-thumb" data-src="${esc(src)}" data-title="${esc(prefixLabel)}: ${esc(kr)}" data-caption="${esc(capText)}">
+        <div class="mini-map-canvas">
+          <img src="${esc(src)}" alt="${esc(en)}" />
+          ${portalSvg}
+        </div>
+        <span>${esc(prefixLabel)}: ${esc(kr)} 🔍</span>
+        ${noteText ? `<span class="portal-target-note">🎯 ${esc(noteText)}</span>` : ""}
       </div>
     `;
   }
@@ -187,7 +233,7 @@
     return routes
       .map(
         (route) => `
-      <div class="route-card">
+      <div class="route-card"${route.id ? ` id="route-${esc(route.id)}"` : ""}>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
           <h4 style="margin:0;color:var(--gold);font-size:1.05rem;">📍 ${esc(route.title)}</h4>
           ${route.summaryTime ? `<span class="q-tag q-must">${esc(route.summaryTime)}</span>` : ""}
@@ -214,17 +260,9 @@
                   st.fromMinimap || st.toMinimap
                     ? `
                       <div class="step-minimap-pair">
-                        ${
-                          st.fromMinimap
-                            ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromKr)}" data-caption="${esc(st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${esc(st.fromKr)} 🔍</span></div>`
-                            : ""
-                        }
+                        ${renderMiniMapThumb(st.fromMinimap, "من", st.fromKr, st.fromEn, st.fromPortal)}
                         <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
-                        ${
-                          st.toMinimap
-                            ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toKr)}" data-caption="${esc(st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${esc(st.toKr)} 🔍</span></div>`
-                            : ""
-                        }
+                        ${renderMiniMapThumb(st.toMinimap, "إلى", st.toKr, st.toEn, st.toPortal)}
                       </div>
                     `
                     : ""
@@ -390,6 +428,7 @@
               <span class="map-giant-kr">${esc(spot.krName)}</span>
               <span class="map-giant-sub">${esc(spot.name)} (${esc(spot.enName || "")})</span>
               <span class="map-lvl-pill">${esc(spot.levelRec)}</span>
+              ${spot.routeId ? `<div><button type="button" class="btn-goto-route" data-goto-route="${esc(spot.routeId)}">🧭 إزاي أروح المكان ده بالتفصيل؟ (بوابات وخرائط خطوة بخطوة) ◀</button></div>` : ""}
             </div>
             <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
           </div>
@@ -607,6 +646,7 @@
         <div class="quick-tile">
           <div class="quick-tile-label">⚔️ أفضل خريطة (بالكوري)</div>
           <div class="quick-tile-val big-kr">${esc(qs.bestMap)}</div>
+          ${qs.bestRouteId ? `<button type="button" class="btn-goto-route btn-goto-route-sm" data-goto-route="${esc(qs.bestRouteId)}">🧭 إزاي أروح الخريطة دي بالتفصيل؟ ◀</button>` : ""}
         </div>
         <div class="quick-tile">
           <div class="quick-tile-label">📈 نقط الـ Stats (AP)</div>
@@ -1488,6 +1528,22 @@
     modal.hidden = false;
   }
 
+  function openMiniMapLightbox(miniThumbEl) {
+    const modal = document.getElementById("lightboxModal");
+    const host = document.getElementById("lightboxVisualHost");
+    const ttl = document.getElementById("lightboxTitle");
+    const cap = document.getElementById("lightboxCaption");
+    const canvasEl = miniThumbEl.querySelector(".mini-map-canvas");
+    if (!modal || !host || !canvasEl) return false;
+
+    host.innerHTML = "";
+    host.appendChild(canvasEl.cloneNode(true));
+    if (ttl) ttl.textContent = miniThumbEl.dataset.title || "معاينة الـ Minimap وعلامة البوابة";
+    if (cap) cap.textContent = miniThumbEl.dataset.caption || "";
+    modal.hidden = false;
+    return true;
+  }
+
   function closeLightbox() {
     const modal = document.getElementById("lightboxModal");
     const host = document.getElementById("lightboxVisualHost");
@@ -1577,6 +1633,40 @@
         return;
       }
 
+      const gotoRouteBtn = e.target.closest("[data-goto-route]");
+      if (gotoRouteBtn) {
+        gotoRouteBtn.blur();
+        const routeId = gotoRouteBtn.dataset.gotoRoute || "";
+        if (state.view !== "stages") {
+          switchView("stages");
+        }
+        state.subtab = "travel";
+        saveUiState();
+        renderStageCard();
+
+        const jumpToTargetRoute = () => {
+          const targetEl = routeId ? document.getElementById(`route-${routeId}`) : null;
+          if (!targetEl) {
+            document.querySelector(".subtab-panel")?.scrollIntoView({ behavior: "instant", block: "start" });
+            return;
+          }
+          targetEl.scrollIntoView({ behavior: "instant", block: "start" });
+          const rectAfter = targetEl.getBoundingClientRect();
+          if (Math.abs(rectAfter.top - 150) > 40) {
+            const scroller = document.scrollingElement || document.documentElement;
+            scroller.scrollTop = Math.max(0, scroller.scrollTop + rectAfter.top - 150);
+          }
+          targetEl.classList.remove("route-highlight-pulse");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("route-highlight-pulse");
+        };
+
+        jumpToTargetRoute();
+        setTimeout(jumpToTargetRoute, 60);
+        setTimeout(jumpToTargetRoute, 220);
+        return;
+      }
+
       const wmCanvas = e.target.closest(".wm-canvas-wrap");
       if (wmCanvas && !wmCanvas.closest("#lightboxVisualHost")) {
         openAnnotatedMapLightbox(wmCanvas);
@@ -1584,10 +1674,12 @@
       }
 
       const miniThumb = e.target.closest(".mini-map-thumb");
-      if (miniThumb) {
-        const src = miniThumb.dataset.src || miniThumb.querySelector("img")?.getAttribute("src");
-        if (src) {
-          openImageLightbox(src, miniThumb.dataset.title, miniThumb.dataset.caption);
+      if (miniThumb && !miniThumb.closest("#lightboxVisualHost")) {
+        if (!openMiniMapLightbox(miniThumb)) {
+          const src = miniThumb.dataset.src || miniThumb.querySelector("img")?.getAttribute("src");
+          if (src) {
+            openImageLightbox(src, miniThumb.dataset.title, miniThumb.dataset.caption);
+          }
         }
         return;
       }

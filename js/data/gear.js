@@ -34,7 +34,7 @@ window.NL_GEAR_DATA = {
     {
       npc: "Tulkas (툴카스)",
       region: "Victoria — Kerning City (커닝시티)",
-      path: "Kerning City أنبوبة المجاري شمال غرب (تحت) ← 방황의 늪1 ← 방황의 늪2 أقصى اليمين فوق الأنبوبة اضغط (↑) ← Swamp Hut",
+      path: "في وسط Kerning City اتجه شمال شوية ثم انزل أنبوبة المجاري اللي في الشارع تحت (بين الوسط والشمال تحت — واضغط ↑) ← 방황의 늪1 ← 방황의 늪2 امشي لأقصى اليمين فوق الأنبوبة اضغط (↑) ← Swamp Hut",
       exclusive: "يحتكر Overall for DEX 100% (전민 100% — بـ 35,000 ميزو)! ومعاه كل أسلحة Warrior & Thief (Claw & Dagger 70k).",
       price: "Armor 35,000 | Weapon 70,000",
       image: "assets/blog/868_1.png",
@@ -43,7 +43,7 @@ window.NL_GEAR_DATA = {
     {
       npc: "Elmos (엘모스)",
       region: "Victoria — Ellinia (엘리니아)",
-      path: "مخرج Ellinia الشمالي ← Tree Dungeon ← 솟아오른나무 1 ← 2 ← 3 أقصى القمة في فتحة الشجرة اضغط (↑)",
+      path: "من وسط Ellinia اطلع المنصات لفوق ثم اتجه لأقصى الشمال (يدك الشمال فوق شوية — بوابة The Field Up North of Ellinia) ← Tree Dungeon ← 솟아오른나무 1 ← 2 ← 3 أقصى القمة فوق في فتحة الشجرة اضغط (↑)",
       exclusive: "يبيع Earring INT 100% (귀지), Wand/Staff 100%, Bow/Crossbow 100%, Shoes Avoid 100%.",
       price: "Armor 35,000 | Weapon 70,000",
       image: "assets/blog/868_2.png",
@@ -61,7 +61,7 @@ window.NL_GEAR_DATA = {
     {
       npc: "Mirgel (미르겔) — الأرخص!",
       region: "Ludibrium — Eos Tower 44F (에오스탑 44층)",
-      path: "من شمال Ludibrium ادخل Eos Tower 100F وانزل لحد 44F (استخدم Activation Scrolls عند 71F/41F للوصول في دقيقة!). تحذير: الدور الحقيقي 44F مش 66F!",
+      path: "من وسط Ludibrium امشي لأقصى الشمال (يدك الشمال تحت) وادخل Eos Tower 100F ← انزل الأدوار لحد 44F (استخدم Activation Scrolls عند 71F/41F للوصول في دقيقة!). تحذير: الدور الحقيقي 44F مش 66F!",
       exclusive: "Shoes Speed 100% (신이속 — 34k!), كل الأسلحة 69k، واحتكار Secret Spell Scroll (비밀의 주술서 للـ 4th Job) بـ 10,000,000 ميزو!",
       price: "Armor 34,000 | Weapon 69,000 (خصم 1,000 ميزو على كل سكرول!)",
       image: "assets/blog/868_4.png",
@@ -70,7 +70,7 @@ window.NL_GEAR_DATA = {
     {
       npc: "Norman (노만)",
       region: "Minar Forest — Leafre: Entrance of Sky Nest (하늘둥지 입구)",
-      path: "من Leafre البوابة اليمين فوق ← Minar Forest West Border ← Entrance of Sky Nest (منصة خشب اتجاه الساعة 11 فوق).",
+      path: "من وسط Leafre امشي أقصى الشمال تحت (البوابة اللي على يدك الشمال تحت ← West Leafre Forest) ← كمل شمال عبر Minar Forest West Border و Steep Hill ← Crossroad من البوابة أقصى اليمين فوق ← Valley of the Antelope ← بوابة أقصى اليمين تحت توديك Entrance of Sky Nest (منصة خشب فوق عالشمال).",
       exclusive: "Shoes Speed 100% (신이속), Earring INT 100%, وجميع أسلحة ودروع الـ 100% للـ High-Level.",
       price: "Armor 35,000 | Weapon 70,000",
       image: "assets/blog/868_5.png",
