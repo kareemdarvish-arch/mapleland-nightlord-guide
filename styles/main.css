@@ -1781,6 +1781,124 @@ tr:hover td {
   border-color: var(--gold) !important;
 }
 
+/* NPC Strip Row inside Route Steps & City Merchant Cards */
+.npc-strip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.npc-strip-row .npc-inline-card {
+  margin-top: 0;
+  flex: 1 1 230px;
+}
+.city-merchants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.city-guide-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.city-guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+}
+.city-guide-head h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+.city-npc-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(9, 12, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.city-npc-row.potion-row {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+.city-npc-row.taxi-row {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.07);
+}
+.city-npc-sprite {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+}
+.city-npc-sprite img {
+  max-width: 40px;
+  max-height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.city-npc-info strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+.city-npc-info span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.city-extras-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.city-extra-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(168, 85, 247, 0.09);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  border-radius: 8px;
+  padding: 5px 9px;
+  flex: 1 1 160px;
+}
+.city-extra-chip img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.city-extra-chip strong {
+  display: block;
+  font-size: 0.77rem;
+  color: #e9d5ff;
+}
+.city-extra-chip span {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -1799,7 +1917,7 @@ tr:hover td {
 }
 
 @media (max-width: 760px) {
-  .map-media-grid.two-col {
+  .map-media-grid.two-col, .city-merchants-grid {
     grid-template-columns: 1fr;
   }
   .stage-hero, .subtabs-bar, .subtab-panel, .stage-footer-nav {

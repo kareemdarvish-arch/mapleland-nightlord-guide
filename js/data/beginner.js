@@ -74,46 +74,346 @@ window.NL_BEGINNER_GUIDE = {
   },
   travelNpcs: [
     {
-      npc: "Regular Cab (تاكسي المدن العادي)",
+      npc: "Regular Cab (تاكسي المدن العادي — 중형택시)",
       img: "assets/npcs/regular_cab.png",
-      where: "وسط كل مدينة رئيسية في Victoria Island (Lith Harbor, Henesys, Kerning, Ellinia, Perion)",
-      cost: "سعر رمزي قليل جداً",
-      use: "بدل ما تمشي 5–6 خرائط بين المدن، كلمه واختار اسم المدينة يطيرك ليها في ثانية."
+      where: "Lith Harbor (في النص وسط X=228) · Henesys (أقصى الشمال وسط X=76) · Kerning City (يمين تحت X=273) · Ellinia (في النص تحت X=88)",
+      cost: "سعر رمزي قليل (خصم 90% للمبتدئ)",
+      use: "بدل ما تمشي 5–6 خرائط بين مدن Victoria Island، اضغط عليه واختار اسم المدينة بالكوري يوصلك في ثانية.",
+      minimap: "assets/maps/kerning_city_minimap.png",
+      portal: { w: 344, h: 125, x: 273, y: 87, label: "مكان التاكسي في Kerning يمين تحت" }
     },
     {
-      npc: "VIP Cab (التاكسي الأسود)",
+      npc: "VIP Cab (التاكسي الأسود للكهف — 모범택시)",
       img: "assets/npcs/vip_cab.png",
-      where: "موجود في Lith Harbor و Ellinia",
+      where: "Lith Harbor (شمال نص الشارع X=178) و Ellinia (يمين فوق قرب المحطة X=126)",
       cost: "10,000 ميزو",
-      use: "بينزلك مباشرة جوه Ant Tunnel Park (개미굴 광장) في قلب الكهف بدل ما تمشي 9 خرائط في الضلمة!"
+      use: "بينزلك مباشرة جوه Ant Tunnel Park (개미굴 광장) في قلب كهف Sleepywood بدل ما تمشي 9 خرائط في الضلمة!",
+      minimap: "assets/maps/lith_harbor_minimap.png",
+      portal: { w: 398, h: 128, x: 178, y: 57, label: "VIP Cab في Lith وسط الشارع" }
+    },
+    {
+      npc: "Danger Zone Bullet Taxi (تاكسي المناطق الخطرة — 총알택시)",
+      img: "assets/npcs/danger_taxi.png",
+      where: "El Nath (أقصى اليمين تحت X=346) · Ludibrium (شمال تحت قرب برج Eos X=108) · Leafre (يمين وسط X=266)",
+      cost: "El Nath: 45,000 | Ludi/Leafre: متدرج",
+      use: "بينقلك فوراً لمناطق الخطر والتدريب (زي Ice Valley 2 في طريق التحول التالت) بدل المشي الطويل.",
+      minimap: "assets/maps/el_nath_minimap.png",
+      portal: { w: 377, h: 113, x: 346, y: 94, label: "تاكسي El Nath أقصى اليمين تحت" }
     },
     {
       npc: "Spinel (مرشدة السفر العالمي — 스피넬)",
       img: "assets/npcs/spinel.png",
-      where: "موجودة في كل المدن الرئيسية",
+      where: "في الشارع في كل مدينة: Henesys (نص تحت 211) · Kerning (نص تحت 203) · Orbis (يمين تحت 202) · Ludi (يمين تحت 275) · Leafre (شمال وسط 72)",
       cost: "3,000 ميزو (ذهاب وعودة)",
-      use: "بتوديك ماليزيا (Trend Zone Metropolis — مهم جداً لفل 85–110!) ومن نفس المكان بترجّعك مدينتك."
+      use: "بتسفرك لماليزيا (Trend Zone Metropolis — مهم جداً لفل 85–110!) أو لليابان، ومن نفس المكان بترجّعك مدينتك.",
+      minimap: "assets/maps/henesys_minimap.png",
+      portal: { w: 465, h: 86, x: 211, y: 62, label: "Spinel في نص Henesys تحت" }
     },
     {
-      npc: "Camel Cab (تاكسي الجمل)",
+      npc: "Camel Cab (تاكسي الجمل — 낙타 택시)",
       img: "assets/npcs/camel_cab.png",
-      where: "جوه صحراء Ariant / Sahel",
-      cost: "سعر رمزي بالصحراء",
-      use: "بينقلك بسرعة من Ariant / Sahel لمدينة Magatia (أفضل خرائط فارمينج Lv.55–75)."
+      where: "في صحراء Sahel 1 (فوق يمين على المنصة X=79) وبجوار بوابات Ariant",
+      cost: "1,500 ميزو",
+      use: "بينقلك فوراً بين مدينة Ariant ومدينة Magatia (معامل C-2 و 201/202) بدل قطع الصحراء مشي.",
+      minimap: "assets/maps/sahel_1_minimap.png",
+      portal: { w: 107, h: 58, x: 79, y: 21, label: "الجمل Camel Cab يمين فوق" }
     },
     {
-      npc: "Danger Zone Bullet Taxi (تاكسي الخطر)",
-      img: "assets/npcs/danger_taxi.png",
-      where: "أقصى يمين مدينة El Nath الجليدية",
-      cost: "45,000 ميزو (لـ Ice Valley 2)",
-      use: "بيوصّلك فوراً لـ Ice Valley 2 في طريق التحول التالت بدل مشوار التلج الطويل."
+      npc: "Dolphin (تاكسي الدولفين — 돌고래)",
+      img: "assets/npcs/npc_dolphin.png",
+      where: "Aquarium (شمال وسط X=75) و Herb Town Pier (تخرج من أقصى الشمال تحت في Herb Town)",
+      cost: "10,000 ميزو",
+      use: "بيطيرك تحت البحر في ثانية واحدة بين Aquarium (Squids) و Herb Town (Red-Nose Pirates) و The Sharp Unknown!"
     },
     {
-      npc: "بوابة Minidungeon (☆ — الغرف الخاصة)",
-      img: "assets/npcs/dark_lord.png",
-      where: "جوه خرائط زي East Grass / Ant Tunnel 2 / Sahel 2 / Round Table / Newts",
-      cost: "ببلاش! (ساعتين لوحدك)",
-      use: "لو الخريطة العادية فيها لاعبين كتير، ادخل البوابة المرسوم عليها نجمة ☆ هتقعد ساعتين في أوضة خاصة ليك لوحدك!"
+      npc: "Crane (الطائر الأبيض — 학)",
+      img: "assets/npcs/npc_crane.png",
+      where: "Herb Town (في النص فوق الخشب X=116) · Mu Lung Temple (أقصى اليمين) · Orbis Station",
+      cost: "1,500 – 6,000 ميزو",
+      use: "أسرع وسيلة سفر بين Orbis وقرية الباندا Mu Lung و Herb Town."
+    },
+    {
+      npc: "Corba (التنين الطائر — 코르바)",
+      img: "assets/npcs/corba.png",
+      where: "تخرج من Leafre أقصى اليمين فوق (X=322) للمحطة وتكلم التنين العجوز في آخر الرصيف",
+      cost: "ببلاش! (من Lv.90+)",
+      use: "بيحوّلك لتنين ويطيرك في السماء لحد معبد الزمن Temple of Time (خرائط 90–136+)."
+    },
+    {
+      npc: "Shanks (قبطان السفينة — 샹크스)",
+      img: "assets/npcs/shanks.png",
+      where: "أقصى اليمين وسط في ميناء Southperry (جزيرة المبتدئين)",
+      cost: "150 ميزو (أو مجاناً للمبتدئ)",
+      use: "بينقلك عند لفل 10 من جزيرة البداية لـ Victoria Island (ميناء Lith Harbor) عشان تتحول Rogue!"
+    }
+  ],
+  townMerchants: [
+    {
+      id: "amherst",
+      city: "Amherst & Southperry (جزيرة البداية · Lv.0–10)",
+      krCity: "암허스트 · 사우스페리",
+      minimap: "assets/maps/maple_amherst_minimap.png",
+      portal: { w: 175, h: 66, x: 94, y: 42, label: "باب المتجر في النص وسط ↑" },
+      potionNpc: {
+        name: "Lucy (루시)",
+        img: "assets/npcs/npc_amherst_potion.png",
+        where: "جوه باب Amherst Department Store (في النص وسط X=94)",
+        tip: "بتبيع بوشنات البداية البسيطة (Red/Orange Potion) — متصرفش كتير هنا لأنك في Lv.10 هتطلع Victoria!"
+      },
+      taxiNpc: { name: "Shanks (قبطان السفينة)", img: "assets/npcs/shanks.png", where: "ميناء Southperry يمين فوق (توصله لما تمشي دايماً يمين)" },
+      extraNpcs: [
+        { name: "Heena (히나)", img: "assets/npcs/heena.png", role: "بداية اللعبة", where: "أول ما تفتح الشخصية" }
+      ]
+    },
+    {
+      id: "lith",
+      city: "Lith Harbor (ميناء ليث هاربر · Lv.10)",
+      krCity: "리스항구 (أول مدينة في Victoria)",
+      minimap: "assets/maps/lith_harbor_minimap.png",
+      portal: { w: 398, h: 128, x: 321, y: 93, label: "باب البوشن يمين تحت (والـ Cab 228,52)" },
+      potionNpc: {
+        name: "Mina (미나 — بياعة المانا والبوشن)",
+        img: "assets/npcs/npc_mina.png",
+        where: "ادخل باب Lith Harbor Department Store (يمين تحت X=321, Y=93)",
+        tip: "تشتري منها بوشن HP & MP وتشحن علب النجمات (충전) أول ما تنزل من السفينة."
+      },
+      taxiNpc: { name: "Regular Cab (وسط X=228) & VIP Cab (وسط X=178)", img: "assets/npcs/regular_cab.png", where: "على المنصات في نص الميناء بالظبط (الأصفر لـ Kerning والأسود بـ 10k لـ Ant Tunnel)" },
+      extraNpcs: [
+        { name: "VIP Cab الأسود", img: "assets/npcs/vip_cab.png", role: "تاكسي الكهف 10k", where: "جنب التاكسي العادي في النص (X=178)" },
+        { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر عالمي", where: "في نص الميناء تحت (X=181)" }
+      ]
+    },
+    {
+      id: "kerning",
+      city: "Kerning City (مدينة الحرامية · التحول 1 & 2 · Lv.10–25)",
+      krCity: "커닝시티 (أهم مدينة للـ Night Lord!)",
+      minimap: "assets/maps/kerning_city_minimap.png",
+      portal: { w: 344, h: 125, x: 224, y: 77, label: "الصيدلية في النص يمين (والتاكسي 273,87)" },
+      potionNpc: {
+        name: "Dr. Faymus (소문난 — الصيدلي بتاع المانا والبوشن)",
+        img: "assets/npcs/npc_dr_faymus.png",
+        where: "ادخل باب الصيدلية Kerning Pharmacy فوق يمين مقر الحرامية بشوية (X=224, Y=77)",
+        tip: "بتجيب منه بوشنات HP و Blue/Mana Potions وتشحن النجمات (충전) وانت في مرحلة Lv.10–25!"
+      },
+      taxiNpc: { name: "Regular Cab (تاكسي Kerning)", img: "assets/npcs/regular_cab.png", where: "واقف في الشارع يمين تحت (X=273, Y=87 — يمين مقر البار)" },
+      extraNpcs: [
+        { name: "Dark Lord (다크로드)", img: "assets/npcs/dark_lord.png", role: "مدرب التحول 1 و 2", where: "جوه مقر Thieves' Hideout يمين تحت (X=249)" },
+        { name: "Mr. Hong (홍서방)", img: "assets/npcs/npc_mr_hong.png", role: "المخزن (Storage)", where: "أقصى الشمال تحت في الشارع (X=51)" },
+        { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر ماليزيا 3k", where: "في نص الشارع تحت (X=203)" }
+      ]
+    },
+    {
+      id: "henesys",
+      city: "Henesys (مدينة البداية التانية · HHG1 & Pig Farm · Lv.10–18)",
+      krCity: "헤네시스",
+      minimap: "assets/maps/henesys_minimap.png",
+      portal: { w: 465, h: 86, x: 256, y: 62, label: "باب السوق في النص تحت (والتاكسي أقصى الشمال 76,58)" },
+      potionNpc: {
+        name: "Luna (루나 — بياعة المانا والبوشن)",
+        img: "assets/npcs/npc_luna.png",
+        where: "ادخل باب Henesys Market في النص تحت (X=256) ← ثم جواه ادخل باب Department Store أقصى اليمين!",
+        tip: "بتبيع White/Orange Potions و Blue Potions و Mana Elixir وتشحن النجمات (충전)."
+      },
+      taxiNpc: { name: "Regular Cab (تاكسي Henesys)", img: "assets/npcs/regular_cab.png", where: "واقف أقصى الشمال شوية (يدك الشمال وسط الخريطة X=76, Y=58)" },
+      extraNpcs: [
+        { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر ماليزيا 3k", where: "في النص تحت (X=211)" }
+      ]
+    },
+    {
+      id: "ellinia",
+      city: "Ellinia (محطة السفينة لـ Orbis و تاكسي الكهف)",
+      krCity: "엘리니아",
+      minimap: "assets/maps/ellinia_minimap.png",
+      portal: { w: 179, h: 321, x: 73, y: 170, label: "باب المتجر في النص وسط (والتاكسي تحت 88,289)" },
+      potionNpc: {
+        name: "Len the Fairy (요정 렌 — بياعة المانا والبوشن)",
+        img: "assets/npcs/npc_len.png",
+        where: "ادخل باب Ellinia Department Store في نص الشجرة وسط الارتفاع (X=73, Y=170)",
+        tip: "مهمة تشتري منها Mana Elixirs و MP قبل ما تركب سفينة Orbis أو تطلع فوق."
+      },
+      taxiNpc: { name: "Regular Cab (في النص تحت X=88) & VIP Cab (يمين فوق X=126)", img: "assets/npcs/vip_cab.png", where: "الأصفر في الأرض تحت خالص في النص، والأسود VIP فوق يمين جنب المحطة!" },
+      extraNpcs: [
+        { name: "Mr. Park (박서방)", img: "assets/npcs/npc_mr_park.png", role: "المخزن (Storage)", where: "في النص تحت عند الخيمة (X=78, Y=232)" }
+      ]
+    },
+    {
+      id: "sleepywood",
+      city: "Sleepywood & Ant Tunnel Park (كهف النمل والجولم ☆ · Lv.21–65)",
+      krCity: "슬리피우드 · 개미굴 광장",
+      minimap: "assets/maps/sleepywood_minimap.png",
+      portal: { w: 196, h: 102, x: 59, y: 77, label: "المخزن Mr. Oh (والمحل المتنقل جوه Ant Park)" },
+      potionNpc: {
+        name: "24 Hr Mobile Store (24시간 포장마차 — محل جوه الكهف!)",
+        img: "assets/npcs/npc_mobile_store.png",
+        where: "جوه خريطة Ant Tunnel Park (توصّلها بالتاكسي الأسود VIP بـ 10k أو من يمين Sleepywood)",
+        tip: "عربة الشارع الشهيرة جوه الكهف بتبيع بوشنات HP/MP وتريحك من العودة للمدينة لشحن النجمات (충전)!"
+      },
+      taxiNpc: { name: "تخرج من Ant Tunnel Park عن طريق Return Scroll أو VIP Cab من المدن", img: "assets/npcs/vip_cab.png", where: "استخدم Nearest Town Return Scroll ترجع Sleepywood (أو في Sleepywood المخزن بره)" },
+      extraNpcs: [
+        { name: "Mr. Oh (오서방)", img: "assets/npcs/npc_mr_oh.png", role: "المخزن في وسط Sleepywood", where: "واقف بره شمال تحت في Sleepywood (X=59, Y=77)" }
+      ]
+    },
+    {
+      id: "ariant",
+      city: "Ariant (صحراء Lv.20–30 · Sahel 2 & Hill of Sandstorms ☆)",
+      krCity: "아리안트",
+      minimap: "assets/maps/ariant_minimap.png",
+      portal: { w: 367, h: 57, x: 290, y: 40, label: "بياع البوشن SagaT بره يمين تحت (290,40)" },
+      potionNpc: {
+        name: "SagaT (사가티 — بياع المانا والدم بره في الشارع!)",
+        img: "assets/npcs/npc_sagat.png",
+        where: "واقف بره في الشارع يمين تحت (X=290, Y=40) مباشرة قبل مخرج الصحراء X=302!",
+        tip: "مريح جداً لأنك بتعدّي عليه وانت خارج يمين لـ Sahel 2: تقدر تشتري بوشنات وتشحن النجمات (충전) في 5 ثواني!"
+      },
+      taxiNpc: { name: "Camel Cab (الجمل في Sahel 1)", img: "assets/npcs/camel_cab.png", where: "في Sahel 1 يمين فوق (X=79) ينقلك لـ Magatia بـ 1,500 ميزو" },
+      extraNpcs: [
+        { name: "Ahmad (아흐마드)", img: "assets/npcs/npc_ahmad.png", role: "المخزن (Storage)", where: "واقف بره أقصى الشمال تحت في Ariant (X=42)" },
+        { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر ماليزيا 3k", where: "شمال تحت في Ariant (X=104)" }
+      ]
+    },
+    {
+      id: "orbis",
+      city: "Orbis (المركز العالمي للسفن + Orbis Tower)",
+      krCity: "오르비스",
+      minimap: "assets/maps/orbis_minimap.png",
+      portal: { w: 331, h: 146, x: 208, y: 120, label: "باب المتجر يمين تحت (والمحطة فوق يمين 322,49)" },
+      potionNpc: {
+        name: "Kriel / Edel the Fairy (요정 크리엘 & 에델)",
+        img: "assets/npcs/npc_kriel.png",
+        where: "ادخل باب Orbis Department Store يمين تحت (X=208, Y=120)",
+        tip: "بيبيعوا Mana Elixirs و White Potions و Return Scrolls وتشحن النجمات قبل السفر لأي قارة."
+      },
+      taxiNpc: { name: "بوابة المحطة Orbis Station (أقصى اليمين فوق X=322)", img: "assets/npcs/spinel.png", where: "Spinel تحت يمين (X=202) لماليزيا، ومحطة السفن والقطارات أقصى اليمين فوق!" },
+      extraNpcs: [
+        { name: "Trina (티니)", img: "assets/npcs/npc_trina.png", role: "المخزن (Storage)", where: "واقفة بره يمين تحت (X=248, Y=131)" },
+        { name: "Barun (바른)", img: "assets/npcs/barun.png", role: "تاجر سكرولات 14F", where: "جوه برج Orbis الدور 14F (يمين تحت)" }
+      ]
+    },
+    {
+      id: "ludibrium",
+      city: "Ludibrium (مدينة الألعاب · Lv.30–50 & 70–82)",
+      krCity: "루디브리엄",
+      minimap: "assets/maps/ludibrium_minimap.png",
+      portal: { w: 403, h: 101, x: 287, y: 40, label: "الصيدلية يمين فوق (والتاكسي شمال تحت 108,85)" },
+      potionNpc: {
+        name: "Misky (미스키 — صيدلية Ludibrium للدم والمانا)",
+        img: "assets/npcs/npc_misky.png",
+        where: "اطلع للمنصات اللي يمين فوق وادخل باب Ludibrium Pharmacy (X=287, Y=40)",
+        tip: "ممتاز تجيب منه بوشنات و Mana Elixirs وشحن نجمات (충전) بين جولات Eos 94F و Path of Time!"
+      },
+      taxiNpc: { name: "Danger Zone Taxi (شمال تحت X=108) & Spinel (يمين تحت X=275)", img: "assets/npcs/danger_taxi.png", where: "تاكسي الخطر واقف شمال تحت عند مدخل برج Eos بالظبط!" },
+      extraNpcs: [
+        { name: "Seppy (세피)", img: "assets/npcs/npc_seppy.png", role: "المخزن (Storage)", where: "واقف بره يمين تحت (X=265, Y=85)" },
+        { name: "Mirgel (미르겔)", img: "assets/npcs/npc_mirgel.png", role: "أرخص سكرولات + Secret Scroll 10M", where: "جوه Eos Tower الدور 44F" }
+      ]
+    },
+    {
+      id: "el-nath",
+      city: "El Nath (مدينة التلج · التحول التالت 70 والرابع 120)",
+      krCity: "엘나스",
+      minimap: "assets/maps/el_nath_minimap.png",
+      portal: { w: 377, h: 113, x: 187, y: 96, label: "باب السوق في النص تحت (والتاكسي أقصى اليمين 346,94)" },
+      potionNpc: {
+        name: "Hana (하나 — متجر البوشن) + Alcaster (أحجار Summoning Rocks!)",
+        img: "assets/npcs/npc_el_nath_potion.png",
+        where: "ادخل باب El Nath Market في النص تحت (X=187, Y=96) ← ثم ادخل Department Store! و Alcaster واقف جوه Market نفسه!",
+        tip: "من Hana تشتري البوشن والمانا وتشحن النجمات، و Alcaster مهم للـ All Cure و Summoning Rocks (مطلوبة للـ Shadow Partner)!"
+      },
+      taxiNpc: { name: "Danger Zone Bullet Taxi (45,000 ميزو)", img: "assets/npcs/danger_taxi.png", where: "واقف أقصى اليمين تحت (X=346, Y=96) ينزلك عند Ice Valley 2 في ثانية" },
+      extraNpcs: [
+        { name: "Arec (아레크)", img: "assets/npcs/arec.png", role: "مدرب 3rd & 4th Job (ابدأ من هنا!)", where: "باب Chief's Residence يمين وسط (X=259)" },
+        { name: "Mr. Mohammed (무슬)", img: "assets/npcs/npc_mohammed.png", role: "المخزن (Storage)", where: "جوه El Nath Market (X=187)" },
+        { name: "Alcaster (알케스터)", img: "assets/npcs/alcaster.png", role: "تاجر Summoning Rocks & Magic Rocks", where: "جوه El Nath Market" }
+      ]
+    },
+    {
+      id: "magatia",
+      city: "Magatia (معامل C-2 و 201 و 202 · Lv.55–75)",
+      krCity: "마가티아",
+      minimap: "assets/maps/magatia_town_minimap.png",
+      portal: { w: 456, h: 88, x: 286, y: 61, label: "بياع المانا Jerry بره يمين تحت (286,61)" },
+      potionNpc: {
+        name: "Jerry (제리 — واقف بره في الشارع يمين تحت!)",
+        img: "assets/npcs/npc_jerry.png",
+        where: "واقف بره في الشارع مباشرة يمين تحت (X=286, Y=61) بين نص المدينة ومبنى Alcadno (C-2)!",
+        tip: "أسهل بياع في اللعبة لأنه في طريقك وانت داخل C-2 بالظبط — اشتري مانا ودم واشحن النجمات (충전) وانت ماشي!"
+      },
+      taxiNpc: { name: "Camel Cab (الجمل للرجوع لـ Ariant / Sahel)", img: "assets/npcs/camel_cab.png", where: "تخرج من أقصى شمال Magatia لـ Sahel 1 تلاقي الجمل فوق يمين" },
+      extraNpcs: [
+        { name: "Rosen (로슨)", img: "assets/npcs/npc_rosen.png", role: "المخزن (Storage)", where: "واقف بره في نص المدينة بالظبط (X=186, Y=59)" }
+      ]
+    },
+    {
+      id: "herb-town",
+      city: "Herb Town & Mu Lung (كهوف القراصنة Red-Nose 2·3 · Lv.60–75)",
+      krCity: "백초마을 · 무릉",
+      minimap: "assets/maps/herb_town_minimap.png",
+      portal: { w: 274, h: 72, x: 135, y: 57, label: "بياع البوشن Lan Ming في النص تحت (135,57)" },
+      potionNpc: {
+        name: "Lan Ming (란밍 — Herb Town) و Dalsuk (달숙 — Mu Lung)",
+        img: "assets/npcs/npc_lan_ming.png",
+        where: "في Herb Town واقف بره في النص تحت (X=135, Y=57)! ولو في Mu Lung ادخل باب Dept Store في النص تحت (X=241)",
+        tip: "Lan Ming بيبيع مانا ودم ويشحن النجمات (충전) في ثواني وانت رايح أقصى اليمين لـ Red-Nose Pirates!"
+      },
+      taxiNpc: { name: "Crane (في النص فوق X=116 لـ Mu Lung) & Dolphin (أقصى الشمال تحت in00 لـ Aquarium)", img: "assets/npcs/npc_crane.png", where: "الدولفين في الرصيف أقصى الشمال تحت بـ 10k، والطائر Crane فوق في النص الخشب!" },
+      extraNpcs: [
+        { name: "Mr. Gong (공서방)", img: "assets/npcs/npc_mr_gong.png", role: "المخزن في Herb Town", where: "واقف بره يمين تحت (X=188, Y=57)" },
+        { name: "Dolphin (돌고래)", img: "assets/npcs/npc_dolphin.png", role: "سريع لـ Aquarium بـ 10k", where: "ادخل الرصيف أقصى الشمال تحت (X=9)" }
+      ]
+    },
+    {
+      id: "aquarium",
+      city: "Aquarium (أعماق البحر · Squids Lv.100–122)",
+      krCity: "아쿠아리움",
+      minimap: "assets/maps/aquarium_minimap.png",
+      portal: { w: 197, h: 94, x: 80, y: 44, label: "المتجر في النص وسط (والدولفين 75,49)" },
+      potionNpc: {
+        name: "Oannes (오안네스 — بياع المانا والبوشن)",
+        img: "assets/npcs/npc_oannes.png",
+        where: "ادخل باب Department Store في النص وسط القرية (X=80, Y=44)",
+        tip: "السمك والدولفين والـ Squids قريبين جداً — اشحن نجماتك وهات Mana Elixir من Oannes واخرج أقصى اليمين تحت!"
+      },
+      taxiNpc: { name: "Dolphin (الدولفين شمال وسط X=75)", img: "assets/npcs/npc_dolphin.png", where: "عايم بره شمال نص القرية (X=75, Y=49) ينقلك بـ 10k لـ Herb Town أو Sharp Unknown!" },
+      extraNpcs: [
+        { name: "Gerrard (제라드)", img: "assets/npcs/npc_gerrard.png", role: "المخزن (Storage)", where: "جوه نفس باب Department Store" }
+      ]
+    },
+    {
+      id: "leafre",
+      city: "Leafre (غابة التنانين والـ Temple of Time و 4th Job · Lv.82–136)",
+      krCity: "리프레",
+      minimap: "assets/maps/leafre_minimap.png",
+      portal: { w: 336, h: 102, x: 110, y: 79, label: "باب المتجر شمال تحت (والتاكسي 266,56)" },
+      potionNpc: {
+        name: "Sly (슬라이 — بياع البوشن والمانا والشحن)",
+        img: "assets/npcs/npc_sly.png",
+        where: "ادخل باب Department Store شمال تحت في Leafre (X=110, Y=79)",
+        tip: "مهم جداً تشحن نجماتك وتجيب Ginger Ales / Elixirs / Mana قبل ما تطلع Kentaurus أو Newts ☆ أو Temple of Time!"
+      },
+      taxiNpc: { name: "Danger Zone Taxi (يمين وسط X=266) & Corba (محطة أقصى اليمين فوق X=322)", img: "assets/npcs/corba.png", where: "Spinel شمال وسط (X=72) لماليزيا، التاكسي يمين وسط، و Corba في المحطة فوق يمين!" },
+      extraNpcs: [
+        { name: "Chief Tatamo (타타모)", img: "assets/npcs/tatamo.png", role: "عمدة Leafre (4th Job + بذور السحر)", where: "في النص وسط القرية (X=164)" },
+        { name: "Hellin (헬린)", img: "assets/npcs/hellin.png", role: "مدربة الـ Night Lord (4th Job)", where: "جوه Forest of the Priest (شجرة Antelope فوق يمين)" },
+        { name: "Temple Keeper (신전관리인)", img: "assets/npcs/npc_temple_keeper.png", role: "حارس Temple of Time", where: "Three Doors أقصى الشمال تحت (X=40)" },
+        { name: "Koscu (코스쿠)", img: "assets/npcs/npc_koscu.png", role: "المخزن (Storage)", where: "في النص تحت في Leafre (X=138)" }
+      ]
+    },
+    {
+      id: "malaysia",
+      city: "Malaysia: Kampung & Trend Zone (مقر Ilbi & GFA 60% · Lv.82–110)",
+      krCity: "말레이시아 (캄풍 마을 · 트렌드 존)",
+      minimap: "assets/maps/malaysia_kampung_minimap.png",
+      portal: { w: 153, h: 87, x: 33, y: 70, label: "بياع البوشن Ali شمال تحت (33,70)" },
+      potionNpc: {
+        name: "Ali (في Kampung شمال تحت X=33) و Chiang (في Trend Zone يمين تحت X=199)",
+        img: "assets/npcs/npc_ali.png",
+        where: "في قرية Kampung واقف بره شمال تحت (X=33, Y=70) — وفي Trend Zone عند X=199!",
+        tip: "أسهل شحن نجمات (충전) وشراء HP/MP وانت شغال على Baichrola و Gallopera من غير ما تخرج من ماليزيا!"
+      },
+      taxiNpc: { name: "Spinel (للرجوع لأي مدينة بـ 3,000 ميزو)", img: "assets/npcs/spinel.png", where: "موجودة في أول نقطة نزول في Trend Zone Metropolis" },
+      extraNpcs: [
+        { name: "Chiang (في Trend Zone)", img: "assets/npcs/npc_chiang.png", role: "متجر Trend Zone", where: "بره يمين تحت في أول ماليزيا (X=199)" }
+      ]
     }
   ],
   koreanDictionary: [

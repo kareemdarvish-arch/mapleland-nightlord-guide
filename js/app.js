@@ -27,7 +27,8 @@
     gearDropQuery: "",
     quizQuery: "",
     quizCategory: "all",
-    faqQuery: ""
+    faqQuery: "",
+    townQuery: ""
   };
 
   let wmUid = 0;
@@ -252,8 +253,21 @@
                 </div>
                 <div>${esc(st.text)}</div>
                 ${
-                  st.npcImg
-                    ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.78rem;color:var(--text-muted);">اضغط على الشخصية دي جوه اللعبة</span></div></div>`
+                  st.npcImg || (st.extraNpcs && st.extraNpcs.length)
+                    ? `
+                      <div class="npc-strip-row">
+                        ${
+                          st.npcImg
+                            ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.78rem;color:var(--text-muted);">اضغط على الشخصية دي جوه اللعبة</span></div></div>`
+                            : ""
+                        }
+                        ${(st.extraNpcs || [])
+                          .map(
+                            (ex) => `<div class="npc-inline-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);"><img src="${esc(ex.img)}" alt="${esc(ex.name)}" class="pixel-art" /><div><strong>${esc(ex.name)}</strong><span style="font-size:0.78rem;color:#6ee7b7;">${esc(ex.note || "بياع / NPC مهم")}</span></div></div>`
+                          )
+                          .join("")}
+                      </div>
+                    `
                     : ""
                 }
                 ${
@@ -496,9 +510,102 @@
     `;
   }
 
+  function renderTownMerchantCards(townIds, searchQuery = "") {
+    const all = BEGINNER.townMerchants || [];
+    const q = (searchQuery || "").trim().toLowerCase();
+    const list = all.filter((tm) => {
+      if (townIds && townIds.length) {
+        return townIds.includes(tm.id);
+      }
+      if (!q) return true;
+      const hay = [
+        tm.city,
+        tm.krCity,
+        tm.potionNpc?.name,
+        tm.potionNpc?.where,
+        tm.taxiNpc?.name,
+        tm.taxiNpc?.where,
+        ...(tm.extraNpcs || []).flatMap((x) => [x.name, x.role, x.where])
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!list.length) {
+      return `<div class="callout callout-warn"><strong>مفيش مدينة مطابقة للبحث "${esc(searchQuery)}"</strong><div>جرب Kerning أو Henesys أو Magatia أو Leafre أو El Nath أو Malaysia أو Aquarium.</div></div>`;
+    }
+
+    return `
+      <div class="city-merchants-grid">
+        ${list
+          .map(
+            (tm) => `
+          <div class="city-guide-card">
+            <div class="city-guide-head">
+              <div>
+                <h4>🏙️ ${esc(tm.city)}</h4>
+                <span class="skill-kr-big">${esc(tm.krCity)}</span>
+              </div>
+            </div>
+            ${tm.minimap ? `<div style="text-align:center;">${renderMiniMapThumb(tm.minimap, "خريطة المدينة", tm.krCity, tm.city, tm.portal)}</div>` : ""}
+            <div class="city-npc-row potion-row">
+              <div class="city-npc-sprite"><img src="${esc(tm.potionNpc?.img)}" alt="${esc(tm.potionNpc?.name)}" /></div>
+              <div class="city-npc-info">
+                <strong>🧪 بيّاع المانا والدم وشحن النجمات (충전): ${esc(tm.potionNpc?.name)}</strong>
+                <span><strong>المكان:</strong> ${esc(tm.potionNpc?.where)}</span>
+                <span style="color:#a7f3d0;">${esc(tm.potionNpc?.tip)}</span>
+              </div>
+            </div>
+            <div class="city-npc-row taxi-row">
+              <div class="city-npc-sprite"><img src="${esc(tm.taxiNpc?.img)}" alt="${esc(tm.taxiNpc?.name)}" /></div>
+              <div class="city-npc-info">
+                <strong>🚕 التاكسي والمواصلات: ${esc(tm.taxiNpc?.name)}</strong>
+                <span>${esc(tm.taxiNpc?.where)}</span>
+              </div>
+            </div>
+            ${
+              (tm.extraNpcs || []).length
+                ? `
+                  <div class="city-extras-strip">
+                    ${tm.extraNpcs
+                      .map(
+                        (ex) => `
+                      <div class="city-extra-chip">
+                        <img src="${esc(ex.img)}" alt="${esc(ex.name)}" />
+                        <div>
+                          <strong>${esc(ex.name)} · ${esc(ex.role)}</strong>
+                          <span>${esc(ex.where)}</span>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                `
+                : ""
+            }
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   function renderStageTravelPanel(stage) {
     const t = stage.travel || {};
     const mapsHtml = (t.annotatedMaps || []).map(renderAnnotatedWorldMap).join("");
+    const townsHtml =
+      t.relevantTowns && t.relevantTowns.length
+        ? `
+          <div class="panel-box" style="margin-top:16px;">
+            <h3>🏪 أشكال وأماكن بيّاع المانا والبوشن + التاكسي + المخزن في مدن المرحلة دي</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 8px;">اعرف شكل الراجل بتاع البوشن والمانا وشحن النجمات (충전) وفين التاكسي واقف بالظبط في كل مدينة هتعدي عليها في ${esc(stage.levelRange)} (اضغط على الـ Minimap لتكبير العلامة):</p>
+            ${renderTownMerchantCards(t.relevantTowns)}
+          </div>
+        `
+        : "";
     return `
       <div class="callout callout-info">
         <strong>🧭 شرح الطريق بالتفصيل للمبتدئ (افتح خريطة العالم W جوه اللعبة وقارن الأسامي الكبيرة!)</strong>
@@ -506,6 +613,7 @@
       </div>
       ${mapsHtml}
       ${renderDetailedRoutes(t.routes)}
+      ${townsHtml}
     `;
   }
 
@@ -883,18 +991,21 @@
       </div>
 
       <div class="panel-box">
-        <h3>🚕 3. شخصيات السفر والـ Minidungeon (اعرف شكلهم من الصور!)</h3>
+        <h3>🚕 3. أشكال وأماكن التاكسيات ووسائل السفر في اللعبة (بالصور + مكانهم عالـ Minimap!)</h3>
         <div class="grid-2">
           ${(BEGINNER.travelNpcs || [])
             .map(
               (n) => `
-            <div class="gear-card">
-              <div class="mob-sprite-box"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
-              <div class="gear-info">
-                <span class="gear-slot-tag">${esc(n.cost)}</span>
-                <h4>${esc(n.npc)}</h4>
-                <p><strong>تلاقيه فين:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
+            <div class="gear-card" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div class="mob-sprite-box"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
+                <div class="gear-info" style="flex:1;">
+                  <span class="gear-slot-tag">${esc(n.cost)}</span>
+                  <h4>${esc(n.npc)}</h4>
+                  <p><strong>تلاقيه فين بالظبط:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
+                </div>
               </div>
+              ${n.minimap ? `<div style="margin-top:8px;">${renderMiniMapThumb(n.minimap, "مكان التاكسي", n.npc, n.where, n.portal)}</div>` : ""}
             </div>
           `
             )
@@ -902,8 +1013,19 @@
         </div>
       </div>
 
+      <div class="panel-box" id="beginnerTownMerchantsSection">
+        <h3>🧪 4. بيّاع المانا والدم + شحن النجمات (충전) + التاكسي والمخزن في كل مدينة (15 مدينة بالصور!)</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 10px;">عشان متتوهش وانت في أي مدينة: شوف صورة البياع اللي تشتري منه المانا (MP) والدم (HP) وتشحن منه النجمات (충전)، وفين التاكسي، وفين المخزن — وعلمنا مكانهم بالدايرة الحمراء على خريطة كل مدينة:</p>
+        <div class="filter-bar">
+          <input type="search" id="townSearchInput" placeholder="ابحث باسم المدينة (مثلاً: Kerning, Henesys, Magatia, Ariant, Leafre, El Nath, Orbis, Malaysia)..." value="${esc(state.townQuery)}" />
+        </div>
+        <div id="townMerchantsContainer">
+          ${renderTownMerchantCards(null, state.townQuery)}
+        </div>
+      </div>
+
       <div class="panel-box">
-        <h3>🇰🇷 4. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
+        <h3>🇰🇷 5. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -929,7 +1051,7 @@
       </div>
 
       <div class="panel-box" id="beginnerFaqSection">
-        <h3>❓ 5. أسئلة المبتدئين المشهورة (كل سؤال ييجي في بالك لو أول مرة تلعب!)</h3>
+        <h3>❓ 6. أسئلة المبتدئين المشهورة (كل سؤال ييجي في بالك لو أول مرة تلعب!)</h3>
         <div class="filter-bar">
           <input type="search" id="faqSearchInput" placeholder="ابحث عن أي سؤال (مثلاً: كيبورد، نجمات، بوابة، زحمة، سفينة، تحول، بوشن)..." value="${esc(state.faqQuery)}" />
         </div>
@@ -1711,6 +1833,10 @@
         state.faqQuery = e.target.value;
         const el = document.getElementById("faqListContainer");
         if (el) el.innerHTML = renderFaqListHtml();
+      } else if (e.target.id === "townSearchInput") {
+        state.townQuery = e.target.value;
+        const el = document.getElementById("townMerchantsContainer");
+        if (el) el.innerHTML = renderTownMerchantCards(null, state.townQuery);
       } else if (e.target.id === "travelSearchInput") {
         state.travelQuery = e.target.value;
         const el = document.getElementById("travelResultsContainer");

@@ -67,6 +67,7 @@ window.NL_STAGES = [
       minidungeons: []
     },
     travel: {
+      relevantTowns: ["amherst", "lith", "kerning"],
       overview: "ازاي تتحرك على جزيرة البداية من أول ثانية لحد ما توصل ميناء Southperry وتركب السفينة لقارة Victoria Island ثم تروح مدينة الحرامية Kerning City:",
       annotatedMaps: [
         {
@@ -120,8 +121,12 @@ window.NL_STAGES = [
               toPortal: { w: 344, h: 125, x: 249, y: 87, label: "مقر الحرامية يمين تحت ↑" },
               portalHint: "التاكسي في وسط المدينة (أو بوابة أقصى اليمين تحت للمشي)",
               toKr: "커닝시티 (Kerning City)", toEn: "Kerning City",
-              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (التاكسي العادي في النص)",
-              text: "📍 مكانك الحالي: نزلت من السفينة في ميناء Lith Harbor! ◀ الطريقة السريعة: اطلع المنصة الوسطانية في نص المدينة بالظبط هتلاقي التاكسي الأصفر (Regular Cab — عليه العلامة الحمراء فوق) كلّمه واختار Kerning City (커닝시티) — للمبتدئين التاكسي رخيص جداً وبيوصّلك في ثانية! ◀ لو عايز تمشي ببلاش: امشي في Lith Harbor لأقصى اليمين تحت خالص (عند X=384) وادخل البوابة ← توصل 3-Way Road ← اطلع منه من البوابة اللي في أقصى الشمال فوق (يدك الشمال فوق خالص) وكمل شمال فوق توصل Kerning City. جوه Kerning City هدفك مقر التحول يمين تحت!"
+              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في نص Lith Harbor X=228)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_mina.png", name: "Mina (بياعة المانا والبوشن يمين تحت X=321)", note: "في Lith Dept Store" },
+                { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بيشحن النجمات ويبيع مانا!" }
+              ],
+              text: "📍 مكانك الحالي: نزلت من السفينة في ميناء Lith Harbor! ◀ الطريقة السريعة: اطلع المنصة الوسطانية في نص المدينة بالظبط هتلاقي التاكسي الأصفر (Regular Cab — عليه العلامة الحمراء فوق عند X=228) كلّمه واختار Kerning City (커닝시티) — للمبتدئين التاكسي رخيص جداً (خصم 90%) وبيوصّلك في ثانية! ◀ لما توصل Kerning: لو احتجت بوشن دم أو مانا أو شحن نجمات أدخل الصيدلية (Kerning Pharmacy في النص يمين عند X=224 عند Dr. Faymus)، ومقر التحول الأول يمين تحت (X=249) والتاكسي يمين تحت (X=273). ◀ لو عايز تمشي من Lith ببلاش: امشي في Lith أقصى اليمين تحت (X=384) ← 3-Way Road ← أقصى الشمال فوق للوصول لـ Kerning City."
             }
           ]
         }
@@ -284,7 +289,8 @@ window.NL_STAGES = [
       ]
     },
     travel: {
-      overview: "هنا الشرح المفصل خطوة بخطوة لكل خريطة في المرحلة الأولى — تبدأ منين، تمشي يمين أو شمال، تطلع فوق أو تنزل تحت، وعلامات البوابات مرسومة على الـ Minimap:",
+      relevantTowns: ["kerning", "henesys", "ellinia", "sleepywood", "ariant"],
+      overview: "هنا الشرح المفصل خطوة بخطوة لكل خريطة في المرحلة الأولى — تبدأ منين، مكان التاكسي وبيّاع المانا والشحن بالظبط في كل مدينة، وعلامات البوابات مرسومة على الـ Minimap:",
       annotatedMaps: [
         {
           title: "خريطة 1: طرق Victoria Island (Kerning ↔ Henesys ↔ Ellinia ↔ Ant Tunnel)",
@@ -337,8 +343,12 @@ window.NL_STAGES = [
               toPortal: { w: 465, h: 86, x: 9, y: 58, label: "HHG1 أقصى الشمال ↓" },
               portalHint: "كـلّـم التاكسي الأصفر في نص Kerning ← اختار Henesys",
               toKr: "헤네시스 (사냥터 1)", toEn: "Henesys & HHG1",
-              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (التاكسي الأصفر)",
-              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) اطلع في نص المدينة واضغط على التاكسي الأصفر (Regular Cab) واختار Henesys (헤네시스). 2) أول ما تنزل Henesys: لو عايز HHG1 امشي على الأرض تحت لأقصى الشمال خالص (يدك الشمال تحت خالص عند النقطة الحمراء X=9) واضغط (↑) عند البوابة الضوئية تدخل HHG1 على طول!"
+              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في Kerning يمين تحت X=273 ← يوصلك Henesys أقصى الشمال X=76)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بوشن وشحن نجمات" },
+                { img: "assets/npcs/npc_luna.png", name: "Luna (متجر Henesys Market X=256)", note: "مانا و HP في Henesys" }
+              ],
+              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على التاكسي الأصفر (Regular Cab) واختار Henesys (헤네시스). 2) التاكسي هينزلك في أقصى شمال Henesys (عند X=76)! لو عايز HHG1 امشي علطول لأقصى الشمال تحت (X=9) واضغط (↑). ولو عايز تشتري مانا في Henesys ادخل باب Henesys Market في النص تحت (X=256 ← Dept Store عند Luna)!"
             },
             {
               fromKr: "헤네시스 → 동쪽 풀숲", fromEn: "Henesys → East Grass → Pig Farm ☆",
@@ -364,7 +374,12 @@ window.NL_STAGES = [
               toPortal: { w: 291, h: 138, x: 74, y: 26, label: "بوابة Caution شمال فوق ↑" },
               portalHint: "امشي في Kerning أقصى الشمال تحت (يدك الشمال تحت) ← اطلع المنصات شمال فوق!",
               toKr: "공사장 → 추락주의", toEn: "Construction Site → Caution Falling Down",
-              text: "📍 مكانك الحالي: وسط مدينة Kerning City (انتبه: ناس كتير بتتوه هنا وتروح يمين!). ◀ 1) امشي ناحية الشمال خالص على الأرض تحت (يدك الشمال لحد آخر الشارع عند X=19 المحدد بالأحمر على الـ Minimap) — هتلاقي بوابة مضيئة واضغط (↑) تدخل Construction Site (커닝시티 공사장). 2) جوه Construction Site اطلع المنصات لفوق واتجه ناحية الشمال فوق (تحت الدائرة الحمراء التانية X=74, Y=26 — فوق عند يافطة المثلث الأصفر Caution) واضغط (↑) تدخل Caution Falling Down (추락주의)!"
+              npcImg: "assets/npcs/npc_dr_faymus.png", npcName: "Dr. Faymus (صيدلية Kerning X=224)",
+              extraNpcs: [
+                { img: "assets/npcs/regular_cab.png", name: "Regular Cab (يمين تحت X=273)", note: "تاكسي Kerning" },
+                { img: "assets/npcs/npc_mr_hong.png", name: "Mr. Hong (أقصى الشمال تحت X=51)", note: "المخزن (Storage)" }
+              ],
+              text: "📍 مكانك الحالي: وسط مدينة Kerning City (لو عايز بوشن أو تشحن نجمات عدّي على صيدلية Dr. Faymus X=224 الأول!). ◀ 1) امشي ناحية الشمال خالص على الأرض تحت (هتعدي على المخزن Mr. Hong X=51 لحد آخر الشارع عند X=19 المحدد بالأحمر على الـ Minimap) — هتلاقي بوابة مضيئة واضغط (↑) تدخل Construction Site (커닝시티 공사장). 2) جوه Construction Site اطلع المنصات لفوق واتجه ناحية الشمال فوق (تحت الدائرة الحمراء التانية X=74, Y=26 — عند يافطة المثلث الأصفر Caution) واضغط (↑) تدخل Caution Falling Down (추락주의)!"
             },
             {
               fromKr: "추락주의", fromEn: "Caution Falling Down (وصلت!)",
@@ -418,7 +433,11 @@ window.NL_STAGES = [
               toPortal: { w: 124, h: 77, x: 59, y: 20, label: "بوابة ☆ في النص فوق ↑" },
               portalHint: "أقصى اليمين تحت في Ariant ← ثم كمل يمين لحد Sahel 3 ← أقصى اليمين تحت توصل Sahel 2!",
               toKr: "사헬지대 2 (모래바람 부는 언덕 ☆)", toEn: "Sahel 2 & Hill of Sandstorms ☆",
-              text: "📍 مكانك الحالي: مدينة الصحراء Ariant (ركز هنا عشان اسم البوابة خادع!). ◀ 1) امشي في Ariant لأقصى اليمين خالص على الأرض تحت (يدك اليمين بعد القصر عند العلامة الحمراء X=302, Y=39 — الحارس والبوابة اسمهم North Entrance لكنهم موجودين في يمين المدينة!) واضغط (↑). 2) أول ما تخرج للصحراء، افضل ماشي ناحية اليمين وادخل كل بوابة أقصى اليمين (Desert 1 ← Red Sand Desert ← Tent of Entertainers ← Desert 2 ← Sunset Road 3 ← Sahel 2!). 3) جوه Sahel 2 نط لفوق في نص الخريطة بالظبط (عند العلامة الحمراء فوق Y=20) تلاقي بوابة ☆ الخاصة بالـ Minidungeon (35 أوضة لوحدك)!"
+              npcImg: "assets/npcs/npc_sagat.png", npcName: "SagaT (بياع المانا والدم بره يمين Ariant X=290!)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_ahmad.png", name: "Ahmad (المخزن أقصى الشمال X=42)", note: "تخزين الأغراض في Ariant" }
+              ],
+              text: "📍 مكانك الحالي: مدينة الصحراء Ariant (ركز هنا عشان اسم البوابة خادع!). ◀ 1) امشي في Ariant لأقصى اليمين تحت (يدك اليمين بعد القصر) — وانت خارج هتلاقي قدامك مباشرة بياع المانا والدم «SagaT (X=290)» تقدر تشتري منه HP/MP وتشحن نجماتك من غير ما تدخل أي باب! 2) بعديه بكام خطوة عند الحارس (X=302, Y=39 — اسمه North Entrance لكن مكانه يمين المدينة!) اضغط (↑) تخرج للصحراء. 3) كمل كل بوابة أقصى اليمين لحد Sahel 3 ← أقصى اليمين تحت توصل Sahel 2! 4) جوه Sahel 2 نط لفوق في نص الخريطة (X=59, Y=20) تلاقي بوابة ☆ الخاصة بـ 35 أوضة لوحدك!"
             }
           ]
         },
@@ -437,8 +456,12 @@ window.NL_STAGES = [
               toPortal: { w: 244, h: 187, x: 20, y: 82, label: "بوابة Ant Tunnel II أقصى الشمال" },
               portalHint: "VIP Cab الأسود بـ 10k ← ينزلك في Ant Tunnel Park!",
               toKr: "개미굴 광장 → 개미굴 1·2", toEn: "Ant Tunnel Park & 1/2",
-              npcImg: "assets/npcs/vip_cab.png", npcName: "VIP Cab (التاكسي الأسود بـ 10,000 ميزو)",
-              text: "📍 مكانك الحالي: Ellinia أو Lith Harbor (عند العلامة الحمراء X=178 في نص الشارع). ◀ الطريقة الأسهل: كلّم التاكسي الأسود (VIP Cab) وادفع 10,000 ميزو هينزلك فوراً جوه Ant Tunnel Park (개미굴 광장) وسط الكهف! ◀ هناك هتلاقي في أقصى الشمال فوق شوية بوابة تدخلك جوه Ant Tunnel II (المعروف بـ الزومبي والفطر)، ولو عايز تمشي من Sleepywood فالبوابة في Sleepywood أقصى اليمين تحت (X=142, Y=85)."
+              npcImg: "assets/npcs/vip_cab.png", npcName: "VIP Cab (الأسود بـ 10k: Lith X=178 · Ellinia يمين فوق X=126)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_mobile_store.png", name: "24 Hr Mobile Store (عربة البوشن جوه Ant Tunnel Park!)", note: "بوشن وشحن نجمات جوه الكهف" },
+                { img: "assets/npcs/npc_mr_oh.png", name: "Mr. Oh (المخزن في Sleepywood X=59)", note: "واقف بره شمال تحت" }
+              ],
+              text: "📍 مكانك الحالي: Ellinia (واقف يمين فوق X=126 قرب المحطة) أو Lith Harbor (واقف شمال وسط الشارع X=178). ◀ 1) كلم التاكسي الأسود (VIP Cab) وادفع 10,000 ميزو هينزلك جوه Ant Tunnel Park (개미굴 광장) وسط الكهف! 2) ميزة رهيبة جوه Ant Tunnel Park: هتلاقي قدامك عربة الأكل (24 Hr Mobile Store) تبيعلك بوشن دم ومانا وتشحن النجمات من غير ما تطلع للمدينة! 3) بوابة Ant Tunnel II في أقصى الشمال فوق شوية (X=20, Y=82)."
             },
             {
               fromKr: "슬리피우드", fromEn: "Sleepywood (لو جاي مشي ببلاش)",
@@ -561,7 +584,8 @@ window.NL_STAGES = [
       ]
     },
     travel: {
-      overview: "التنقل في المرحلة التانية بسيط جداً: من Orbis تركب القطار لـ Ludibrium ← جوه Ludibrium: عشان برج Eos (94F) امشي أقصى الشمال تحت، وعشان Path of Time (1·4) ادخل البرج اللي في النص تحت!",
+      relevantTowns: ["orbis", "ludibrium"],
+      overview: "التنقل في المرحلة التانية بسيط جداً: من Orbis تركب القطار لـ Ludibrium ← جوه Ludibrium: عشان برج Eos (94F) امشي أقصى الشمال تحت، وعشان Path of Time (1·4) ادخل البرج اللي في النص تحت — ومرفق تحت مكان صيدلية المانا والتاكسي!",
       annotatedMaps: [
         {
           title: "خريطة 1: مدينة Ludibrium وبرج Eos Tower وممر الزمن (Path of Time)",
@@ -607,7 +631,12 @@ window.NL_STAGES = [
               toPortal: { w: 68, h: 165, x: 31, y: 156, label: "البوابات تحت للنزول ↓" },
               portalHint: "امشي في Ludibrium لأقصى الشمال تحت ← ادخل البرج وانزل 6 أدوار بالبوابات تحت!",
               toKr: "에오스 탑 94층 / 76~90층 ☆", toEn: "Eos 94F & Drumming Bunny ☆",
-              text: "📍 مكانك الحالي: مدينة Ludibrium. ◀ 1) امشي ناحية الشمال خالص (يدك الشمال لحد آخر الخريطة تحت عند العلامة الحمراء X=10) وادخل البوابة المضيئة ← تلاقي نفسك في برج Eos 100F. 2) انزل تحت خالص لصف البوابات اللي في أرضية الدور وادخل أي واحدة ← وهكذا انزل 6 أدوار تحت لحد ما تقرأ فوق اسم الدور 94층 (Black Ratz). 3) لو الدور زحمة انزل كمان لحد الأدوار من 76F~90F وهتلاقي بوابات ☆ على جنب لدخول الـ Minidungeon الأرانب الخاصة!"
+              npcImg: "assets/npcs/npc_misky.png", npcName: "Misky (صيدلية Ludibrium يمين فوق X=287)",
+              extraNpcs: [
+                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (شمال تحت X=108)", note: "واقف جنب برج Eos" },
+                { img: "assets/npcs/npc_seppy.png", name: "Seppy (المخزن يمين تحت X=265)", note: "تخزين الأغراض في Ludi" }
+              ],
+              text: "📍 مكانك الحالي: مدينة Ludibrium (لو احتجت مانا وبوشن وشحن نجمات اطلع يمين فوق لباب الصيدلية X=287 عند «Misky»، والمخزن عند Seppy X=265). ◀ 1) امشي ناحية الشمال خالص على الأرض تحت (هتعدي جنب التاكسي Danger Taxi X=108 لحد آخر الخريطة تحت عند X=10) وادخل البوابة المضيئة ← تلاقي نفسك في برج Eos 100F. 2) انزل تحت خالص لصف البوابات اللي في أرضية الدور ← وهكذا انزل 6 أدوار تحت لحد ما تقرأ فوق اسم الدور 94층 (Black Ratz)، أو انزل لحد 76F~90F لبوابات ☆ الأرانب الخاصة!"
             }
           ]
         },
@@ -773,7 +802,8 @@ window.NL_STAGES = [
       ]
     },
     travel: {
-      overview: "هنا طريق كل خريطة في المرحلة التالتة بالظبط: معامل Magatia، كهوف القراصنة Red-Nose في Herb Town، وقلعة الـ Golem ☆ / Dead Trees:",
+      relevantTowns: ["ariant", "magatia", "herb-town", "sleepywood", "el-nath"],
+      overview: "هنا طريق كل خريطة في المرحلة التالتة بالظبط: معامل Magatia (ومكان Jerry بتاع المانا بره في الشارع!)، كهوف القراصنة Red-Nose في Herb Town (مع Lan Ming والدولفين)، وقلعة الـ Golem ☆ / Dead Trees:",
       annotatedMaps: [
         {
           title: "خريطة 1: من صحراء Ariant ← Camel Cab ← Magatia والمعامل (C-2 و 201 و 202)",
@@ -836,7 +866,11 @@ window.NL_STAGES = [
               toPortal: { w: 157, h: 52, x: 72, y: 25, label: "في النص وسط" },
               portalHint: "يمين المدينة (X=368) = Alcadno (C-2) | أقصى الشمال (X=28) = Zenumist (201/202)",
               toKr: "연구소 C-2 / 201호 · 202호", toEn: "Lab C-2 أو Lab 201/202",
-              text: "📍 مكانك الحالي: جوه مدينة Magatia. ◀ 1) لو عايز المعمل الأشهر C-2: امشي يمين جوه المدينة لحد المبنى التاني (Alcadno X=368) وادخل (↑) ← انزل من البوابة الوسطانية اللي تحت لـ Lab - Center Gate ← من نص الخريطة تحت اضغط (↑) تدخل C-2 فوراً (أو امشي أقصى اليمين B-3/C-1)! ◀ 2) لو عايز 201/202: امشي في مدينة Magatia لأقصى الشمال (X=28) ادخل مبنى Zenumist ← ثم الممر للدور التاني في النص تحت ← هتلاقي بوابات 201 و 202!"
+              npcImg: "assets/npcs/npc_jerry.png", npcName: "Jerry (بياع المانا والدم بره يمين تحت X=286!)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_rosen.png", name: "Rosen (المخزن في النص X=186)", note: "واقف بره في الشارع" }
+              ],
+              text: "📍 مكانك الحالي: جوه مدينة Magatia (وأسهل حاجة هنا إن بياع البوشن والمانا وشحن النجمات «Jerry» واقف بره في الشارع يمين تحت X=286 مباشرة في طريقك!). ◀ 1) لو عايز المعمل الأشهر C-2: امشي يمين بعد Jerry لحد المبنى التاني (Alcadno X=368) وادخل (↑) ← انزل من البوابة الوسطانية اللي تحت لـ Lab - Center Gate ← من نص الخريطة تحت اضغط (↑) تدخل C-2 فوراً (أو امشي أقصى اليمين B-3/C-1)! ◀ 2) لو عايز 201/202: امشي في مدينة Magatia لأقصى الشمال (X=28) ادخل مبنى Zenumist ← ثم الممر للدور التاني في النص تحت ← هتلاقي بوابات 201 و 202!"
             }
           ]
         },
@@ -853,7 +887,11 @@ window.NL_STAGES = [
               toPortal: { w: 274, h: 72, x: 222, y: 57, label: "مخرج المزارع والكهوف يمين تحت ↑" },
               portalHint: "من Mu Lung أقصى الشمال تحت لـ Herb Town (أو Dolphin من Aquarium بـ 10k)",
               toKr: "백초마을 (مخرج يمين تحت)", toEn: "Herb Town",
-              text: "📍 مكانك الحالي: Orbis Station أو Aquarium. ◀ طريقتين للوصول: (A) من Orbis اركب الـ Crane لقرية Mu Lung ← ومن قرية Mu Lung امشي لأقصى الشمال تحت (X=14) تخرج لطريق الغابة وتكمل لحد Herb Town (أو كلم Crane في معبد Mu Lung لو راجع). (B) من Aquarium كلم الدولفين تحت في الميه وادفع 10,000 ميزو ينزلك فوراً في رصيف Herb Town (أقصى شمال القرية)!"
+              npcImg: "assets/npcs/npc_crane.png", npcName: "Crane (الطائر فوق X=116 بين Orbis و Mu Lung و Herb Town)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين في الرصيف X=9)", note: "ينقلك من Aquarium بـ 10k" }
+              ],
+              text: "📍 مكانك الحالي: Orbis Station أو Aquarium. ◀ طريقتين للوصول: (A) من Orbis اركب الطائر Crane لقرية Mu Lung ← ومن قرية Mu Lung امشي لأقصى الشمال تحت (X=14) تخرج لطريق الغابة وتكمل لحد Herb Town (أو كلّم Crane جوه Herb Town فوق الخشب X=116 عند الرجوع!). (B) من Aquarium كلم الدولفين تحت في الميه وادفع 10,000 ميزو ينزلك فوراً في رصيف Herb Town (أقصى شمال القرية)!"
             },
             {
               fromKr: "백초마을 → 빨간코 소굴 2·3", fromEn: "Herb Town (أقصى اليمين تحت!) → Red-Nose 2 & 3",
@@ -863,7 +901,11 @@ window.NL_STAGES = [
               toPortal: { w: 130, h: 79, x: 124, y: 61, label: "أقصى اليمين تحت ← Red-Nose 3" },
               portalHint: "انتبه: مخرج المزارع في Herb Town عاليمين تحت (مش الشمال)! وبعدين كمل يمين لـ Old Swamp ← فوق شمال!",
               toKr: "빨간코 해적단 소굴 2·3", toEn: "Red-Nose Pirates 2 & 3 (+ Treasure ☆)",
-              text: "📍 مكانك الحالي: وسط قرية Herb Town (أوعى تتلخبط وتمشي شمال!). ◀ 1) من وسط Herb Town امشي لأقصى اليمين تحت (عند العلامة الحمراء X=222) واضغط (↑) ← تخرج على 10-Year Herb Garden (لأن البوابة اللي في أقصى الشمال دي رصيف الدولفين!). 2) امشي يمين في المزارع: 10-Year → 50-Year → 100-Year → Bellflower → Old Swamp. 3) جوه Old Swamp اطلع المنصات اللي «فوق على أقصى الشمال» (يدك الشمال فوق X=25, Y=28) واضغط (↑) تدخل Red-Nose Den 1 ← كمل يمين تحت مرتين توصل Den 2 (فيها ☆ Treasure Island) ثم Den 3!"
+              npcImg: "assets/npcs/npc_lan_ming.png", npcName: "Lan Ming (بياع المانا والدم في نص Herb Town X=135)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_mr_gong.png", name: "Mr. Gong (المخزن يمين تحت X=188)", note: "في طريقك قبل البوابة" }
+              ],
+              text: "📍 مكانك الحالي: وسط قرية Herb Town (أوعى تتلخبط وتمشي شمال!). ◀ 1) قبل ما تخرج، كلّم بياع البوشن «Lan Ming» واقف بره في النص تحت (X=135) تجيب مانا وتشحن نجمات، وقدامه شوية المخزن «Mr. Gong» (X=188). 2) من وسط Herb Town امشي لأقصى اليمين تحت (عند العلامة الحمراء X=222) واضغط (↑) ← تخرج على 10-Year Herb Garden (لأن البوابة اللي في أقصى الشمال دي رصيف الدولفين!). 3) امشي يمين في المزارع: 10-Year → 50-Year → 100-Year → Bellflower → Old Swamp. 4) جوه Old Swamp اطلع المنصات اللي «فوق على أقصى الشمال» (يدك الشمال فوق X=25, Y=28) واضغط (↑) تدخل Red-Nose Den 1 ← كمل يمين تحت مرتين توصل Den 2 (فيها ☆ Treasure Island) ثم Den 3!"
             }
           ]
         },
@@ -1023,7 +1065,8 @@ window.NL_STAGES = [
       ]
     },
     travel: {
-      overview: "التنقل في المرحلة التالتة: (1) بدايات 70–82 في Ludi Clocktower (Lost Time / Saitgil) أو Magatia 201، (2) السفر لماليزيا مع Spinel بـ 3k، (3) السفر لقارة Leafre عبر بوابة أقصى الشمال تحت في المدينة!",
+      relevantTowns: ["el-nath", "ludibrium", "magatia", "malaysia", "leafre"],
+      overview: "التنقل في المرحلة الرابعة: (1) بدايات 70–82 في Ludi Clocktower (مع صيدلية Misky) أو Magatia 201، (2) السفر لماليزيا مع Spinel بـ 3k (مع بياع المانا Ali في Kampung)، (3) السفر لقارة Leafre عبر بوابة أقصى الشمال تحت في المدينة!",
       annotatedMaps: [
         {
           title: "خريطة 1: رحلة ماليزيا الرسمية (من النزول لحد Baichrola Lv.87 و Gallopera Lv.94!)",
@@ -1124,7 +1167,11 @@ window.NL_STAGES = [
               toPortal: { w: 138, h: 79, x: 130, y: 62, label: "Theme Park 3 أقصى اليمين تحت ← Spooky Ent." },
               portalHint: "من Kampung أقصى اليمين تحت (Hibiscus 1→2) ← Theme Park 1→2→3 ← ثم أقصى اليمين تحت لـ Spooky Ent.!",
               toKr: "판타지 테마파크 3 / 스푸키 월드 입구", toEn: "Fantasy Theme Park 3 & Spooky World Ent.",
-              text: "📍 مكانك الحالي: وصلت قرية Kampung Village. ◀ 1) من Kampung امشي لأقصى اليمين تحت (عند العلامة الحمراء X=143) واضغط (↑) ← تدخل Hibiscus Road 1 ← 2 ← ثم تلف لـ Fantasy Theme Park 1 → 2 → 3 (هنا وحوش Baichrola Lv.87 بتوقع نجمات Ilbi!). 2) لما توصل 90+ وعايز Gallopera: في Theme Park 3 امشي «لأقصى اليمين تحت» (عند X=130 المحددة بالأحمر) واضغط (↑) تدخل Spooky World Entrance!"
+              npcImg: "assets/npcs/npc_ali.png", npcName: "Ali (بياع المانا والبوشن في Kampung شمال تحت X=33)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_chiang.png", name: "Chiang (متجر Trend Zone يمين تحت X=199)", note: "أول ما تنزل عند Spinel" }
+              ],
+              text: "📍 مكانك الحالي: وصلت قرية Kampung Village (لو احتجت مانا وبوشن وشحن نجمات كلّم التاجر «Ali» واقف بره شمال تحت X=33 من غير ما تدخل أي باب!). ◀ 1) من Kampung امشي لأقصى اليمين تحت (عند العلامة الحمراء X=143) واضغط (↑) ← تدخل Hibiscus Road 1 ← 2 ← ثم تلف لـ Fantasy Theme Park 1 → 2 → 3 (هنا وحوش Baichrola Lv.87 بتوقع نجمات Ilbi!). 2) لما توصل 90+ وعايز Gallopera: في Theme Park 3 امشي «لأقصى اليمين تحت» (عند X=130 المحددة بالأحمر) واضغط (↑) تدخل Spooky World Entrance!"
             }
           ]
         },
@@ -1140,7 +1187,12 @@ window.NL_STAGES = [
               toPortal: { w: 336, h: 102, x: 11, y: 80, label: "مخرج الغابة أقصى الشمال تحت ↑!" },
               portalHint: "سفينة <To Leafre> ← في قرية Leafre امشي لأقصى الشمال تحت (X=11)",
               toKr: "리프레 (أقصى الشمال تحت)", toEn: "Leafre → West Leafre Forest",
-              text: "📍 مكانك الحالي: محطة Orbis Station (اركب سفينة To Leafre / 리프레행). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba)! امشي لأقصى «الشمال تحت» (يدك الشمال لحد آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!"
+              npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر المانا والبوشن شمال تحت Leafre X=110)",
+              extraNpcs: [
+                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "تاكسي مناطق الغابة" },
+                { img: "assets/npcs/npc_koscu.png", name: "Koscu (المخزن في النص تحت X=138)", note: "تخزين الأغراض في Leafre" }
+              ],
+              text: "📍 مكانك الحالي: محطة Orbis Station (اركب سفينة To Leafre / 리프레행). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba فقط)! ◀ 1) لو عايز بوشنات مانا أو تشحن نجمات الأول، ادخل باب Department Store (شمال تحت في القرية X=110 عند «Sly»). 2) بعدها امشي لأقصى «الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!"
             },
             {
               fromKr: "미나르 서쪽 경계", fromEn: "Minar West → Round Table ☆ أو Crossroad",
@@ -1291,7 +1343,8 @@ window.NL_STAGES = [
       ]
     },
     travel: {
-      overview: "هنا الشرح المفصل لكل طرق المرحلة الخامسة: النزول تحت البحر لـ Squids، دخول أعماق التنانين في Leafre لـ Newts ☆ و Skelegons ☆، والطيران لـ Temple of Time:",
+      relevantTowns: ["aquarium", "leafre", "herb-town"],
+      overview: "هنا الشرح المفصل لكل طرق المرحلة الخامسة: النزول تحت البحر لـ Squids (مع متجر Oannes و الدولفين)، دخول أعماق التنانين في Leafre لـ Newts ☆ و Skelegons ☆، والطيران مع Corba لـ Temple of Time:",
       annotatedMaps: [
         {
           title: "خريطة 1: قاع المحيط Aqua Road — الطريق من Aquarium لـ Dangerous Sea Gorge 2 (Squids)",
@@ -1341,7 +1394,12 @@ window.NL_STAGES = [
               toPortal: { w: 197, h: 94, x: 189, y: 73, label: "مخرج أقصى اليمين تحت ← East Sea" },
               portalHint: "من Orbis أقصى اليمين تحت انزل قاع البرج للميه (أو بالدولفين من Herb Town) ← في Aquarium أقصى اليمين تحت!",
               toKr: "아쿠아리움 → 동쪽 바다", toEn: "Aquarium Town → East Sea",
-              text: "📍 مكانك الحالي: مدينة Orbis (أو Herb Town). ◀ 1) من Orbis امشي أقصى اليمين تحت وادخل برج Orbis Tower ← انزل لأدنى طابق B1/B2 هتدخل البحر وتعوم لمدينة Aquarium (أو من رصيف أقصى شمال Herb Town ادفع 10k للدولفين يوصّلك Aquarium فوراً). 2) جوه Aquarium امشي لأقصى اليمين خالص تحت (X=189 المحدد بالأحمر) واضغط (↑) تخرج لبحر East Sea."
+              npcImg: "assets/npcs/npc_oannes.png", npcName: "Oannes (متجر المانا والبوشن في نص Aquarium X=80)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين شمال وسط X=75)", note: "سفر بـ 10k بين Herb Town و Aqua" },
+                { img: "assets/npcs/npc_gerrard.png", name: "Gerrard (المخزن جوه المتجر X=80)", note: "تخزين الميزو والأسلحة" }
+              ],
+              text: "📍 مكانك الحالي: مدينة Orbis (أو Herb Town). ◀ 1) من Orbis امشي أقصى اليمين تحت وادخل برج Orbis Tower ← انزل لأدنى طابق B1/B2 هتدخل البحر وتعوم لمدينة Aquarium (أو من رصيف أقصى شمال Herb Town ادفع 10k للدولفين يوصّلك Aquarium فوراً). 2) في نص Aquarium بالظبط (X=80, Y=44) فيه باب المتجر تلاقي جواه بياع البوشن والمانا وشحن النجمات «Oannes» والمخزن «Gerrard»! 3) لما تجهز، امشي في Aquarium لأقصى اليمين تحت (X=189 المحدد بالأحمر) واضغط (↑) تخرج لبحر East Sea."
             },
             {
               fromKr: "아쿠아리움 동쪽 바다", fromEn: "East Sea → Dangerous Sea Gorge 1 → 2 (Squids)",
@@ -1368,7 +1426,11 @@ window.NL_STAGES = [
               toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Canyon!)" },
               portalHint: "من Leafre أقصى الشمال تحت (X=11) ← ثم في Crossroad أقصى الشمال تحت تاني (X=15)!",
               toKr: "용의 숲 입구", toEn: "Entrance to Dragon Forest",
-              text: "📍 مكانك الحالي: وسط قرية Leafre. ◀ 1) امشي في قرية Leafre لـ «أقصى الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) ← تخرج على West Leafre Forest. 2) كمل شمال عبر Minar West و Steep Hill لحد Forest: Crossroad. 3) في Crossroad: «سيب البوابة العلوية اللي فوق يمين» واطلع عند الأرض اللي «أقصى الشمال تحت» (عند X=15, Y=86 المحددة بالأحمر) واضغط (↑) تدخل Dragon Forest / Canyon!"
+              npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن شمال تحت Leafre X=110)",
+              extraNpcs: [
+                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "واقف جوه القرية" }
+              ],
+              text: "📍 مكانك الحالي: وسط قرية Leafre (هات احتياجك من المانا والبوشن وشحن النجمات من «Sly» جوه Department Store شمال تحت X=110 الأول!). ◀ 1) امشي في قرية Leafre لـ «أقصى الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) ← تخرج على West Leafre Forest. 2) كمل شمال عبر Minar West و Steep Hill لحد Forest: Crossroad. 3) في Crossroad: «سيب البوابة العلوية اللي فوق يمين» واطلع عند الأرض اللي «أقصى الشمال تحت» (عند X=15, Y=86 المحددة بالأحمر) واضغط (↑) تدخل Dragon Forest / Canyon!"
             },
             {
               fromKr: "용의 둥지 입구", fromEn: "Entrance to Dragon Nest → Newt ☆ & Left Behind ☆",
@@ -1515,7 +1577,8 @@ window.NL_STAGES = [
       ]
     },
     travel: {
-      overview: "دي الخريطة الكاملة لمعبد الزمن Temple of Time (WorldMap080) مع علامات البوابات السرية جوه الخرائط، وطريق غابة الكهنة للتحول الرابع في Leafre (من أقصى الشمال تحت ثم فوق يمين):",
+      relevantTowns: ["el-nath", "ludibrium", "leafre"],
+      overview: "دي الخريطة الكاملة لمعبد الزمن Temple of Time (WorldMap080) مع علامات البوابات السرية جوه الخرائط، وطريق غابة الكهنة للتحول الرابع في Leafre (ومكان متجر Sly والتاكسي و Mirgel و Arec):",
       annotatedMaps: [
         {
           title: "خريطة 1: Temple of Time الرسمية (من البداية Three Doors لحد Oblivion 4 و Beyond Memory ☆)",
@@ -1565,7 +1628,11 @@ window.NL_STAGES = [
               toPortal: { w: 156, h: 113, x: 78, y: 100, label: "بوابة صعود مخفية في النص تحت ↑" },
               portalHint: "من Three Doors في النص تحت ← كل خريطة تقتل 999 وحش وتعدّي من البوابة أقصى اليمين للي بعدها",
               toKr: "후회의 길 2~4 / 망각의 길 1~2", toEn: "Regrets 2–4 & Oblivion 1–2",
-              text: "📍 مكانك الحالي: داخل معبد الزمن Three Doors. ◀ 1) ادخل البوابة في النص تحت (X=166) على Memory Lane 1 ← وبعد ما تقتل 999 وحش في كل خريطة وتكلم الحارس عند البوابة، كمل من البوابة الموجودة في أقصى اليمين تحت/فوق لـ Memory 5 → استراحة Three Doors → ثم بوابة Regrets 1→4 (Red Craven بيقع في Regrets 4!) ثم Oblivion 1–2!"
+              npcImg: "assets/npcs/npc_temple_keeper.png", npcName: "Temple Keeper (حارس معبد الزمن في Three Doors X=40)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_sly.png", name: "Sly (متجر Leafre لشحن النجمات X=110)", note: "استعمل Return Scroll للرجوع" }
+              ],
+              text: "📍 مكانك الحالي: داخل معبد الزمن Three Doors (على شمالك تحت X=40 واقف الـ «Temple Keeper»، وتذكّر إن مفيش بياع مانا جوه المعبد فلازم تشتري بوشناتك وتعمل شحن النجمات من «Sly» في Leafre X=110 الأول!). ◀ 1) ادخل البوابة في النص تحت (X=166) على Memory Lane 1 ← وبعد ما تقتل 999 وحش في كل خريطة وتكلم الحارس عند البوابة، كمل من البوابة الموجودة في أقصى اليمين تحت/فوق لـ Memory 5 → استراحة Three Doors → ثم بوابة Regrets 1→4 (Red Craven بيقع في Regrets 4!) ثم Oblivion 1–2!"
             }
           ]
         },
