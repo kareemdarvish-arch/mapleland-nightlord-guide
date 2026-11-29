@@ -26,7 +26,8 @@
     gearDropTab: "hats",
     gearDropQuery: "",
     quizQuery: "",
-    quizCategory: "all"
+    quizCategory: "all",
+    faqQuery: ""
   };
 
   let wmUid = 0;
@@ -207,6 +208,25 @@
                 ${
                   st.npcImg
                     ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.78rem;color:var(--text-muted);">اضغط على الشخصية دي جوه اللعبة</span></div></div>`
+                    : ""
+                }
+                ${
+                  st.fromMinimap || st.toMinimap
+                    ? `
+                      <div class="step-minimap-pair">
+                        ${
+                          st.fromMinimap
+                            ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromKr)}" data-caption="${esc(st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${esc(st.fromKr)} 🔍</span></div>`
+                            : ""
+                        }
+                        <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
+                        ${
+                          st.toMinimap
+                            ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toKr)}" data-caption="${esc(st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${esc(st.toKr)} 🔍</span></div>`
+                            : ""
+                        }
+                      </div>
+                    `
                     : ""
                 }
               </div>
@@ -594,6 +614,12 @@
         </div>
       </div>
 
+      ${
+        stage.id === "stage-0"
+          ? `<div style="padding:14px 24px 0;"><div class="callout callout-info" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0;"><div><strong>👶 أول مرة تفتح اللعبة ومش عارف تحط النقط والمهارات في الكيبورد؟</strong><div>شوف محاكاة نوافذ اللعبة بالصور خطوة بخطوة + 15 سؤال وإجابة للمبتدئين!</div></div><button type="button" class="btn-gold-sm" id="stage0ToBeginnerBtn" style="padding:8px 14px;">افتح الشرح المصور للمبتدئين ◀</button></div></div>`
+          : ""
+      }
+
       <div class="subtabs-bar" role="tablist" style="margin-top:16px;">
         ${SUBTABS.map(
           (t) => `<button type="button" class="subtab-btn ${state.subtab === t.id ? "active" : ""}" data-subtab="${t.id}">${esc(t.label)}</button>`
@@ -611,6 +637,30 @@
     `;
   }
 
+  function renderFaqListHtml() {
+    const q = state.faqQuery.trim().toLowerCase();
+    const list = (BEGINNER.faqs || []).filter((item) => {
+      if (!q) return true;
+      return `${item.q} ${item.a}`.toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      return `<div class="callout callout-warn"><strong>مفيش أسئلة مطابقة لـ "${esc(state.faqQuery)}"</strong><div>جرب كلمة تانية زي كيبورد أو نجمات أو بوابة أو مهارة.</div></div>`;
+    }
+    return list
+      .map(
+        (item, idx) => `
+      <details class="faq-card" ${idx < 3 && !q ? "open" : ""}>
+        <summary>
+          <span>${esc(item.q)}</span>
+          <span class="q-tag q-lvl">إجابة</span>
+        </summary>
+        <div class="faq-body">${esc(item.a)}</div>
+      </details>
+    `
+      )
+      .join("");
+  }
+
   function renderBeginnerView() {
     const view = document.getElementById("view-beginner");
     if (!view) return;
@@ -624,7 +674,157 @@
       </div>
 
       <div class="panel-box">
-        <h3>⌨️ 1. أزرار الكيبورد الأساسية جوه اللعبة</h3>
+        <h3>🖼️ 1. محاكاة شاشات اللعبة خطوة بخطوة (هتشوف قدامك إيه بالظبط؟)</h3>
+
+        <!-- UI WALKTHROUGH A: ABILITY WINDOW (S) -->
+        <div class="ui-walkthrough-card">
+          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">أولاً: إزاي تحط نقط القوة (AP) في شاشة <span class="mono">S</span></h4>
+          <div class="ui-walkthrough-grid">
+            <div class="maple-win">
+              <div class="maple-win-head">
+                <span>ABILITY (스탯창 — S)</span>
+                <span style="font-size:0.75rem;background:#10b981;color:#05261b;padding:1px 7px;border-radius:4px;">남은 AP: 5</span>
+              </div>
+              <div class="maple-win-body">
+                <div class="stat-ui-row highlight-ban">
+                  <span><strong>STR (힘)</strong> · القوة</span>
+                  <span>4 <span class="stat-plus-btn plus-ban">✕</span></span>
+                </div>
+                <div class="stat-ui-row highlight-sky">
+                  <span><strong>DEX (민첩)</strong> · لشرط السلاح فقط</span>
+                  <span>40 <span class="stat-plus-btn plus-active">▲</span></span>
+                </div>
+                <div class="stat-ui-row highlight-ban">
+                  <span><strong>INT (지능)</strong> · السحر</span>
+                  <span>4 <span class="stat-plus-btn plus-ban">✕</span></span>
+                </div>
+                <div class="stat-ui-row highlight-gold">
+                  <span><strong>LUK (운)</strong> · قوتك الحقيقية!</span>
+                  <span>55 <span class="stat-plus-btn plus-gold">▲</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="route-steps" style="margin:0;">
+              <div class="route-step"><span class="step-num">1</span><div>لما تطلع لفل، افتح قايمة <strong>스탯</strong> بالضغط على زرار <span class="mono">S</span> (هتلاقي معاك 5 نقط في <strong>남은 AP</strong>).</div></div>
+              <div class="route-step"><span class="step-num">2</span><div>قبل لفل 10: اضغط على السهم الأخضر جنب <strong>DEX (민첩)</strong> لحد ما يوصل الرقم <strong>25</strong> عشان التحول لـ Rogue.</div></div>
+              <div class="route-step"><span class="step-num">3</span><div>بعد لفل 10: ابص على السلاح (Claw) الجديد مكتوب عليه كام <strong>DEX</strong> (مثلاً 40 لـ Meba) ← ارفع DEX على قده بالظبط، وبعدين <strong>كل نقطك التانية حطها في LUK (운)</strong>!</div></div>
+              <div class="route-step"><span class="step-num">4</span><div>ممنوع تلمس <strong>STR (힘)</strong> أو <strong>INT (지능)</strong> أبداً!</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UI WALKTHROUGH B: SKILL WINDOW (K) -->
+        <div class="ui-walkthrough-card">
+          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">ثانياً: إزاي تطور المهارات (SP) وتفتح شاشة <span class="mono">K</span></h4>
+          <div class="ui-walkthrough-grid">
+            <div class="maple-win">
+              <div class="maple-win-head">
+                <span>SKILL (스킬창 — K)</span>
+                <span style="font-size:0.75rem;background:#f59e0b;color:#171002;padding:1px 7px;border-radius:4px;">남은 SP: 3</span>
+              </div>
+              <div class="maple-win-body">
+                <div class="maple-tabs-row">
+                  <div class="maple-tab active">1차 도적</div>
+                  <div class="maple-tab">2차 어쌔신</div>
+                  <div class="maple-tab">3차 허밋</div>
+                  <div class="maple-tab">4차 나이트로드</div>
+                </div>
+                <div class="skill-ui-row">
+                  <img src="assets/skills/keen_eyes.png" alt="Keen Eyes" />
+                  <div class="skill-ui-meta"><strong>킨 아이즈 (Keen Eyes)</strong><span>Lv.8 · تطويل المسافة</span></div>
+                  <span class="maple-action-tag tag-passive">Passive (تلقائي)</span>
+                  <span class="stat-plus-btn plus-active">+</span>
+                </div>
+                <div class="skill-ui-row" style="border-color:#f59e0b;">
+                  <img src="assets/skills/lucky_seven.png" alt="Lucky Seven" />
+                  <div class="skill-ui-meta"><strong>럭키 세븐 (Lucky Seven)</strong><span>Lv.20 · الضربة الأساسية</span></div>
+                  <span class="maple-action-tag tag-drag">اسحب عالكيبورد!</span>
+                  <span class="stat-plus-btn plus-gold">+</span>
+                </div>
+                <div class="skill-ui-row">
+                  <img src="assets/skills/dark_sight.png" alt="Dark Sight" />
+                  <div class="skill-ui-meta"><strong>다크 사이트 (Dark Sight)</strong><span>الاختفاء</span></div>
+                  <span class="maple-action-tag tag-drag">اسحب عالكيبورد!</span>
+                  <span class="stat-plus-btn plus-active">+</span>
+                </div>
+                <div class="skill-ui-row" style="border-color:rgba(239,68,68,0.5);">
+                  <img src="assets/skills/double_stab.png" alt="Double Stab" />
+                  <div class="skill-ui-meta"><strong>더블 스탭 (Double Stab)</strong><span>مهارة خنجر — لا تستخدمها</span></div>
+                  <span class="maple-action-tag tag-ban">🚫 ممنوع</span>
+                </div>
+              </div>
+            </div>
+            <div class="route-steps" style="margin:0;">
+              <div class="route-step"><span class="step-num">1</span><div>اضغط حرف <span class="mono">K</span> هتفتحلك شاشة <strong>스킬 (Skill)</strong>، ومع كل لفل بتاخد 3 نقط SP.</div></div>
+              <div class="route-step"><span class="step-num">2</span><div>لو اتحولت وظيفة جديدة عند Lv.30 أو 70 أو 120، دوس على التبويب الجديد فوق (<strong>2차 / 3차 / 4차</strong>) عشان تظهرلك المهارات الجديدة!</div></div>
+              <div class="route-step"><span class="step-num">3</span><div>اضغط زرار <strong>[+]</strong> جنب المهارة حسب الترتيب المكتوب في مرحلتك (مثلاً Keen Eyes 8 ثم Lucky Seven 20).</div></div>
+              <div class="route-step"><span class="step-num">4</span><div>المهارات اللي مكتوب جنبها <strong>Passive</strong> بتشتغل لوحدها، أما المهارات الـ <strong>Active</strong> لازم تمسكها بالماوس وتسحبها للكيبورد!</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UI WALKTHROUGH C: DRAG ONTO KEYBOARD + PRESET -->
+        <div class="ui-walkthrough-card">
+          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">ثالثاً: إزاي تحط المهارة والبوشن في الكيبورد عشان تستعملهم (وزيادة: أفضل توزيع أزرار!)</h4>
+          <div class="callout callout-info" style="margin-top:0;">
+            <strong>🖱️ الطريقة في 3 ثواني:</strong>
+            <div>افتح <strong>(K)</strong> للمهارات أو <strong>(I ← تبويب 소비)</strong> للبوشنات ◀ امسك الأيقونة بالماوس (كليك شمال متواصل) ◀ اسحبها وحطها فوق أي مربع في شريط الكيبورد اللي في أسفل يمين الشاشة! ودي التوزيعة المريحة تقدر تقلدها بالحرف:</div>
+          </div>
+          <div class="quickslot-grid">
+            ${(BEGINNER.quickslotPreset || [])
+              .map(
+                (q) => `
+              <div class="quickslot-cell">
+                <span class="quickslot-key">${esc(q.key)}</span>
+                <img src="${esc(q.img)}" alt="${esc(q.label)}" />
+                <span class="quickslot-label">${esc(q.label)}</span>
+                <span class="quickslot-kr">${esc(q.kr)}</span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <!-- UI WALKTHROUGH D: SHOP RECHARGE & PORTAL SCREENSHOT -->
+        <div class="ui-walkthrough-card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">رابعاً: شكل شحن النجمات (<span class="mono">충전</span>) في المحل + شكل البوابة المضيئة (<span class="mono">↑</span>)</h4>
+          <div class="grid-2">
+            <div class="maple-win">
+              <div class="maple-win-head">
+                <span>상점 (المتجر) · شحن 표창</span>
+                <span style="font-size:0.74rem;color:#6ee7b7;">لا ترمي النجمة الفاضية!</span>
+              </div>
+              <div class="maple-win-body">
+                <div class="maple-tabs-row">
+                  <div class="maple-tab">장비 (لبس)</div>
+                  <div class="maple-tab active">소비 (بوشن & نجمات)</div>
+                  <div class="maple-tab">기타 (Etc)</div>
+                </div>
+                <div class="skill-ui-row" style="border-color:#f59e0b;">
+                  <img src="assets/items/star_kumbi.png" alt="Kumbi Star" />
+                  <div class="skill-ui-meta"><strong>금비 표창 (الكمية الحالية: 0)</strong><span>اضغط عليها بالماوس داخل المحل</span></div>
+                  <span class="maple-action-tag tag-drag" style="background:var(--gold);color:#171002;font-weight:900;">충전 (شحن!)</span>
+                </div>
+                <div class="skill-ui-row">
+                  <img src="assets/items/potion_white.png" alt="White Potion" />
+                  <div class="skill-ui-meta"><strong>하얀 포션 (HP 300)</strong><span>اشتري من المحل وحطها على زرار 1</span></div>
+                </div>
+                <div class="skill-ui-row">
+                  <img src="assets/items/return_scroll.png" alt="Return Scroll" />
+                  <div class="skill-ui-meta"><strong>귀환 주문서</strong><span>اشترِ لفة عشان ترجع المدينة في ثانية!</span></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              ${renderFigure("assets/blog/1610_3.png", "ده شكل البوابة الزرقاء المضيئة جوه اللعبة! اقف في نصها واضغط سهم لفوق (↑) تدخل الخريطة اللي بعدها — وبوابات الـ Minidungeon ☆ بنفس الشكل!", "شكل البوابة الزرقاء المضيئة", "دخول البوابة المضيئة")}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>⌨️ 2. ملخص اختصارات الكيبورد</h3>
         <div class="hotkey-grid">
           ${(BEGINNER.hotkeys || [])
             .map(
@@ -643,55 +843,7 @@
       </div>
 
       <div class="panel-box">
-        <h3>📊 2. يعني إيه LUK و DEX و قاعدة 1–3 ضربات؟</h3>
-        <div class="gear-grid">
-          ${(BEGINNER.statsExplained || [])
-            .map(
-              (st) => `
-            <div class="gear-card">
-              <div class="gear-icon-frame"><img src="${esc(st.icon)}" alt="${esc(st.name)}" class="pixel-art" /></div>
-              <div class="gear-info">
-                <span class="gear-slot-tag">${esc(st.badge)}</span>
-                <h4>${esc(st.name)}</h4>
-                <p>${esc(st.text)}</p>
-              </div>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <h3>⭐ 3. ${esc(stars.title)}</h3>
-        <div class="route-steps">
-          ${(stars.steps || [])
-            .map(
-              (s, i) => `
-            <div class="route-step">
-              <span class="step-num">${i + 1}</span>
-              <div>${esc(s)}</div>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-        <div class="gear-grid" style="margin-top:12px;">
-          ${(stars.icons || [])
-            .map(
-              (ic) => `
-            <div class="gear-card">
-              <div class="gear-icon-frame"><img src="${esc(ic.img)}" alt="${esc(ic.label)}" class="pixel-art" /></div>
-              <div class="gear-info"><h4>${esc(ic.label)}</h4></div>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <h3>🚕 4. الشخصيات اللي هتستخدمها عشان تسافر بسرعة (اعرف شكلهم من الصور!)</h3>
+        <h3>🚕 3. شخصيات السفر والـ Minidungeon (اعرف شكلهم من الصور!)</h3>
         <div class="grid-2">
           ${(BEGINNER.travelNpcs || [])
             .map(
@@ -711,7 +863,7 @@
       </div>
 
       <div class="panel-box">
-        <h3>🇰🇷 5. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
+        <h3>🇰🇷 4. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -733,6 +885,16 @@
                 .join("")}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="panel-box" id="beginnerFaqSection">
+        <h3>❓ 5. أسئلة المبتدئين المشهورة (كل سؤال ييجي في بالك لو أول مرة تلعب!)</h3>
+        <div class="filter-bar">
+          <input type="search" id="faqSearchInput" placeholder="ابحث عن أي سؤال (مثلاً: كيبورد، نجمات، بوابة، زحمة، سفينة، تحول، بوشن)..." value="${esc(state.faqQuery)}" />
+        </div>
+        <div id="faqListContainer">
+          ${renderFaqListHtml()}
         </div>
       </div>
     `;
@@ -1398,6 +1560,12 @@
         return;
       }
 
+      if (e.target.closest("#stage0ToBeginnerBtn")) {
+        switchView("beginner");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const dropTabBtn = e.target.closest(".subtab-btn[data-drop-tab]");
       if (dropTabBtn) {
         state.gearDropTab = dropTabBtn.dataset.dropTab;
@@ -1412,6 +1580,15 @@
       const wmCanvas = e.target.closest(".wm-canvas-wrap");
       if (wmCanvas && !wmCanvas.closest("#lightboxVisualHost")) {
         openAnnotatedMapLightbox(wmCanvas);
+        return;
+      }
+
+      const miniThumb = e.target.closest(".mini-map-thumb");
+      if (miniThumb) {
+        const src = miniThumb.dataset.src || miniThumb.querySelector("img")?.getAttribute("src");
+        if (src) {
+          openImageLightbox(src, miniThumb.dataset.title, miniThumb.dataset.caption);
+        }
         return;
       }
 
@@ -1438,7 +1615,11 @@
     });
 
     document.addEventListener("input", (e) => {
-      if (e.target.id === "travelSearchInput") {
+      if (e.target.id === "faqSearchInput") {
+        state.faqQuery = e.target.value;
+        const el = document.getElementById("faqListContainer");
+        if (el) el.innerHTML = renderFaqListHtml();
+      } else if (e.target.id === "travelSearchInput") {
         state.travelQuery = e.target.value;
         const el = document.getElementById("travelResultsContainer");
         if (el) el.innerHTML = renderTravelResultsHtml();

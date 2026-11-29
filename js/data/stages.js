@@ -91,6 +91,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "버섯마을", fromEn: "Mushroom Town",
+              fromMinimap: "assets/maps/maple_amherst_minimap.png",
+              toMinimap: "assets/maps/maple_southperry_minimap.png",
               portalHint: "البوابة اليمين",
               toKr: "암허스트", toEn: "Amherst",
               npcImg: "assets/npcs/heena.png", npcName: "Heena (히나) في البداية",
@@ -98,6 +100,8 @@ window.NL_STAGES = [
             },
             {
               fromKr: "암허스트", fromEn: "Amherst",
+              fromMinimap: "assets/maps/maple_amherst_minimap.png",
+              toMinimap: "assets/maps/maple_southperry_minimap.png",
               portalHint: "البوابة اليمين",
               toKr: "사우스페리", toEn: "Southperry",
               npcImg: "assets/npcs/shanks.png", npcName: "الكابتن Shanks على الميناء",
@@ -105,6 +109,8 @@ window.NL_STAGES = [
             },
             {
               fromKr: "리스항구", fromEn: "Lith Harbor",
+              fromMinimap: "assets/maps/lith_harbor_minimap.png",
+              toMinimap: "assets/maps/kerning_city_minimap.png",
               portalHint: "التاكسي في نص الميناء",
               toKr: "커닝시티", toEn: "Kerning City",
               npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (التاكسي العادي)",
@@ -313,6 +319,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "헤네시스 / 커닝시티", fromEn: "Henesys أو Kerning",
+              fromMinimap: "assets/maps/henesys_minimap.png",
+              toMinimap: "assets/maps/ellinia_minimap.png",
               portalHint: "كـلّـم التاكسي العادي",
               toKr: "엘리니아", toEn: "Ellinia",
               npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في نص المدينة)",
@@ -320,6 +328,8 @@ window.NL_STAGES = [
             },
             {
               fromKr: "엘리니아", fromEn: "Ellinia",
+              fromMinimap: "assets/maps/ellinia_station_minimap.png",
+              toMinimap: "assets/maps/orbis_station_minimap.png",
               portalHint: "أعلى يمين المدينة ← رصيف Orbis",
               toKr: "오르비스 정거장", toEn: "Orbis Station",
               npcImg: "assets/mobs/crimson_balrog.png", npcName: "تنبيه السفينة: استخبى جوه الكابينة!",
@@ -327,12 +337,16 @@ window.NL_STAGES = [
             },
             {
               fromKr: "오르비스 정거장", fromEn: "Orbis Station",
+              fromMinimap: "assets/maps/orbis_station_minimap.png",
+              toMinimap: "assets/maps/ariant_minimap.png",
               portalHint: "رصيف <아리안트행 / To Ariant>",
               toKr: "아리안트", toEn: "Ariant",
               text: "أول ما تنزل في Orbis Station: روح للرصيف التاني الخاص بالصحراء المكتوب عليه <To Ariant / 아리안트> واشتري التذكرة واركب السفينة لـ Ariant (الرحلة قصيرة وأمان)."
             },
             {
               fromKr: "아리안트", fromEn: "Ariant",
+              fromMinimap: "assets/maps/ariant_minimap.png",
+              toMinimap: "assets/maps/sahel_2_minimap.png",
               portalHint: "تخرج من البوابة الشمال لـ Sunset Road ← يمين على طول",
               toKr: "사헬지대 2", toEn: "Sahel 2 (모래바람 부는 언덕 ☆)",
               text: "في مدينة Ariant امشي لأقصى الشمال (فوق يسار) واضغط (↑) عند الحارس عشان تخرج للصحراء (Outside North Entrance). وبعدين كمل يمين على طول: Sunset Road 1 ← Desert of Red Sand ← Nomads ← Sahel 3 ← Sahel 2! في وسط Sahel 2 هتلاقي بوابة نجمة ☆ للـ Minidungeon الخاص بيك!"
@@ -345,12 +359,16 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "커닝시티", fromEn: "Kerning City",
+              fromMinimap: "assets/maps/kerning_city_minimap.png",
+              toMinimap: "assets/maps/caution_falling_minimap.png",
               portalHint: "اطلع البوابة اللي في أقصى اليمين",
               toKr: "추락주의", toEn: "Caution Falling Down",
               text: "من وسط Kerning City امشي ناحية اليمين خالص هتلاقي بوابة Construction Site — ادخلها تلاقي نفسك في خريطة طويلة، اطلع المنصات اللي فوق أو البوابة العلوية اللي عالشمال شوية توصل Caution Falling Down (추락주의)."
             },
             {
               fromKr: "헤네시스", fromEn: "Henesys",
+              fromMinimap: "assets/maps/henesys_minimap.png",
+              toMinimap: "assets/maps/pig_beach_minimap.png",
               portalHint: "البوابة اليمين → East Grass",
               toKr: "돼지 농장 (☆)", toEn: "Henesys Pig Farm ☆",
               text: "اخرج من بوابة Henesys اليمين لخريطة East Grass (동쪽 풀숲) ← في الخريطة دي هتلاقي البوابة المضيئة عليها ☆ للـ Pig Farm، أو اطلع من أقصى الشمال في Henesys لـ HHG1 (헤네시스 사냥터 1)."
@@ -365,6 +383,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "리스항구 / 엘리니아", fromEn: "Lith Harbor أو Ellinia",
+              fromMinimap: "assets/maps/sleepywood_minimap.png",
+              toMinimap: "assets/maps/ant_park_minimap.png",
               portalHint: "كلم VIP Cab الأسود",
               toKr: "개미굴 광장", toEn: "Ant Tunnel Park (→ Ant Tunnel 1/2)",
               npcImg: "assets/npcs/vip_cab.png", npcName: "VIP Cab (التاكسي الأسود بـ 10,000 ميزو)",
@@ -508,18 +528,24 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "오르비스 정거장", fromEn: "Orbis Station",
+              fromMinimap: "assets/maps/orbis_station_minimap.png",
+              toMinimap: "assets/maps/ludibrium_minimap.png",
               portalHint: "رصيف <루디브리엄행 / To Ludibrium>",
               toKr: "루디브리엄", toEn: "Ludibrium",
               text: "في Orbis Station روح رصيف القطار (أو السفينة) المكتوب عليه <To Ludibrium / 루디브리엄> ← اركبه توصل مدينة الألعاب."
             },
             {
               fromKr: "루디브리엄", fromEn: "Ludibrium",
+              fromMinimap: "assets/maps/ludibrium_minimap.png",
+              toMinimap: "assets/maps/eos_94_minimap.png",
               portalHint: "امشي أقصى الشمال (يسار) لحد باب البرج",
               toKr: "에오스 탑 94층 / 76~90층", toEn: "Eos 94F / Drumming Bunny ☆",
               text: "من وسط مدينة Ludibrium امشي شمال على طول ← ادخل Eos Tower 100F ← انزل 6 أدوار بالبوابة اللي تحت في كل دور لحد ما توصل 94F (أو انزل لحد 76–90F لبوابة Minidungeon ☆)."
             },
             {
               fromKr: "루디브리엄", fromEn: "Ludibrium",
+              fromMinimap: "assets/maps/ludibrium_minimap.png",
+              toMinimap: "assets/maps/time_path_1_minimap.png",
               portalHint: "البوابة اللي تحت في نص المدينة (تحت برج الساعة)",
               toKr: "시간의 길 1 · 4", toEn: "Path of Time 1 & 4",
               text: "عشان تنزل لـ Chronos (Lv.40–50): ادخل مدخل البرج اللي في نص Ludibrium ← انزل عبر Sky/Cloud Terrace ← Main Process ← Crossroad of Time! من Crossroad of Time اتجه شمال توصل Path of Time 1 (시간의 길 1)، واليمين يوصلك Path of Time 4."
@@ -703,6 +729,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "아리안트 / 사헬지대 2", fromEn: "Ariant أو Sahel 2",
+              fromMinimap: "assets/maps/sahel_1_minimap.png",
+              toMinimap: "assets/maps/magatia_town_minimap.png",
               portalHint: "كلّم Camel Cab (تاكسي الجمل)",
               toKr: "마가티아", toEn: "Magatia",
               npcImg: "assets/npcs/camel_cab.png", npcName: "Camel Cab (الجمل في الصحراء)",
@@ -710,6 +738,8 @@ window.NL_STAGES = [
             },
             {
               fromKr: "마가티아", fromEn: "Magatia",
+              fromMinimap: "assets/maps/magatia_town_minimap.png",
+              toMinimap: "assets/maps/magatia_c2_minimap.png",
               portalHint: "اليمين = Alcadno (C-2) | الشمال = Zenumist (201/202)",
               toKr: "연구소 C-2 / 201호 · 202호", toEn: "Lab C-2 أو Lab 201/202",
               text: "جوه مدينة Magatia متتلخبطش: المبنى اللي عاليمين خالص اسمه Alcadno (ادخل B-1 ← C-1 ← C-2). المبنى اللي عالشمال خالص اسمه Zenumist (ادخل الممر للدور التاني ← 201 أو 202)!"
@@ -722,12 +752,16 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "오르비스 / 아쿠아리움", fromEn: "Orbis أو Aquarium",
+              fromMinimap: "assets/maps/mu_lung_minimap.png",
+              toMinimap: "assets/maps/herb_town_minimap.png",
               portalHint: "طائر Crane من Orbis لـ Mu Lung / أو Dolphin من Aqua",
               toKr: "백초마을", toEn: "Herb Town",
               text: "طريقتين: (A) من Orbis اركب الـ Crane لـ Mu Lung ثم انزل لبوابة Herb Town (أو تاكسي أبيض هناك). (B) من Aquarium كلّم الدولفين وادفع 10,000 ميزو يطيرك فوراً لرصيف Herb Town!"
             },
             {
               fromKr: "백초마을", fromEn: "Herb Town",
+              fromMinimap: "assets/maps/herb_town_minimap.png",
+              toMinimap: "assets/maps/red_nose_3_minimap.png",
               portalHint: "البوابة الشمال (يسار المدينة) ← كمّل يسار 6 خرائط",
               toKr: "빨간코 해적단 소굴 2·3", toEn: "Red-Nose Pirates 2 & 3",
               text: "اخرج من بوابة Herb Town الشمال (يسار): 10-Year Herb → 50-Year → 100-Year → Bellflower → Old Swamp ← ادخل البوابة اللي تحت عالشمال في Old Swamp توصل Red-Nose Pirate Den 1 ← 2 ← 3!"
@@ -912,9 +946,13 @@ window.NL_STAGES = [
         {
           title: "الطريق بالتفصيل: السفر لماليزيا (Baichrola Lv.87 & Gallopera Lv.94)",
           summaryTime: "أسرع طريق في اللعبة — بتدفع 3,000 ميزو لـ Spinel فقط!",
+          screenshot: "assets/blog/1610_3.png",
+          screenshotCaption: "شكل مرشدة السفر Spinel (스피넬) جوه اللعبة وبوابة السفر الزرقاء بجانبها",
           steps: [
             {
               fromKr: "أي مدينة رئيسية", fromEn: "Henesys / Kerning / Orbis / Ludi",
+              fromMinimap: "assets/maps/henesys_minimap.png",
+              toMinimap: "assets/maps/malaysia_trend_minimap.png",
               portalHint: "كـلّـم Spinel (مرشدة السفر العالمي)",
               toKr: "트렌드 존 메트로폴리스", toEn: "Trend Zone Metropolis (Malaysia)",
               npcImg: "assets/npcs/spinel.png", npcName: "Spinel (بـ 3,000 ميزو)",
@@ -922,6 +960,8 @@ window.NL_STAGES = [
             },
             {
               fromKr: "트렌드 존 메트로폴리스", fromEn: "Trend Zone",
+              fromMinimap: "assets/maps/malaysia_kampung_minimap.png",
+              toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png",
               portalHint: "امشي يمين على طول (6 خرائط) لـ Kampung ← انزل تحت يسار لـ Theme Park 3",
               toKr: "판타지 테마파크 3 / 스푸키 월드 입구", toEn: "Fantasy Theme Park 3 / Spooky World Ent.",
               text: "امشي يمين: Outskirts → Muddy Banks 1 → 2 → 3 → Kampung Village. من قرية Kampung انزل البوابة اليمين تحت (Hibiscus Road 1→2) ← Theme Park 1 → 2 → 3 (Baichrola Lv.87!) ← كمل شمال تلاقي Spooky World Entrance (Gallopera Lv.94!)."
@@ -1104,6 +1144,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "오르비스 탑 / 백초마을", fromEn: "Orbis Tower 1F أو Herb Town",
+              fromMinimap: "assets/maps/aquarium_minimap.png",
+              toMinimap: "assets/maps/dangerous_gorge_2_minimap.png",
               portalHint: "انزل قاع Orbis Tower لحد الميه ← امشي تحت يمين",
               toKr: "위험한 바다 협곡 2", toEn: "Dangerous Sea Gorge 2 (Squids)",
               text: "من Orbis انزل لأرضية Orbis Tower B1 → B2 لحد ما تطلع في الميه (أو من Aquarium امشي يمين لـ East Sea ← انزل تحت على طول لحد Dangerous Sea Gorge 1 ← 2!)."
@@ -1116,6 +1158,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "리프레 (코르바)", fromEn: "Leafre Station (أو بوابة السفر)",
+              fromMinimap: "assets/maps/leafre_minimap.png",
+              toMinimap: "assets/maps/tot_three_doors_minimap.png",
               portalHint: "كلّم Corba يطيرك فوراً",
               toKr: "시간의 신전", toEn: "Temple of Time Entrance",
               npcImg: "assets/npcs/corba.png", npcName: "Corba (코르바 — للتحول لتنين الطيران)",
@@ -1278,6 +1322,8 @@ window.NL_STAGES = [
           steps: [
             {
               fromKr: "후회 / 망각의 길", fromEn: "خرائط Regrets و Oblivion",
+              fromMinimap: "assets/maps/tot_regrets_2_minimap.png",
+              toMinimap: "assets/maps/tot_oblivion_4_minimap.png",
               portalHint: "بوابات مخفية في نص الدور الأول والتالت",
               toKr: "الأدوار العليا والسفلى فوراً", toEn: "Instant Up/Down Warp",
               text: "خرائط Temple of Time كلها 4 أدوار واسعة. جوه الخريطة فيه بوابات مخفية في منتصف الدور 1 و 3 لما تضغط عندها (↑) بتنط فوراً بين الدور الأول والتالت عشان متقطعش الـ Spawn!"
