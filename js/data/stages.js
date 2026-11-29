@@ -42,15 +42,18 @@ window.NL_STAGES = [
       ]
     },
     maps: {
-      moveRuleSummary: "خليك ماشي دايماً ناحية اليمين في الجزيرة واضرب الحلزونات والفطر الصغير (Snail, Blue Snail, Shroom, Red Snail) وانت في طريقك لـ Amherst و ميناء Southperry. أول ما توصل Lv.10 + DEX 25 اركب السفينة فوراً!",
+      verifiedNote: "متأكد من بيانات MapleLand 2.0: أسرع مسار سولو من لفل 1 لـ 10 بدون كويستات جانبية — تمشي دايماً ناحية اليمين في اتجاه ميناء Southperry وتضرب الحلزونات والفطر.",
+      moveRuleSummary: "خليك ماشي دايماً ناحية اليمين في الجزيرة واضرب الحلزونات والفطر الصغير (Snail, Blue Snail, Shroom, Red Snail) وانت في طريقك لـ Amherst وميناء Southperry. أول ما توصل Lv.10 + DEX 25 اركب السفينة فوراً!",
       huntingSpots: [
         {
+          tier: "solo",
+          stepLabel: "الخطوة الوحيدة (Lv.1 → Lv.10)",
           routeId: "rt-0-amherst",
           name: "حقول Amherst وطريق الميناء لـ Southperry",
           krName: "달팽이 사냥터 · 암허스트 서쪽",
           enName: "Amherst & Field West of Southperry",
           levelRec: "Lv.1 – Lv.10",
-          badge: "فارمينج البداية",
+          badge: "🥇 السولو الأساسي #1",
           badgeType: "primary",
           render: "assets/maps/maple_southperry_render.png",
           minimap: "assets/maps/maple_amherst_minimap.png",
@@ -64,7 +67,10 @@ window.NL_STAGES = [
           moveSignal: "أول ما تشوف إنك بقيت Lv.10 والـ DEX = 25، اقف من الفارمينج واطلع على ميناء Southperry فوراً!"
         }
       ],
-      minidungeons: []
+      minidungeons: [],
+      extras: [
+        "اختياري تماماً (تحت خالص): أول 3 دقايق تقدر تكلّم الـ NPCs الأوائل (Heena و Sera) وتاخد منهم EXP يرفعك لفل 3–4 بسرعة لو حابب، لكن الفارمينج بالضرب يوصلك لفل 10 في ~15 دقيقة من غير ما تقف عند أي كويست."
+      ]
     },
     travel: {
       relevantTowns: ["amherst", "lith", "kerning"],
@@ -171,9 +177,10 @@ window.NL_STAGES = [
     krJob: "1차 전직 도적",
     icon: "assets/skills/lucky_seven.png",
     quickStart: {
-      goal: "تتعود على رمي النجمات بالـ Lucky Seven وتلفّل من 10 لـ 30 في خرائط سهلة بدون أي مهمة.",
+      goal: "تتعود على رمي النجمات بالـ Lucky Seven وتلفّل من 10 لـ 30 في أسرع مسار سولو 2.0.",
       weapon: "Garnier (Lv.10) ← Meba (Lv.15 — 40 DEX!) + 2–3 علب Subi/Kumbi.",
-      bestMap: "헤네시스 사냥터 1 / 사헬지대 2 / 모래바람 부는 언덕 ☆",
+      bestMap: "사헬지대 2 · 모래바람 부는 언덕 ☆",
+      bestMapWarmup: "البداية (10–20): 헤네시스 사냥터 1 ← 돼지 농장 ☆",
       bestRouteId: "rt-1-sahel",
       statFocus: "وصّل DEX لـ 40 (لسلاح Meba)، والباقي كله LUK! ولو لفل 25 معاك 55 DEX."
     },
@@ -182,15 +189,15 @@ window.NL_STAGES = [
       allLukWarning: "تحذير مهم جداً للمبتدئ: إوعى تمشي ورا كلام قديم وتعمل All-LUK (تسيب الـ DEX على 25) وانت لسه جديد ومعكش فلوس — ساعتها مش هتقدر تلبس الأسلحة القوية وهتبقى أضعف بكتير!",
       skillRoutes: [
         {
-          name: "ترتيب مهارات الـ Rogue (اضغط K وحطهم بالترتيب ده)",
-          desc: "لازم ترفع Keen Eyes الأول عشان متضطرش تقف قدام وش الوحش وتضيع بوشنات:",
+          name: "الترتيب السولو الأساسي للـ Rogue (اضغط K وحطهم بالترتيب ده)",
+          desc: "ترتيب واحد واضح يمشي معاك طول المرحلة بدون تشتيت:",
           sequence: [
             { skill: "Lucky Seven (럭키 세븐)", krSkill: "럭키 세븐", icon: "assets/skills/lucky_seven.png", sp: "1 نقطة أولاً", whatItDoes: "ضربتك الرئيسية: بترمي نجمتين في ضربة واحدة بناءً على قوة الـ LUK! اسحبها على زرار سهل زي Ctrl أو A." },
             { skill: "Keen Eyes (킨 아이즈)", krSkill: "킨 아이즈", icon: "assets/skills/keen_eyes.png", sp: "8 (MAX!)", whatItDoes: "بتطوّل مسافة رمي النجمات! لازم تمكسها الأول قبل ما تزود Lucky Seven عشان تضرب الوحش من بعيد بأمان." },
             { skill: "Lucky Seven (럭키 세븐)", krSkill: "럭키 세븐", icon: "assets/skills/lucky_seven.png", sp: "20 (MAX!)", whatItDoes: "كملها لـ 20 عشان ضررك يتضاعف وتموت الوحوش في ضربة أو اتنين." },
             { skill: "Disorder (디스오더)", krSkill: "디스오더", icon: "assets/skills/disorder.png", sp: "3 فقط", whatItDoes: "مطلوبة بس بـ 3 نقط عشان تفتح مهارة الاختفاء (Dark Sight)!" },
-            { skill: "Dark Sight (다크 사이트)", krSkill: "다크 사이트", icon: "assets/skills/dark_sight.png", sp: "10 أو 20", whatItDoes: "بتخليك تختفي وتعدّي وسط الوحوش القوية وانت ماشي في الطرق الخطرة! في 2.0 عند Lv.20 مش بتبطّئ مشيك خالص وتقدر تشرب بوشن وانت مختفي!" },
-            { skill: "Nimble Body (님블 바디)", krSkill: "님블 바디", icon: "assets/skills/nimble_body.png", sp: "20 أو 10", whatItDoes: "بتزود الدقة (Accuracy) وتفادي الضربات (Avoid) تلقائياً." }
+            { skill: "Dark Sight (다크 사이트)", krSkill: "다크 사이트", icon: "assets/skills/dark_sight.png", sp: "20 (MAX!)", whatItDoes: "في 2.0 عند Lv.20 مش بتبطّئ مشيك خالص وتقدر تشرب بوشن وانت مختفي! بتعديك في أي طريق خطر بأمان." },
+            { skill: "Nimble Body (님블 바디)", krSkill: "님블 바디", icon: "assets/skills/nimble_body.png", sp: "10 (باقي النقط)", whatItDoes: "بتزود الدقة (Accuracy) وتفادي الضربات (Avoid) تلقائياً بباقي النقط لحد 0 SP." }
           ]
         }
       ],
@@ -202,23 +209,27 @@ window.NL_STAGES = [
       },
       skillExplanations: [
         "ليه نرفع Keen Eyes لـ 8 الأول؟ لأن في MapleLand 2.0 مدى الضرب القريب اتقلل، ولو مدّك قصير شخصيتك هتضرب الوحش ضرب يدوي ضعيف بالـ Claw (아대치기) بدل ما ترمي نجمات!",
-        "شرط إجباري قبل لفل 30: لازم تصرف كل نقط الـ SP بتاعة الـ Rogue بحيث الباقي يكون 0 بالظبط عشان تقدر تتحول Assassin."
+        "شرط إجباري قبل لفل 30: لازم تصرف كل نقط الـ SP بتاعة الـ Rogue بحيث الباقي يكون 0 بالظبط عشان تقدر تتحول Assassin.",
+        "لو حبيت ترفع Nimble Body لـ 20 و Dark Sight لـ 10 الاتنين ينفعوا، لكن في 2.0 الماكس لـ Dark Sight 20 أريح بكتير في الطرق الصعبة."
       ],
       patch20Alerts: [
         "شيل معاك 2–3 علب نجمات Subi/Kumbi في الشنطة. ولما تفضى روح شحنها (충전) في أي محل — مترميهاش!",
-        "تقدر تجيب Red/Blue Sauna Robe وتعمله 10x Overall DEX 100% عند Tulkas في Kerning لو معاك 350k — بيدّيك +10 DEX مضمونة طول اللعب!"
+        "إضافي لو معاك 350k: تقدر تجيب Red/Blue Sauna Robe وتعمله 10x Overall DEX 100% عند Tulkas في Kerning — بيدّيك +10 DEX مضمونة طول اللعب!"
       ]
     },
     maps: {
-      moveRuleSummary: "من Lv.10–20 العب في ساحات Henesys و East Grass (أو Minidungeon 돼지 농장 لو زحمة) أو Caution Falling Down. ومن Lv.20–30 أحسن فارمينج سولو في MapleLand 2.0 هو Sahel 2 و Minidungeon Hill of Sandstorms ☆ (35 غرفة خاصة وبدون زحمة!).",
+      verifiedNote: "متأكد من بيانات MapleLand 2.0 (مجتمعات كوريا و Tamagotch): من Lv.10–20 خليك في HHG1 ← Pig Farm ☆، ومن Lv.20–30 مفيش أحسن سولو من Sahel 2 (أرض مسطحة ومكسبها الفعلي مساوي أو أسرع من Kaede Castle وأأمن بكتير من Ant Tunnel!).",
+      moveRuleSummary: "خطوة 1 (Lv.10→20): ابدأ في ساحات Henesys ← مزرعة الخنازير Pig Farm ☆ (30 أوضة خاصة). خطوة 2 (Lv.20→30): سافر على طول إلى Sahel 2 / Hill of Sandstorms ☆ (أقوى فارمينج سولو لحد 30!).",
       huntingSpots: [
         {
+          tier: "solo",
+          stepLabel: "الخطوة 1: من لفل 10 إلى 20",
           routeId: "rt-1-hen-pig",
-          name: "من لفل 10 إلى 18 — ساحات Henesys و مزرعة الخنازير الخاصة",
-          krName: "헤네시스 사냥터 1 / 헤네시스 동쪽 풀숲 / 돼지 농장 (☆)",
-          enName: "Henesys Hunting Ground 1 & East Grass & Pig Farm ☆",
+          name: "ساحات Henesys HHG1 ← مزرعة الخنازير الخاصة (Pig Farm ☆)",
+          krName: "헤네시스 사냥터 1 → 돼지 농장 (☆ 30 غرفة خاصة)",
+          enName: "Henesys Hunting Ground 1 → Pig Farm ☆",
           levelRec: "Lv.10 – Lv.20",
-          badge: "أسهل بداية Lv.10–18",
+          badge: "🥇 السولو #1 (10→20)",
           badgeType: "primary",
           render: "assets/maps/hhg1_render.png",
           minimap: "assets/maps/pig_beach_minimap.png",
@@ -228,50 +239,37 @@ window.NL_STAGES = [
             { name: "Pig", krName: "돼지 (Lv.7)", img: "assets/mobs/pig.png", dropNote: "بوفرة في Pig Farm ☆" },
             { name: "Ribbon Pig", krName: "리본돼지 (Lv.10)", img: "assets/mobs/ribbon_pig.png", dropNote: "بيوقع معدن وميزو حلو" }
           ],
-          why: "الوحوش هنا ضعيفة وبتموت في 1–2 نجمة بأقل استهلاك بوشنات! ولو HHG1 زحمة ادخل بوابة ☆ بتاعة Pig Farm (من Henesys East Grass) تديك 30 أوضة خاصة ليك لوحدك.",
-          moveSignal: "أول ما تلاقي الوحوش بتموت من ضربة واحدة وبقيت Lv.17–20، انقل فوراً للمرحلة الجاية."
+          why: "أأمن وأسرع مكان لبداية رمي النجمات: 1–2 نجمة بأقل بوشنات! ولو HHG1 زحمة ادخل بوابة ☆ بتاعة Pig Farm (في East Grass) تديك 30 غرفة خاصة ليك لوحدك من غير ما حد يشاركك الوحوش.",
+          moveSignal: "أول ما تبقى Lv.20 سافر فوراً على صحراء Sahel 2!"
         },
         {
-          routeId: "rt-1-caution",
-          name: "من لفل 15 إلى 23 — خريطة المنصات فوق Kerning (مريحة جداً للنجمات!)",
-          krName: "추락주의 (커닝시티 공사장) / 파란버섯의 숲",
-          enName: "Caution Falling Down & Blue Mushroom Forest",
-          levelRec: "Lv.15 – Lv.23",
-          badge: "ضرب من فوق المنصات",
-          badgeType: "primary",
-          render: "assets/maps/caution_falling_render.png",
-          minimap: "assets/maps/caution_falling_minimap.png",
-          mobSprites: [
-            { name: "Octopus", krName: "옥토퍼스 (Lv.12)", img: "assets/mobs/octopus.png", dropNote: "منصات سهلة" },
-            { name: "Blue Mushroom", krName: "파란버섯 (Lv.20)", img: "assets/mobs/blue_mushroom.png", dropNote: "ممتاز للفل 18–23" }
-          ],
-          why: "أرضية الخريطة منصات عالية متدرجة (Platforms) تخليك واقف فوق تضرب Octopus و Blue Mushroom بـ Lucky Seven من غير ما الوحوش تلمسك!",
-          moveSignal: "عند لفل 20–21 سافر فوراً على صحراء Ariant (Sahel 2) عشان النقلة الكبيرة!"
-        },
-        {
+          tier: "solo",
+          stepLabel: "الخطوة 2 (المقر الأقوى): من لفل 20 إلى 30",
           routeId: "rt-1-sahel",
-          name: "من لفل 20 إلى 30 — صحراء Sahel 2 و Minidungeon تل العواصف (الأقوى في 2.0!)",
-          krName: "사헬지대 2 / 모래바람 부는 언덕 (☆ 미니던전 35 غرفة!)",
+          name: "صحراء Sahel 2 و Minidungeon تل العواصف (الأسرع سولو في 2.0!)",
+          krName: "사헬지대 2 / 모래바람 부는 언덕 (☆ 35 غرفة خاصة)",
           enName: "Sahel 2 & Minidungeon: Hill of Sandstorms ☆",
           levelRec: "Lv.20 – Lv.30",
-          badge: "رقم 1 سولو Lv.20–30",
-          badgeType: "mini",
+          badge: "🥇 السولو #1 (20→30)",
+          badgeType: "primary",
           render: "assets/maps/sahel_2_render.png",
           minimap: "assets/maps/sand_hills_minimap.png",
           mobSprites: [
-            { name: "Sand Rat", krName: "모래두지 (Lv.24)", img: "assets/mobs/sand_rat.png", dropNote: "سهل وسريع عالأرض المسطحة" },
-            { name: "Scorpion", krName: "스콜피온 (Lv.29)", img: "assets/mobs/scorpion.png", dropNote: "EXP ممتاز لحد 30" }
+            { name: "Sand Rat", krName: "모래두지 (Lv.24)", img: "assets/mobs/sand_rat.png", dropNote: "HP 600 / 55 EXP — أسرع سولو!" },
+            { name: "Scorpion", krName: "스콜피온 (Lv.29)", img: "assets/mobs/scorpion.png", dropNote: "HP 780 / 58 EXP لحد 30+" }
           ],
-          why: "الأرض مسطحة تماماً زي المسطرة مفيش حفر ولا تضييع وقت! وجوه الـ Minidungeon (모래바람 부는 언덕 ☆ — 35 غرفة خاصة!) فيها أماكن وقوف آمنة في الدور التاني تضرب منها من غير خسارة HP خالص! أحسن بكتير من Ant Tunnel لو بتلعب سولو.",
-          moveSignal: "هتفضل هنا ومستمتع جداً لحد ما تجيب لفل 30!"
+          why: "مقارنات اللاعبين في كوريا أثبتت إن Sahel 2 هي #1 سولو في الليفل ده (حتى أريح وأسرع فعلياً من Kaede Castle بسبب الأرض المسطحة بدون حفر ولا تضييع دروب!). ولو المكان زحمة ادخل بوابة ☆ جواها تديك 35 غرفة خاصة وفيها مكان آمن في الدور التاني تضرب منه من غير خسارة HP خالص!",
+          moveSignal: "هتفضل هنا لحد لفل 30 (وتقدر تكمل كمان لـ 32–33 بسهولة لو حابب!)."
         },
         {
+          tier: "party",
+          stepLabel: "خيار جروب (تحت السولو)",
           routeId: "rt-1-ant",
-          name: "بديل بارتي من 21 لـ 30 — كهف النمل Ant Tunnel 1·2",
-          krName: "개미굴 1 · 개미굴 2 / 버섯이 자라는 굴 (☆)",
-          enName: "Ant Tunnel 1 & 2 (Victoria Dungeon)",
+          name: "جروب من 21 لـ 30 — كهف النمل Ant Tunnel 1·2 (أو Kerning PQ)",
+          krName: "개미굴 1 · 개미굴 2 (بارتي 6 أفراد) / 커닝 파티퀘스트",
+          enName: "Ant Tunnel 1 & 2 Party / Kerning PQ",
           levelRec: "Lv.21 – Lv.30",
-          badge: "بديل بارتي فقط",
+          badge: "👥 جروب / بارتي فقط",
           badgeType: "party",
           render: "assets/maps/ant_tunnel_1_render.png",
           minimap: "assets/maps/ant_tunnel_1_minimap.png",
@@ -279,13 +277,35 @@ window.NL_STAGES = [
             { name: "Horny Mushroom", krName: "뿔버섯 (Lv.22)", img: "assets/mobs/horny_mushroom.png", dropNote: "عدد كبير" },
             { name: "Zombie Mushroom", krName: "좀비버섯 (Lv.24)", img: "assets/mobs/zombie_mushroom.png", dropNote: "EXP ممتاز في بارتي 6" }
           ],
-          why: "تنفع لو لقيت بارتي 6 أفراد جاهز حالاً في ثانية أو مش عايز تسافر بالمركب لـ Ariant — لكن للعب الفردي الـ Rogue بيتبهدل في المساحات الضيقة تحت، و Sahel 2 أسرع وأريح بكتير.",
-          moveSignal: "لو هتستنى أكتر من 10 دقايق تدور على بارتي، ارجع سافر Sahel 2 أحسن!"
+          why: "تنفع فقط لو لقيت بارتي 6 أفراد جاهز في أقل من 3 دقايق أو لو بتحب تلعب Kerning PQ مع صحابك. للعب السولو، Sahel 2 والـ ☆ فوق أسرع وأكسب بكتير ومفيهوش زنقة الوحوش من الناحيتين!",
+          moveSignal: "لو هتستنى أكتر من 10 دقايق تدور على بارتي، روح Sahel 2 أحسن فوراً!"
+        },
+        {
+          tier: "alt",
+          stepLabel: "خيار بديل لو مش عايز تسافر بالسفينة بدري",
+          routeId: "rt-1-caution",
+          name: "بديل 15–23: خريطة المنصات فوق Kerning (Caution Falling Down)",
+          krName: "추락주의 (커닝시티 공사장) / 파란버섯의 숲",
+          enName: "Caution Falling Down & Blue Mushroom Forest",
+          levelRec: "Lv.15 – Lv.23",
+          badge: "🔀 بديل بدون سفينة",
+          badgeType: "mini",
+          render: "assets/maps/caution_falling_render.png",
+          minimap: "assets/maps/caution_falling_minimap.png",
+          mobSprites: [
+            { name: "Octopus", krName: "옥토퍼스 (Lv.12)", img: "assets/mobs/octopus.png", dropNote: "منصات سهلة" },
+            { name: "Blue Mushroom", krName: "파란버섯 (Lv.20)", img: "assets/mobs/blue_mushroom.png", dropNote: "ممتاز للفل 18–23" }
+          ],
+          why: "أرضية الخريطة منصات عالية متدرجة (Platforms) تخليك واقف فوق تضرب Octopus و Blue Mushroom بـ Lucky Seven بأمان تام لو مكسّل تسافر Ariant لسه.",
+          moveSignal: "عند لفل 22–23 سافر Ariant (Sahel 2) عشان النقلة الكبيرة."
         }
       ],
       minidungeons: [
-        { name: "돼지 농장 (Henesys Pig Farm ☆)", entrance: "من Henesys East Grass (동쪽 풀숲)", level: "7 / 10", rooms: "30 غرفة", verdict: "ممتاز لو الحقول زحمة (Lv.10–18)" },
-        { name: "모래바람 부는 언덕 (Hill of Sandstorms ☆)", entrance: "من وسط Sahel 2 (사헬지대 2)", level: "24 / 29", rooms: "35 غرفة", verdict: "الأفضل للـ Rogue من Lv.20 لـ 30 — أرضية آمنة جداً!" }
+        { name: "돼지 농장 (Henesys Pig Farm ☆)", entrance: "من Henesys East Grass (동쪽 풀숲)", level: "7 / 10", rooms: "30 غرفة", verdict: "الأفضل لـ Lv.10–20 لو الحقول زحمة" },
+        { name: "모래바람 부는 언덕 (Hill of Sandstorms ☆)", entrance: "من وسط Sahel 2 (사헬지대 2)", level: "24 / 29", rooms: "35 غرفة", verdict: "الأفضل للـ Rogue من Lv.20 لـ 30 — أرضية آمنة في 2F!" }
+      ],
+      extras: [
+        "حاجات إضافية (تحت خالص): لو بتلم Wild Boar Fangs أو حابب تعمل كويستات جوائز جانبية، كويست Alex (Lv.20) بيدي حلق، وكويست Jane (Lv.25→40) بيدي Gloves ATT 60% — بس كل دي اختيارية ومش مطلوبة للتلفيل."
       ]
     },
     travel: {
@@ -333,7 +353,8 @@ window.NL_STAGES = [
       routes: [
         {
           id: "rt-1-hen-pig",
-          title: "1. الطريق إلى ساحات Henesys (HHG1) ومزرعة الخنازير (Pig Farm ☆) — Lv.10–18",
+          tier: "solo",
+          title: "1. الطريق السولو (Lv.10–20): ساحات Henesys (HHG1) ومزرعة الخنازير (Pig Farm ☆)",
           summaryTime: "🚩 تبدأ منين؟ مدينة Kerning City (بعد التحول Rogue) | 🎯 رايح فين؟ ساحات Henesys HHG1 أو مزرعة الخنازير Pig Farm ☆ (30 غرفة)",
           steps: [
             {
@@ -363,7 +384,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-1-caution",
-          title: "2. الطريق إلى خريطة المنصات فوق Kerning (Caution Falling Down 추락주의) — Lv.15–23",
+          tier: "alt",
+          title: "بديل: الطريق إلى خريطة المنصات فوق Kerning (Caution Falling Down 추락주의) — Lv.15–23",
           summaryTime: "🚩 تبدأ منين؟ وسط مدينة Kerning City | 🎯 رايح فين؟ Construction Site ثم البوابة السرية شمال فوق إلى Caution Falling Down (추락주의)",
           steps: [
             {
@@ -394,7 +416,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-1-sahel",
-          title: "3. الطريق بالتفصيل إلى صحراء Sahel 2 و تل العواصف (☆) — Lv.20–30 (الأهم!)",
+          tier: "solo",
+          title: "2. الطريق السولو الأساسي (Lv.20–30): صحراء Sahel 2 و تل العواصف (☆)",
           summaryTime: "🚩 تبدأ منين؟ مدينة Henesys أو Kerning City | 🎯 رايح فين؟ Ellinia ← سفينة Orbis ← سفينة Ariant ← صحراء Sahel 2 و Minidungeon ☆",
           steps: [
             {
@@ -443,7 +466,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-1-ant",
-          title: "4. الطريق إلى كهف النمل Ant Tunnel 1·2 (بديل بارتي Lv.21–30 فقط)",
+          tier: "party",
+          title: "بارتي: الطريق إلى كهف النمل Ant Tunnel 1·2 (جروب Lv.21–30 تحت السولو)",
           summaryTime: "🚩 تبدأ منين؟ مدينة Ellinia أو Lith Harbor | 🎯 رايح فين؟ Ant Tunnel Park ← Ant Tunnel 1 ← Ant Tunnel 2",
           screenshot: "assets/blog/1160_1.jpg",
           screenshotCaption: "الفرق بين التاكسي الأسود VIP بـ 10,000 ميزو والمشي 9 خرائط جوه Sleepywood",
@@ -482,9 +506,9 @@ window.NL_STAGES = [
       items: [
         { slot: "سلاح Lv.10", name: "Garnier (가르니아 — 25 DEX)", icon: "assets/items/claw_garnier.png", desc: "من متجر أسلحة Kerning City أول ما تتحول Rogue." },
         { slot: "سلاح Lv.15 (الأهم!)", name: "Meba (메바 — 40 DEX)", icon: "assets/items/claw_meba.png", desc: "أسرع Attack Speed في الفئة دي — تقدر تكمل بيها من 15 لحد لفل 35!" },
-        { slot: "سلاح Lv.25 (اختياري)", name: "Bronze / Dark Guardian (55 DEX)", icon: "assets/items/claw_bronze_guardian.png", desc: "اشترِه بس لو حسيت إنك بتضرب الوحش في 4 ضربات بـ Meba." },
+        { slot: "سلاح Lv.25 (اختياري)", name: "Bronze / Dark Guardian (55 DEX)", icon: "assets/items/claw_bronze_guardian.png", desc: "اشترِه بس لو حسيت إنك بتضرب الوحش في 4 ضربات بـ Meba.", extra: true },
         { slot: "النجمات", name: "Subi → Wolbi / Kumbi (+21 ATT)", icon: "assets/items/star_kumbi.png", desc: "ابدأ بـ Subi، ولما تجمع شوية فلوس هات 2–3 مجموعات Kumbi (+21 ATT)." },
-        { slot: "أفرول DEX للمستقبل", name: "Sauna Robe + 10x DEX 100% (اختياري)", icon: "assets/items/robe_blue_sauna.png", desc: "تقدر تجيب 10 سكرولات Overall DEX 100% من Tulkas بـ 350k ميزو يدوك +10 DEX مضمونة طول اللعبة!" }
+        { slot: "أفرول DEX للمستقبل", name: "Sauna Robe + 10x DEX 100% (اختياري)", icon: "assets/items/robe_blue_sauna.png", desc: "تقدر تجيب 10 سكرولات Overall DEX 100% من Tulkas بـ 350k ميزو يدوك +10 DEX مضمونة طول اللعبة!", extra: true }
       ]
     },
     jobAdvance: {
@@ -509,17 +533,19 @@ window.NL_STAGES = [
     quickStart: {
       goal: "تتحول Assassin عند لفل 30، وتاخد سرعة الجري والقفز (Haste) والضربات الحرجة (Critical)، وتلفّل في برج Ludibrium.",
       weapon: "Meba (أو Maple Claw Lv.35 لو 0 DEX) ← Maple Kandayo (Lv.43) + نجمات Kumbi / Tobi.",
-      bestMap: "에오스탑 94층 / 북치는 토끼 ☆ / 시간의 길 1·4",
-      bestRouteId: "rt-2-eos94",
+      bestMap: "시간의 길 1 · 시간의 길 4 (ممرات الزمن 1 و 4)",
+      bestMapWarmup: "البداية (30–40): 에오스탑 94층 (Eos Tower 94F)",
+      bestRouteId: "rt-2-pathtime",
       statFocus: "ارفع DEX بس على قد الـ Claw الجاية (لو لابس Maple Claw / Kandayo 0 DEX كل النقط تروح LUK مع التخطيط للفل 50+)."
     },
     build: {
       statRule: "كمّل بـ Normal DEX: إذا لبست Maple Claw (Lv.35) أو Maple Kandayo (Lv.43) اللي شرطهم 0 DEX هترتاح شوية وتقدر تحط أكتر في LUK، بس افتكر تخلي عندك DEX كافي لو ناوي تلبس Slain في Lv.50 (90 DEX) أو تجهّز Sauna/جير DEX!",
       allLukWarning: "لو استغنيت عن الـ DEX ولبست Maple Claw/Kandayo بدون ما تحسب للفل 50–100، ممكن تلاقي نفسك عاجز عن لبس Slain / Shinobi / Red Craven بعدين — فدايماً احسب بأداتنا فوق (حاسبة DEX)!",
+      partyRouteNote: "تعديل مهارات البارتي (لو هتلعب Ludi PQ كتير في 35–50): تقدر تبدأ بـ Haste 20 الأول ثم Claw Mastery 5 ← Booster 6 ← Critical Throw 30 عشان بارتيات Ludi PQ بتطلب Haste ماكس في الأول.",
       skillRoutes: [
         {
-          name: "ترتيب مهارات الـ Assassin للسولو (Critical أولاً ثم Haste)",
-          desc: "أفضل ترتيب في 2.0 للفارمينج الفردي:",
+          name: "الترتيب السولو الأساسي للـ Assassin (Critical أولاً ثم Haste)",
+          desc: "أفضل ترتيب في 2.0 للفارمينج الفردي السولو — تمشي عليه بالترتيب:",
           sequence: [
             { skill: "Claw Mastery (자벨린 마스터리)", krSkill: "자벨린 마스터리", icon: "assets/skills/claw_mastery.png", sp: "3 فقط الأول", whatItDoes: "شرط عشان تفتح الضربة الحرجة والـ Booster + بتزود استيعاب النجمات!" },
             { skill: "Critical Throw (크리티컬 스로우)", krSkill: "크리티컬 스로우", icon: "assets/skills/critical_throw.png", sp: "30 (MAX!)", whatItDoes: "أهم مهارة في الـ 2nd Job! بتخلي 50% من ضرباتك Critical بضعف الضرر (أرقام حمراء كبيرة!)." },
@@ -532,55 +558,115 @@ window.NL_STAGES = [
         }
       ],
       skillExplanations: [
-        "ملحوظة ذكية ليه مابنمكسش Claw Mastery من البداية: مهارة Lucky Seven ليها دمج ثابت ومش بتعتمد على Mastery، فأحسن حاجه تجيب Critical 30 و Booster و Haste الأول!",
-        "لو بتحب تتحرك أسرع بدري (أو بتلعب Ludi PQ من Lv.35) تقدر تبدّل وتمكس Haste 20 قبل Critical، الاتنين ممتازين."
+        "ملحوظة ذكية ليه مابنمكسش Claw Mastery من البداية: مهارة Lucky Seven ليها دمج ثابت ومش بتعتمد على Mastery، فأحسن حاجه تجيب Critical 30 و Booster و Haste الأول!"
       ],
       patch20Alerts: [
-        "من Lv.45 تقدر تدخل Poisonous Mist Forest PQ (독안개의 숲) في बारتي 3–6 أفراد بيدي 70,000 EXP سريع لو معاك بارتي، أو تكمل فارمينج هادي في Path of Time 1·4!"
+        "من Lv.45 تقدر تدخل Poisonous Mist Forest PQ (독안개의 숲) لو معاك بارتي 3–6 أفراد بيدي 70,000 EXP سريع — موجود تفاصيلها تحت خيار الجروب."
       ]
     },
     maps: {
-      moveRuleSummary: "أول ما تتحول عند Lv.30 اطلع على برج Ludibrium (에오스 탑 94층) أو Minidungeon الأرانب (북치는 토끼 ☆). ومن Lv.40–50 انزل لـ Path of Time 1·4 أو Cloud Park 4·6 في Orbis.",
+      verifiedNote: "متأكد من بيانات MapleLand 2.0 (Tamagotch): في 94F بتثبّت التريكسترز في النص وبتضرب Black Ratz بأقل استهلاك بوشنات؛ ومن Lv.40–52 جدول 2.0 الرسمي حط 시간의 길 1·4 كأولوية #1 (دروب GFA 60% و Elixirs) و Cloud Park 4·6 كاحتياطي عند الزحمة.",
+      moveRuleSummary: "خطوة 1 (Lv.30→40): اطلع على برج Ludibrium الدور 94 (에오스탑 94층). خطوة 2 (Lv.40→52): انزل جوه Ludibrium لـ ممرات الزمن Path of Time 1 ثم 4 (시간의 길 1 · 4) عشان أعلى EXP + دروب GFA 60%!",
       huntingSpots: [
         {
+          tier: "solo",
+          stepLabel: "الخطوة 1: من لفل 30 إلى 40",
           routeId: "rt-2-eos94",
-          name: "من لفل 30 إلى 40 — برج Eos الدور 94 و الأرانب الخاصة (☆)",
-          krName: "에오스탑 94층 / 북치는 토끼의 은신처 (☆ — 25 غرفة)",
-          enName: "Eos Tower 94F & Drumming Bunny Hideout ☆",
+          name: "برج Eos الدور 94 (Eos Tower 94F)",
+          krName: "에오스탑 94층 (루디브리엄)",
+          enName: "Eos Tower 94F",
           levelRec: "Lv.30 – Lv.40",
-          badge: "الأفضل سولو 30–40",
+          badge: "🥇 السولو #1 (30→40)",
           badgeType: "primary",
+          render: "assets/maps/eos_94_render.png",
+          minimap: "assets/maps/eos_94_minimap.png",
+          mobSprites: [
+            { name: "Black Ratz", krName: "블랙 라츠 (Lv.34)", img: "assets/mobs/black_ratz.png", dropNote: "بتقف فوق وتضرب بأمان وتوفّر بوشنات" }
+          ],
+          why: "أريح ماب سولو من 30 لـ 40: بتثبّت الوحوش الصغيرة في النص وتضرب Black Ratz من فوق المنصات بأمان وتوفّر فلوس بوشنات، وكمان انت جوه Ludibrium جاهز تنزل للخطوة اللي بعدها علطول! (ولو لسه في Sahel 2 عند 30 تقدر تكمل لـ 32 قبل ما تركب لـ Ludi).",
+          moveSignal: "أول ما توصل Lv.38–40 انزل مباشرةً تحت في Ludibrium إلى Path of Time 1!"
+        },
+        {
+          tier: "solo",
+          stepLabel: "الخطوة 2 (الأقوى): من لفل 40 إلى 52",
+          routeId: "rt-2-pathtime",
+          name: "ممرات الزمن Path of Time 1 ثم 4 (أعلى EXP + GFA 60%!)",
+          krName: "시간의 길 1 → 시간의 길 4 (루디브리엄)",
+          enName: "Path of Time 1 & 4 (Ludibrium Clocktower)",
+          levelRec: "Lv.40 – Lv.52",
+          badge: "🥇 السولو #1 (40→52)",
+          badgeType: "primary",
+          render: "assets/maps/time_path_1_render.png",
+          minimap: "assets/maps/time_path_4_minimap.png",
+          mobSprites: [
+            { name: "Platoon Chronos", krName: "플래툰 크로노스 (Lv.41)", img: "assets/mobs/platoon_chronos.png", dropNote: "في Path 1 — دروب Gloves ATT 60%!" },
+            { name: "Master Chronos", krName: "마스터 크로노스 (Lv.46)", img: "assets/mobs/master_chronos.png", dropNote: "في Path 4 — دروب Elixirs كتير!" }
+          ],
+          why: "ممر الزمن 1 في الأول (40–45) لـ Platoon Chronos اللي بيوقع سكرول Gloves for ATT 60% الغالي، وبعدها تنقل خطوة لممر الزمن 4 (45–52) لـ Master Chronos اللي بيوقع Elixirs تعوّض بيها تمن البوشنات وأعلى EXP سولو في الفئة دي (300k–350k/ساعة)!",
+          moveSignal: "عند لفل 52–54 سافر فوراً على معامل Magatia C-2!"
+        },
+        {
+          tier: "party",
+          stepLabel: "خيارات الجروب / البارتي (تحت السولو)",
+          routeId: "rt-2-pathtime",
+          name: "جروب 35–52: Ludi PQ / Poisonous Mist Forest PQ (독안개의 숲) / Carnival",
+          krName: "루디브리엄 파티퀘스트 (35~50) · 독안개의 숲 (45~70)",
+          enName: "Ludibrium PQ & Poisonous Mist Forest PQ",
+          levelRec: "Lv.35 – Lv.52",
+          badge: "👥 جروب / بارتي",
+          badgeType: "party",
+          render: "assets/maps/time_path_4_render.png",
+          minimap: "assets/maps/ludibrium_minimap.png",
+          mobSprites: [
+            { name: "Master Chronos", krName: "시간의 길 4 بارتي/سم-تسل", img: "assets/mobs/master_chronos.png", dropNote: "مشاركة الأدوار في Path 4" }
+          ],
+          why: "من Lv.35 لـ 50 بارتيات Ludi PQ (Eos 101F) و Monster Carnival كويسة لو معاك صحاب، ومن Lv.45 بارتي كويست Poisonous Mist Forest (독안개의 숲) بيدي 70,000 EXP في الجولة — بس محتاج بارتي سريع (<3 دقايق تجميع) وشخصية عندها Knockback. لو لوحدك، Path of Time 1 & 4 سولو أسرع من انتظار البارتي!",
+          moveSignal: "لو البارتي مش بيتجمع في 3–5 دقايق، كمل Path of Time سولو!"
+        },
+        {
+          tier: "alt",
+          stepLabel: "بديل 1 (30–40): الأرانب الخاصة 25 أوضة ☆",
+          routeId: "rt-2-eos94",
+          name: "بديل 30–40: مخبأ الأرانب الخاصة (Drumming Bunny ☆ — 25 غرفة)",
+          krName: "북치는 토끼의 은신처 (☆ 에오스탑 76~90층)",
+          enName: "Drumming Bunny Hideout ☆ (Eos 76~90F)",
+          levelRec: "Lv.30 – Lv.40",
+          badge: "🔀 بديل 25 غرفة ☆",
+          badgeType: "mini",
           render: "assets/maps/eos_94_render.png",
           minimap: "assets/maps/eos_100_minimap.png",
           mobSprites: [
-            { name: "Black Ratz", krName: "블랙 라츠 (Lv.34)", img: "assets/mobs/black_ratz.png", dropNote: "تحت على اليسار بأمان" },
-            { name: "Drumming Bunny", krName: "북치는 토끼 (Lv.30)", img: "assets/mobs/drumming_bunny.png", dropNote: "في Minidungeon 76–90F ☆" }
+            { name: "Drumming Bunny", krName: "북치는 토끼 (Lv.30)", img: "assets/mobs/drumming_bunny.png", dropNote: "فرصة نادرة لـ Chaos Scroll 60%!" }
           ],
-          why: "في 94F تقدر تقف فوق المنصة وتضرب Black Ratz بأمان وتوفّر بوشنات كتير. ولو زحمة انزل لحد 76–90F وادخل الـ Minidungeon ☆ (25 أوضة خاصة بينزل فيها Chaos Scroll 60% كدروب نادر!).",
-          moveSignal: "لما توصل Lv.38–40 وحسك إنك بتموّت أسرع من ظهور الوحوش، انزل تحت لـ Path of Time!"
+          why: "تنزل من 94F للدور 76~90F وتدخل بوابة ☆ — أوضة مقفولة ليك لو 94F زحمة، وفيها أمل نادر لـ Chaos Scroll 60%.",
+          moveSignal: "عند 40 انزل Path of Time 1."
         },
         {
+          tier: "alt",
+          stepLabel: "بديل 2 (40–52): حدائق السحاب Orbis",
           routeId: "rt-2-pathtime",
-          name: "من لفل 40 إلى 50+ — ممرات الزمن (سيجيل 1 و 4) أو حدائق السحاب Orbis",
-          krName: "시간의 길 1 · 시간의 길 4 (루디브리엄) / 구름공원 4 · 6 (오르비스)",
-          enName: "Path of Time 1 & 4 (Ludibrium) / Cloud Park 4 & 6 (Orbis)",
+          name: "بديل 40–52: حدائق السحاب في Orbis (Cloud Park IV & VI — 904/906)",
+          krName: "구름공원 4 · 구름공원 6 (오르비스)",
+          enName: "Orbis Cloud Park IV & VI (Pixies)",
           levelRec: "Lv.40 – Lv.52",
-          badge: "أعلى EXP + دروب GFA 60%",
-          badgeType: "primary",
+          badge: "🔀 بديل هادي في Orbis",
+          badgeType: "mini",
           render: "assets/maps/time_path_1_render.png",
           minimap: "assets/maps/cloud_park_4_minimap.png",
           mobSprites: [
-            { name: "Platoon Chronos", krName: "플래툰 크로노스 (Lv.41)", img: "assets/mobs/platoon_chronos.png", dropNote: "دروب Gloves ATT 60%!" },
-            { name: "Master Chronos", krName: "마스터 크로노스 (Lv.46)", img: "assets/mobs/master_chronos.png", dropNote: "دروب Elixirs كتير!" },
-            { name: "Lunar Pixie", krName: "루나 픽시 (Lv.45)", img: "assets/mobs/lunar_pixie.png", dropNote: "بديل ممتاز في Cloud Park 4" },
-            { name: "Luster Pixie", krName: "러스터 픽시 (Lv.52)", img: "assets/mobs/luster_pixie.png", dropNote: "في Cloud Park 6 لـ Lv.50" }
+            { name: "Lunar Pixie", krName: "루나 픽시 (Lv.45)", img: "assets/mobs/lunar_pixie.png", dropNote: "Cloud Park 4" },
+            { name: "Luster Pixie", krName: "러스터 픽시 (Lv.52)", img: "assets/mobs/luster_pixie.png", dropNote: "Cloud Park 6 (906) لـ Lv.50" }
           ],
-          why: "Platoon Chronos في Path of Time 1 (시간의 길 1) بيوقع سكرول Gloves for ATT 60% الغالي، و Master Chronos في 4 بيوقع Elixirs وفيرة. ولو زحمة روح Orbis Cloud Park 4 و 6 أو Path of Time في Ludibrium!",
-          moveSignal: "عند لفل 50 بيفتحلك Monster Park Beginners وصحراء Magatia!"
+          why: "أهدى ماب بديل لو برج Ludibrium كله زحمة ومليان لاعيبة.",
+          moveSignal: "انقل عند Lv.54 إلى Magatia C-2."
         }
       ],
       minidungeons: [
         { name: "북치는 토끼의 은신처 (Drumming Bunny ☆)", entrance: "جوه Eos Tower 76~90F", level: "30", rooms: "25 غرفة", verdict: "غرفة خاصة فاضية لو 94F زحمة + أمل Chaos Scroll 60%" }
+      ],
+      extras: [
+        "حاجة إضافية في طريقك: وانت في برج Eos، انزل الدور 44F عند Mirgel واشترِ سكرولات Shoes Speed 100% بـ 34k للواحدة على شوز Eisen عشان تمشي أسرع وتمنع الزحلقة.",
+        "كويستات اختيارية لفل 36–45 بتدي Gloves ATT 60% مضمونة (لو حابب ميزو إضافي): Subani (Lv.36)، Jane (Lv.40)، Marcel (Lv.40) في Ludi."
       ]
     },
     travel: {
@@ -611,7 +697,8 @@ window.NL_STAGES = [
       routes: [
         {
           id: "rt-2-eos94",
-          title: "1. الطريق بالتفصيل إلى برج Eos الدور 94 والأرانب الخاصة (76~90F ☆) — Lv.30–40",
+          tier: "solo",
+          title: "1. الطريق السولو (30–40): برج Eos الدور 94 والأرانب الخاصة (76~90F ☆)",
           summaryTime: "🚩 تبدأ منين؟ محطة Orbis Station (أو وسط Ludibrium) | 🎯 رايح فين؟ أقصى شمال Ludibrium ← برج Eos 100F ← النزول لحد 94F أو 76~90F ☆",
           steps: [
             {
@@ -642,7 +729,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-2-pathtime",
-          title: "2. الطريق بالتفصيل إلى ممرات الزمن Path of Time 1·4 أو Orbis Cloud Park IV·VI — Lv.40–52",
+          tier: "solo",
+          title: "2. الطريق السولو (40–52): ممرات الزمن Path of Time 1·4 (والبديل Orbis Cloud Park)",
           summaryTime: "🚩 تبدأ منين؟ وسط مدينة Ludibrium (أو وسط Orbis للبديل) | 🎯 رايح فين؟ مدخل برج الساعة في النص تحت ← Crossroad of Time ← Path of Time 1 & 4",
           steps: [
             {
@@ -675,7 +763,7 @@ window.NL_STAGES = [
         { slot: "سلاح Lv.43 (رائع!)", name: "Maple Kandayo (칸다요 — 0 DEX)", icon: "assets/items/claw_kandayo.png", desc: "أسرع وأقوى Claw تفضل معاك من Lv.43 لحد Lv.60+!" },
         { slot: "نجمات Lv.40", name: "Tobi Throwing-Stars (토비 +23 ATT)", icon: "assets/items/star_tobi.png", desc: "ترقية ممتازة وسعرها حلو بين Kumbi و Ilbi." },
         { slot: "قفازات هجوم", name: "Work Gloves (+5~7 ATT)", icon: "assets/items/gloves_work.png", desc: "قفازات فيها +ATT بتزود ضرب كل نجمة بشكل ملحوظ." },
-        { slot: "شوز السرعة", name: "Eisen + Shoes Speed 100% (عند Mirgel 44F)", icon: "assets/items/shoes_red_snowshoes.png", desc: "بـ 34k للسكرول في Eos 44F بتمنع زحلقة التلج وتسرّع مشيك!" }
+        { slot: "شوز السرعة", name: "Eisen + Shoes Speed 100% (عند Mirgel 44F)", icon: "assets/items/shoes_red_snowshoes.png", desc: "بـ 34k للسكرول في Eos 44F بتمنع زحلقة التلج وتسرّع مشيك!", extra: true }
       ]
     },
     jobAdvance: {
@@ -702,15 +790,16 @@ window.NL_STAGES = [
     levelRange: "Lv.50 – Lv.70",
     minLevel: 50,
     maxLevel: 70,
-    shortTitle: "المرحلة 3: Monster Park & Magatia (50 → 70)",
-    fullTitle: "من لفل 50 لحد لفل 70 — طفرة Monster Park و معامل Magatia و القراصنة الحمراء",
+    shortTitle: "المرحلة 3: Magatia (50 → 70)",
+    fullTitle: "من لفل 50 لحد لفل 70 — معامل Magatia المسطحة (المسار السولو الأسرع للـ Assassin)",
     jobTitle: "Assassin (أواخر 2nd Job)",
     krJob: "어쌔신 후반 · 순수 사냥",
     icon: "assets/mobs/roid.png",
     quickStart: {
-      goal: "تلعب Monster Park يومياً (418k EXP!) وتلفّل سولو بسرعة في معامل Magatia أو Red-Nose Pirates لحد 70.",
+      goal: "تلفّل سولو بسرعة وثبات في معامل Magatia C-2 ثم 201/202 وتجهّز نفسك للتحول التالت عند Lv.70.",
       weapon: "Maple Kandayo (43) ← Black Scarab (60) أو Maple Skanda (64 — 0 DEX!) + Tobi.",
-      bestMap: "마가티아 C-2 · 201호 · 202호 / 빨간코 해적단 소굴 2·3",
+      bestMap: "마가티아: 알카드노 연구소 C-2 → 201호 · 202호",
+      bestMapWarmup: "لو لسه 50–53: كمل 3 لفلات في Path of Time 4 أو Magatia C-1",
       bestRouteId: "rt-3-magatia",
       statFocus: "اجمع LUK على قد ما تقدر وحط DEX بس لو بتجهّز لـ Slain (90) / Scarab (100) / Shinobi (110)."
     },
@@ -723,7 +812,7 @@ window.NL_STAGES = [
           desc: "تأكد إنك صرفت الـ 121 نقطة بتاعة الـ 2nd Job كلها بحيث يفضل 0 SP عند لفل 70!",
           sequence: [
             { skill: "Critical Throw", krSkill: "크리티컬 스로우", icon: "assets/skills/critical_throw.png", sp: "30 (مكتمل)", whatItDoes: "العمود الفقري للضرر في المرحلة دي." },
-            { skill: "Haste", krSkill: "헤이스트", icon: "assets/skills/haste.png", sp: "20 (مكتمل)", whatItDoes: "تخليك أسرع في لم الـ Monster Park والـ Magatia." },
+            { skill: "Haste", krSkill: "헤이스트", icon: "assets/skills/haste.png", sp: "20 (مكتمل)", whatItDoes: "تخليك أسرع في الحركة وجمع الدروب في Magatia." },
             { skill: "Drain (드레인)", krSkill: "드레인", icon: "assets/skills/drain.png", sp: "30 (MAX)", whatItDoes: "بتعوضلك دم باستمرار فتوفّر آلاف الميزو على بوشنات HP." },
             { skill: "Claw Mastery", krSkill: "자벨린 마스터리", icon: "assets/skills/claw_mastery.png", sp: "20 (MAX)", whatItDoes: "زيادة سعة النجمات + شوية دقة." },
             { skill: "Claw Booster", krSkill: "자벨린 부스터", icon: "assets/skills/claw_booster.png", sp: "باقي النقط (20)", whatItDoes: "تطول مدة السرعة لحد 200 ثانية بدل ما تضغطها كل شوية." }
@@ -734,71 +823,99 @@ window.NL_STAGES = [
         "أهم حاجة قبل لفل 70: اصرف آخر نقطة SP في قايمة 2nd Job! لو نسيت 1 SP بس، مدرب التحول التالت Arec مش هيرضى يكلمك عند Lv.70!"
       ],
       patch20Alerts: [
-        "في MapleLand 2.0 (نوفمبر 2026): Monster Park Returns (Lv.50–70) عند NPC Mary بيدي 418,000 EXP في الـ Run (تذكرتين في اليوم لو جمعت 20 قصاصة تذكرة وانت بتضرب!). انتبه: الوحوش جواه مبتديش EXP — الـ EXP كله بيجيلك لما تخرج من البوابة الأخيرة، فمتخرجش بدري ومتخليش دمك يخلص!",
-        "خرائط Magatia و Red-Nose Pirates (2·3) في 2.0 لغوا الملل القديم بتاع Dead Trees (죽숲) وخلوا التلفيل أسرع وأكتر مكسباً."
+        "في MapleLand 2.0: معامل Magatia (C-2 و 201/202) هي أسرع وأهدى فارمينج سولو بدون احتياج لبريست أو انتظار بارتي.",
+        "لو صادف وحدث Monster Park Returns شغال في السيرفر: تقدر تاخد تذكرتين يومياً في Lv.50–70 (حوالي 418k EXP للـ Run في بارتي من البوابة الأخيرة)."
       ]
     },
     maps: {
-      moveRuleSummary: "خلص تذكرتين Monster Park يومياً (مجاناً وبيدوك قفزة رهيبة في اللفل!) ← وبعدها اقعد سولو في Magatia C-2 أو 201/202 من Lv.55 لـ 70 ← وعند Lv.62–70 انقل لـ Red-Nose Pirate Den 2·3 عشان Chaos Scroll + EXP!",
+      verifiedNote: "متأكد من بيانات MapleLand 2.0: معامل Magatia C-2 (من 54 لـ 63) ثم Lab 201/202 (من 63 لـ 70) هي #1 سولو للـ Assassin — أرض مسطحة تماماً بدون تسلق، Spawn سريع جداً، دروب GFA 60% و Helm INT 60% و Chaos Scroll 60% في 201، وبياع المانا Jerry في الشارع بره مباشرة!",
+      moveRuleSummary: "خطوة واحدة واضحة (Lv.54→70): اقعد سولو في معامل Magatia — تبدأ في C-2 (من 54 لـ 63) ← ثم تدخل 201/202 (من 63 لـ 70)! لو لسه 50–53 كمل 3 لفلات في Path of Time 4 أو Magatia C-1.",
       huntingSpots: [
         {
+          tier: "solo",
+          stepLabel: "المسار السولو الأساسي #1 (Lv.54 → Lv.70)",
           routeId: "rt-3-magatia",
-          name: "من لفل 55 إلى 70 — معامل Magatia المربعة والمسطحة (أشهر خريطة سولو!)",
-          krName: "마가티아: 알카드노 연구소 C-2 / 제뉴미스트 연구소 201호 · 202호",
-          enName: "Magatia: Lab Area C-2 & Lab Unit 201 / 202",
-          levelRec: "Lv.55 – Lv.70",
-          badge: "أرضية مسطحة مثالية",
+          name: "معامل Magatia المسطحة: C-2 ثم غرف 201 و 202 (السولو #1 في 2.0!)",
+          krName: "마가티아: 알카드노 C-2 (54~63) → 제뉴미스트 201호 · 202호 (63~70)",
+          enName: "Magatia: Lab Area C-2 → Lab Unit 201 / 202",
+          levelRec: "Lv.54 – Lv.70",
+          badge: "🥇 السولو #1 (54→70)",
           badgeType: "primary",
           render: "assets/maps/magatia_c2_render.png",
           minimap: "assets/maps/magatia_202_minimap.png",
           mobSprites: [
-            { name: "Roid", krName: "로이드 (Lv.54)", img: "assets/mobs/roid.png", dropNote: "في C-1 و C-2" },
-            { name: "Neo Huroid", krName: "네오 휴로이드 (Lv.58)", img: "assets/mobs/neo_huroid.png", dropNote: "بيوقع GFA 60%!" },
+            { name: "Roid", krName: "로이드 (Lv.54)", img: "assets/mobs/roid.png", dropNote: "في C-1 و C-2 (Lv.54–60)" },
+            { name: "Neo Huroid", krName: "네오 휴로이드 (Lv.58)", img: "assets/mobs/neo_huroid.png", dropNote: "في C-2 — بيوقع GFA 60%!" },
             { name: "Homunculus", krName: "호문쿨루 (Lv.65)", img: "assets/mobs/homunculus.png", dropNote: "في 201/202 — Helm INT 60%!" },
-            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "في 201 لحد Lv.72" }
+            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "في 201 لحد Lv.70+ (Chaos 60%!)" }
           ],
-          why: "C-2 أرض مستوية تماماً (سطر واحد طويل) بتجمع فيها الوحوش وتضرب براحتك بأسرع Spawn! و 201/202 فيهم Homunculus و Saitie ممتازين جداً لحد ما تكمل للفل 70. (ولو C-1 فاضية جواها Minidungeon Fatal Error ☆).",
-          moveSignal: "لو C-2 و 201 مليانين ناس، أو وصلت لفل 63+ وعايز Chaos Scroll، انقل على Red-Nose Pirates!"
+          why: "C-2 أرض مستوية تماماً (سطر واحد طويل) بـ Spawn نار ودروب GFA 60%! ومن Lv.63 اطلع المبنى التاني 201 أو 202 لـ Homunculus و Saitie، وبائع المانا وشحن النجمات Jerry واقف قدامك في الشارع بره مباشرة!",
+          moveSignal: "عند Lv.70 روح فوراً El Nath للتحول التالت Hermit — وهترجع تكمّل في 201 بعدها لحد 82!"
         },
         {
+          tier: "party",
+          stepLabel: "خيارات الجروب / البارتي (تحت السولو)",
+          routeId: "rt-3-golem-deadtrees",
+          name: "جروب 45–70: Poisonous Mist Forest PQ / Carnival 2 / Dead Trees 2·4 (죽숲)",
+          krName: "독안개의 숲 (45~70) · 몬스터 카니발 2 (51~70) · 죽은 나무의 숲 2·4",
+          enName: "Poisonous Mist Forest PQ, Monster Carnival 2 & Dead Trees 2/4",
+          levelRec: "Lv.50 – Lv.70",
+          badge: "👥 جروب / بارتي فقط",
+          badgeType: "party",
+          render: "assets/maps/dead_trees_2_render.png",
+          minimap: "assets/maps/dead_trees_2_minimap.png",
+          mobSprites: [
+            { name: "Coolie Zombie", krName: "쿨리 좀비 (Lv.57)", img: "assets/mobs/coolie_zombie.png", dropNote: "Dead Trees 2·4 مع Priest HS" }
+          ],
+          why: "في 2.0 بارتيات Poisonous Mist Forest PQ (70,000 EXP) و Monster Carnival 2 (51–70) سحبوا البساط من Dead Trees (죽숲)، وكمان Monster Park (50–70 لو الإيفنت مفتوح) ممتاز في بارتي 6. بس لو بتلعب لوحدك أو البارتي مش جاهز، Magatia C-2/201 سولو أسرع!",
+          moveSignal: "ما تضيعش وقت في انتظار بارتي — Magatia C-2 شغالة لوحدك في أي وقت."
+        },
+        {
+          tier: "alt",
+          stepLabel: "بديل 1 (Lv.62–75): كهوف القراصنة الحمراء",
           routeId: "rt-3-rednose",
-          name: "من لفل 60 إلى 75 — كهوف القراصنة الحمراء في Herb Town (كنز الميزو والـ Chaos!)",
+          name: "بديل سولو 62–75: كهوف القراصنة الحمراء في Herb Town (Red-Nose 2·3 ☆)",
           krName: "백초마을: 빨간코 해적단 소굴 2 · 3 / 보물섬의 약탈 (☆)",
           enName: "Red-Nose Pirate Den 2 & 3 & Treasure Island ☆",
-          levelRec: "Lv.60 – Lv.75",
-          badge: "EXP + Chaos Scroll",
-          badgeType: "party",
+          levelRec: "Lv.62 – Lv.75",
+          badge: "🔀 بديل EXP + Chaos Scroll",
+          badgeType: "mini",
           render: "assets/maps/red_nose_2_render.png",
           minimap: "assets/maps/red_nose_3_minimap.png",
           mobSprites: [
             { name: "Kru", krName: "크루 (Lv.68)", img: "assets/mobs/kru.png", dropNote: "دروب Dagger ATT 10%" },
             { name: "Captain", krName: "캡틴 (Lv.70)", img: "assets/mobs/captain.png", dropNote: "دروب Chaos Scroll الغالي جداً!" }
           ],
-          why: "الخريطة 2 فيها 12 Kru و 9 Captain، والخريطة 3 فيها 12 Captain و 6 Kru! وكمان جوه Den 2 فيه Minidungeon Treasure Island ☆ بتدخلك مع Captains لوحدهم عشان تطارد دروب الـ Chaos Scroll!",
-          moveSignal: "أول ما تجيب Lv.70 ارجع El Nath للتحول التالت Hermit!"
+          why: "Den 2 فيها 12 Kru و 9 Captain، و Den 3 فيها 12 Captain و 6 Kru — ممتازة لو عايز تصطاد Chaos Scroll غالي بس الوحوش بتضرب أقوى من Magatia وبتحتاج دقة أعلى.",
+          moveSignal: "لو بتاخد أكتر من 3 ضربات في الوحش، ارجع Magatia C-2 أو 201."
         },
         {
+          tier: "alt",
+          stepLabel: "بديل 2 (40 غرفة خاصة ☆): قلعة الجولم",
           routeId: "rt-3-golem-deadtrees",
-          name: "بديل 52–70 — قلعة الـ Golem الخاصة (40 غرفة) أو Dead Trees 2·4",
-          krName: "무너진 골렘의 성터 (☆ 40 غرفة!) / 죽은 나무의 숲 2 · 4 (죽숲)",
-          enName: "Collapsed Golem Castle ☆ & Forest of Dead Trees 2/4",
-          levelRec: "Lv.52 – Lv.70",
-          badge: "40 غرفة فاضية ☆",
+          name: "بديل 52–65: قلعة الـ Golem الخاصة (Collapsed Golem Castle ☆ — 40 غرفة)",
+          krName: "무너진 골렘의 성터 (☆ 40 غرفة خاصة!)",
+          enName: "Collapsed Golem Castle ☆ (Sleepy Dungeon 4)",
+          levelRec: "Lv.52 – Lv.65",
+          badge: "🔀 بديل 40 غرفة ☆",
           badgeType: "mini",
           render: "assets/maps/dead_trees_2_render.png",
           minimap: "assets/maps/golem_ruins_minimap.png",
           mobSprites: [
-            { name: "Dark Stone Golem", krName: "다크 스톤골렘 (Lv.58)", img: "assets/mobs/dark_stone_golem.png", dropNote: "دروب دروع Lv.60" },
-            { name: "Coolie Zombie", krName: "쿨리 좀비 (Lv.57)", img: "assets/mobs/coolie_zombie.png", dropNote: "في Dead Trees 2·4" }
+            { name: "Dark Stone Golem", krName: "다크 스톤골렘 (Lv.58)", img: "assets/mobs/dark_stone_golem.png", dropNote: "دروب دروع Lv.60 + Mix Golem (GFA 60%)" }
           ],
-          why: "الـ Minidungeon بتاعة Sleepy Dungeon 4 (무너진 골렘의 성터 ☆) فيها 40 أوضة فاضية دايماً وبينزل GFA 60% من Mix Golem! و Dead Trees 2·4 خيار كلاسيكي لو بتستعمل Bullet Taxi في El Nath.",
-          moveSignal: "اختار أي خريطة فيهم بتاخد فيها 2–3 ضربات بالكتير."
+          why: "لو C-2 و 201 زحمة جداً، قلعة الجولم ☆ فيها 40 غرفة فاضية دايماً وبينزل منها GFA 60%!",
+          moveSignal: "انقل عند 63 لـ 201 أو عند 70 للتحول."
         }
       ],
       minidungeons: [
         { name: "무너진 골렘의 성터 (Collapsed Golem Castle ☆)", entrance: "Sleepy Dungeon 4", level: "55 / 59", rooms: "40 غرفة", verdict: "واسعة وفاضية وبتنزل GFA 60%!" },
-        { name: "보물섬의 약탈 (Plunder of Treasure Island ☆)", entrance: "Red-Nose Pirate Den 2", level: "70", rooms: "1 غرفة", verdict: "Captains فقط لفرصة Chaos Scroll" },
-        { name: "치명적 오류 (Fatal Error ☆)", entrance: "Magatia Area C-1", level: "54", rooms: "1 غرفة", verdict: "ادخلها لو فاضية بس، وإلا خليك في C-2" }
+        { name: "보물섬의 약탈 (Plunder of Treasure Island ☆)", entrance: "Red-Nose Pirate Den 2", level: "70", rooms: "1 غرفة", verdict: "غرفة واحدة بس — ادخلها لو فاضية لـ Chaos Scroll" },
+        { name: "치명적 오류 (Fatal Error ☆)", entrance: "Magatia Area C-1", level: "54", rooms: "1 غرفة", verdict: "غرفة واحدة — لو مشغولة خليك في C-2 العادية" }
+      ],
+      extras: [
+        "مهمات اختيارية للميزو فقط (تحت خالص): عند Lv.36–45 في 4 كويستات بتدي Gloves ATT 60%/10% (Subani، Jane، Marcel، Sakura) لو حابب فلوس زيادة لجيرك — لكن التلفيل الصافي في Magatia أسرع.",
+        "جهّز شوية Summoning Rocks (أو ميزانية ليها) قبل ما توصل Lv.70 عشان تشغّل بيها Shadow Partner أول ما تتحول Hermit."
       ]
     },
     travel: {
@@ -844,7 +961,8 @@ window.NL_STAGES = [
       routes: [
         {
           id: "rt-3-magatia",
-          title: "1. الطريق إلى معامل Magatia (C-2 و 201 و 202) — Lv.55–70",
+          tier: "solo",
+          title: "1. الطريق السولو #1 (Lv.54–70): معامل Magatia (C-2 و 201 و 202)",
           summaryTime: "🚩 تبدأ منين؟ صحراء Sahel 2 أو مدينة Ariant | 🎯 رايح فين؟ مدينة Magatia ← المبنى اليمين Alcadno (C-2) أو المبنى أقصى الشمال Zenumist (201/202)",
           steps: [
             {
@@ -876,7 +994,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-3-rednose",
-          title: "2. الطريق إلى كهوف القراصنة الحمراء في Herb Town (Red-Nose 2·3 ☆) — Lv.60–75",
+          tier: "alt",
+          title: "بديل: الطريق إلى كهوف القراصنة الحمراء في Herb Town (Red-Nose 2·3 ☆) — Lv.60–75",
           summaryTime: "🚩 تبدأ منين؟ Orbis (Crane) أو Aquarium (Dolphin) | 🎯 رايح فين؟ Herb Town ← الخروج من أقصى اليمين تحت للمزارع ← Old Swamp فوق شمال ← Red-Nose 2·3",
           steps: [
             {
@@ -911,7 +1030,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-3-golem-deadtrees",
-          title: "3. الطريق إلى قلعة الـ Golem (☆ 40 غرفة) أو Dead Trees 2·4 في El Nath — Lv.52–70",
+          tier: "party",
+          title: "بارتي وبديل ☆: الطريق إلى قلعة الـ Golem (☆ 40 غرفة) أو Dead Trees 2·4 في El Nath",
           summaryTime: "🚩 تبدأ منين؟ Ellinia / Lith (لـ Golem ☆) أو El Nath (لـ Dead Trees) | 🎯 رايح فين؟ Ant Tunnel Park → Sleepy Dungeon 4 ☆ أو Ice Valley 2 → Dead Trees 2·4",
           steps: [
             {
@@ -943,16 +1063,16 @@ window.NL_STAGES = [
       priorityTip: "أول ما توصل Lv.64 تقدر تلبس Maple Skanda (0 DEX!) لو لقيتها بسعر حلو، أو تكمل بـ Kandayo + قفازات ATT! وجهّز 2 Refined Dark Crystals للتحول التالت عند لفل 70!",
       items: [
         { slot: "سلاح Lv.43–64", name: "Maple Kandayo → Maple Skanda (0 DEX!)", icon: "assets/items/claw_maple_skanda.png", desc: "Skanda عند لفل 64 بتديك هجوم عالي ومن غير أي شرط DEX!" },
-        { slot: "سلاح Lv.50–60 (بـ DEX)", name: "Steel/Dark Slain (90 DEX) / Black Scarab (100 DEX)", icon: "assets/items/claw_dark_slain.png", desc: "للـ Normal DEX لو جاهز بمعدات DEX كافية." },
-        { slot: "الخوذة", name: "Dark Identity / Dark Hidehood (أو Zakum Helm)", icon: "assets/items/hat_zakum.png", desc: "Dark Hidehood بتقع من Dark Stone Golem؛ أو لو اشتريت Zakum Helm بـ DEX/LUK." },
+        { slot: "سلاح Lv.50–60 (بـ DEX)", name: "Steel/Dark Slain (90 DEX) / Black Scarab (100 DEX)", icon: "assets/items/claw_dark_slain.png", desc: "للـ Normal DEX لو جاهز بمعدات DEX كافية.", extra: true },
+        { slot: "الخوذة", name: "Dark Identity / Dark Hidehood (أو Zakum Helm)", icon: "assets/items/hat_zakum.png", desc: "Dark Hidehood بتقع من Dark Stone Golem؛ أو لو اشتريت Zakum Helm بـ DEX/LUK.", extra: true },
         { slot: "قفازات الهجوم", name: "Work Gloves (+6~8 ATT) / Moonlight", icon: "assets/items/gloves_steal_pow.png", desc: "أهم قطعة بترفع الضرب في Magatia." },
-        { slot: "شوز", name: "Eisen المسكرل Speed (أو Moss Boots Lv.60)", icon: "assets/items/shoes_red_snowshoes.png", desc: "السرعة على Eisen مفيدة جداً خصوصاً لما تروح El Nath في لفل 70." },
+        { slot: "شوز", name: "Eisen المسكرل Speed (أو Moss Boots Lv.60)", icon: "assets/items/shoes_red_snowshoes.png", desc: "السرعة على Eisen مفيدة جداً خصوصاً لما تروح El Nath في لفل 70.", extra: true },
         { slot: "مهم جداً قبل Lv.70!", name: "Summoning Rocks (للـ Shadow Partner!)", icon: "assets/items/summoning_rock.png", desc: "مهارة الظل في Lv.70 بتستهلك الحجر ده كل مرة — تقدر تشتريهم جاهزين من السوق (거래소) أو تفتح شوب Alcaster في El Nath لاحقاً." }
       ]
     },
     jobAdvance: {
       hasJobChange: false,
-      note: "مفيش تحول وظيفي ما بين 50 لـ 70 — ركّز 100% في Monster Park و Magatia و Red-Nose Pirates، وحافظ على إن باقي الـ SP بتاعك = 0 لما توصل لفل 70!"
+      note: "مفيش تحول وظيفي ما بين 50 لـ 70 — ركّز 100% في معامل Magatia (C-2 ثم 201/202)، وحافظ على إن باقي الـ SP بتاعك = 0 لما توصل لفل 70!"
     }
   },
 
@@ -970,25 +1090,27 @@ window.NL_STAGES = [
     krJob: "3차 전직 허밋",
     icon: "assets/skills/shadow_partner.png",
     quickStart: {
-      goal: "تتحول Hermit عند 70، وتفتح Flash Jump وتوصل Shadow Partner Lv.21، وتلفّل صاروخ في ماليزيا و Leafre!",
+      goal: "تتحول Hermit عند 70، وتفتح Flash Jump وتوصل Shadow Partner Lv.21، وتلفّل صاروخ في ماليزيا!",
       weapon: "Maple Skanda (64) ← Shinobi Bracer (Lv.70 — 110 DEX) / Casters + نجمات Ilbi (+25 ATT!).",
-      bestMap: "말레이시아 판타지 테마파크 3 / 켄타우로스의 원탁 ☆ / 숲의 갈림길",
+      bestMap: "말레이시아: 판타지 테마파크 3 → 스푸키 월드 입구",
+      bestMapWarmup: "البداية (70–82): 마가티아 연구소 201호 لحد ما Shadow Partner يوصل Lv.21",
       bestRouteId: "rt-4-malaysia",
       statFocus: "ارفع DEX لحد شرط Shinobi/Red Craven القادم (110 ثم 140 عند Lv.100) والباقي كله LUK!"
     },
     build: {
       statRule: "في المرحلة التالتة كل نقطك رايحة LUK ما عدا اللي محتاجه بس توصل لـ 110 DEX (لـ Shinobi Bracer) ثم تخطط لـ 140 DEX عند لفل 100 (لـ Red Craven)! استخدم حاسبة الـ DEX عندنا عشان تطرح DEX اللبس متغلطش.",
-      allLukWarning: "خدعة مهمة في بدايات Lv.70: أول ما تتحول، Shadow Partner لفل 1 بيدوم 60 ثانية بس وضعيف — كمل في Magatia 201 أو Saitgil لحد ما توصله Lv.21 (بيبقى 180 ثانية = 3 دقايق كاملة!).",
+      allLukWarning: "خدعة مهمة في بدايات Lv.70: أول ما تتحول، Shadow Partner لفل 1 بيدوم 60 ثانية بس وضعيف — كمل في Magatia 201 لحد ما توصله Lv.21 (بيبقى 180 ثانية = 3 دقايق كاملة!).",
+      partyRouteNote: "تعديل للبارتي (لو هتلعب أغلب وقتك بارتي مجمّع وحوش كتير): تقدر ترفع Avenger لـ 30 بعد Shadow Partner 21 وقبل Meso Up عشان تضرب مجاميع أسرع.",
       skillRoutes: [
         {
-          name: "ترتيب مهارات الـ Hermit (أسرع طريق للـ Flash Jump و Shadow Partner 21)",
-          desc: "امشي على الأرقام دي بالحرف:",
+          name: "الترتيب السولو الأساسي للـ Hermit (أسرع طريق للـ Flash Jump و Shadow Partner 21)",
+          desc: "امشي على الأرقام دي بالحرف بدون ما تشتت نقطك:",
           sequence: [
             { skill: "Shadow Partner (쉐도우 파트너)", krSkill: "쉐도우 파트너", icon: "assets/skills/shadow_partner.png", sp: "1 نقطة أولاً", whatItDoes: "بيطلع نسخة ظل وراك بترمي نجمات إضافية مع كل ضربة! (محتاجة 1 Summoning Rock لكل تفعيل)." },
             { skill: "Avenger (어벤져)", krSkill: "어벤져", icon: "assets/skills/avenger.png", sp: "5 نقط أولاً", whatItDoes: "شوريكن عملاقة بتخبط كذا وحش سوا — ولازم 5 نقط فيها عشان يفتحلك Flash Jump!" },
-            { skill: "Flash Jump (플래시 점프)", krSkill: "플래시 점프", icon: "assets/skills/flash_jump.png", sp: "1–20", whatItDoes: "قفزة مزدوجة في الهواء! أمتع مهارة في اللعبة بتخليك تطير وسط الخريطة في ثانية." },
-            { skill: "Shadow Partner (쉐도우 파트너)", krSkill: "쉐도우 파트너", icon: "assets/skills/shadow_partner.png", sp: "21 ثم 30", whatItDoes: "وقّفها عند 21 الأول عشان توصل مدتها لـ 180 ثانية ودمجها يعلى جداً، وبعدين مكسها 30!" },
-            { skill: "Meso Up (메소 업)", krSkill: "메소 업", icon: "assets/skills/meso_up.png", sp: "20 (MAX)", whatItDoes: "بيدبّل الميزو اللي بيقعلك + بيبقوا كل البارتي يطلبوك معاهم!" },
+            { skill: "Flash Jump (플래시 점프)", krSkill: "플래시 점프", icon: "assets/skills/flash_jump.png", sp: "1 فوراً (ثم 20 لاحقاً)", whatItDoes: "قفزة مزدوجة في الهواء! نقطة واحدة بس بتفتحلك الطيران وسط الخريطة في ثانية." },
+            { skill: "Shadow Partner (쉐도우 파트너)", krSkill: "쉐도우 파트너", icon: "assets/skills/shadow_partner.png", sp: "21 ثم 30 (MAX)", whatItDoes: "وقّفها عند 21 الأول عشان توصل مدتها لـ 180 ثانية ودمجها يعلى جداً، وبعدين مكسها 30!" },
+            { skill: "Meso Up (메소 업)", krSkill: "메소 업", icon: "assets/skills/meso_up.png", sp: "20 (MAX)", whatItDoes: "بيدبّل الميزو اللي بيقعلك + بيخلي كل بارتي يطلبك معاه!" },
             { skill: "Alchemist (알케미스트)", krSkill: "알케미스트", icon: "assets/skills/alchemist.png", sp: "20 (MAX)", whatItDoes: "بيزود فعالية البوشنات لـ 150% ويمدد وقت البفات (توفير فلوس رهيب!)." },
             { skill: "Avenger (어벤져)", krSkill: "어벤져", icon: "assets/skills/avenger.png", sp: "30 (MAX)", whatItDoes: "تمكسه لتجميع الوحوش أو ضرب المجموعات بجانب Lucky Seven." }
           ]
@@ -999,69 +1121,98 @@ window.NL_STAGES = [
         "تعديل 2.0: Alchemist مش بيطوّل مدة الـ Buff بتاعة بيض الـ Dragon Nest (بس شغال تمام على كل البوشنات والمشروبات التانية)."
       ],
       patch20Alerts: [
-        "Monster Park Intermediate (Lv.71–100) بيدي ~2,898,000 EXP في الـ Run! لو انت ما بين 71–82 (اللفل الصغير)، العب Run واحدة ← اخرج لفّل 1 لفل بره ← وبعدين العب التانية عشان الحد الأقصى في الـ Run لفلين والباقي ميضيعش!",
-        "أهم باتش في 2026 (ماليزيا 8 أكتوبر): خريطة Fantasy Theme Park 3 فيها وحوش Baichrola (Lv.87) أسهل من Dual Pirates وبتوقع نجمات Ilbi (+25 ATT) مباشرة — وده اللي رخص سعر الـ Ilbi في السوق لـ 400k–860k!"
+        "أهم باتش في 2026 (ماليزيا 8 أكتوبر): خريطة Fantasy Theme Park 3 فيها وحوش Baichrola (Lv.87) أسهل من Dual Pirates وبتوقع نجمات Ilbi (+25 ATT) مباشرة — وده اللي رخص سعر الـ Ilbi في السوق لـ 400k–860k!",
+        "إضافي (لو Monster Park Returns مفتوح): المستوى Intermediate (Lv.71–100) بيدي ~2.89M EXP في الـ Run ببارتي — لو لفلك 71–82 العب واحدة، لفّل 1 بره، وبعدين التانية عشان سقف اللفل."
       ]
     },
     maps: {
-      moveRuleSummary: "من 70–82: خليك في Magatia 201 أو Saitgil 1 (3F) أو Lost Time. ومن 82–100: سافر بالبنت Spinel لـ ماليزيا (Theme Park 3 & Spooky World) أو اطلع Leafre على Round Table of Kentaurus (☆ 30 غرفة!) و Forest of Crossroad.",
+      verifiedNote: "متأكد من بيانات MapleLand 2.0 (Tamagotch نوفمبر 2026): من Lv.70–82 كمل في 201호 لحد ما تقوي Shadow Partner لـ 21، ومن 82–100 ماليزيا (Baichrola HP 36k/EXP 2,000 بنسبة 18 + Gallopera نقاط آمنة الدور الأول!) كسرت هيمنة Dual Pirates (اللي بتحتاج 160 دقة و775 دفاع) وبدون انتظار بارتي!",
+      moveRuleSummary: "خطوة 1 (Lv.70→82): خليك سولو في معمل Magatia 201 لحد ما توصّل Shadow Partner لـ 21. خطوة 2 (Lv.82→100 — الأقوى في 2026!): سافر بـ Spinel لماليزيا (Theme Park 3 ثم Spooky World Ent.) عشان أعلى EXP + دروب Ilbi و GFA 60%!",
       huntingSpots: [
         {
-          routeId: "rt-4-losttime",
-          name: "من لفل 70 إلى 82 — بداية الـ Hermit (Lost Time / 201 / Saitgil)",
-          krName: "사라진 시간 / 마가티아 201호 / 사잇길 1 (3층) / 요괴숲 2",
-          enName: "Lost Time & Lab 201 & Saitgil 1 (3F)",
+          tier: "solo",
+          stepLabel: "الخطوة 1: من لفل 70 إلى 82",
+          routeId: "rt-4-magatia201",
+          name: "معمل Magatia 201 (تجهيز Shadow Partner لـ Lv.21)",
+          krName: "마가티아: 제뉴미스트 연구소 201호",
+          enName: "Magatia: Lab Unit 201 (Solo Bridge)",
           levelRec: "Lv.70 – Lv.82",
-          badge: "بداية Lv.70–82",
+          badge: "🥇 السولو #1 (70→82)",
           badgeType: "primary",
-          render: "assets/maps/lost_time_render.png",
+          render: "assets/maps/magatia_202_render.png",
           minimap: "assets/maps/magatia_201_minimap.png",
           mobSprites: [
-            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "سولو ممتاز في 201" },
-            { name: "Dual Ghost Pirate", krName: "듀얼 파이렛 (Lv.87)", img: "assets/mobs/dual_pirate.png", dropNote: "في Lost Time (Saitgil)" }
+            { name: "Homunculus", krName: "호문쿨루 (Lv.65)", img: "assets/mobs/homunculus.png", dropNote: "Helm INT 60% + أرضية مسطحة" },
+            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "في 201 بدون وحوش ماكرو + Chaos 60%" }
           ],
-          why: "أول ما تتحول وتقوّي Shadow Partner، في Saitgil 1 الدور التالت (3층) للـ NL بيجيب 800k–1M EXP/ساعة، أو خليك في 201 سولو هادي من غير استنى بارتي. ولو بارتي Saitgil مطوّل أكتر من 10 دقايق متستناش!",
-          moveSignal: "من لفل 82–85 انقل فوراً على ماليزيا (Baichrola) أو Leafre (Kentaurus)!"
+          why: "أول ما تتحول Hermit عند 70، Shadow Partner بيبقى ضعيف ومدته 60 ثانية بس؛ فبدال ما تتمرمط وتدور على بارتي، اقعد في 201 (أرضية سطر واحد مسطحة، بدون وحوش ضد الماكرو، ودروب Chaos Scroll 60% و Helm INT 60%) لحد ما تقفّل Shadow Partner 21 + Flash Jump!",
+          moveSignal: "أول ما توصل Lv.82–85 وتفتح Shadow Partner 21، سافر علطول مع Spinel إلى ماليزيا!"
         },
         {
+          tier: "solo",
+          stepLabel: "الخطوة 2 (المقر الأقوى في 2026): من لفل 82 إلى 100",
           routeId: "rt-4-malaysia",
-          name: "من لفل 82 إلى 100 — ماليزيا (باتش أكتوبر 2026: دروب Ilbi & GFA 60%!)",
-          krName: "말레이시아: 판타지 테마파크 3 (바이크롤라) / 스푸키 월드 입구 (갤러페라)",
-          enName: "Malaysia: Fantasy Theme Park 3 & Spooky World Ent.",
-          levelRec: "Lv.85 – Lv.110",
-          badge: "أشهر ماب 2026 + Ilbi!",
-          badgeType: "party",
+          name: "ماليزيا: Fantasy Theme Park 3 → Spooky World Ent. (أفضل سولو 82–100 + Ilbi & GFA 60%!)",
+          krName: "말레이시아: 판타지 테마파크 3 (바이크롤라) → 스푸키 월드 입구 (갤러페라)",
+          enName: "Malaysia: Fantasy Theme Park 3 → Spooky World Ent.",
+          levelRec: "Lv.82 – Lv.105",
+          badge: "🥇 السولو #1 (82→100)",
+          badgeType: "primary",
           render: "assets/maps/malaysia_fantasy_3_render.png",
           minimap: "assets/maps/malaysia_spooky_ent_minimap.png",
           mobSprites: [
             { name: "Baichrola", krName: "바이크롤라 (Lv.87)", img: "assets/mobs/vikerola.png", dropNote: "HP 36k / EXP 2,000 — يوقع نجمات Ilbi!" },
             { name: "Gallopera", krName: "갤러페라 (Lv.94)", img: "assets/mobs/gallopera.png", dropNote: "HP 43k / EXP 2,500 — يوقع GFA 60%!" }
           ],
-          why: "أقوى خريطة في ميتا 2026! Baichrola بيدي EXP رهيب مقارنة بدمه وبيوقع نجمات Ilbi (+25 ATT)! و Gallopera فيه نقطة وقوف آمنة (Safe Spot) يمين وشمال الدور الأول وبتوقع GFA 60%!",
-          moveSignal: "السفر ليها رخيص جداً (3,000 ميزو عند Spinel في أي مدينة)."
+          why: "متأكد من بيانات 2026: في Theme Park 3 وحش Baichrola بيدي EXP أحسن من Dual Pirates بكتير ومن غير شرط 160 دقة + بيوقع نجمات Ilbi! ومن Lv.90–94 ادخل خطوة يمين إلى Spooky World Ent. (Gallopera) وفيه نقطتين وقوف آمنة (Safe Spots) في الدور الأول يمين وشمال + دروب GFA 60%!",
+          moveSignal: "كمّل مع Gallopera لحد Lv.100–105 (وبتاخد Red Craven عند Lv.100)."
         },
         {
+          tier: "party",
+          stepLabel: "خيارات الجروب / البارتي (تحت السولو)",
+          routeId: "rt-4-clocktower-party",
+          name: "جروب 72–100: Saitgil 1 / Lost Time / Twisted Time (듀파) / Crossroad (숲갈)",
+          krName: "사잇길 1 · 사라진 시간 (마데테) · 삐뚤어진 시간 (듀파) · 숲의 갈림길",
+          enName: "Clocktower Parties, Taiwan Saitgil 1 & Forest Crossroad",
+          levelRec: "Lv.72 – Lv.102",
+          badge: "👥 جروب / بارتي",
+          badgeType: "party",
+          render: "assets/maps/lost_time_render.png",
+          minimap: "assets/maps/lost_time_minimap.png",
+          mobSprites: [
+            { name: "Dual Ghost Pirate", krName: "듀얼 파이렛 (Lv.87 — 뒤틀린 시간)", img: "assets/mobs/dual_pirate.png", dropNote: "يحتاج 160 دقة في بارتي Ludi" },
+            { name: "Birk", krName: "버크 (Lv.85 — 숲의 갈림길)", img: "assets/mobs/birk.png", dropNote: "1.6M–2.45M EXP/hr في بارتي" }
+          ],
+          why: "تنفع فقط في بارتي متقسم الأدوار: في تايوان Saitgil 1 الدور التالت بيجيب 800k–1M EXP/ساعة، و Lost Time (마데테) أو Twisted Time (Dual Ghost Pirate) للبارتيات، أو Forest Crossroad (숲갈) مع 6 أفراد في Leafre — لكن لو بتلعب سولو أو البارتي هيتأخر >10 دقايق، ماليزيا فوق أسرع وأكسب!",
+          moveSignal: "لو البارتي مش جاهز حالاً، خليك في ماليزيا Theme Park 3 أو Round Table ☆."
+        },
+        {
+          tier: "alt",
+          stepLabel: "البديل السولو المضمون (30 غرفة خاصة ☆)",
           routeId: "rt-4-leafre-mid",
-          name: "من لفل 82 إلى 102 — قارة Leafre: الطاولة المستديرة ☆ ومفترق الغابة",
-          krName: "리프레: 켄타우로스의 원탁 (☆ 30 غرفة!) / 숲의 갈림길 (숲갈)",
-          enName: "Leafre: Round Table of Kentaurus ☆ & Forest: Crossroad",
-          levelRec: "Lv.82 – Lv.102",
-          badge: "30 غرفة خاصة + بارتي",
+          name: "بديل 82–100: قارة Leafre — الطاولة المستديرة للـ Kentaurus (☆ 30 غرفة!)",
+          krName: "리프레: 켄타우로스의 원탁 (☆ 30 غرفة خاصة!)",
+          enName: "Leafre: Round Table of Kentaurus ☆",
+          levelRec: "Lv.82 – Lv.100",
+          badge: "🔀 بديل 30 غرفة ☆",
           badgeType: "mini",
           render: "assets/maps/round_table_render.png",
-          minimap: "assets/maps/forest_crossroad_minimap.png",
+          minimap: "assets/maps/round_table_minimap.png",
           mobSprites: [
             { name: "Red Kentaurus", krName: "붉은 켄타우로스 (Lv.88)", img: "assets/mobs/red_kentaurus.png", dropNote: "1,600 EXP" },
             { name: "Blue Kentaurus", krName: "푸른 켄타우로스 (Lv.88)", img: "assets/mobs/blue_kentaurus.png", dropNote: "1,600 EXP" },
-            { name: "Black Kentaurus", krName: "검은 켄타우로스 (Lv.88)", img: "assets/mobs/black_kentaurus.png", dropNote: "1,600 EXP" },
-            { name: "Birk", krName: "버크 (Lv.85)", img: "assets/mobs/birk.png", dropNote: "أرض مسطحة في Crossroad" }
+            { name: "Black Kentaurus", krName: "검은 켄타우로스 (Lv.88)", img: "assets/mobs/black_kentaurus.png", dropNote: "1,600 EXP" }
           ],
-          why: "جوه Battlefield of Fire & Water في بوابة Minidungeon ☆ اسمها 켄타우로스의 원탁 (30 غرفة!) فيها الدور الأول مخصص للاعبي النجمات والقوس. و Forest: Crossroad أرض مسطحة تماماً بدون أي عوائق لحد لفل 102!",
-          moveSignal: "عند Lv.100 بتلبس Red Craven وتقدر تدخل Squids في Aqua Road!"
+          why: "أحسن بديل لو ماليزيا زحمة وعايز 30 غرفة خاصة لوحدك! الدور الأول في Round Table ☆ مناسب جداً لرمي النجمات بأمان.",
+          moveSignal: "عند Lv.100 البس Red Craven وجهّز نفسك للـ Newts ☆."
         }
       ],
       minidungeons: [
-        { name: "켄타우로스의 원탁 (Round Table of Kentaurus ☆)", entrance: "Battlefield of Fire & Water (Leafre)", level: "88", rooms: "30 غرفة", verdict: "ممتاز لـ Lv.82–100 من غير زحمة" }
+        { name: "켄타우로스의 원탁 (Round Table of Kentaurus ☆)", entrance: "Battlefield of Fire & Water (Leafre)", level: "88", rooms: "30 غرفة", verdict: "أفضل بديل بـ 30 أوضة خاصة لـ Lv.82–100 لو ماليزيا زحمة" }
+      ],
+      extras: [
+        "بديل سولو إضافي للفل 70–82 لو مش في Magatia: خريطة Moonlit Bamboo Forest 3 (월하죽림 3) أو Red-Nose Pirate Den 2·3 في Herb Town.",
+        "حاجة اختيارية مفيدة جداً لـ Lv.70+: تقدر تعمل كويست Alcaster's Ancient Book (عجوز El Nath) عشان تشتري منه Summoning Rocks بـ 5k بدل ما تغلى عليك في السوق!"
       ]
     },
     travel: {
@@ -1118,33 +1269,30 @@ window.NL_STAGES = [
       ],
       routes: [
         {
-          id: "rt-4-losttime",
-          title: "1. الطريق إلى خرائط Lv.70–82 (Lost Time / Saitgil في Ludi و Magatia 201)",
-          summaryTime: "🚩 تبدأ منين؟ وسط Ludibrium أو مدينة Magatia | 🎯 رايح فين؟ برج الساعة في نص Ludi ← Whirlpool / Path of Time ← Lost Time و Saitgil (أو شمال Magatia ← 201)",
+          id: "rt-4-magatia201",
+          tier: "solo",
+          title: "1. الطريق السولو #1 (Lv.70–82): معمل Magatia غرفة 201 (مكان Jerry و Rosen)",
+          summaryTime: "🚩 تبدأ منين؟ مدينة Magatia | 🎯 رايح فين؟ المبنى اللي أقصى الشمال Zenumist ← الدور التاني ← غرفة 201 (أمن سولو لـ Shadow Partner 21!)",
           steps: [
             {
-              fromKr: "루디브리엄 (중앙 탑)", fromEn: "Ludibrium Clocktower → Whirlpool / Path of Time",
-              fromMinimap: "assets/maps/ludibrium_minimap.png",
-              toMinimap: "assets/maps/lost_time_minimap.png",
-              fromPortal: { w: 403, h: 101, x: 222, y: 80, label: "برج الساعة في النص تحت ↑" },
-              portalHint: "انزل برج الساعة في نص Ludi ← إلى Whirlpool of Time ← ثم Path of Time",
-              toKr: "사라진 시간 / 사잇길 (듀얼 파이렛)", toEn: "Lost Time & Saitgil (Lv.70–82)",
-              text: "📍 مكانك الحالي: مدينة Ludibrium. ◀ 1) ادخل برج الساعة من البوابة اللي في النص تحت (X=222) وانزل للـ Terrace ثم Crossroad of Time ← انزل البوابة اللي في النص تحت (Y=79) لحد Whirlpool of Time. 2) من Whirlpool: البوابة في الشمال خالص أو اليمين خالص توديك Lost Time <1>/<2> (사라진 시간). ولو عايز Saitgil (듀얼 파이렛): انزل من قاع Whirlpool لـ Path of Time ← اخرج من البوابة اللي «أقصى اليمين تحت» (Forgotten Path 1→4) ← جوه Forgotten Path 4 ادخل البوابة السفلية عاليمين توصل Forbidden Time (Saitgil)!"
-            },
-            {
-              fromKr: "마가티아 (201호)", fromEn: "Magatia Town → Lab 201 (لو عايز سولو أهدى)",
+              fromKr: "마가티아 (201호)", fromEn: "Magatia Town → Zenumist 2F → Lab Unit 201",
               fromMinimap: "assets/maps/magatia_town_minimap.png",
               toMinimap: "assets/maps/magatia_201_minimap.png",
               fromPortal: { w: 456, h: 88, x: 28, y: 57, label: "Zenumist أقصى الشمال ↑" },
-              portalHint: "أقصى شمال مدينة Magatia (X=28) ← Zenumist 2F ← 201",
+              portalHint: "أقصى شمال مدينة Magatia (X=28) ← الممر للدور التاني ← 201",
               toKr: "제뉴미스트 연구소 201호", toEn: "Lab Unit 201 (Saitie & Homunculus)",
-              text: "📍 مكانك الحالي: مدينة Magatia. ◀ امشي لأقصى الشمال في المدينة (يدك الشمال X=28) وادخل مبنى Zenumist ← ثم البوابة في نص الدور الأول للدور التاني ← اختار غرفة 201 (Saitie)."
+              npcImg: "assets/npcs/npc_jerry.png", npcName: "Jerry (بياع المانا والبوشن بره يمين تحت X=286!)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_rosen.png", name: "Rosen (المخزن في النص X=186)", note: "تخزين الأغراض في Magatia" }
+              ],
+              text: "📍 مكانك الحالي: مدينة Magatia (هات المانا وشحن النجمات من Jerry في الشارع الأول). ◀ امشي لأقصى الشمال في المدينة (يدك الشمال آخر الشارع X=28) وادخل مبنى Zenumist ← ثم البوابة اللي في نص الدور الأول للدور التاني ← وادخل غرفة 201 (Saitie 68 & Homunculus 65، بدون وحوش ضد الماكرو ودروب Chaos Scroll 60%!)."
             }
           ]
         },
         {
           id: "rt-4-malaysia",
-          title: "2. الطريق بالتفصيل إلى ماليزيا (Theme Park 3 Ilbi & Spooky World Ent. GFA 60%) — Lv.82–100",
+          tier: "solo",
+          title: "2. الطريق السولو #1 في 2026 (Lv.82–100): ماليزيا Theme Park 3 (Ilbi) → Spooky Ent. (GFA 60%)",
           summaryTime: "🚩 تبدأ منين؟ أي مدينة رئيسية (عند Spinel) | 🎯 رايح فين؟ Trend Zone ← كمل يمين لـ Kampung ← أقصى اليمين تحت لـ Theme Park 3 ← أقصى اليمين تحت لـ Spooky Ent.",
           screenshot: "assets/blog/1610_3.png",
           screenshotCaption: "شكل مرشدة السفر Spinel (스피넬) جوه اللعبة وبوابة السفر الزرقاء بجانبها",
@@ -1171,13 +1319,31 @@ window.NL_STAGES = [
               extraNpcs: [
                 { img: "assets/npcs/npc_chiang.png", name: "Chiang (متجر Trend Zone يمين تحت X=199)", note: "أول ما تنزل عند Spinel" }
               ],
-              text: "📍 مكانك الحالي: وصلت قرية Kampung Village (لو احتجت مانا وبوشن وشحن نجمات كلّم التاجر «Ali» واقف بره شمال تحت X=33 من غير ما تدخل أي باب!). ◀ 1) من Kampung امشي لأقصى اليمين تحت (عند العلامة الحمراء X=143) واضغط (↑) ← تدخل Hibiscus Road 1 ← 2 ← ثم تلف لـ Fantasy Theme Park 1 → 2 → 3 (هنا وحوش Baichrola Lv.87 بتوقع نجمات Ilbi!). 2) لما توصل 90+ وعايز Gallopera: في Theme Park 3 امشي «لأقصى اليمين تحت» (عند X=130 المحددة بالأحمر) واضغط (↑) تدخل Spooky World Entrance!"
+              text: "📍 مكانك الحالي: وصلت قرية Kampung Village (لو احتجت مانا وبوشن وشحن نجمات كلّم التاجر «Ali» واقف بره شمال تحت X=33 من غير ما تدخل أي باب!). ◀ 1) من Kampung امشي لأقصى اليمين تحت (عند العلامة الحمراء X=143) واضغط (↑) ← تدخل Hibiscus Road 1 ← 2 ← ثم تلف لـ Fantasy Theme Park 1 → 2 → 3 (هنا وحوش Baichrola Lv.87 بتوقع نجمات Ilbi!). 2) لما توصل 90+ وعايز Gallopera: في Theme Park 3 امشي «لأقصى اليمين تحت» (عند X=130 المحددة بالأحمر) واضغط (↑) تدخل Spooky World Entrance (عندها Safe Spots الدور الأول يمين وشمال)!"
+            }
+          ]
+        },
+        {
+          id: "rt-4-clocktower-party",
+          tier: "party",
+          title: "3. طريق الجروب (برج ساعة Ludi): Lost Time & Twisted Time (Dual Pirates) — للبارتي فقط",
+          summaryTime: "🚩 تبدأ منين؟ وسط Ludibrium | 🎯 رايح فين؟ برج الساعة في النص تحت ← Whirlpool of Time (Lost Time) ثم Path of Time → Forgotten Path 4 (Dual Ghost Pirates)",
+          steps: [
+            {
+              fromKr: "루디브리엄 (중앙 탑)", fromEn: "Ludibrium Clocktower → Whirlpool / Twisted Time",
+              fromMinimap: "assets/maps/ludibrium_minimap.png",
+              toMinimap: "assets/maps/lost_time_minimap.png",
+              fromPortal: { w: 403, h: 101, x: 222, y: 80, label: "برج الساعة في النص تحت ↑" },
+              portalHint: "انزل برج الساعة في نص Ludi ← Whirlpool of Time ← Forgotten Path 4",
+              toKr: "사라진 시간 / 삐뚤어진 시간", toEn: "Lost Time & Twisted Time (Party Only)",
+              text: "📍 مكانك الحالي: مدينة Ludibrium (فقط لو رايح مع بارتي!). ◀ 1) ادخل برج الساعة من البوابة اللي في النص تحت (X=222) وانزل للـ Terrace ثم Crossroad of Time ← انزل البوابة اللي في النص تحت لحد Whirlpool of Time. 2) البوابة شمال أو يمين في Whirlpool توديك Lost Time (사라진 시간)، ولـ Dual Pirates (삐뚤어진 시간): انزل من قاع Whirlpool لـ Path of Time ← اخرج أقصى اليمين تحت (Forgotten Path 1→4) ← ادخل البوابة السفلية يمين. (وللـ بارتي الأشهر Saitgil 1 فموجود في تايوان Night Market عبر Spinel)."
             }
           ]
         },
         {
           id: "rt-4-leafre-mid",
-          title: "3. الطريق بالتفصيل إلى قارة Leafre (الطاولة المستديرة Kentaurus ☆ و Forest: Crossroad) — Lv.82–102",
+          tier: "alt",
+          title: "4. طريق البديل المضمون 30 غرفة ☆: Leafre (الطاولة المستديرة Kentaurus ☆ و Forest: Crossroad)",
           summaryTime: "🚩 تبدأ منين؟ Orbis Station أو قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Minar West ← Crossroad أو Battlefield ☆ (30 غرفة)",
           steps: [
             {
@@ -1213,8 +1379,8 @@ window.NL_STAGES = [
       items: [
         { slot: "Claw Lv.64–80", name: "Maple Skanda (0 DEX) / Shinobi Bracer (110 DEX) / Casters", icon: "assets/items/claw_shinobi.png", desc: "Shinobi Bracer & Casters أقوى أسلحة للـ Hermit في 70–99." },
         { slot: "نجمات Lv.70 (ميتا 2026)", name: "Ilbi Throwing-Stars (뇌전 수리검 +25 ATT)", icon: "assets/items/star_ilbi.png", desc: "رخصت في باتش أكتوبر 2026 بسبب Baichrola — اشتريها جاهزة من السوق!" },
-        { slot: "اللبس Lv.70–80", name: "Brown Stud (M) / Red Ruteed (F) / Green Pirate", icon: "assets/items/top_brown_stud.png", desc: "Brown Stud رخيص ومتوفر بكثرة في السوق." },
-        { slot: "القبعة", name: "Zakum Helm (50) → Targa Hat (LUK) / Scarlion (DEX)", icon: "assets/items/hat_targa.png", desc: "Zakum يكفي، أو عند Lv.90+ تقدر تجيب Targa/Scarlion." },
+        { slot: "اللبس Lv.70–80", name: "Brown Stud (M) / Red Ruteed (F) / Green Pirate", icon: "assets/items/top_brown_stud.png", desc: "Brown Stud رخيص ومتوفر بكثرة في السوق.", extra: true },
+        { slot: "القبعة", name: "Zakum Helm (50) → Targa Hat (LUK) / Scarlion (DEX)", icon: "assets/items/hat_targa.png", desc: "Zakum يكفي، أو عند Lv.90+ تقدر تجيب Targa/Scarlion.", extra: true },
         { slot: "القفازات", name: "Work Gloves (+7~10 ATT) / Gold Wyvern", icon: "assets/items/gloves_gold_rover.png", desc: "Gold Wyvern سهل يقع، لكن الـ +ATT هو الأهم." }
       ]
     },
@@ -1243,16 +1409,17 @@ window.NL_STAGES = [
     levelRange: "Lv.100 – Lv.120",
     minLevel: 100,
     maxLevel: 120,
-    shortTitle: "المرحلة 5: قبل الرابع (100 → 120)",
-    fullTitle: "من لفل 100 لحد لفل 120 — مملكة الماء Squids، عشاش التنانين ☆، وتحويش ميزانية الـ Night Lord",
+    shortTitle: "المرحلة 5: Newts & Squids (100 → 120)",
+    fullTitle: "من لفل 100 لحد لفل 120 — عش التنانين المحمي ☆ (السولو #1 في 2.0) وتحويش ميزانية الـ Night Lord",
     jobTitle: "Hermit (تأهيل 4th Job)",
     krJob: "허밋 후반 · 4차 준비",
     icon: "assets/items/claw_red_craven.png",
     quickStart: {
-      goal: "توصل لفل 120 بأعلى ربح ميزو (Squids / Newts ☆) وتحوّش 10M + فلوس كتاب Triple Throw 20!",
+      goal: "توصل لفل 120 في أسرع مسار سولو (Newt Secured Zone ☆) وتحوّش 10M + فلوس كتاب Triple Throw 20!",
       weapon: "Red Craven (Lv.100 — 140 DEX!) + نجمات Ilbi (+25 ATT).",
-      bestMap: "위험한 바다 협곡 2 (Squids) / 뉴트 보호구역 ☆ / 부활하는 기억 ☆",
-      bestRouteId: "rt-5-squids",
+      bestMap: "리프레: 뉴트 보호구역 (☆ 30 غرفة خاصة)",
+      bestMapWarmup: "البداية (100–105): كمل مع Gallopera في 스푸키 월드 입구 بأمان",
+      bestRouteId: "rt-5-newts",
       statFocus: "توصل إجمالي الـ DEX لـ 140 لـ Red Craven، ولو ناوي على Reverse Lampion عند Lv.120 جهّز لـ 160 DEX!"
     },
     build: {
@@ -1265,8 +1432,8 @@ window.NL_STAGES = [
           sequence: [
             { skill: "Flash Jump (플래시 점프)", krSkill: "플래시 점프", icon: "assets/skills/flash_jump.png", sp: "20 (MAX!)", whatItDoes: "أساسي في خرائط Temple of Time الضخمة جداً (4 أدوار) اللي هتدخلها بعد شوية." },
             { skill: "Shadow Partner & Meso Up", krSkill: "쉐도우 파트너 · 메소 업", icon: "assets/skills/meso_up.png", sp: "30 / 20", whatItDoes: "تمكيس الضرر والميزو." },
-            { skill: "Alchemist & Avenger", krSkill: "알케미스트 · 어벤져", icon: "assets/skills/alchemist.png", sp: "20 / 30", whatItDoes: "توفير بوشنات في الـ Squids و Newts." },
-            { skill: "Shadow Web (쉐도우 웹)", krSkill: "쉐도우 웹", icon: "assets/skills/shadow_web.png", sp: "باقي النقط (أو Drain)", whatItDoes: "شبكة بتثبّت الوحوش مكانها لو زنقتك (الباقي = 0 قبل 120)." }
+            { skill: "Alchemist & Avenger", krSkill: "알케미스트 · 어벤져", icon: "assets/skills/alchemist.png", sp: "20 / 30", whatItDoes: "توفير بوشنات في الـ Newts و Gallopera." },
+            { skill: "Shadow Web (쉐도우 웹)", krSkill: "쉐도우 웹", icon: "assets/skills/shadow_web.png", sp: "11 (أو Drain — الباقي 0)", whatItDoes: "تقدر تثبت بيها الوحوش أو تكمل Drain — المهم الباقي = 0 SP قبل Lv.120." }
           ]
         }
       ],
@@ -1274,97 +1441,108 @@ window.NL_STAGES = [
         "Flash Jump لما بيبقى Lv.20 بيخليك تلف الخرائط الواسعة في Leafre و Temple of Time أسرع من كل الوظائف التانية تقريباً!"
       ],
       patch20Alerts: [
-        "Monster Park Advanced (Lv.101–129 — 용의 둥지) بيدي 6,289,000 EXP في الـ Run الواحدة — استغله يومياً لحد لفل 129!",
-        "تطوير خرافي في 2.0: بدال ما تدفع ملايين عشان تحجز خريطة Namdung/Mangdung أو تتخانق على الأماكن، ضافوا 2 Minidungeons لكل منهم بـ 30 أوضة خاصة: Newt Secured Zone ☆ و Restoring Memory ☆!"
+        "تطوير خرافي في 2.0: بدال ما تدفع ملايين عشان تحجز خريطة Namdung/Mangdung أو تتخانق على الأماكن، ضافوا 2 Minidungeons لكل منهم بـ 30 أوضة خاصة: Newt Secured Zone ☆ و Restoring Memory ☆!",
+        "إضافي (لو حدث Monster Park Returns مفتوح): المستوى Advanced (Lv.101–129 — 용의 둥지) بيدي 6,289,000 EXP في الـ Run الواحدة ببارتي 6!"
       ]
     },
     maps: {
-      moveRuleSummary: "أأمن خريطة وأعلى مكسب ميزو صافي من 100–120 هي Squids (위험한 바다 협곡 2 في قاع البحر). وللتلفيل الأعلى مع بارتي أو لما تجيب Red Craven قوي انقل لـ Newt Secured Zone ☆ و Restoring Memory ☆ في Leafre!",
+      verifiedNote: "متأكد من بيانات الإنترنت (namu.wiki و Tamagotch): Squids (위바협 2) هي #1 للـ 5-player Party (3.7M–4.5M/ساعة مع SE+HS) لكن سولو كفاءتها بتقل بسبب السباحة وكبر الخريطة. للسولو الصافي، كمل لـ Lv.105 في Spooky World Ent. (Safe Spots + GFA 60%) ثم انقل لـ Newt Secured Zone ☆ (30 غرفة خاصة)!",
+      moveRuleSummary: "خطوة 1 (Lv.100→105): البس Red Craven وكمل سولو بأمان مع Gallopera في Spooky World Ent. خطوة 2 (Lv.105→120 — السولو #1): انقل على عش التنانين المحمي في Leafre (뉴트 보호구역 ☆ — 30 غرفة خاصة!).",
       huntingSpots: [
         {
-          routeId: "rt-5-squids",
-          name: "من لفل 100 إلى 122 — أعماق البحار: الحبار (أأمن فلوس + GFA 60%!)",
-          krName: "아쿠아리움: 위험한 바다 협곡 2 (스퀴드 · 리셀 스퀴드)",
-          enName: "Aqua Road: Dangerous Sea Gorge 2 (Squids!)",
-          levelRec: "Lv.100 – Lv.125",
-          badge: "أفضل مكسب + أمان تام",
+          tier: "solo",
+          stepLabel: "الخطوة 1: من لفل 100 إلى 105",
+          routeId: "rt-5-spooky",
+          name: "ماليزيا: Spooky World Entrance (استمرار آمن بـ Red Craven لـ 105)",
+          krName: "말레이시아: 스푸키 월드 입구 (갤러페라 Lv.94)",
+          enName: "Malaysia: Spooky World Entrance (Gallopera)",
+          levelRec: "Lv.100 – Lv.105",
+          badge: "🥇 السولو #1 (100→105)",
           badgeType: "primary",
+          render: "assets/maps/malaysia_fantasy_3_render.png",
+          minimap: "assets/maps/malaysia_spooky_ent_minimap.png",
+          mobSprites: [
+            { name: "Gallopera", krName: "갤러페라 (Lv.94)", img: "assets/mobs/gallopera.png", dropNote: "HP 43k / EXP 2,500 + GFA 60%!" }
+          ],
+          why: "أول ما تركّب Red Craven عند Lv.100، Gallopera بتحتاج 139 دقة بس، وبتقدر تقف في النقط الآمنة (Safe Spots) في الدور الأول يمين وشمال وتحصد EXP ممتاز + دروب GFA 60% تحوّش بيه للـ 120 من غير أي خسارة بوشنات!",
+          moveSignal: "أول ما توصل Lv.105 وتلاقي نفسك بتموّت الـ Newts في 2–3 ضربات، انقل فوراً لـ Leafre (Newt Secured Zone ☆)!"
+        },
+        {
+          tier: "solo",
+          stepLabel: "الخطوة 2 (السولو #1 في 2.0): من لفل 105 إلى 120",
+          routeId: "rt-5-newts",
+          name: "عش التنانين المحمي في Leafre (Newt Secured Zone ☆ — 30 غرفة خاصة!)",
+          krName: "리프레: 뉴트 보호구역 (☆ 30 غرفة خاصة!)",
+          enName: "Leafre: Newt Secured Zone ☆ (30 Rooms)",
+          levelRec: "Lv.105 – Lv.120+",
+          badge: "🥇 السولو #1 (105→120)",
+          badgeType: "primary",
+          render: "assets/maps/newt_zone_render.png",
+          minimap: "assets/maps/newt_zone_minimap.png",
+          mobSprites: [
+            { name: "Jr. Newtie", krName: "주니어 뉴트 (Lv.105)", img: "assets/mobs/jr_newtie.png", dropNote: "الهدف الأساسي 105–120" },
+            { name: "Nest Golem", krName: "네스트 골렘 (Lv.110)", img: "assets/mobs/nest_golem.png", dropNote: "دور عالٍ + Blue Arna / Helm HP 60%" }
+          ],
+          why: "متأكد من بيانات الإنترنت: ده رقم 1 للسولو للـ Hermit من 105 لـ 120 في MapleLand 2.0! عندك 30 غرفة خاصة مقفولة بدون حجز ولا خناقات، منصات قريبة ومناسبة جداً للـ Flash Jump والضرب من بعيد، وبدون تبطيء العوم اللي في البحر.",
+          moveSignal: "كمل هنا لحد ما توصل Lv.120 (وبعد الـ 120 لحد ما تفتح TT 20 كمان!)."
+        },
+        {
+          tier: "party",
+          stepLabel: "خيارات الجروب / البارتي (تحت السولو — أعلى EXP لو بارتي 4–6 جاهز!)",
+          routeId: "rt-5-squids",
+          name: "جروب 100–120: الحبار بارتي Squids (원양어선 — 4M/hr!) / Restoring Memory ☆ (부기)",
+          krName: "위험한 바다 협곡 2 (원양어선 بارتي) / 부활하는 기억 ☆ (스켈레곤)",
+          enName: "Dangerous Sea Gorge 2 (Squids Party) & Restoring Memory ☆",
+          levelRec: "Lv.100 – Lv.125",
+          badge: "👥 جروب / بارتي #1",
+          badgeType: "party",
           render: "assets/maps/dangerous_gorge_2_render.png",
           minimap: "assets/maps/dangerous_gorge_2_minimap.png",
           mobSprites: [
-            { name: "Squid", krName: "스퀴드 (Lv.94)", img: "assets/mobs/squid.png", dropNote: "ضرباتها خفيفة جداً" },
-            { name: "Risell Squid", krName: "리셀 스퀴드 (Lv.97)", img: "assets/mobs/risell_squid.png", dropNote: "بتوقع Gloves for ATT 60%!" }
+            { name: "Squid", krName: "스퀴드 (Lv.94)", img: "assets/mobs/squid.png", dropNote: "طبقة 3 في بارتي أو سولو هادي" },
+            { name: "Risell Squid", krName: "리셀 스퀴드 (Lv.97)", img: "assets/mobs/risell_squid.png", dropNote: "دروب Gloves for ATT 60%!" },
+            { name: "Skelegon", krName: "스켈레곤 (Lv.110 — 부기 ☆)", img: "assets/mobs/skelegon.png", dropNote: "دروب GFA 10% في Restoring Memory ☆" }
           ],
-          why: "أهم ميزة: سحر الحبار ضعيف جداً على الـ Night Lord، مصاريف البوشن شبه صفر، الـ EXP مقابل الـ HP رائع، وبتطلع بربح ميزو عالي تحوّش منه لفل 120 + دروب GFA 60%!",
-          moveSignal: "أول ما تقدر تموت الـ Newts أو Skelegons في 2–3 ضربات تقدر تروحهم."
+          why: "لو لقيت بارتي «원양어선 / 오징어» فيه Sharp Eyes + Priest، خريطة Squids بتديك 3.7M–4.5M EXP/ساعة (أعلى بكتير من السولو) + دروب GFA 60%! إنما لو بتلعب لوحدك فالعوم وتوزيع الـ 5 أدوار بيقلل سرعتك و Newts ☆ سولو أسرع وأكسب. وكمان Restoring Memory ☆ (Skelegon) هايلة في بارتي.",
+          moveSignal: "لو معاك بارتي في Aqua/Restoring Memory امسك الدور بتاعك؛ ولوحدك ارجع Newts ☆."
         },
         {
-          routeId: "rt-5-newts",
-          name: "من لفل 105 إلى 130 — عشاش التنانين الخاصة في Leafre (30 غرفة ☆!)",
-          krName: "뉴트 보호구역 (☆ 30 غرفة) / 부활하는 기억 (☆ 30 غرفة)",
-          enName: "Newt Secured Zone ☆ & Restoring Memory ☆",
-          levelRec: "Lv.105 – Lv.135+",
-          badge: "Minidungeons 30 غرفة",
-          badgeType: "mini",
-          render: "assets/maps/newt_zone_render.png",
-          minimap: "assets/maps/restoring_memory_render.png",
-          mobSprites: [
-            { name: "Jr. Newtie", krName: "주니어 뉴트 (Lv.105)", img: "assets/mobs/jr_newtie.png", dropNote: "في Newt Zone ☆" },
-            { name: "Nest Golem", krName: "네스트 골렘 (Lv.110)", img: "assets/mobs/nest_golem.png", dropNote: "دور عالٍ + Egg Buff" },
-            { name: "Skelegon", krName: "스켈레곤 (Lv.110)", img: "assets/mobs/skelegon.png", dropNote: "في Restoring Memory ☆ — GFA 10%!" },
-            { name: "Skelosaurus", krName: "스켈로스 (Lv.113)", img: "assets/mobs/skelosaurus.png", dropNote: "دروب لبس Lv.100 و Gatina!" }
-          ],
-          why: "بديل 2.0 الرسمي عشان محدش يحجز عليك الخريطة! Skelegons بتنزل GFA 10% ومعدات لفل 100 الغالية. بس افتكر القاعدة: لو لقيت نفسك بتضرب 5–6 ضربات وتخسر بوشنات، ارجع فوراً الـ Squids!",
-          moveSignal: "من لفل 115+ تقدر تبدأ تفتح خرائط Temple of Time (Memory Lane & Regrets) عشان تجهّزها للفل 120."
-        },
-        {
+          tier: "alt",
+          stepLabel: "بديل + تحضير مهم قبل 120: طريق الـ 999 في Temple of Time",
           routeId: "rt-5-tot-entry",
-          name: "بوابة 90+ — معبد الزمن Temple of Time (طريق الـ 999 وحش لفتح الخرائط)",
-          krName: "시간의 신전: 추억의 길 1~5 · 후회의 길 1~4",
-          enName: "Temple of Time: Memory Lane 1–5 & Road of Regrets 1–4",
+          name: "بديل / تمهيد (Lv.95–120): معبد الزمن Memory 1–5 & Regrets 1–4 (كويستات 999 وحش)",
+          krName: "시간의 신전: 추억의 길 1~5 · 후회의 길 1~4 (فتح بوابات 120)",
+          enName: "Temple of Time: Memory 1–5 & Regrets 1–4 (Unlock)",
           levelRec: "Lv.95 – Lv.125",
-          badge: "تمهيد للـ 4th Job End-Game",
-          badgeType: "party",
-          render: "assets/maps/tot_memory_1_minimap.png",
-          minimap: "assets/maps/tot_regrets_2_minimap.png",
+          badge: "🔀 تمهيد إجباري للـ 120+",
+          badgeType: "mini",
+          render: "assets/maps/tot_oblivion_2_render.png",
+          minimap: "assets/maps/tot_memory_1_minimap.png",
           mobSprites: [
             { name: "Memory Monk", krName: "추억의 사제 (Lv.91)", img: "assets/mobs/memory_monk.png", dropNote: "Memory 1 (Earring LUK 60%)" },
             { name: "Chief Memory Guardian", krName: "추억의 수호대장 (Lv.101)", img: "assets/mobs/chief_memory_guardian.png", dropNote: "Memory 5" },
             { name: "Qualm / Regret Monk", krName: "후회의 사제 (Lv.106)", img: "assets/mobs/qualm_monk.png", dropNote: "Regrets 1–2" },
             { name: "Chief Regret Guardian", krName: "후회의 수호대장 (Lv.116)", img: "assets/mobs/chief_qualm_guardian.png", dropNote: "Regrets 4 (دروب Red Craven!)" }
           ],
-          why: "عشان تعدّي من بوابة كل خريطة في Temple of Time، لازم تاخد إشارة الدخول من الحارس وتقتل 999 وحش فيها عشان يفتحلك الخريطة اللي بعدها لحد ما توصل Road of Regrets 4 (اللي بينزل منها سلاح Red Craven!).",
-          moveSignal: "خلص الـ 999 بتوع Memory و Regrets وانت بتلفّل لـ 120 عشان تكون جاهز لـ Oblivion."
+          why: "عشان تدخل خرائط Oblivion في المرحلة السادسة، لازم تخلص قتل 999 وحش في كل خريطة من Memory 1 لـ Regrets 4 — فلو زهقت من Newts ☆، تعال هنا خلّصهم وانت بتلفّل لـ 120 (ويمكن يقعلك Red Craven في Regrets 4!).",
+          moveSignal: "خلصهم على مهلك من Lv.110 لـ 125."
         }
       ],
       minidungeons: [
-        { name: "뉴트 보호구역 (Newt Secured Zone ☆)", entrance: "Destroyed Dragon Nest (Leafre)", level: "105 / 110", rooms: "30 غرفة", verdict: "ممتاز للرمي بعيد المدى 105–125" },
-        { name: "부활하는 기억 (Restoring Memory ☆)", entrance: "Dragon Nest Left Behind (Leafre)", level: "110 / 113", rooms: "30 غرفة", verdict: "Skelegons & GFA 10% من غير حجز أو زحمة" }
+        { name: "뉴트 보호구역 (Newt Secured Zone ☆)", entrance: "Destroyed Dragon Nest (Leafre)", level: "105 / 110", rooms: "30 غرفة", verdict: "الأفضل سولو للـ Hermit من 105–125+" },
+        { name: "부활하는 기억 (Restoring Memory ☆)", entrance: "Dragon Nest Left Behind (Leafre)", level: "110 / 113", rooms: "30 غرفة", verdict: "Skelegons & GFA 10% (الأفضل في بارتي)" }
+      ],
+      extras: [
+        "نصيحة مهمة قبل لفل 120 (تحت خالص): لا تضيع فلوسك على نجمات Hwabi (+27 ATT) دلوقتي — Ilbi بـ 400k–860k ممتازة، وخلي الـ 10M ميزو + فلوس كتاب Triple Throw 20 في جيبك جاهزين لفل 120!"
       ]
     },
     travel: {
-      relevantTowns: ["aquarium", "leafre", "herb-town"],
-      overview: "هنا الشرح المفصل لكل طرق المرحلة الخامسة: النزول تحت البحر لـ Squids (مع متجر Oannes و الدولفين)، دخول أعماق التنانين في Leafre لـ Newts ☆ و Skelegons ☆، والطيران مع Corba لـ Temple of Time:",
+      relevantTowns: ["malaysia", "leafre", "aquarium", "herb-town"],
+      overview: "هنا طريق المسار السولو الأساسي (Spooky Ent. ثم عش التنانين Newt Secured Zone ☆ في Leafre)، وتحتهم طرق البارتي والبدائل (Squids في قاع البحر وطيران Corba لـ Temple of Time):",
       annotatedMaps: [
         {
-          title: "خريطة 1: قاع المحيط Aqua Road — الطريق من Aquarium لـ Dangerous Sea Gorge 2 (Squids)",
-          subtitle: "من مدينة Aquarium تخرج من أقصى اليمين تحت ← East Sea ← تنزل الأعماق يمين تحت لحد Gorge 2",
-          image: "assets/worldmaps/WorldMap040.png",
-          width: 640,
-          height: 470,
-          paths: [
-            { points: [[319, 188], [476, 179], [516, 251], [439, 249], [437, 319]], color: "#38bdf8", dashed: false }
-          ],
-          nodes: [
-            { num: 1, x: 319, y: 188, kr: "아쿠아리움", en: "Aquarium (تنزل تحت برج Orbis 1F ← B1 ← الميه)", color: "#f59e0b", dx: -30, dy: -26 },
-            { num: 2, x: 476, y: 179, kr: "동쪽 바다 갈림길", en: "East Sea Forked Road (يمين ← ثم تحت يمين)", color: "#38bdf8", dx: 20, dy: -22 },
-            { num: 3, x: 439, y: 249, kr: "위험한 바다 협곡 1", en: "Dangerous Sea Gorge 1 (البوابة اللي تحت يمين)", color: "#a855f7", dx: -65, dy: -16 },
-            { num: 4, x: 437, y: 319, kr: "위험한 바다 협곡 2 (스퀴드!)", en: "Dangerous Sea Gorge 2 (خريطة الحبار!)", color: "#10b981", dx: -55, dy: 28 }
-          ]
-        },
-        {
-          title: "خريطة 2: أعماق Leafre — طريق عشاش التنانين Newts ☆ و Skelegons ☆",
-          subtitle: "تخرج من Leafre أقصى الشمال تحت ← Crossroad أقصى الشمال تحت ← Canyon ← Destroyed / Left Behind Nest!",
+          title: "خريطة 1: أعماق Leafre — طريق عش التنانين المحمي Newt Secured Zone ☆ (السولو #1 105–120)",
+          subtitle: "تخرج من Leafre أقصى الشمال تحت ← Crossroad أقصى الشمال تحت ← Canyon ← Destroyed Nest (Newts ☆)!",
           image: "assets/worldmaps/WorldMap050.png",
           width: 640,
           height: 470,
@@ -1378,12 +1556,83 @@ window.NL_STAGES = [
             { num: 4, x: 137, y: 284, kr: "망가진 용의 둥지", en: "Destroyed Nest → Newt Zone ☆!", color: "#10b981", dx: 85, dy: 26 },
             { num: 5, x: 172, y: 167, kr: "남겨진 용의 둥지", en: "Left Behind → Restoring Memory ☆!", color: "#10b981", dx: 70, dy: -24 }
           ]
+        },
+        {
+          title: "خريطة 2: قاع المحيط Aqua Road — طريق بارتي الحبار Squids (Dangerous Sea Gorge 2)",
+          subtitle: "من مدينة Aquarium تخرج من أقصى اليمين تحت ← East Sea ← تنزل الأعماق يمين تحت لحد Gorge 2",
+          image: "assets/worldmaps/WorldMap040.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[319, 188], [476, 179], [516, 251], [439, 249], [437, 319]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 319, y: 188, kr: "아쿠아리움", en: "Aquarium (تنزل تحت برج Orbis 1F ← B1 ← الميه)", color: "#f59e0b", dx: -30, dy: -26 },
+            { num: 2, x: 476, y: 179, kr: "동쪽 바다 갈림길", en: "East Sea Forked Road (يمين ← ثم تحت يمين)", color: "#38bdf8", dx: 20, dy: -22 },
+            { num: 3, x: 439, y: 249, kr: "위험한 바다 협곡 1", en: "Dangerous Sea Gorge 1 (البوابة اللي تحت يمين)", color: "#a855f7", dx: -65, dy: -16 },
+            { num: 4, x: 437, y: 319, kr: "위험한 바다 협곡 2 (스퀴드!)", en: "Dangerous Sea Gorge 2 (خريطة الحبار!)", color: "#10b981", dx: -55, dy: 28 }
+          ]
         }
       ],
       routes: [
         {
+          id: "rt-5-spooky",
+          tier: "solo",
+          title: "1. الطريق السولو (100–105): ماليزيا Spooky World Entrance (من Spinel / Theme Park 3)",
+          summaryTime: "🚩 تبدأ منين؟ أي مدينة (Spinel بـ 3k) أو Theme Park 3 | 🎯 رايح فين؟ Kampung ← Theme Park 3 أقصى اليمين تحت ← Spooky World Ent.",
+          steps: [
+            {
+              fromKr: "캄풍 마을 → 테마파크 3 → 스푸키", fromEn: "Kampung Village → Theme Park 3 → Spooky World Ent.",
+              fromMinimap: "assets/maps/malaysia_kampung_minimap.png",
+              toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png",
+              fromPortal: { w: 153, h: 87, x: 143, y: 70, label: "Kampung أقصى اليمين تحت ↑" },
+              toPortal: { w: 138, h: 79, x: 130, y: 62, label: "أقصى اليمين تحت في TP3 ← Spooky Ent." },
+              portalHint: "من Kampung أقصى اليمين تحت ← كمل حتى Theme Park 3 ← أقصى اليمين تحت توصل Spooky Ent.",
+              toKr: "스푸키 월드 입구 (갤러페라)", toEn: "Spooky World Entrance (Gallopera)",
+              npcImg: "assets/npcs/spinel.png", npcName: "Spinel (توصلك ماليزيا بـ 3,000 ميزو من أي مدينة)",
+              extraNpcs: [
+                { img: "assets/npcs/npc_ali.png", name: "Ali (بياع المانا وشحن النجمات في Kampung X=33)", note: "واقف بره شمال تحت" }
+              ],
+              text: "📍 مكانك الحالي: مدينة Kampung في ماليزيا (أو تعال بـ Spinel 3k). ◀ 1) اشترِ بوشن وشحن من التاجر Ali (شمال تحت في Kampung X=33). 2) امشي في Kampung أقصى اليمين تحت (X=143) ← Hibiscus 1→2 ← Theme Park 1→2→3 ← وفي Theme Park 3 امشي أقصى اليمين تحت (X=130) واضغط (↑) تدخل Spooky World Entrance!"
+            }
+          ]
+        },
+        {
+          id: "rt-5-newts",
+          tier: "solo",
+          title: "2. الطريق السولو #1 (105–120): عش التنانين المحمي في Leafre (Newt Secured Zone ☆)",
+          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Crossroad أقصى الشمال تحت ← Dragon Nest Entrance ← Destroyed Nest (Newts ☆)",
+          steps: [
+            {
+              fromKr: "리프레 → 숲의 갈림길", fromEn: "Leafre (أقصى الشمال تحت) → Forest Crossroad → Dragon Forest",
+              fromMinimap: "assets/maps/leafre_minimap.png",
+              toMinimap: "assets/maps/forest_crossroad_minimap.png",
+              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (West Leafre)" },
+              toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Canyon!)" },
+              portalHint: "من Leafre أقصى الشمال تحت (X=11) ← ثم في Crossroad أقصى الشمال تحت تاني (X=15)!",
+              toKr: "용의 숲 입구", toEn: "Entrance to Dragon Forest",
+              npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن شمال تحت Leafre X=110)",
+              extraNpcs: [
+                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "واقف جوه القرية" }
+              ],
+              text: "📍 مكانك الحالي: وسط قرية Leafre (هات احتياجك من المانا والبوشن وشحن النجمات من «Sly» جوه Department Store شمال تحت X=110 الأول!). ◀ 1) امشي في قرية Leafre لـ «أقصى الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) ← تخرج على West Leafre Forest. 2) كمل شمال عبر Minar West و Steep Hill لحد Forest: Crossroad. 3) في Crossroad: «سيب البوابة العلوية اللي فوق يمين» واطلع عند الأرض اللي «أقصى الشمال تحت» (عند X=15, Y=86 المحددة بالأحمر) واضغط (↑) تدخل Dragon Forest / Canyon!"
+            },
+            {
+              fromKr: "용의 둥지 입구", fromEn: "Entrance to Dragon Nest → Newt ☆ & Left Behind ☆",
+              fromMinimap: "assets/maps/destroyed_nest_minimap.png",
+              toMinimap: "assets/maps/left_behind_minimap.png",
+              fromPortal: { w: 106, h: 94, x: 9, y: 74, label: "مخرج أقصى الشمال تحت (و☆ جواه)" },
+              toPortal: { w: 106, h: 114, x: 98, y: 56, label: "يمين وسط (بوابة ☆ للـ Restoring Memory)" },
+              portalHint: "من Dragon Nest Ent.: أقصى الشمال = Destroyed Nest (Newts ☆) | وأقصى اليمين = Left Behind (Restoring Memory ☆)",
+              toKr: "뉴트 보호구역 ☆ / 부활하는 기억 ☆", toEn: "Newt Secured Zone ☆ (السولو #1) & Restoring Memory ☆",
+              text: "📍 مكانك الحالي: دخلت Dragon Canyon ← امشي عبر Canyon Crossroad → Wyvern Canyon ← Entrance to Dragon Nest: ◀ «للمسار السولو #1 (Newt Secured Zone ☆)»: ادخل البوابة اللي «أقصى الشمال» تدخل Destroyed Dragon Nest ← جواها بوابة ☆ لـ 30 غرفة! ◀ «لو رايح بارتي (Restoring Memory ☆)»: ادخل البوابة اللي «أقصى اليمين» تدخل Nest of Dead Dragon ← اطلع أقصى اليمين فوق (X=97, Y=10) توصل Dragon Nest Left Behind وفيها بوابة ☆."
+            }
+          ]
+        },
+        {
           id: "rt-5-squids",
-          title: "1. الطريق إلى الحبار في أعماق البحار: Dangerous Sea Gorge 2 (Squids) — Lv.100–125",
+          tier: "party",
+          title: "3. طريق الجروب (100–120): الحبار بارتي Squids في أعماق البحار (Dangerous Sea Gorge 2)",
           summaryTime: "🚩 تبدأ منين؟ Orbis Tower 20F (أو رصيف Herb Town بالدولفين) | 🎯 رايح فين؟ مدينة Aquarium ← البوابة أقصى اليمين تحت ← أعماق البحار حتى Gorge 2",
           steps: [
             {
@@ -1409,44 +1658,14 @@ window.NL_STAGES = [
               toPortal: { w: 74, h: 199, x: 56, y: 27, label: "الدخول من أعلى اليمين (Gorge 1 ↓)" },
               portalHint: "يمين لـ Deep Sea Gorge ← انزل تحت يمين Gorge 1 ← تحت يمين Gorge 2!",
               toKr: "위험한 바다 협곡 2", toEn: "Dangerous Sea Gorge 2 (Squids!)",
-              text: "📍 مكانك الحالي: خارج Aquarium في الميه. ◀ امشي ناحية اليمين لحد Forked Road: East Sea ← بعدين انزل للخرائط العميقة من البوابة اللي «تحت على اليمين»: Deep Sea Gorge 1 ← Deep Sea Gorge 2 ← Dangerous Sea Gorge 1 ← البوابة السفلية يمين (under00) تنزلك في Dangerous Sea Gorge 2 (مقر Squids & Risell Squids)!"
-            }
-          ]
-        },
-        {
-          id: "rt-5-newts",
-          title: "2. الطريق إلى عشاش التنانين في Leafre: Newt Zone ☆ و Restoring Memory ☆ — Lv.105–130",
-          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Crossroad أقصى الشمال تحت ← Dragon Nest Entrance (شمال Newts ☆ / يمين Left Behind ☆)",
-          steps: [
-            {
-              fromKr: "리프레 → 숲의 갈림길", fromEn: "Leafre (أقصى الشمال تحت) → Forest Crossroad → Dragon Forest",
-              fromMinimap: "assets/maps/leafre_minimap.png",
-              toMinimap: "assets/maps/forest_crossroad_minimap.png",
-              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (West Leafre)" },
-              toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Canyon!)" },
-              portalHint: "من Leafre أقصى الشمال تحت (X=11) ← ثم في Crossroad أقصى الشمال تحت تاني (X=15)!",
-              toKr: "용의 숲 입구", toEn: "Entrance to Dragon Forest",
-              npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن شمال تحت Leafre X=110)",
-              extraNpcs: [
-                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "واقف جوه القرية" }
-              ],
-              text: "📍 مكانك الحالي: وسط قرية Leafre (هات احتياجك من المانا والبوشن وشحن النجمات من «Sly» جوه Department Store شمال تحت X=110 الأول!). ◀ 1) امشي في قرية Leafre لـ «أقصى الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) ← تخرج على West Leafre Forest. 2) كمل شمال عبر Minar West و Steep Hill لحد Forest: Crossroad. 3) في Crossroad: «سيب البوابة العلوية اللي فوق يمين» واطلع عند الأرض اللي «أقصى الشمال تحت» (عند X=15, Y=86 المحددة بالأحمر) واضغط (↑) تدخل Dragon Forest / Canyon!"
-            },
-            {
-              fromKr: "용의 둥지 입구", fromEn: "Entrance to Dragon Nest → Newt ☆ & Left Behind ☆",
-              fromMinimap: "assets/maps/destroyed_nest_minimap.png",
-              toMinimap: "assets/maps/left_behind_minimap.png",
-              fromPortal: { w: 106, h: 94, x: 9, y: 74, label: "مخرج أقصى الشمال تحت" },
-              toPortal: { w: 106, h: 114, x: 98, y: 56, label: "يمين وسط (وبوابة ☆ للـ Restoring Memory)" },
-              portalHint: "من Dragon Nest Ent.: أقصى الشمال = Destroyed Nest (Newts ☆) | أقصى اليمين = Nest of Dead Dragon → فوق يمين = Left Behind (Restoring Memory ☆)",
-              toKr: "뉴트 ☆ / 부활하는 기억 ☆", toEn: "Newt Secured Zone ☆ & Restoring Memory ☆",
-              text: "📍 مكانك الحالي: دخلت Dragon Canyon ← امشي عبر Canyon Crossroad → Wyvern Canyon ← Entrance to Dragon Nest: ◀ «لو عايز Newt Secured Zone ☆»: ادخل البوابة اللي «أقصى الشمال» تدخل Destroyed Dragon Nest ← جواها بوابة ☆ لـ 30 غرفة! ◀ «لو عايز Skelegons / Restoring Memory ☆»: ادخل البوابة اللي «أقصى اليمين» تدخل Nest of Dead Dragon ← اطلع أقصى اليمين فوق (X=97, Y=10) توصل Dragon Nest Left Behind وفيها بوابة ☆ الخاصة بيك!"
+              text: "📍 مكانك الحالي: خارج Aquarium في الميه. ◀ امشي ناحية اليمين لحد Forked Road: East Sea ← بعدين انزل للخرائط العميقة من البوابة اللي «تحت على اليمين»: Deep Sea Gorge 1 ← Deep Sea Gorge 2 ← Dangerous Sea Gorge 1 ← البوابة السفلية يمين (under00) تنزلك في Dangerous Sea Gorge 2 (مقر بارتي الحبار Squids)!"
             }
           ]
         },
         {
           id: "rt-5-tot-entry",
-          title: "3. الطريق إلى معبد الزمن Temple of Time (عند Lv.90+ لتجهيز الـ 999 وحش)",
+          tier: "alt",
+          title: "4. الطريق إلى معبد الزمن Temple of Time (بديل / تمهيد الـ 999 وحش قبل 120)",
           summaryTime: "🚩 تبدأ منين؟ قرية Leafre ← رصيف المحطة أقصى اليمين فوق | 🎯 رايح فين؟ Corba التنين الطائر ← Three Doors ← بوابة Memory Lane في النص تحت",
           steps: [
             {
@@ -1468,15 +1687,15 @@ window.NL_STAGES = [
       priorityTip: "عند Lv.100 بتركّب Red Craven (140 DEX)! أهم قرار مالي: احجز على جنب 10M للتحول الرابع (أو هتقتل Manon و Griffey مع بارتي) + فلوس كتاب Triple Throw 20 Book!",
       items: [
         { slot: "Claw Lv.100", name: "Red Craven (레드 크리븐 — 140 DEX)", icon: "assets/items/claw_red_craven.png", desc: "سلاح المرحلة الأهم (بيقع من Road of Regrets 4 أو اشتريه مسكرل)." },
-        { slot: "Hat Lv.90–100", name: "Targa / Scarlion Hat / Canal Hood", icon: "assets/items/hat_dark_canal.png", desc: "Targa (LUK) أو Scarlion (DEX) من ماليزيا أقوى من Zakum Helm." },
         { slot: "Gloves Lv.100", name: "Work Gloves (+8~12 ATT) / Dark Anelin", icon: "assets/items/gloves_dark_aneline.png", desc: "قفازات هجوم عالية تقلل الضربات في الـ Newts." },
-        { slot: "Shoes Lv.100", name: "Gatina Boots (가티나부츠)", icon: "assets/items/shoes_katina.png", desc: "أحسن بوت لفل 100 (بيقع من Skelosaurus و Papulatus)." },
-        { slot: "ميزانية Lv.120!", name: "10M Secret Scroll + TT 20 Book", icon: "assets/items/star_ilbi.png", desc: "ماتبعترش فلوسك على Hwabi قبل ما تضمن الـ TT 20!" }
+        { slot: "ميزانية Lv.120!", name: "10M Secret Scroll + TT 20 Book", icon: "assets/items/star_ilbi.png", desc: "ماتبعترش فلوسك على Hwabi قبل ما تضمن الـ TT 20!" },
+        { slot: "Hat Lv.90–100", name: "Targa / Scarlion Hat / Canal Hood", icon: "assets/items/hat_dark_canal.png", desc: "Targa (LUK) أو Scarlion (DEX) من ماليزيا أقوى من Zakum Helm.", extra: true },
+        { slot: "Shoes Lv.100", name: "Gatina Boots (가티나부츠)", icon: "assets/items/shoes_katina.png", desc: "أحسن بوت لفل 100 (بيقع من Skelosaurus و Papulatus).", extra: true }
       ]
     },
     jobAdvance: {
       hasJobChange: false,
-      note: "مفيش تحول بين 100 و 120 — كمل فارمينج Squids / Newts / Restoring Memory لحد لفل 120 عشان أهم يوم في اللعبة!"
+      note: "مفيش تحول بين 100 و 120 — كمل فارمينج سولو في Spooky Ent. ثم Newts ☆ لحد لفل 120 عشان أهم يوم في اللعبة!"
     }
   },
 
@@ -1494,15 +1713,16 @@ window.NL_STAGES = [
     krJob: "4차 전직 나이트로드",
     icon: "assets/skills/triple_throw.png",
     quickStart: {
-      goal: "تتحول Night Lord بالترتيب الصح (El Nath أولاً ثم Leafre!) وتفتح Triple Throw 20 & Maple Warrior 19 وتلعب في Oblivion!",
+      goal: "تتحول Night Lord بالترتيب الصح (El Nath أولاً ثم Leafre!) وتفتح Triple Throw 20 & Maple Warrior 19 وتكمل للـ 136!",
       weapon: "Red Craven (100) ← Reverse Lampion (Lv.120 — 160 DEX!) + Ilbi / Hwabi.",
-      bestMap: "망각의 길 1·2 / 망각의 길 4 & 기억이 닿지 않는 곳 (☆)",
-      bestRouteId: "rt-6-oblivion4",
+      bestMap: "시간의 신전: 후회의 길 4 → 망각의 길 1~2",
+      bestMapWarmup: "أول ما توصل 120: كمل في 뉴트 보호구역 ☆ لحد ما تفتح TT 20 + MW 19 (وبعدها Oblivion 1·2!)",
+      bestRouteId: "rt-6-regrets-obliv1",
       statFocus: "وصّل الـ DEX بالإجمالي (مع الـ MW 19!) لـ 160 لو معاك Reverse Lampion، وكل الباقي LUK!"
     },
     build: {
       statRule: "في الـ 4th Job بتحسب الـ DEX مع بونص Maple Warrior Lv.19 (+10% على Base Stats!) عشان تلبس Reverse Lampion (160 DEX) بأقل هدر نقط، والباقي كله LUK!",
-      allLukWarning: "تحذير 120–150 الواقعي من دليل 2.0: أول ما توصل Lv.120 متدخلش Oblivion 2 ولا Oblivion 4 وانت معكش Triple Throw 20 ومعكش Sharp Eyes (SE) في البارتي! لو لقيت نفسك بتضرب 5 ضربات وتخسر بوشنات، خليك في Squids أو Newt ☆ أو Restoring Memory ☆ لحد ما TT 20 يتفتح!",
+      allLukWarning: "تحذير 120–150 الواقعي من دليل 2.0: أول ما توصل Lv.120 متدخلش Oblivion 2 ولا Oblivion 4 وانت لسه معكش Triple Throw 20! خليك في Newt Secured Zone ☆ لحد ما تفتح TT 20 وتنهي كويستات Regrets!",
       skillRoutes: [
         {
           name: "بداية الـ Night Lord الذهبية في 2.0 (نقط البداية لكل الناس)",
@@ -1517,7 +1737,8 @@ window.NL_STAGES = [
         },
         {
           name: "تكملة الـ Build بعد TT 20 + MW 19 (لحد Lv.136+)",
-          desc: "كمل حسب نوع لعبك:",
+          isContinuation: true,
+          desc: "كمّل الترتيب الأساسي خطوة ورا خطوة:",
           sequence: [
             { skill: "Showdown (쇼다운)", krSkill: "쇼다운", icon: "assets/skills/showdown.png", sp: "10–30 (في 2.0 بيضرب 6 وحوش!)", whatItDoes: "في 2.0 بقى يضرب 6 وحوش سوا ويزود الـ EXP & Drop! (بس بيزود دفاع الوحوش فاضربه قبل الفينيش مع Avenger)." },
             { skill: "Fake / Shadow Shifter (페이크)", krSkill: "페이크", icon: "assets/skills/fake.png", sp: "10–30", whatItDoes: "نسبة تفادي تلقائي للضربات القوية في Oblivion والبوسات." },
@@ -1530,55 +1751,102 @@ window.NL_STAGES = [
         "إوعى تفتكر تقدر تتجاوز TT 20 بكتاب TT 30: لازم تعدي على Mastery Book 20 الأول."
       ],
       patch20Alerts: [
-        "في MapleLand 2.0 وحوش Temple of Time بقى دمهم أعلى (+65% HP) لكن بفضل Flash Jump + Fake + Showdown (6 وحوش) + بارتي مع Sharp Eyes، الـ Night Lord بيتربع في Tier A للـ End-Game!",
-        "تقدر لسه تستغل تذكرتين Monster Park Advanced (Lv.101–129) يومياً لحد ما تتم Lv.129!"
+        "في MapleLand 2.0 وحوش Temple of Time بقى دمهم أعلى (+65% HP) لكن بفضل Flash Jump + Fake + Showdown (6 وحوش)، الـ Night Lord بيتربع في Tier A للـ End-Game!",
+        "لو حدث Monster Park Returns شغال تقدر لسه تستغل تذكرتين Monster Park Advanced (Lv.101–129) يومياً لحد ما تتم Lv.129."
       ]
     },
     maps: {
-      moveRuleSummary: "من 120–129: كمل Monster Park + Squids / Newt ☆ / Restoring Memory ☆ لحد ما تفتح TT 20! ومن لما تجيب TT 20 + بارتي Sharp Eyes، اطلع على Road of Regrets 4 و Oblivion 1·2 ثم Oblivion 4 و Minidungeon Beyond Memory (☆) عند Lv.131–136+!",
+      verifiedNote: "متأكد من بيانات 2.0 (Tamagotch): وحوش معبد الزمن خدت +65% HP في 2.0 و Oblivion 4 بتطلب دقة 172، فأحسن مسار سولو هو: Newts ☆ لحد ما تفتح TT 20، بعدها Oblivion 1·2 سولو بالبوابات السرية، وتخلي Oblivion 4 / Beyond Memory ☆ للبارتي تحت السولو!",
+      moveRuleSummary: "خطوة 1 (Lv.120→129): كمل في عش التنانين Newt Secured Zone ☆ لحد ما تفتح TT 20 + MW 19 وتخلص الـ 999 في Regrets. خطوة 2 (Lv.129→136+): ادخل Road of Regrets 4 ← Oblivion 1·2 سولو عبر البوابات السرية!",
       huntingSpots: [
         {
+          tier: "solo",
+          stepLabel: "الخطوة 1: من لفل 120 إلى 129 (لحد ما تفتح TT 20)",
+          routeId: "rt-6-newts",
+          name: "عش التنانين المحمي Newt Secured Zone ☆ (تأمين قبل Oblivion)",
+          krName: "리프레: 뉴트 보호구역 (☆ 30 غرفة خاصة!)",
+          enName: "Leafre: Newt Secured Zone ☆ (While unlocking TT 20)",
+          levelRec: "Lv.120 – Lv.129",
+          badge: "🥇 السولو #1 (120→129)",
+          badgeType: "primary",
+          render: "assets/maps/newt_zone_render.png",
+          minimap: "assets/maps/newt_zone_minimap.png",
+          mobSprites: [
+            { name: "Jr. Newtie", krName: "주니어 뉴트 (Lv.105)", img: "assets/mobs/jr_newtie.png", dropNote: "ضمان 2–3 ضربات بدون خسائر" },
+            { name: "Nest Golem", krName: "네스트 골렘 (Lv.110)", img: "assets/mobs/nest_golem.png", dropNote: "تجميع فلوس TT 20" }
+          ],
+          why: "أهم تحذير من دليل MapleLand 2.0: وحوش Temple of Time دمهم عالي جداً (+65% HP) لو دخلت قبل TT 20 هتضرب 5–6 ضربات وتخسر بوشنات. اقعد في 30 أوضة الخاصة لحد ما تفتح Triple Throw 20!",
+          moveSignal: "أول ما تفتح TT 20 + MW 19 وتنهي كويستات Regrets 1–4، ادخل معبد الزمن!"
+        },
+        {
+          tier: "solo",
+          stepLabel: "الخطوة 2 (سولو End-Game): من لفل 129 إلى 136+",
           routeId: "rt-6-regrets-obliv1",
-          name: "من لفل 120 إلى 130 — خرائط الندم والنسيان الأولى (Regrets 2–4 & Oblivion 1–2)",
-          krName: "시간의 신전: 후회의 길 2~4 / 망각의 길 1~2",
-          enName: "Road of Regrets 2–4 & Road to Oblivion 1–2",
-          levelRec: "Lv.120 – Lv.132",
-          badge: "أعلى Spawn + Red Craven",
+          name: "معبد الزمن: Road of Regrets 4 → Road to Oblivion 1·2",
+          krName: "시간의 신전: 후회의 길 4 → 망각의 길 1~2",
+          enName: "Temple of Time: Regrets 4 → Oblivion 1–2",
+          levelRec: "Lv.129 – Lv.136+",
+          badge: "🥇 السولو #1 (129→136+)",
           badgeType: "primary",
           render: "assets/maps/tot_oblivion_2_render.png",
           minimap: "assets/maps/tot_regrets_2_minimap.png",
           mobSprites: [
-            { name: "Chief Regret Guardian", krName: "후회의 수호대장 (Lv.116)", img: "assets/mobs/chief_qualm_guardian.png", dropNote: "Regrets 4 (Red Craven!)" },
-            { name: "Oblivion Monk", krName: "망각의 사제 (Lv.121)", img: "assets/mobs/oblivion_monk.png", dropNote: "أعلى Respawn في Oblivion 1–2" }
+            { name: "Chief Regret Guardian", krName: "후회의 수호대장 (Lv.116)", img: "assets/mobs/chief_qualm_guardian.png", dropNote: "Regrets 4 — دروب Red Craven!" },
+            { name: "Oblivion Monk", krName: "망각의 사제 (Lv.121)", img: "assets/mobs/oblivion_monk.png", dropNote: "أعلى Respawn سولو في Oblivion 1–2" }
           ],
-          why: "Oblivion 1 و 2 فيهم أعداد وحوش رهيبة وضربتهم أخف من Oblivion 4 — الدور الأول في Oblivion 2 بالذات ممتاز جداً للـ Night Lord لما يبقى معاه Sharp Eyes! (تذكّر: في بوابات سرية Hidden Portals في نص الدور 1 و 3 تنقلك فوراً!).",
-          moveSignal: "أول ما تفتح Oblivion 4 وتكبر Lv.131+ وتجيب SE، انقل لـ Beyond Memory ☆!"
+          why: "Oblivion 1 و 2 فيهم أعداد وحوش رهيبة وضربتهم أخف بكتير من Oblivion 4 ومش محتاجين دقة 172، وبالذات الدور الأول في Oblivion 2 مع Showdown + Flash Jump والبوابات المخفية في نص الدور 1 و 3 يودّوك لفوق وتحت في ثانية!",
+          moveSignal: "لو معاك جير End-Game عالي ودخلت بارتي Sharp Eyes + Bishop تقدر تجرّب Oblivion 4 تحته!"
         },
         {
+          tier: "party",
+          stepLabel: "خيارات الجروب / البارتي (تحت السولو — قمة End-Game مع Sharp Eyes)",
           routeId: "rt-6-oblivion4",
-          name: "من لفل 131 إلى 136+ — نهاية الطريق: Oblivion 4 والـ Minidungeon الخاص (☆)",
-          krName: "망각의 길 4 / 기억이 닿지 않는 곳 (☆ 미니던전!)",
-          enName: "Road to Oblivion 4 & Beyond Memory ☆",
-          levelRec: "Lv.131 – Lv.136+",
-          badge: "قمة الـ End-Game في 2.0",
-          badgeType: "mini",
+          name: "جروب 131–136+: Oblivion 4 & Beyond Memory ☆ / Restoring Memory ☆",
+          krName: "망각의 길 4 · 기억이 닿지 않는 곳 (☆) · 부활하는 기억 (☆)",
+          enName: "Road to Oblivion 4, Beyond Memory ☆ & Restoring Memory ☆ Party",
+          levelRec: "Lv.125 – Lv.136+",
+          badge: "👥 جروب / بارتي End-Game",
+          badgeType: "party",
           render: "assets/maps/tot_oblivion_4_render.png",
           minimap: "assets/maps/tot_oblivion_4_minimap.png",
           mobSprites: [
             { name: "Oblivion Guardian", krName: "망각의 수호병 (Lv.128)", img: "assets/mobs/oblivion_guardian.png", dropNote: "أمام بوابة Beyond Memory" },
-            { name: "Chief Oblivion Guardian", krName: "망각의 수호대장 (Lv.131)", img: "assets/mobs/chief_oblivion_guardian.png", dropNote: "EXP الضخم في Lv.131–136+" }
+            { name: "Chief Oblivion Guardian", krName: "망각의 수호대장 (Lv.131)", img: "assets/mobs/chief_oblivion_guardian.png", dropNote: "يحتاج 172 Acc + SE Party" },
+            { name: "Skelegon", krName: "스켈레곤 (Lv.110 — 부기 ☆)", img: "assets/mobs/skelegon.png", dropNote: "Restoring Memory ☆ في بارتي!" }
           ],
-          why: "قمة خرائط التلفيل للـ Night Lord لحد Lv.136+! في تحديث 2.0 ضافوا لها Minidungeon خاصة اسمها Beyond Memory (기억이 닿지 않는 곳 ☆) بتدخلها من Oblivion 4 عشان تلعب بارتي 2–6 من غير ما حد يشاركك الخريطة!",
-          moveSignal: "أنت كده في قمة الـ Night Lord End-Game في MapleLand 2.0!"
+          why: "دي قمة الـ EXP للـ Night Lord لما يكون معاك بارتي فيها Sharp Eyes + Bishop، وجوه Oblivion 4 ضافوا Minidungeon خاصة اسمها Beyond Memory (기억이 닿지 않는 곳 ☆) عشان البارتي يلعب من غير منافسة! (تحتاج 172 Accuracy في Oblivion 4).",
+          moveSignal: "أنت كده في قمة الـ End-Game في MapleLand 2.0!"
+        },
+        {
+          tier: "alt",
+          stepLabel: "بديل لو لسه محتاج فلوس أو Oblivion 4 صعبة عليك",
+          routeId: "rt-6-oblivion4",
+          name: "بديل سولو: Road to Oblivion 4 سولو (للجير العالي جداً) أو Regrets 3–4",
+          krName: "망각의 길 4 (سولو عالية جداً) / 후회의 길 3·4",
+          enName: "High-Gear Solo Oblivion 4 or Regrets 3–4",
+          levelRec: "Lv.131 – Lv.136+",
+          badge: "🔀 بديل للجير العالي أو الفارمينج",
+          badgeType: "mini",
+          render: "assets/maps/tot_oblivion_4_render.png",
+          minimap: "assets/maps/restoring_memory_minimap.png",
+          mobSprites: [
+            { name: "Chief Oblivion Guardian", krName: "망각의 수호대장 (Lv.131)", img: "assets/mobs/chief_oblivion_guardian.png", dropNote: "فيلم Time Piece + دروب عالي" }
+          ],
+          why: "لو جيرك قوي جداً ومعاك دقة 172+ و Fake 20+ وتضرب 2–3 ضربات تقدر تسولو Oblivion 4؛ وإلا خليك في Oblivion 1–2 أو Regrets 4 (دروب Red Craven!).",
+          moveSignal: "جرب 5–10 دقايق ولو بتاخد 5 ضربات ارجع Oblivion 1–2 أو Newts ☆."
         }
       ],
       minidungeons: [
-        { name: "기억이 닿지 않는 곳 (Beyond Memory ☆)", entrance: "من جوه Road to Oblivion 4", level: "128 / 131", rooms: "خريطة خاصة", verdict: "المقر النهائي للـ Night Lord Lv.131–136+!" }
+        { name: "기억이 닿지 않는 곳 (Beyond Memory ☆)", entrance: "من جوه Road to Oblivion 4", level: "128 / 131", rooms: "خريطة خاصة", verdict: "المقر النهائي للبارتي في Lv.131–136+!" },
+        { name: "뉴트 보호구역 (Newt Secured Zone ☆)", entrance: "Destroyed Dragon Nest (Leafre)", level: "105 / 110", rooms: "30 غرفة", verdict: "أأمن ماب سولو من 120–129 قبل TT 20" }
+      ],
+      extras: [
+        "ترتيب الشراء النهائي (تحت خالص): 1) كتاب Triple Throw 20 ← 2) Red Craven أو Reverse Lampion + قفازات 10+ ATT ← 3) Targa/Scarlion Hat ← 4) في الآخر خالص Triple Throw 30 ونجمات Hwabi."
       ]
     },
     travel: {
       relevantTowns: ["el-nath", "ludibrium", "leafre"],
-      overview: "دي الخريطة الكاملة لمعبد الزمن Temple of Time (WorldMap080) مع علامات البوابات السرية جوه الخرائط، وطريق غابة الكهنة للتحول الرابع في Leafre (ومكان متجر Sly والتاكسي و Mirgel و Arec):",
+      overview: "دي الخريطة الكاملة لمعبد الزمن Temple of Time (WorldMap080) مع علامات البوابات السرية، وطريق العودة لـ Newt Secured Zone ☆ (للفل 120–129)، وطريق غابة الكهنة للتحول الرابع في Leafre:",
       annotatedMaps: [
         {
           title: "خريطة 1: Temple of Time الرسمية (من البداية Three Doors لحد Oblivion 4 و Beyond Memory ☆)",
@@ -1594,7 +1862,7 @@ window.NL_STAGES = [
             { num: 2, x: 149, y: 320, kr: "세 개의 문", en: "Three Doors (في النص تحت)", color: "#38bdf8", dx: -35, dy: -26 },
             { num: 3, x: 281, y: 274, kr: "추억의 길 1~5", en: "Memory Lane 1→5", color: "#a855f7", dx: 0, dy: 28 },
             { num: 4, x: 390, y: 238, kr: "후회의 길 2~4", en: "Regrets 2→4 (Red Craven!)", color: "#a855f7", dx: 25, dy: -26 },
-            { num: 5, x: 315, y: 134, kr: "망각의 길 1~2", en: "Oblivion 1–2 (فارمينج سريع 1F)", color: "#10b981", dx: -25, dy: -28 },
+            { num: 5, x: 315, y: 134, kr: "망각의 길 1~2", en: "Oblivion 1–2 (السولو #1 1F)", color: "#10b981", dx: -25, dy: -28 },
             { num: 6, x: 449, y: 167, kr: "망각의 길 4 / 기억이 닿지 않는 곳 ☆", en: "Oblivion 4 & Beyond Memory ☆!", color: "#10b981", dx: 35, dy: 28 }
           ]
         },
@@ -1616,8 +1884,28 @@ window.NL_STAGES = [
       ],
       routes: [
         {
+          id: "rt-6-newts",
+          tier: "solo",
+          title: "1. الطريق السولو (Lv.120–129 قبل TT 20): عش التنانين المحمي Newt Secured Zone ☆",
+          summaryTime: "🚩 تبدأ منين؟ قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Crossroad أقصى الشمال تحت ← Destroyed Nest (Newts ☆)",
+          steps: [
+            {
+              fromKr: "리프레 → 뉴트 보호구역 ☆", fromEn: "Leafre → Dragon Nest Ent. → Newt Secured Zone ☆",
+              fromMinimap: "assets/maps/leafre_minimap.png",
+              toMinimap: "assets/maps/destroyed_nest_minimap.png",
+              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت في Leafre ↑" },
+              toPortal: { w: 106, h: 94, x: 9, y: 74, label: "بوابة الخروج أقصى الشمال تحت" },
+              portalHint: "من Leafre أقصى الشمال تحت ← Crossroad أقصى الشمال تحت ← Dragon Nest Ent. شمال → Newts ☆",
+              toKr: "뉴트 보호구역 (☆ 30 غرفة)", toEn: "Newt Secured Zone ☆",
+              npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن وشحن النجمات شمال تحت X=110)",
+              text: "📍 مكانك الحالي: قرية Leafre (هات بوشنات وشحن من Sly أولاً). ◀ 1) اخرج من Leafre أقصى الشمال تحت (X=11) وكمل حتى Crossroad ← انزل شمال تحت تاني إلى Dragon Canyon → Wyvern Canyon → Entrance to Dragon Nest ← ثم البوابة الشمال إلى Destroyed Dragon Nest وفيها بوابة ☆ لـ 30 أوضة خاصة لحد ما تفتح TT 20."
+            }
+          ]
+        },
+        {
           id: "rt-6-regrets-obliv1",
-          title: "1. الطريق إلى خرائط الندم والنسيان الأولى (Regrets 2–4 & Oblivion 1–2) — Lv.120–132",
+          tier: "solo",
+          title: "2. الطريق السولو #1 (Lv.129–136+): خرائط Regrets 4 و Oblivion 1–2",
           summaryTime: "🚩 تبدأ منين؟ Corba أقصى يمين Leafre ← Three Doors | 🎯 رايح فين؟ Memory 1→5 ← بوابة أقصى اليمين في كل خريطة ← Regrets 2–4 ← Oblivion 1–2",
           steps: [
             {
@@ -1638,7 +1926,8 @@ window.NL_STAGES = [
         },
         {
           id: "rt-6-oblivion4",
-          title: "2. الطريق إلى نهاية اللعبة: Oblivion 4 والـ Minidungeon الخاص (☆ Beyond Memory) + البوابات المخفية — Lv.131–136+",
+          tier: "party",
+          title: "3. طريق الجروب والبديل: Oblivion 4 و Minidungeon ☆ Beyond Memory + البوابات المخفية",
           summaryTime: "🚩 تبدأ منين؟ Oblivion 1–2 أو خرائط ToT الكبيرة | 🎯 رايح فين؟ Oblivion 4 → بوابة Beyond Memory ☆ واستخدام البوابات السرية بين الأدوار!",
           steps: [
             {
@@ -1660,9 +1949,9 @@ window.NL_STAGES = [
       items: [
         { slot: "سلاح Lv.120 End-Game", name: "Reverse Lampion (160 DEX) / Red Craven", icon: "assets/items/claw_reverse_lampion.png", desc: "أعلى سلاح Night Lord (محتاج 160 DEX مع الـ MW)." },
         { slot: "النجمات", name: "Ilbi (+25) → Hwabi (+27 ATT)", icon: "assets/items/star_hwabi.png", desc: "استنى لـ Hwabi بعد ما تضمن TT 20 الأول." },
-        { slot: "الخوذة", name: "Targa / Scarlion Hat / Canal Hood (100)", icon: "assets/items/hat_dark_canal.png", desc: "أعلى ستات للرأس." },
-        { slot: "الأحذية", name: "Gatina Boots (Lv.100)", icon: "assets/items/shoes_katina.png", desc: "أفضل بوت لـ Lv.100–136+." },
-        { slot: "العباءة", name: "Pink Adventurer Cape (+LUK / ATT)", icon: "assets/items/cape_pink_adv.png", desc: "بيفرق جداً مع مضاعف Triple Throw." }
+        { slot: "الخوذة", name: "Targa / Scarlion Hat / Canal Hood (100)", icon: "assets/items/hat_dark_canal.png", desc: "أعلى ستات للرأس.", extra: true },
+        { slot: "الأحذية", name: "Gatina Boots (Lv.100)", icon: "assets/items/shoes_katina.png", desc: "أفضل بوت لـ Lv.100–136+.", extra: true },
+        { slot: "العباءة", name: "Pink Adventurer Cape (+LUK / ATT)", icon: "assets/items/cape_pink_adv.png", desc: "بيفرق جداً مع مضاعف Triple Throw.", extra: true }
       ]
     },
     jobAdvance: {

@@ -11,8 +11,8 @@
   const TOOLS_DATA = window.NL_TOOLS_DATA || {};
 
   const SUBTABS = [
-    { id: "build", label: "📊 الستات والمهارات (بالصور)" },
-    { id: "maps", label: "⚔️ خرائط الفارمينج والوحوش" },
+    { id: "build", label: "📊 الستات والمهارات (السولو #1)" },
+    { id: "maps", label: "⚔️ خطة التلفيل (السولو #1 أولاً)" },
     { id: "travel", label: "🗺️ الخريطة الكبيرة + الطريق بالتفصيل" },
     { id: "gear", label: "🛡️ الجير والأسلحة للمرحلة" },
     { id: "job", label: "👑 التحول الوظيفي (الإجباري فقط)" }
@@ -327,9 +327,11 @@
 
   function renderStageBuildPanel(stage) {
     const b = stage.build || {};
-    const routesHtml = (b.skillRoutes || [])
-      .map(
-        (r) => `
+    const routes = b.skillRoutes || [];
+    const soloRoutes = routes.filter((r) => !r.tier || r.tier === "solo");
+    const extraRoutes = routes.filter((r) => r.tier && r.tier !== "solo");
+
+    const renderSkillRouteCard = (r) => `
       <div class="panel-box">
         <h3>🎯 ${esc(r.name)}</h3>
         <p>${esc(r.desc)}</p>
@@ -356,9 +358,9 @@
             .join("")}
         </div>
       </div>
-    `
-      )
-      .join("");
+    `;
+
+    const soloRoutesHtml = soloRoutes.map(renderSkillRouteCard).join("");
 
     const avoidHtml = b.avoidSkill
       ? `
@@ -379,24 +381,74 @@
     `
       : "";
 
+    const partyBuildHtml =
+      b.partyRouteNote || extraRoutes.length
+        ? `
+      <details class="tier-details tier-party">
+        <summary>
+          <div>
+            <span>👥 لو هتلعب جروب / بارتي — تعديل توزيع السكيلات (تحت السولو)</span>
+            <span class="tier-summary-sub">افتح الخانة دي فقط لو هتلعب بارتي/PQ أغلب المرحلة بدل السولو</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${b.partyRouteNote ? `<div class="callout callout-info"><strong>👥 تعديل مسار البارتي:</strong><div>${esc(b.partyRouteNote)}</div></div>` : ""}
+          ${extraRoutes.map(renderSkillRouteCard).join("")}
+        </div>
+      </details>
+    `
+        : "";
+
+    const hasExtras = Boolean(
+      b.allLukWarning ||
+        (b.skillExplanations && b.skillExplanations.length) ||
+        (b.patch20Alerts && b.patch20Alerts.length)
+    );
+
+    const extrasBuildHtml = hasExtras
+      ? `
+      <details class="tier-details tier-extras">
+        <summary>
+          <div>
+            <span>📎 حاجات إضافية للبيلد — تحت خالص (تفسيرات، تحذير النقط، وملاحظات 2.0)</span>
+            <span class="tier-summary-sub">اضغط لو عايز تفهم سبب ترتيب السكيلات، خطة الـ All-LUK/DEX، وملاحظات باتش 2.0</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${b.allLukWarning ? `<div class="callout callout-warn"><strong>⚠️ نصيحة مهمة عشان متغلطش</strong><div>${esc(b.allLukWarning)}</div></div>` : ""}
+          ${
+            b.skillExplanations && b.skillExplanations.length
+              ? `<div class="panel-box"><h3>💡 ليه وزعنا المهارات بالترتيب ده؟</h3><ul class="map-meta-list">${b.skillExplanations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+              : ""
+          }
+          ${
+            b.patch20Alerts && b.patch20Alerts.length
+              ? `<div class="callout callout-purple"><strong>⚡ حاجات مهمة في باتش MapleLand 2.0</strong><ul class="map-meta-list">${b.patch20Alerts.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`
+              : ""
+          }
+        </div>
+      </details>
+    `
+      : "";
+
     return `
-      <div class="panel-box">
-        <h3>📈 توزيع نقط القوة (اضغط S في الكيبورد)</h3>
-        <p style="font-size:0.96rem;">${esc(b.statRule)}</p>
-        ${b.allLukWarning ? `<div class="callout callout-warn"><strong>⚠️ نصيحة مهمة عشان متغلطش</strong><div>${esc(b.allLukWarning)}</div></div>` : ""}
+      <div class="tier-section-solo">
+        <div class="tier-solo-banner">
+          <div>
+            <h3>🥇 التوزيع السولو #1 المعتمد (امشي بالترتيب ده وماتشتتش نفسك!)</h3>
+            <p>اختيار واحد واضح للنقط (S) والمهارات (K) — بدون اختيارات محيرة.</p>
+          </div>
+          <span class="tier-pill-best">SOLO #1 META</span>
+        </div>
+        <div class="panel-box">
+          <h3>📈 توزيع نقط القوة (اضغط S في الكيبورد)</h3>
+          <p style="font-size:0.96rem;margin-bottom:0;">${esc(b.statRule)}</p>
+        </div>
+        ${soloRoutesHtml}
+        ${avoidHtml}
       </div>
-      ${routesHtml}
-      ${avoidHtml}
-      ${
-        b.skillExplanations && b.skillExplanations.length
-          ? `<div class="panel-box"><h3>💡 ليه وزعنا المهارات بالترتيب ده؟</h3><ul class="map-meta-list">${b.skillExplanations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
-          : ""
-      }
-      ${
-        b.patch20Alerts && b.patch20Alerts.length
-          ? `<div class="callout callout-purple"><strong>⚡ حاجات مهمة في باتش MapleLand 2.0</strong><ul class="map-meta-list">${b.patch20Alerts.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`
-          : ""
-      }
+      ${partyBuildHtml}
+      ${extrasBuildHtml}
     `;
   }
 
@@ -406,67 +458,125 @@
     return "badge-primary";
   }
 
-  function renderStageMapsPanel(stage) {
-    const m = stage.maps || {};
-    const spotsHtml = (m.huntingSpots || [])
-      .map((spot) => {
-        const hasTwo = Boolean(spot.render && spot.minimap);
-        const mobsHtml = (spot.mobSprites || []).length
-          ? `
-            <div style="padding:10px 16px 0;">
-              <div style="font-size:0.84rem;font-weight:800;color:#c4b5fd;margin-bottom:6px;">👾 شكل الوحوش اللي هتضربها في الخريطة دي:</div>
-              <div class="mob-strip" style="padding:0;">
-                ${spot.mobSprites
-                  .map(
-                    (mb) => `
-                  <div class="mob-chip">
-                    <div class="mob-sprite-box"><img src="${esc(mb.img)}" alt="${esc(mb.name)}" /></div>
-                    <div class="mob-info">
-                      <strong>${esc(mb.name)}</strong>
-                      <span class="mob-kr">${esc(mb.krName)}</span>
-                      <span class="mob-drop">${esc(mb.dropNote)}</span>
-                    </div>
-                  </div>
-                `
-                  )
-                  .join("")}
+  function renderSpotCard(spot, isSolo) {
+    const hasTwo = Boolean(spot.render && spot.minimap);
+    const mobsHtml = (spot.mobSprites || []).length
+      ? `
+        <div style="padding:10px 16px 0;">
+          <div style="font-size:0.84rem;font-weight:800;color:#c4b5fd;margin-bottom:6px;">👾 شكل الوحوش اللي هتضربها في الخريطة دي:</div>
+          <div class="mob-strip" style="padding:0;">
+            ${spot.mobSprites
+              .map(
+                (mb) => `
+              <div class="mob-chip">
+                <div class="mob-sprite-box"><img src="${esc(mb.img)}" alt="${esc(mb.name)}" /></div>
+                <div class="mob-info">
+                  <strong>${esc(mb.name)}</strong>
+                  <span class="mob-kr">${esc(mb.krName)}</span>
+                  <span class="mob-drop">${esc(mb.dropNote)}</span>
+                </div>
               </div>
-            </div>
-          `
-          : "";
-
-        return `
-        <div class="map-card" style="margin-bottom:18px;">
-          <div class="map-hero-banner">
-            <div>
-              <span class="map-giant-kr">${esc(spot.krName)}</span>
-              <span class="map-giant-sub">${esc(spot.name)} (${esc(spot.enName || "")})</span>
-              <span class="map-lvl-pill">${esc(spot.levelRec)}</span>
-              ${spot.routeId ? `<div><button type="button" class="btn-goto-route" data-goto-route="${esc(spot.routeId)}">🧭 إزاي أروح المكان ده بالتفصيل؟ (بوابات وخرائط خطوة بخطوة) ◀</button></div>` : ""}
-            </div>
-            <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
-          </div>
-
-          ${mobsHtml}
-
-          <div class="map-media-grid ${hasTwo ? "two-col" : ""}">
-            ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name, false) : ""}
-            ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap اللي فوق شمال الشاشة: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`, false) : ""}
-          </div>
-
-          <div class="map-card-body">
-            <div style="font-size:0.94rem;"><strong>💡 ليه تقف هنا (فارمينج صافي):</strong> ${esc(spot.why)}</div>
-            ${spot.moveSignal ? `<div class="callout callout-tip" style="margin-top:10px;"><strong>🚦 إمتى تسيب الخريطة وتروح اللي بعدها؟</strong><div>${esc(spot.moveSignal)}</div></div>` : ""}
+            `
+              )
+              .join("")}
           </div>
         </div>
-      `;
-      })
-      .join("");
+      `
+      : "";
+
+    return `
+      <div class="map-card ${isSolo ? "map-card-solo" : ""}" style="margin-bottom:16px;">
+        <div class="map-hero-banner">
+          <div>
+            ${spot.stepLabel ? `<span class="step-sequence-badge">${esc(spot.stepLabel)}</span>` : ""}
+            <span class="map-giant-kr">${esc(spot.krName)}</span>
+            <span class="map-giant-sub">${esc(spot.name)}${spot.enName ? ` (${esc(spot.enName)})` : ""}</span>
+            <span class="map-lvl-pill">${esc(spot.levelRec)}</span>
+            ${spot.routeId ? `<div><button type="button" class="btn-goto-route" data-goto-route="${esc(spot.routeId)}">🧭 إزاي أروح المكان ده بالتفصيل؟ (بوابات وخرائط خطوة بخطوة) ◀</button></div>` : ""}
+          </div>
+          <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
+        </div>
+
+        ${mobsHtml}
+
+        <div class="map-media-grid ${hasTwo ? "two-col" : ""}">
+          ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name, false) : ""}
+          ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap اللي فوق شمال الشاشة: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`, false) : ""}
+        </div>
+
+        <div class="map-card-body">
+          <div style="font-size:0.94rem;"><strong>💡 ليه تقف هنا (فارمينج صافي):</strong> ${esc(spot.why)}</div>
+          ${spot.moveSignal ? `<div class="callout callout-tip" style="margin-top:10px;"><strong>🚦 إمتى تسيب الخريطة وتروح اللي بعدها؟</strong><div>${esc(spot.moveSignal)}</div></div>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStageMapsPanel(stage) {
+    const m = stage.maps || {};
+    const spots = m.huntingSpots || [];
+    const soloSpots = spots.filter((s) => !s.tier || s.tier === "solo");
+    const partySpots = spots.filter((s) => s.tier === "party");
+    const altSpots = spots.filter((s) => s.tier === "alt");
+
+    const soloHtml = `
+      <div class="tier-section-solo">
+        <div class="tier-solo-banner">
+          <div>
+            <h3>🥇 أحسن مكان للتلفيل سولو #1 — امشي هنا وخلاص!</h3>
+            <p>مصفّى ومتراجع من بيانات ميتا MapleLand 2.0 عشان متحتارش بين 5 خرائط.</p>
+          </div>
+          <span class="tier-pill-best">أفضل مسار سولو</span>
+        </div>
+        ${
+          m.verifiedNote
+            ? `<div class="callout callout-tip" style="margin-bottom:12px;"><strong>✅ تأكيد أونلاين لميتا MapleLand 2.0</strong><div>${esc(m.verifiedNote)}</div></div>`
+            : ""
+        }
+        <div class="callout callout-info" style="margin-bottom:14px;">
+          <strong>⚔️ خطة الفارمينج السولو في ${esc(stage.levelRange)} (بدون مهمات!)</strong>
+          <div>${esc(m.moveRuleSummary)}</div>
+        </div>
+        ${soloSpots.map((s) => renderSpotCard(s, true)).join("")}
+      </div>
+    `;
+
+    const partyHtml = partySpots.length
+      ? `
+      <details class="tier-details tier-party">
+        <summary>
+          <div>
+            <span>👥 لو حابب تلعب جروب / بارتي — تحت السولو (${partySpots.length})</span>
+            <span class="tier-summary-sub">${partySpots.map((s) => s.krName).join("  |  ")}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${partySpots.map((s) => renderSpotCard(s, false)).join("")}
+        </div>
+      </details>
+    `
+      : "";
+
+    const altsHtml = altSpots.length
+      ? `
+      <details class="tier-details tier-alts">
+        <summary>
+          <div>
+            <span>🔀 خيارات بديلة لو المكان زحمة أو حابب تغيّر (${altSpots.length})</span>
+            <span class="tier-summary-sub">${altSpots.map((s) => s.krName).join("  |  ")}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${altSpots.map((s) => renderSpotCard(s, false)).join("")}
+        </div>
+      </details>
+    `
+      : "";
 
     const miniHtml =
       m.minidungeons && m.minidungeons.length
         ? `
-        <div class="panel-box">
+        <div class="panel-box" style="margin-bottom:12px;">
           <h3>🚪 غرف الفارمينج الخاصة (Minidungeon ☆) لو الخريطة العادية زحمة</h3>
           <div class="table-wrap">
             <table>
@@ -500,14 +610,30 @@
       `
         : "";
 
-    return `
-      <div class="callout callout-info">
-        <strong>⚔️ خطة الفارمينج الصافية في ${esc(stage.levelRange)} (بدون مهمات!)</strong>
-        <div>${esc(m.moveRuleSummary)}</div>
-      </div>
-      ${spotsHtml}
-      ${miniHtml}
-    `;
+    const extrasListHtml =
+      m.extras && m.extras.length
+        ? `<div class="callout callout-purple" style="margin-bottom:8px;"><strong>📌 ملاحظات ونصائح إضافية للمرحلة</strong><ul class="map-meta-list">${m.extras.map((ex) => `<li>${esc(ex)}</li>`).join("")}</ul></div>`
+        : "";
+
+    const extrasSectionHtml =
+      miniHtml || extrasListHtml
+        ? `
+      <details class="tier-details tier-extras">
+        <summary>
+          <div>
+            <span>📎 حاجات إضافية — تحت خالص (غرف Minidungeon ☆ ونصائح التطوير)</span>
+            <span class="tier-summary-sub">جداول الـ ☆ الخاصة وملاحظات جانبية اختيارية</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${miniHtml}
+          ${extrasListHtml}
+        </div>
+      </details>
+    `
+        : "";
+
+    return `${soloHtml}${partyHtml}${altsHtml}${extrasSectionHtml}`;
   }
 
   function renderTownMerchantCards(townIds, searchQuery = "") {
@@ -596,36 +722,104 @@
   function renderStageTravelPanel(stage) {
     const t = stage.travel || {};
     const mapsHtml = (t.annotatedMaps || []).map(renderAnnotatedWorldMap).join("");
+    const spotTierMap = {};
+    (stage.maps?.huntingSpots || []).forEach((s) => {
+      if (s.routeId && s.tier) spotTierMap[s.routeId] = s.tier;
+    });
+    const getRouteTier = (r) => r.tier || spotTierMap[r.id] || "solo";
+    const routes = t.routes || [];
+    const soloRoutes = routes.filter((r) => getRouteTier(r) === "solo");
+    const partyRoutes = routes.filter((r) => getRouteTier(r) === "party");
+    const altRoutes = routes.filter((r) => getRouteTier(r) === "alt");
+
     const townsHtml =
       t.relevantTowns && t.relevantTowns.length
         ? `
-          <div class="panel-box" style="margin-top:16px;">
-            <h3>🏪 أشكال وأماكن بيّاع المانا والبوشن + التاكسي + المخزن في مدن المرحلة دي</h3>
-            <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 8px;">اعرف شكل الراجل بتاع البوشن والمانا وشحن النجمات (충전) وفين التاكسي واقف بالظبط في كل مدينة هتعدي عليها في ${esc(stage.levelRange)} (اضغط على الـ Minimap لتكبير العلامة):</p>
-            ${renderTownMerchantCards(t.relevantTowns)}
-          </div>
+          <details class="tier-details tier-extras" style="margin-top:12px;">
+            <summary>
+              <div>
+                <span>📎 حاجات إضافية — تحت خالص: بيّاع المانا والتاكسي والمخزن في مدن المرحلة (${t.relevantTowns.length})</span>
+                <span class="tier-summary-sub">اعرف شكل و مكان بيّاع البوشن وشحن النجمات والـ Storage والتاكسي في كل مدينة</span>
+              </div>
+            </summary>
+            <div class="tier-details-body">
+              <div class="panel-box" style="margin-bottom:8px;">
+                <h3>🏪 أشكال وأماكن بيّاع المانا والبوشن + التاكسي + المخزن في مدن المرحلة دي</h3>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 8px;">اعرف شكل الراجل بتاع البوشن والمانا وشحن النجمات (충전) وفين التاكسي واقف بالظبط في كل مدينة هتعدي عليها في ${esc(stage.levelRange)} (اضغط على الـ Minimap لتكبير العلامة):</p>
+                ${renderTownMerchantCards(t.relevantTowns)}
+              </div>
+            </div>
+          </details>
         `
         : "";
+
+    const soloBlock = `
+      <div class="tier-section-solo">
+        <div class="tier-solo-banner">
+          <div>
+            <h3>🥇 طريق المسار السولو #1 خطوة بخطوة (يمين / شمال / فوق / تحت)</h3>
+            <p>معلّم على كل بوابة بالدايرة الحمراء على الـ Minimap وبالخريطة الكبيرة.</p>
+          </div>
+          <span class="tier-pill-best">SOLO ROUTE</span>
+        </div>
+        ${renderDetailedRoutes(soloRoutes)}
+      </div>
+    `;
+
+    const partyBlock = partyRoutes.length
+      ? `
+      <details class="tier-details tier-party">
+        <summary>
+          <div>
+            <span>👥 طرق أماكن الجروب / البارتي — تحت السولو (${partyRoutes.length})</span>
+            <span class="tier-summary-sub">${partyRoutes.map((r) => r.title).join("  |  ")}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${renderDetailedRoutes(partyRoutes)}
+        </div>
+      </details>
+    `
+      : "";
+
+    const altsBlock = altRoutes.length
+      ? `
+      <details class="tier-details tier-alts">
+        <summary>
+          <div>
+            <span>🔀 طرق الخرائط البديلة لو حابب تغيّر (${altRoutes.length})</span>
+            <span class="tier-summary-sub">${altRoutes.map((r) => r.title).join("  |  ")}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${renderDetailedRoutes(altRoutes)}
+        </div>
+      </details>
+    `
+      : "";
+
     return `
       <div class="callout callout-info">
         <strong>🧭 شرح الطريق بالتفصيل للمبتدئ (افتح خريطة العالم W جوه اللعبة وقارن الأسامي الكبيرة!)</strong>
         <div>${esc(t.overview)}</div>
       </div>
       ${mapsHtml}
-      ${renderDetailedRoutes(t.routes)}
+      ${soloBlock}
+      ${partyBlock}
+      ${altsBlock}
       ${townsHtml}
     `;
   }
 
   function renderStageGearPanel(stage) {
     const g = stage.gear || {};
-    return `
-      <div class="callout callout-tip">
-        <strong>🛡️ تشتري وتلبس إيه في ${esc(stage.levelRange)}؟</strong>
-        <div>${esc(g.priorityTip)}</div>
-      </div>
+    const items = g.items || [];
+    const coreItems = items.filter((item) => !item.extra);
+    const extraItems = items.filter((item) => item.extra);
+
+    const renderGearGrid = (list) => `
       <div class="gear-grid">
-        ${(g.items || [])
+        ${list
           .map(
             (item) => `
           <div class="gear-card">
@@ -642,6 +836,40 @@
           )
           .join("")}
       </div>
+    `;
+
+    const extraGearHtml = extraItems.length
+      ? `
+      <details class="tier-details tier-extras" style="margin-top:14px;">
+        <summary>
+          <div>
+            <span>📎 حاجات إضافية للجير — تحت خالص (${extraItems.length} قطع اختيارية لو معاك ميزو)</span>
+            <span class="tier-summary-sub">${extraItems.map((i) => i.name).join("  ·  ")}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${renderGearGrid(extraItems)}
+        </div>
+      </details>
+    `
+      : "";
+
+    return `
+      <div class="tier-section-solo">
+        <div class="tier-solo-banner">
+          <div>
+            <h3>🥇 الجير الأساسي #1 المطلوب في ${esc(stage.levelRange)}</h3>
+            <p>ركّز على القطع دي الأول عشان ما تضيعش فلوسك قبل اللبس الأعلى.</p>
+          </div>
+          <span class="tier-pill-best">CORE GEAR</span>
+        </div>
+        <div class="callout callout-tip" style="margin-bottom:14px;">
+          <strong>🛡️ تشتري وتلبس إيه في ${esc(stage.levelRange)}؟</strong>
+          <div>${esc(g.priorityTip)}</div>
+        </div>
+        ${renderGearGrid(coreItems)}
+      </div>
+      ${extraGearHtml}
     `;
   }
 
@@ -752,8 +980,9 @@
           <div class="quick-tile-val">${esc(qs.weapon)}</div>
         </div>
         <div class="quick-tile">
-          <div class="quick-tile-label">⚔️ أفضل خريطة (بالكوري)</div>
+          <div class="quick-tile-label">🥇 أحسن مكان سولو #1 (الأساسي)</div>
           <div class="quick-tile-val big-kr">${esc(qs.bestMap)}</div>
+          ${qs.bestMapWarmup ? `<div class="quick-tile-sub">${esc(qs.bestMapWarmup)}</div>` : ""}
           ${qs.bestRouteId ? `<button type="button" class="btn-goto-route btn-goto-route-sm" data-goto-route="${esc(qs.bestRouteId)}">🧭 إزاي أروح الخريطة دي بالتفصيل؟ ◀</button>` : ""}
         </div>
         <div class="quick-tile">
@@ -1771,6 +2000,11 @@
           if (!targetEl) {
             document.querySelector(".subtab-panel")?.scrollIntoView({ behavior: "instant", block: "start" });
             return;
+          }
+          let d = targetEl.closest("details");
+          while (d) {
+            d.open = true;
+            d = d.parentElement ? d.parentElement.closest("details") : null;
           }
           targetEl.scrollIntoView({ behavior: "instant", block: "start" });
           const rectAfter = targetEl.getBoundingClientRect();
