@@ -2,8 +2,8 @@ window.NL_GEAR_DATA = {
   upgradePriority: [
     { step: 1, goal: "استمرار التلفيل", item: "2–3+ مجموعات Throwing Stars + بوشنات", rule: "أهم حاجة في الأول عدد شنط النجمات عشان متفضلش ترجع المدينة كل شوية." },
     { step: 2, goal: "تقليل الضربات لـ 3 أو أقل", item: "تغيير الـ Claw (아대)", rule: "لو بتضرب الوحش في 4 ضربات أو أكتر، غيّر الـ Claw الأول قبل ما تفكر في نجمات غالية!" },
-    { step: 3, goal: "قوة الضرب الأساسية", item: "قفازات هجوم (Attack Work Gloves)", rule: "ابدأ بـ Work Gloves +5 ATT، وقارن سعر الجاهز بتكلفة كويستات GFA 60% (+2 ATT)." },
-    { step: 4, goal: "لبس الأسلحة الأعلى", item: "DEX من اللبس (Sauna Robe DEX 100%)", rule: "اعمل Blue/Red Sauna Robe بـ 10x Overall DEX 100% (عند Tulkas) بـ 350k لتحصل على +10 DEX مضمونة!" },
+    { step: 3, goal: "قوة الضرب الأساسية", item: "قفازات هجوم (Attack Work Gloves)", rule: "ابدأ بـ Work Gloves +5 ATT من السوق (أو دروب GFA 60% من Platoon Chronos / Neo Huroid / Gallopera)." },
+    { step: 4, goal: "لبس الأسلحة الأعلى", item: "DEX من اللبس (Sauna Robe DEX 100%)", rule: "اشترِ Sauna Robe وسكرلها 10x Overall DEX 100% عند Tulkas بـ 350k ميزو عشان تاخد +10 DEX مضمونة طول اللعبة!" },
     { step: 5, goal: "تطوير النجمات", item: "Ilbi Throwing-Stars (뇌전 +25 ATT)", rule: "بعد ما تظبط الـ Claw والـ Gloves. في 2.0 سعر الـ Ilbi نزل لـ 400k–860k، فاشترِها جاهزة!" },
     { step: 6, goal: "الـ End-Game", item: "Zakum Helm / Targa / Pink Cape / Earrings", rule: "قارن تكلفة التصنيع مع الجاهز (+5% ضريبة 거래소). ومتصرفش كل فلوسك على النجمات قبل Lv.120 عشان تحجز ميزانية Triple Throw 20!" }
   ],

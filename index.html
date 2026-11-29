@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليل Night Lord الكامل — MapleLand 2.0 (Lv.0 → Lv.136)</title>
-  <meta name="description" content="أكبر وأدق دليل عربي مصري لتلفيل Night Lord في MapleLand 2.0 من لفل 0 لحد 136 بالخرائط والصور والجير والكويستات وطرق التنقل — بناءً على أحدث بيانات 2026." />
+  <title>دليل Night Lord الكامل للمبتدئين — MapleLand 2.0 (Lv.0 → Lv.136)</title>
+  <meta name="description" content="دليل مصور ومنظم للمبتدئ وأول مرة تلعب MapleLand 2.0: تلفيل فارمينج صافي (Lv.0–136) لـ Night Lord بصور المهارات والوحوش والخرائط الكبيرة المرسوم عليها الطريق." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -16,46 +16,45 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon">
-          <img src="assets/items/star_ilbi.png" alt="Ilbi Throwing Star" class="pixel-art" />
+          <img src="assets/skills/triple_throw.png" alt="Night Lord" class="pixel-art" />
         </div>
         <div class="brand-text">
-          <h1>دليل Night Lord الكامل <span class="badge-20">MapleLand 2.0</span></h1>
-          <p class="brand-sub">من لفل 0 لحد لفل 136 بالشرح المصري المفصل — خرائط، تنقل، جير، ومهمات (تحديث نوفمبر 2026)</p>
+          <h1>دليل Night Lord المصوّر للمبتدئين <span class="badge-20">MapleLand 2.0</span></h1>
+          <p class="brand-sub">فارمينج صافي بدون كويستات جانبية (Lv.0 → Lv.136) — بالصور، المهارات، الوحوش، والطرق المرسومة</p>
         </div>
       </div>
 
       <div class="header-controls">
-        <div class="level-jump-box" title="اكتب لفلك الحالي عشان تروح للمرحلة بتاعتك علطول">
+        <div class="level-jump-box" title="اكتب لفلك الحالي عشان تروح لمرحلتك علطول">
           <label for="levelJumpInput">لفلك الحالي:</label>
           <input id="levelJumpInput" type="number" min="0" max="136" placeholder="0 - 136" />
           <button id="levelJumpBtn" type="button" class="btn-gold-sm">وديني مرحلتي</button>
         </div>
-        <div class="progress-pill" id="questProgressPill">
+        <button id="openBeginnerQuickBtn" type="button" class="progress-pill btn-beginner-pill">
           <span class="pill-dot"></span>
-          <span id="questProgressText">المهمات: 0 / 0</span>
-        </div>
+          <span>👶 أول مرة تلعب؟ ابدأ هنا</span>
+        </button>
       </div>
     </div>
 
     <!-- Primary Top Navigation -->
     <nav class="main-nav" aria-label="الأقسام الرئيسية">
-      <button class="nav-btn active" data-view="stages">🗺️ مراحل التلفيل (0 → 136)</button>
-      <button class="nav-btn" data-view="travel">🧭 أطلس التنقل والخرائط</button>
-      <button class="nav-btn" data-view="gear">🛡️ الجير والـ 100% Scrolls</button>
-      <button class="nav-btn" data-view="quests">📜 كل المهمات والـ Checklist</button>
-      <button class="nav-btn" data-view="tools">🧮 أدوات (Quiz 3rd Job + حاسبة EXP & DEX)</button>
+      <button class="nav-btn active" data-view="stages">⚔️ مسار الفارمينج (0 → 136)</button>
+      <button class="nav-btn" data-view="beginner">👶 دليل المبتدئ (أول مرة تلعب)</button>
+      <button class="nav-btn" data-view="travel">🗺️ الخرائط الكبيرة والطرق المرسومة</button>
+      <button class="nav-btn" data-view="gear">🛡️ الأسلحة، النجمات، والـ Scrolls</button>
+      <button class="nav-btn" data-view="tools">🧮 أدوات + امتحان الـ 3rd Job (Quiz 60)</button>
     </nav>
   </header>
 
   <!-- Main Workspace -->
   <main class="main-container">
-    <!-- VIEW 1: STAGES (0 -> 136) -->
+    <!-- VIEW 1: PURE FARMING STAGES (0 -> 136) -->
     <section id="view-stages" class="view-section active">
-      <!-- 2.0 Core Rules Banner (Collapsible) -->
       <details class="banner-20" id="patch20Summary">
         <summary>
-          <span class="banner-title">⚡ أهم قواعد وتعديلات MapleLand 2.0 اللي لازم تعرفها قبل ما تبدأ (اضغط للتفاصيل)</span>
-          <span class="banner-hint">تحديثات 2026</span>
+          <span class="banner-title">⚡ قواعد الفارمينج الصافي في MapleLand 2.0 اللي لازم تعرفها قبل ما تتحرك (اضغط للتفاصيل)</span>
+          <span class="banner-hint">تحديث نوفمبر 2026</span>
         </summary>
         <div class="banner-grid" id="patch20Grid"></div>
       </details>
@@ -69,14 +68,14 @@
       <article id="stageContent" class="stage-card"></article>
     </section>
 
-    <!-- VIEW 2: FULL TRAVEL & MAP ATLAS -->
+    <!-- VIEW 2: BEGINNER 101 GUIDE -->
+    <section id="view-beginner" class="view-section"></section>
+
+    <!-- VIEW 3: FULL ANNOTATED WORLD MAPS & TRAVEL -->
     <section id="view-travel" class="view-section"></section>
 
-    <!-- VIEW 3: FULL GEAR & SCROLLS -->
+    <!-- VIEW 4: GEAR, CLAWS, STARS & 100% SCROLL MERCHANTS -->
     <section id="view-gear" class="view-section"></section>
-
-    <!-- VIEW 4: MASTER QUEST TRACKER -->
-    <section id="view-quests" class="view-section"></section>
 
     <!-- VIEW 5: TOOLS (3RD JOB QUIZ + EXP CALC + DEX CALC + 10-MIN TEST) -->
     <section id="view-tools" class="view-section"></section>
@@ -85,12 +84,12 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>كل بيانات التلفيل، السكيلات، الكويستات، الجير، وحسابات الخبرة مأخوذة بالكامل من مقالات <strong>MapleLand 2.0 (نوفمبر 2026)</strong> على <a href="https://tamagotch.tistory.com/category/Game/%EB%A9%94%EC%9D%B4%ED%94%8C%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">tamagotch.tistory.com</a>.</p>
-      <p class="footer-note">تنبيه: أسعار السوق (الميزو) وفترات الإيفنتات بتتغير مع الباتشات، دايماً راجع سعر السوق في الـ Free Market / 거래소 قبل ما تشتري أو تبيع.</p>
+      <p>كل خرائط الفارمينج، توزيع السكيلات، الأسلحة، وحسابات الـ EXP مبنية على مقالات <strong>MapleLand 2.0 (نوفمبر 2026)</strong> على <a href="https://tamagotch.tistory.com/category/Game/%EB%A9%94%EC%9D%B4%ED%94%8C%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">tamagotch.tistory.com</a>.</p>
+      <p class="footer-note">الدليل مصمم على وضع الفارمينج الصافي (بدون أي مهمات جانبية مملة — فقط خطوات التحول الوظيفي الـ 4 الإجبارية عشان تقدر تترقى لـ Night Lord).</p>
     </div>
   </footer>
 
-  <!-- Image Lightbox Modal -->
+  <!-- Image & Annotated Map Lightbox Modal -->
   <div id="lightboxModal" class="lightbox-modal" hidden>
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
@@ -98,8 +97,8 @@
         <h3 id="lightboxTitle">معاينة الخريطة</h3>
         <button id="lightboxClose" type="button" class="lightbox-close" aria-label="إغلاق">✕</button>
       </div>
-      <div class="lightbox-body">
-        <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-body" id="lightboxBody">
+        <div id="lightboxVisualHost" class="lightbox-visual-host"></div>
         <p id="lightboxCaption" class="lightbox-caption"></p>
       </div>
     </div>
@@ -107,10 +106,10 @@
 
   <!-- Scripts -->
   <script src="js/data/meta20.js"></script>
+  <script src="js/data/beginner.js"></script>
   <script src="js/data/stages.js"></script>
   <script src="js/data/travel.js"></script>
   <script src="js/data/gear.js"></script>
-  <script src="js/data/quests.js"></script>
   <script src="js/data/tools.js"></script>
   <script src="js/app.js"></script>
 </body>

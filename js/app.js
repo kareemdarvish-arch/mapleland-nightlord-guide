@@ -1,41 +1,35 @@
 (() => {
   "use strict";
 
-  const STORAGE_QUESTS_KEY = "nl_ml20_done_quests";
-  const STORAGE_UI_KEY = "nl_ml20_ui_state";
+  const STORAGE_UI_KEY = "nl_ml20_ui_v2";
 
   const META_20 = window.NL_META_20 || [];
+  const BEGINNER = window.NL_BEGINNER_GUIDE || {};
   const STAGES = window.NL_STAGES || [];
   const TRAVEL_ATLAS = window.NL_TRAVEL_ATLAS || [];
   const GEAR_DATA = window.NL_GEAR_DATA || {};
-  const QUESTS = window.NL_QUESTS || [];
-  const CHARLIE_TABLE = window.NL_CHARLIE_TABLE || [];
-  const FAME_SUMMARY = window.NL_FAME_SUMMARY || [];
   const TOOLS_DATA = window.NL_TOOLS_DATA || {};
 
   const SUBTABS = [
-    { id: "build", label: "📊 البيلد والستات (Build)" },
-    { id: "maps", label: "🗺️ الخرائط والـ Minidungeons" },
-    { id: "travel", label: "🧭 التنقل خطوة بخطوة" },
-    { id: "gear", label: "🛡️ الجير والنجمات للمرحلة" },
-    { id: "quests", label: "📜 مهمات المرحلة (Quests)" }
+    { id: "build", label: "📊 الستات والمهارات (بالصور)" },
+    { id: "maps", label: "⚔️ خرائط الفارمينج والوحوش" },
+    { id: "travel", label: "🗺️ الخريطة الكبيرة + الطريق بالتفصيل" },
+    { id: "gear", label: "🛡️ الجير والأسلحة للمرحلة" },
+    { id: "job", label: "👑 التحول الوظيفي (الإجباري فقط)" }
   ];
 
   const state = {
     view: "stages",
     stageIdx: 0,
     subtab: "build",
-    doneQuests: new Set(),
     travelQuery: "",
     gearDropTab: "hats",
     gearDropQuery: "",
-    questQuery: "",
-    questStageFilter: "all",
-    questPriorityFilter: "all",
-    questStatusFilter: "all",
     quizQuery: "",
     quizCategory: "all"
   };
+
+  let wmUid = 0;
 
   function esc(val) {
     if (val === null || val === undefined) return "";
@@ -54,13 +48,9 @@
 
   function loadStorage() {
     try {
-      const savedQ = JSON.parse(localStorage.getItem(STORAGE_QUESTS_KEY) || "[]");
-      if (Array.isArray(savedQ)) {
-        savedQ.forEach((id) => state.doneQuests.add(id));
-      }
       const savedUi = JSON.parse(localStorage.getItem(STORAGE_UI_KEY) || "{}");
       if (savedUi && typeof savedUi === "object") {
-        if (["stages", "travel", "gear", "quests", "tools"].includes(savedUi.view)) {
+        if (["stages", "beginner", "travel", "gear", "tools"].includes(savedUi.view)) {
           state.view = savedUi.view;
         }
         if (Number.isInteger(savedUi.stageIdx) && savedUi.stageIdx >= 0 && savedUi.stageIdx < STAGES.length) {
@@ -70,14 +60,6 @@
           state.subtab = savedUi.subtab;
         }
       }
-    } catch (_) {
-      // Ignore storage failures in restricted browsing modes
-    }
-  }
-
-  function saveQuests() {
-    try {
-      localStorage.setItem(STORAGE_QUESTS_KEY, JSON.stringify([...state.doneQuests]));
     } catch (_) {}
   }
 
@@ -94,93 +76,154 @@
     if (!src) return "";
     return `
       <figure class="zoomable-figure" data-src="${esc(src)}" data-title="${esc(title || caption || alt)}" data-caption="${esc(caption)}">
-        <img src="${esc(src)}" alt="${esc(alt || caption)}" loading="lazy" />
+        <img src="${esc(src)}" alt="${esc(alt || caption)}" />
         <span class="zoom-pill">🔍 تكبير الصورة</span>
         ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}
       </figure>
     `;
   }
 
-  function renderRouteCards(routes) {
-    if (!routes || !routes.length) return "<p>لا توجد مسارات مسجلة لهذه المرحلة.</p>";
-    return routes
+  function buildWorldMapSvgOverlay(wm, idPrefix) {
+    const W = wm.width || 640;
+    const H = wm.height || 470;
+    const paths = wm.paths || [];
+    const nodes = wm.nodes || [];
+
+    const defsHtml = paths
+      .map((p, idx) => {
+        const c = p.color || "#f59e0b";
+        return `
+          <marker id="wm-arrow-${idPrefix}-${idx}" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${esc(c)}" stroke="#090c14" stroke-width="1.2" />
+          </marker>
+        `;
+      })
+      .join("");
+
+    const linesHtml = paths
+      .map((p, idx) => {
+        const pts = (p.points || []).map((pt) => `${pt[0]},${pt[1]}`).join(" ");
+        const c = p.color || "#f59e0b";
+        const dash = p.dashed ? 'stroke-dasharray="7 5"' : "";
+        return `
+          <polyline points="${pts}" fill="none" stroke="rgba(6, 9, 19, 0.9)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" ${dash} />
+          <polyline points="${pts}" fill="none" stroke="${esc(c)}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" ${dash} marker-end="url(#wm-arrow-${idPrefix}-${idx})" />
+        `;
+      })
+      .join("");
+
+    const nodesHtml = nodes
+      .map((n) => {
+        const c = n.color || "#f59e0b";
+        const label = `${n.num}. ${n.kr}`;
+        const pillW = Math.min(220, Math.max(82, label.length * 8.6 + 20));
+        const pillH = 22;
+        const rawCx = n.x + (n.dx || 0);
+        const rawCy = n.y + (n.dy !== undefined ? n.dy : -26);
+        const rx = Math.max(6, Math.min(W - pillW - 6, rawCx - pillW / 2));
+        const ry = Math.max(6, Math.min(H - pillH - 6, rawCy - pillH / 2));
+        const lx = rx + pillW / 2;
+        const ly = ry + pillH / 2;
+
+        return `
+          <line x1="${n.x}" y1="${n.y}" x2="${lx}" y2="${ly}" stroke="${esc(c)}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.85" />
+          <circle cx="${n.x}" cy="${n.y}" r="12" fill="rgba(9,12,20,0.85)" stroke="${esc(c)}" stroke-width="2.5" />
+          <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="11.5" font-weight="900">${esc(n.num)}</text>
+          <rect x="${rx}" y="${ry}" width="${pillW}" height="${pillH}" rx="6" fill="rgba(9, 12, 20, 0.92)" stroke="${esc(c)}" stroke-width="1.6" />
+          <text x="${lx}" y="${ry + 15}" text-anchor="middle" fill="#fde68a" font-family="Cairo, sans-serif" font-size="11" font-weight="800">${esc(label)}</text>
+        `;
+      })
+      .join("");
+
+    return `
+      <svg class="wm-overlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+        <defs>${defsHtml}</defs>
+        ${linesHtml}
+        ${nodesHtml}
+      </svg>
+    `;
+  }
+
+  function renderAnnotatedWorldMap(wm) {
+    wmUid += 1;
+    const uid = wmUid;
+    const svgHtml = buildWorldMapSvgOverlay(wm, uid);
+    const legendHtml = (wm.nodes || [])
       .map(
-        (route) => `
-      <div class="route-card">
-        <h4>📍 ${esc(route.title)}</h4>
-        <div class="route-steps">
-          ${(route.steps || [])
-            .map(
-              (step, idx) => `
-            <div class="route-step">
-              <span class="step-num">${idx + 1}</span>
-              <div>${esc(step)}</div>
-            </div>
-          `
-            )
-            .join("")}
+        (n) => `
+      <div class="wm-legend-item">
+        <span class="wm-node-dot" style="background:${esc(n.color || "#f59e0b")};">${esc(n.num)}</span>
+        <div class="wm-legend-text">
+          <span class="wm-kr-big">${esc(n.kr)}</span>
+          <span class="wm-sub">${esc(n.en)}</span>
         </div>
       </div>
     `
       )
       .join("");
-  }
 
-  function getPriorityClass(priorityType) {
-    if (priorityType === "must") return "q-must";
-    if (priorityType === "warn") return "q-warn";
-    return "q-opt";
-  }
-
-  function renderQuestCard(q) {
-    const done = state.doneQuests.has(q.id);
-    const prClass = getPriorityClass(q.priorityType);
     return `
-      <div class="quest-card ${done ? "completed" : ""}" data-quest-card="${esc(q.id)}">
-        <div class="quest-head">
-          <label class="quest-check-label">
-            <input type="checkbox" class="quest-checkbox" data-quest-id="${esc(q.id)}" ${done ? "checked" : ""} />
-            <span>${esc(q.title)}</span>
-          </label>
-          <div class="quest-tags">
-            <span class="q-tag q-lvl">${esc(q.level)}</span>
-            <span class="q-tag ${prClass}">${esc(q.priority)}</span>
-            ${q.npc ? `<span class="q-tag q-npc">NPC: ${esc(q.npc)}</span>` : ""}
-          </div>
-        </div>
-        ${q.krTitle ? `<div style="margin-bottom:8px;"><span class="kr-tag">${esc(q.krTitle)}</span> <span class="kr-tag">📌 ${esc(q.location)}</span></div>` : ""}
-        <div class="grid-2">
+      <div class="wm-annotated-card">
+        <div class="wm-annotated-head">
           <div>
-            ${
-              q.materials && q.materials.length
-                ? `<h4>🎒 المتطلبات والتجهيز المسبق:</h4><ul class="map-meta-list">${q.materials.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`
-                : ""
-            }
-            ${
-              q.rewards && q.rewards.length
-                ? `<h4>🎁 الجوائز:</h4><ul class="map-meta-list">${q.rewards.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`
-                : ""
-            }
+            <h3>🗺️ ${esc(wm.title)}</h3>
+            ${wm.subtitle ? `<p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">${esc(wm.subtitle)}</p>` : ""}
           </div>
-          <div>
-            ${
-              q.steps && q.steps.length
-                ? `<h4>👣 الخطوات بالتفصيل:</h4><div class="route-steps">${q.steps
-                    .map((st, idx) => `<div class="route-step"><span class="step-num">${idx + 1}</span><div>${esc(st)}</div></div>`)
-                    .join("")}</div>`
-                : ""
-            }
-          </div>
+          <span class="map-badge badge-primary">اضغط على الخريطة للتكبير بالأسهم</span>
         </div>
-        ${q.image ? `<div style="margin-top:12px;">${renderFigure(q.image, q.imageCaption || q.title, q.title, q.title)}</div>` : ""}
+        <div class="wm-canvas-wrap" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
+          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" />
+          ${svgHtml}
+          <span class="wm-zoom-hint">🔍 تكبير الخريطة والخطوط</span>
+        </div>
+        <div class="wm-legend-grid">${legendHtml}</div>
       </div>
     `;
   }
 
-  function updateQuestProgressPill() {
-    const el = document.getElementById("questProgressText");
-    if (!el) return;
-    el.textContent = `المهمات: ${state.doneQuests.size} / ${QUESTS.length}`;
+  function renderDetailedRoutes(routes) {
+    if (!routes || !routes.length) return "";
+    return routes
+      .map(
+        (route) => `
+      <div class="route-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <h4 style="margin:0;color:var(--gold);font-size:1.05rem;">📍 ${esc(route.title)}</h4>
+          ${route.summaryTime ? `<span class="q-tag q-must">${esc(route.summaryTime)}</span>` : ""}
+        </div>
+        <div class="route-steps">
+          ${(route.steps || [])
+            .map(
+              (st, idx) => `
+            <div class="route-step">
+              <span class="step-num">${idx + 1}</span>
+              <div style="flex:1;">
+                <div class="route-transition-bar">
+                  <span class="map-name-chip">${esc(st.fromKr)} (${esc(st.fromEn)})</span>
+                  <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
+                  <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
+                </div>
+                <div>${esc(st.text)}</div>
+                ${
+                  st.npcImg
+                    ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.78rem;color:var(--text-muted);">اضغط على الشخصية دي جوه اللعبة</span></div></div>`
+                    : ""
+                }
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${
+          route.screenshot
+            ? `<div style="margin-top:10px;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title)}</div>`
+            : ""
+        }
+      </div>
+    `
+      )
+      .join("");
   }
 
   function renderPatch20Banner() {
@@ -199,20 +242,18 @@
   function renderStageStepper() {
     const container = document.getElementById("stageStepper");
     if (!container) return;
-    container.innerHTML = STAGES.map((st, idx) => {
-      const doneInStage = (st.questIds || []).filter((id) => state.doneQuests.has(id)).length;
-      const totalInStage = (st.questIds || []).length;
-      return `
-        <button type="button" class="stage-step-btn ${idx === state.stageIdx ? "active" : ""}" data-stage-idx="${idx}" role="tab" aria-selected="${idx === state.stageIdx}">
-          <span class="step-lvl">${esc(st.levelRange)}</span>
-          <span class="step-title">${esc(st.shortTitle)}</span>
-          <span class="step-job">${esc(st.jobTitle)} ${totalInStage ? `· [${doneInStage}/${totalInStage}]` : ""}</span>
-        </button>
-      `;
-    }).join("");
+    container.innerHTML = STAGES.map(
+      (st, idx) => `
+      <button type="button" class="stage-step-btn ${idx === state.stageIdx ? "active" : ""}" data-stage-idx="${idx}" role="tab" aria-selected="${idx === state.stageIdx}">
+        <span class="step-lvl">${esc(st.levelRange)}</span>
+        <span class="step-title">${esc(st.shortTitle)}</span>
+        <span class="step-job">${esc(st.jobTitle)}</span>
+      </button>
+    `
+    ).join("");
   }
 
-  function renderBuildPanel(stage) {
+  function renderStageBuildPanel(stage) {
     const b = stage.build || {};
     const routesHtml = (b.skillRoutes || [])
       .map(
@@ -220,11 +261,25 @@
       <div class="panel-box">
         <h3>🎯 ${esc(r.name)}</h3>
         <p>${esc(r.desc)}</p>
-        <div class="skill-flow">
+        <div class="skill-visual-grid">
           ${(r.sequence || [])
             .map(
-              (item, idx) =>
-                `${idx > 0 ? `<span class="flow-arrow">←</span>` : ""}<div class="skill-chip">${esc(item.skill)} <span class="sp-lvl">${esc(item.sp)}</span></div>`
+              (item, idx) => `
+            <div class="skill-visual-card">
+              <span class="skill-order-badge">خطوة ${idx + 1}</span>
+              <div class="skill-icon-box">
+                <img src="${esc(item.icon)}" alt="${esc(item.skill)}" class="pixel-art" />
+              </div>
+              <div class="skill-visual-info">
+                <h4>${esc(item.skill)}</h4>
+                <div>
+                  <span class="skill-kr-big">${esc(item.krSkill)}</span>
+                  <span class="skill-sp-pill">${esc(item.sp)}</span>
+                </div>
+                <p>${esc(item.whatItDoes)}</p>
+              </div>
+            </div>
+          `
             )
             .join("")}
         </div>
@@ -233,21 +288,41 @@
       )
       .join("");
 
+    const avoidHtml = b.avoidSkill
+      ? `
+      <div class="panel-box" style="border-color:rgba(239,68,68,0.45);">
+        <h3 style="color:#fca5a5;">🚫 مهارة ممنوع تحط فيها نقط!</h3>
+        <div class="skill-visual-card skill-avoid" style="max-width:440px;">
+          <span class="skill-order-badge">ممنوع 0 SP</span>
+          <div class="skill-icon-box">
+            <img src="${esc(b.avoidSkill.icon)}" alt="${esc(b.avoidSkill.skill)}" class="pixel-art" />
+          </div>
+          <div class="skill-visual-info">
+            <h4>${esc(b.avoidSkill.skill)}</h4>
+            <span class="skill-kr-big">${esc(b.avoidSkill.krSkill)}</span>
+            <p>${esc(b.avoidSkill.reason)}</p>
+          </div>
+        </div>
+      </div>
+    `
+      : "";
+
     return `
       <div class="panel-box">
-        <h3>📈 قاعدة توزيع الـ AP والـ Stats في هذه المرحلة</h3>
-        <p>${esc(b.statRule)}</p>
-        ${b.allLukWarning ? `<div class="callout callout-warn"><strong>⚠️ تحذير بخصوص All-LUK و MapleLand 2.0</strong><div>${esc(b.allLukWarning)}</div></div>` : ""}
+        <h3>📈 توزيع نقط القوة (اضغط S في الكيبورد)</h3>
+        <p style="font-size:0.96rem;">${esc(b.statRule)}</p>
+        ${b.allLukWarning ? `<div class="callout callout-warn"><strong>⚠️ نصيحة مهمة عشان متغلطش</strong><div>${esc(b.allLukWarning)}</div></div>` : ""}
       </div>
       ${routesHtml}
+      ${avoidHtml}
       ${
         b.skillExplanations && b.skillExplanations.length
-          ? `<div class="panel-box"><h3>💡 ليه التوزيعة دي بالذات؟</h3><ul class="map-meta-list">${b.skillExplanations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+          ? `<div class="panel-box"><h3>💡 ليه وزعنا المهارات بالترتيب ده؟</h3><ul class="map-meta-list">${b.skillExplanations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
           : ""
       }
       ${
         b.patch20Alerts && b.patch20Alerts.length
-          ? `<div class="callout callout-purple"><strong>⚡ تنبيهات باتش MapleLand 2.0 لهذه المرحلة</strong><ul class="map-meta-list">${b.patch20Alerts.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`
+          ? `<div class="callout callout-purple"><strong>⚡ حاجات مهمة في باتش MapleLand 2.0</strong><ul class="map-meta-list">${b.patch20Alerts.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`
           : ""
       }
     `;
@@ -259,31 +334,56 @@
     return "badge-primary";
   }
 
-  function renderMapsPanel(stage) {
+  function renderStageMapsPanel(stage) {
     const m = stage.maps || {};
     const spotsHtml = (m.huntingSpots || [])
       .map((spot) => {
         const hasTwo = Boolean(spot.render && spot.minimap);
-        return `
-        <div class="map-card" style="margin-bottom:16px;">
-          <div class="map-card-head">
-            <div>
-              <h4>${esc(spot.name)}</h4>
-              <span class="kr-tag">${esc(spot.krName)}</span>
-              <span class="kr-tag">${esc(spot.levelRec)}</span>
+        const mobsHtml = (spot.mobSprites || []).length
+          ? `
+            <div style="padding:10px 16px 0;">
+              <div style="font-size:0.84rem;font-weight:800;color:#c4b5fd;margin-bottom:6px;">👾 شكل الوحوش اللي هتضربها في الخريطة دي:</div>
+              <div class="mob-strip" style="padding:0;">
+                ${spot.mobSprites
+                  .map(
+                    (mb) => `
+                  <div class="mob-chip">
+                    <div class="mob-sprite-box"><img src="${esc(mb.img)}" alt="${esc(mb.name)}" /></div>
+                    <div class="mob-info">
+                      <strong>${esc(mb.name)}</strong>
+                      <span class="mob-kr">${esc(mb.krName)}</span>
+                      <span class="mob-drop">${esc(mb.dropNote)}</span>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
             </div>
-            <span class="map-badge ${getBadgeClass(spot.badgeType)}">${esc(spot.badge)}</span>
+          `
+          : "";
+
+        return `
+        <div class="map-card" style="margin-bottom:18px;">
+          <div class="map-hero-banner">
+            <div>
+              <span class="map-giant-kr">${esc(spot.krName)}</span>
+              <span class="map-giant-sub">${esc(spot.name)} (${esc(spot.enName || "")})</span>
+              <span class="map-lvl-pill">${esc(spot.levelRec)}</span>
+            </div>
+            <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
           </div>
+
+          ${mobsHtml}
+
           <div class="map-media-grid ${hasTwo ? "two-col" : ""}">
-            ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكامل: ${spot.name}`, spot.name, spot.name) : ""}
-            ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`) : ""}
+            ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name, false) : ""}
+            ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap اللي فوق شمال الشاشة: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`, false) : ""}
           </div>
+
           <div class="map-card-body">
-            <ul class="map-meta-list">
-              <li><strong>الوحوش:</strong> ${esc(spot.mobs)}</li>
-              <li><strong>ليه المكان ده ممتاز:</strong> ${esc(spot.why)}</li>
-            </ul>
-            ${spot.moveSignal ? `<div class="callout callout-tip" style="margin-top:10px;"><strong>🚦 إمتى تنقل من الخريطة؟</strong><div>${esc(spot.moveSignal)}</div></div>` : ""}
+            <div style="font-size:0.94rem;"><strong>💡 ليه تقف هنا (فارمينج صافي):</strong> ${esc(spot.why)}</div>
+            ${spot.moveSignal ? `<div class="callout callout-tip" style="margin-top:10px;"><strong>🚦 إمتى تسيب الخريطة وتروح اللي بعدها؟</strong><div>${esc(spot.moveSignal)}</div></div>` : ""}
           </div>
         </div>
       `;
@@ -294,16 +394,16 @@
       m.minidungeons && m.minidungeons.length
         ? `
         <div class="panel-box">
-          <h3>🚪 خرائط الـ Minidungeon (☆) المتاحة في المرحلة دي</h3>
+          <h3>🚪 غرف الفارمينج الخاصة (Minidungeon ☆) لو الخريطة العادية زحمة</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>اسم الـ Minidungeon</th>
-                  <th>المدخل (Entrance)</th>
-                  <th>اللفل</th>
+                  <th>الاسم الكوري والإنجليزي</th>
+                  <th>تدخلها منين؟</th>
+                  <th>لفل الوحوش</th>
                   <th>عدد الغرف</th>
-                  <th>الحكم في 2.0</th>
+                  <th>النصيحة</th>
                 </tr>
               </thead>
               <tbody>
@@ -311,7 +411,7 @@
                   .map(
                     (md) => `
                   <tr>
-                    <td><strong>${esc(md.name)}</strong></td>
+                    <td><strong style="color:var(--gold);">${esc(md.name)}</strong></td>
                     <td>${esc(md.entrance)}</td>
                     <td class="mono">${esc(md.level)}</td>
                     <td>${esc(md.rooms)}</td>
@@ -329,7 +429,7 @@
 
     return `
       <div class="callout callout-info">
-        <strong>🧭 ملخص خطة الصيد والتنقل في ${esc(stage.levelRange)}</strong>
+        <strong>⚔️ خطة الفارمينج الصافية في ${esc(stage.levelRange)} (بدون مهمات!)</strong>
         <div>${esc(m.moveRuleSummary)}</div>
       </div>
       ${spotsHtml}
@@ -337,23 +437,24 @@
     `;
   }
 
-  function renderTravelPanel(stage) {
+  function renderStageTravelPanel(stage) {
     const t = stage.travel || {};
+    const mapsHtml = (t.annotatedMaps || []).map(renderAnnotatedWorldMap).join("");
     return `
-      <div class="panel-box">
-        <h3>🧭 نظرة عامة على طرق المرحلة</h3>
-        <p>${esc(t.overview)}</p>
-        ${t.worldMap ? renderFigure(t.worldMap, t.worldMapCaption || stage.shortTitle, stage.shortTitle, stage.shortTitle) : ""}
+      <div class="callout callout-info">
+        <strong>🧭 شرح الطريق بالتفصيل للمبتدئ (افتح خريطة العالم W جوه اللعبة وقارن الأسامي الكبيرة!)</strong>
+        <div>${esc(t.overview)}</div>
       </div>
-      ${renderRouteCards(t.routes)}
+      ${mapsHtml}
+      ${renderDetailedRoutes(t.routes)}
     `;
   }
 
-  function renderGearPanel(stage) {
+  function renderStageGearPanel(stage) {
     const g = stage.gear || {};
     return `
       <div class="callout callout-tip">
-        <strong>🛡️ نصيحة تطوير الجير في ${esc(stage.levelRange)}</strong>
+        <strong>🛡️ تشتري وتلبس إيه في ${esc(stage.levelRange)}؟</strong>
         <div>${esc(g.priorityTip)}</div>
       </div>
       <div class="gear-grid">
@@ -377,18 +478,74 @@
     `;
   }
 
-  function renderStageQuestsPanel(stage) {
-    const ids = stage.questIds || [];
-    const list = QUESTS.filter((q) => ids.includes(q.id));
-    if (!list.length) {
-      return `<div class="callout callout-info"><strong>لا توجد مهمات إجبارية مسجلة لهذه المرحلة</strong><div>يمكنك التركيز بالكامل على التلفيل أو مراجعة تبويب كل المهمات أعلى الصفحة.</div></div>`;
+  function renderStageJobPanel(stage) {
+    const j = stage.jobAdvance || {};
+    if (!j.hasJobChange) {
+      return `
+        <div class="callout callout-tip">
+          <strong>🌿 وضع الفارمينج الصافي 100% — مفيش أي مهمات هنا!</strong>
+          <div>${esc(j.note || "ركز بالكامل في ضرب الوحوش ورفع الليفل في الخرائط اللي في التبويب اللي جنبه.")}</div>
+        </div>
+      `;
     }
+
+    const extraNpcsHtml = (j.extraNpcs || []).length
+      ? `
+        <div class="mob-strip" style="padding:10px 0 0;">
+          ${j.extraNpcs
+            .map(
+              (n) => `
+            <div class="npc-inline-card">
+              <img src="${esc(n.img)}" alt="${esc(n.name)}" class="pixel-art" />
+              <strong>${esc(n.name)}</strong>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `
+      : "";
+
     return `
-      <div class="callout callout-info">
-        <strong>✅ علم صح على كل مهمة تخلصها</strong>
-        <div>تقدمك بيتحفظ أوتوماتيكياً على متصفحك (LocalStorage) ومترابط مع صفحة "كل المهمات".</div>
+      <div class="callout callout-purple">
+        <strong>👑 ده التحول الوظيفي الإجباري فقط — عشان تفتح سكيلات وظيفتك الجديدة (باقي اللعبة فارمينج من غير كويستات!)</strong>
+        <div>اللفل المطلوب: <strong>${esc(j.level)}</strong></div>
       </div>
-      ${list.map(renderQuestCard).join("")}
+      <div class="panel-box">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="mob-sprite-box" style="width:64px;height:64px;">
+            <img src="${esc(j.npcImg)}" alt="${esc(j.npcName)}" class="pixel-art" />
+          </div>
+          <div>
+            <h3 style="margin:0;">${esc(j.title)}</h3>
+            <div class="map-giant-kr" style="font-size:1.05rem;margin-top:3px;">${esc(j.mapKr)}</div>
+            <div style="font-size:0.86rem;color:var(--text-muted);">الشخصية (NPC): <strong>${esc(j.npcName)}</strong></div>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          <strong>✅ شروط لازم تكون جاهزة قبل ما تروح:</strong>
+          <div>${esc(j.prereq)}</div>
+        </div>
+        ${extraNpcsHtml}
+        <div class="route-steps" style="margin-top:14px;">
+          ${(j.steps || [])
+            .map(
+              (st, idx) => `
+            <div class="route-step">
+              <span class="step-num">${idx + 1}</span>
+              <div>${esc(st)}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${
+          stage.id === "stage-4"
+            ? `<div style="margin-top:12px;"><button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:10px 16px;font-size:0.92rem;">🧮 افتح أداة حل امتحان الـ 3rd Job (60 سؤال فوراً)</button></div>`
+            : ""
+        }
+        ${j.screenshot ? `<div style="margin-top:14px;">${renderFigure(j.screenshot, j.screenshotCaption || j.title, j.title, j.title)}</div>` : ""}
+      </div>
     `;
   }
 
@@ -396,15 +553,14 @@
     const container = document.getElementById("stageContent");
     if (!container || !STAGES.length) return;
     const stage = STAGES[state.stageIdx] || STAGES[0];
+    const qs = stage.quickStart || {};
 
     let panelHtml = "";
-    if (state.subtab === "build") panelHtml = renderBuildPanel(stage);
-    else if (state.subtab === "maps") panelHtml = renderMapsPanel(stage);
-    else if (state.subtab === "travel") panelHtml = renderTravelPanel(stage);
-    else if (state.subtab === "gear") panelHtml = renderGearPanel(stage);
-    else if (state.subtab === "quests") panelHtml = renderStageQuestsPanel(stage);
-
-    const questCount = (stage.questIds || []).length;
+    if (state.subtab === "build") panelHtml = renderStageBuildPanel(stage);
+    else if (state.subtab === "maps") panelHtml = renderStageMapsPanel(stage);
+    else if (state.subtab === "travel") panelHtml = renderStageTravelPanel(stage);
+    else if (state.subtab === "gear") panelHtml = renderStageGearPanel(stage);
+    else if (state.subtab === "job") panelHtml = renderStageJobPanel(stage);
 
     container.innerHTML = `
       <div class="stage-hero">
@@ -417,25 +573,31 @@
             <p>${esc(stage.jobTitle)} <span class="kr-tag">${esc(stage.krJob)}</span></p>
           </div>
         </div>
-        <div class="stage-kpis">
-          ${(stage.kpis || [])
-            .map(
-              (k) => `
-            <div class="kpi-chip">
-              <span>${esc(k.label)}</span>
-              <strong>${esc(k.val)}</strong>
-            </div>
-          `
-            )
-            .join("")}
+      </div>
+
+      <div class="quick-start-grid">
+        <div class="quick-tile">
+          <div class="quick-tile-label">🎯 هدف المرحلة</div>
+          <div class="quick-tile-val">${esc(qs.goal)}</div>
+        </div>
+        <div class="quick-tile">
+          <div class="quick-tile-label">🗡️ السلاح والنجمات</div>
+          <div class="quick-tile-val">${esc(qs.weapon)}</div>
+        </div>
+        <div class="quick-tile">
+          <div class="quick-tile-label">⚔️ أفضل خريطة (بالكوري)</div>
+          <div class="quick-tile-val big-kr">${esc(qs.bestMap)}</div>
+        </div>
+        <div class="quick-tile">
+          <div class="quick-tile-label">📈 نقط الـ Stats (AP)</div>
+          <div class="quick-tile-val">${esc(qs.statFocus)}</div>
         </div>
       </div>
 
-      <div class="subtabs-bar" role="tablist">
-        ${SUBTABS.map((t) => {
-          const badge = t.id === "quests" ? ` (${questCount})` : "";
-          return `<button type="button" class="subtab-btn ${state.subtab === t.id ? "active" : ""}" data-subtab="${t.id}">${esc(t.label)}${badge}</button>`;
-        }).join("")}
+      <div class="subtabs-bar" role="tablist" style="margin-top:16px;">
+        ${SUBTABS.map(
+          (t) => `<button type="button" class="subtab-btn ${state.subtab === t.id ? "active" : ""}" data-subtab="${t.id}">${esc(t.label)}</button>`
+        ).join("")}
       </div>
 
       <div class="subtab-panel active">
@@ -449,6 +611,133 @@
     `;
   }
 
+  function renderBeginnerView() {
+    const view = document.getElementById("view-beginner");
+    if (!view) return;
+    const intro = BEGINNER.intro || {};
+    const stars = BEGINNER.starRule || {};
+
+    view.innerHTML = `
+      <div class="callout callout-tip">
+        <strong style="font-size:1.12rem;">👶 ${esc(intro.title)}</strong>
+        <div style="font-size:0.96rem;">${esc(intro.desc)}</div>
+      </div>
+
+      <div class="panel-box">
+        <h3>⌨️ 1. أزرار الكيبورد الأساسية جوه اللعبة</h3>
+        <div class="hotkey-grid">
+          ${(BEGINNER.hotkeys || [])
+            .map(
+              (hk) => `
+            <div class="hotkey-card">
+              <div class="keycap">${esc(hk.key)}</div>
+              <div>
+                <strong style="display:block;font-size:0.92rem;color:var(--text-main);">${esc(hk.title)}</strong>
+                <span style="font-size:0.81rem;color:var(--text-muted);">${esc(hk.desc)}</span>
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>📊 2. يعني إيه LUK و DEX و قاعدة 1–3 ضربات؟</h3>
+        <div class="gear-grid">
+          ${(BEGINNER.statsExplained || [])
+            .map(
+              (st) => `
+            <div class="gear-card">
+              <div class="gear-icon-frame"><img src="${esc(st.icon)}" alt="${esc(st.name)}" class="pixel-art" /></div>
+              <div class="gear-info">
+                <span class="gear-slot-tag">${esc(st.badge)}</span>
+                <h4>${esc(st.name)}</h4>
+                <p>${esc(st.text)}</p>
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>⭐ 3. ${esc(stars.title)}</h3>
+        <div class="route-steps">
+          ${(stars.steps || [])
+            .map(
+              (s, i) => `
+            <div class="route-step">
+              <span class="step-num">${i + 1}</span>
+              <div>${esc(s)}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        <div class="gear-grid" style="margin-top:12px;">
+          ${(stars.icons || [])
+            .map(
+              (ic) => `
+            <div class="gear-card">
+              <div class="gear-icon-frame"><img src="${esc(ic.img)}" alt="${esc(ic.label)}" class="pixel-art" /></div>
+              <div class="gear-info"><h4>${esc(ic.label)}</h4></div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>🚕 4. الشخصيات اللي هتستخدمها عشان تسافر بسرعة (اعرف شكلهم من الصور!)</h3>
+        <div class="grid-2">
+          ${(BEGINNER.travelNpcs || [])
+            .map(
+              (n) => `
+            <div class="gear-card">
+              <div class="mob-sprite-box"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
+              <div class="gear-info">
+                <span class="gear-slot-tag">${esc(n.cost)}</span>
+                <h4>${esc(n.npc)}</h4>
+                <p><strong>تلاقيه فين:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>🇰🇷 5. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الكلمة الكوري في اللعبة</th>
+                <th>معناها بالمصري</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(BEGINNER.koreanDictionary || [])
+                .map(
+                  (d) => `
+                <tr>
+                  <td><span class="skill-kr-big" style="font-size:1.04rem;">${esc(d.kr)}</span></td>
+                  <td>${esc(d.mean)}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function renderTravelResultsHtml() {
     const q = state.travelQuery.trim().toLowerCase();
     const filtered = TRAVEL_ATLAS.filter((item) => {
@@ -456,8 +745,8 @@
       const hay = [
         item.region,
         item.krRegion,
-        item.worldMapCaption,
-        ...(item.routes || []).flatMap((r) => [r.title, ...(r.steps || [])])
+        ...(item.annotatedMaps || []).flatMap((m) => [m.title, m.subtitle, ...(m.nodes || []).flatMap((n) => [n.kr, n.en])]),
+        ...(item.routes || []).flatMap((r) => [r.title, ...(r.steps || []).flatMap((s) => [s.fromKr, s.fromEn, s.toKr, s.toEn, s.text])])
       ]
         .join(" ")
         .toLowerCase();
@@ -465,25 +754,26 @@
     });
 
     if (!filtered.length) {
-      return `<div class="callout callout-warn"><strong>مفيش نتائج مطابقة للبحث "${esc(state.travelQuery)}"</strong><div>جرب البحث باسم قارة أو مدينة تانية (مثل Spinel, Orbis, Magatia, Tulkas, Leafre).</div></div>`;
+      return `<div class="callout callout-warn"><strong>مفيش نتائج مطابقة للبحث "${esc(state.travelQuery)}"</strong><div>جرب البحث باسم قارة أو مدينة أو خريطة (مثلاً: Sahel, Leafre, Magatia, Tulkas, Spinel, Eos, Squids, Oblivion).</div></div>`;
     }
 
     return filtered
       .map(
         (reg) => `
       <div class="panel-box">
-        <h3>🌍 ${esc(reg.region)} <span class="kr-tag">${esc(reg.krRegion)}</span></h3>
-        <div class="map-media-grid ${(reg.extraImages || []).length ? "two-col" : ""}" style="padding:0; margin-bottom:14px;">
-          ${renderFigure(reg.worldMap, reg.worldMapCaption, reg.region, reg.region)}
-          ${
-            (reg.extraImages || []).length
-              ? `<div style="display:flex;flex-direction:column;gap:10px;">${reg.extraImages
-                  .map((ex) => renderFigure(ex.src, ex.caption, ex.caption, reg.region))
-                  .join("")}</div>`
-              : ""
-          }
+        <div style="margin-bottom:12px;">
+          <h3 style="margin:0 0 4px;">🌍 ${esc(reg.region)}</h3>
+          <span class="skill-kr-big">${esc(reg.krRegion)}</span>
         </div>
-        ${renderRouteCards(reg.routes)}
+        ${(reg.annotatedMaps || []).map(renderAnnotatedWorldMap).join("")}
+        ${
+          (reg.extraImages || []).length
+            ? `<div class="map-media-grid ${(reg.extraImages || []).length > 1 ? "two-col" : ""}" style="padding:0;margin-bottom:14px;">${reg.extraImages
+                .map((ex) => renderFigure(ex.src, ex.caption, ex.caption, reg.region))
+                .join("")}</div>`
+            : ""
+        }
+        ${renderDetailedRoutes(reg.routes)}
       </div>
     `
       )
@@ -495,7 +785,7 @@
     if (!view) return;
     view.innerHTML = `
       <div class="filter-bar">
-        <input type="search" id="travelSearchInput" placeholder="ابحث عن أي قارة، تاكسي، بوابة سرية، سفينة أو مدينة (مثلاً: Leafre, Eos, Magatia, Tulkas, Spinel)..." value="${esc(state.travelQuery)}" />
+        <input type="search" id="travelSearchInput" placeholder="ابحث عن أي خريطة أو مدينة أو طريق (مثلاً: Leafre, Eos, Magatia, Tulkas, Spinel, Squids, Oblivion)..." value="${esc(state.travelQuery)}" />
       </div>
       <div id="travelResultsContainer">${renderTravelResultsHtml()}</div>
     `;
@@ -609,7 +899,7 @@
       </div>
 
       <div class="panel-box">
-        <h3>📜 4. أماكن تجار سكرولات الـ 100% السريين (متشتريش Overall DEX 100% أو Secret Spell Scroll بأغلى من سعرهم!)</h3>
+        <h3>📜 4. أماكن تجار سكرولات الـ 100% السريين (عشان تسكرل Sauna و Eisen رخيص!)</h3>
         <div class="grid-2">
           ${(GEAR_DATA.scrollMerchants || [])
             .map(
@@ -639,7 +929,7 @@
       </div>
 
       <div class="panel-box">
-        <h3>🦊 5. جداول دروب دروع الحرامي الكاملة (Hats, Gloves, Shoes, Overalls, Capes)</h3>
+        <h3>🦊 5. جداول دروب دروع الحرامي الكاملة من الوحوش</h3>
         <div class="subtabs-bar" style="background:transparent;border:none;padding:0 0 12px;">
           ${dropCategories
             .map(
@@ -664,120 +954,6 @@
             </thead>
             <tbody id="gearDropTableBody">
               ${renderGearDropRowsHtml()}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderQuestsListHtml() {
-    const q = state.questQuery.trim().toLowerCase();
-    const filtered = QUESTS.filter((item) => {
-      if (state.questStageFilter !== "all" && item.stageId !== state.questStageFilter) return false;
-      if (state.questPriorityFilter !== "all" && item.priorityType !== state.questPriorityFilter) return false;
-      const isDone = state.doneQuests.has(item.id);
-      if (state.questStatusFilter === "done" && !isDone) return false;
-      if (state.questStatusFilter === "todo" && isDone) return false;
-      if (q) {
-        const hay = `${item.title} ${item.krTitle} ${item.npc} ${item.location} ${(item.materials || []).join(" ")} ${(item.rewards || []).join(" ")}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    return filtered.length
-      ? filtered.map(renderQuestCard).join("")
-      : `<div class="callout callout-warn"><strong>مفيش مهمات مطابقة للفلتر ده</strong><div>غيّر الفلتر أو امسح كلمة البحث.</div></div>`;
-  }
-
-  function renderQuestsView() {
-    const view = document.getElementById("view-quests");
-    if (!view) return;
-
-    view.innerHTML = `
-      <div class="callout callout-tip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-        <div>
-          <strong id="questViewSummaryTitle">📜 متابع مهمات الـ Night Lord (تم إنجاز ${state.doneQuests.size} من أصل ${QUESTS.length} مهمة)</strong>
-          <div>تقدر تفلتر حسب المرحلة أو الأولوية (المهمات الإجبارية واللي لازم تجهز لها بدري) وتعلّم صح على اللي خلصته.</div>
-        </div>
-        <button type="button" class="btn-nav-stage" id="resetQuestsBtn">🗑️ تصفير كل التحديد</button>
-      </div>
-
-      <div class="filter-bar">
-        <input type="search" id="questSearchInput" placeholder="ابحث باسم الكويست أو الـ NPC أو الجائزة (مثل: Icarus, GFA, Alcaster, Ilbi, Manon)..." value="${esc(state.questQuery)}" />
-        <select id="questStageSelect">
-          <option value="all" ${state.questStageFilter === "all" ? "selected" : ""}>كل المراحل (0 → 136)</option>
-          ${STAGES.map(
-            (st) => `<option value="${esc(st.id)}" ${state.questStageFilter === st.id ? "selected" : ""}>${esc(st.shortTitle)} (${esc(st.levelRange)})</option>`
-          ).join("")}
-        </select>
-        <select id="questPrioritySelect">
-          <option value="all" ${state.questPriorityFilter === "all" ? "selected" : ""}>كل الأولويات</option>
-          <option value="must" ${state.questPriorityFilter === "must" ? "selected" : ""}>إجباري / عائد عالي</option>
-          <option value="warn" ${state.questPriorityFilter === "warn" ? "selected" : ""}>مهمات فيها تحذير خاص</option>
-          <option value="opt" ${state.questPriorityFilter === "opt" ? "selected" : ""}>اختياري / بديل</option>
-        </select>
-        <select id="questStatusSelect">
-          <option value="all" ${state.questStatusFilter === "all" ? "selected" : ""}>الكل (اللي خلص واللي لسه)</option>
-          <option value="todo" ${state.questStatusFilter === "todo" ? "selected" : ""}>لسه متعملتش</option>
-          <option value="done" ${state.questStatusFilter === "done" ? "selected" : ""}>اللي خلصت فقط ✓</option>
-        </select>
-      </div>
-
-      <div id="questsListContainer">
-        ${renderQuestsListHtml()}
-      </div>
-
-      <div class="panel-box" style="margin-top:20px;">
-        <h3>🎖️ جدول تبديلات الرقيب Charlie (찰리중사 — 25 Etc مقابل سكرولات و Ores في Orbis)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>أداة الوحش (100 حبة = أفضل سعر؟ احسب!)</th>
-                <th>السكرول المستهدف</th>
-                <th>المنطقة</th>
-                <th>نصيحة 2.0</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${CHARLIE_TABLE.map(
-                (r) => `
-                <tr>
-                  <td><strong>${esc(r.item)}</strong></td>
-                  <td><span class="kr-tag">${esc(r.targetScroll)}</span></td>
-                  <td>${esc(r.region)}</td>
-                  <td>${esc(r.note)}</td>
-                </tr>
-              `
-              ).join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <h3>🌟 ملخص نقاط الشهرة (Fame) حسب كل قارة</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>القارة / المنطقة</th>
-                <th>إجمالي Fame</th>
-                <th>أهم الكويستات</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${FAME_SUMMARY.map(
-                (r) => `
-                <tr>
-                  <td><strong>${esc(r.region)}</strong></td>
-                  <td class="mono" style="color:var(--gold);font-weight:800;">${esc(r.total)}</td>
-                  <td>${esc(r.highlights)}</td>
-                </tr>
-              `
-              ).join("")}
             </tbody>
           </table>
         </div>
@@ -842,8 +1018,8 @@
 
   function updateDexCalc() {
     const targetDex = Math.max(0, parseInt(document.getElementById("calcTargetClaw")?.value || "140", 10) || 0);
-    const baseDex = Math.max(0, parseInt(document.getElementById("calcBaseDex")?.value || "40", 10) || 0);
-    const gearDex = Math.max(0, parseInt(document.getElementById("calcGearDex")?.value || "20", 10) || 0);
+    const baseDex = Math.max(0, parseInt(document.getElementById("calcBaseDex")?.value || "80", 10) || 0);
+    const gearDex = Math.max(0, parseInt(document.getElementById("calcGearDex")?.value || "35", 10) || 0);
     const mwOn = Boolean(document.getElementById("calcMwToggle")?.checked);
     const out = document.getElementById("dexCalcResult");
     if (!out) return;
@@ -856,10 +1032,10 @@
     if (targetDex === 0) {
       advice = "السلاح ده 0 DEX (Maple Series)! يعني مش محتاج أي DEX زيادة عشان تلبسه — ركز كل الباقي في LUK.";
     } else if (diff >= 0) {
-      advice = `✅ تمام جداً! معاك زيادة <strong style="color:var(--emerald);">+${diff} DEX</strong> فوق شرط السلاح. تقدر تحط أي نقط جديدة في LUK (أو تقلل Base DEX لو هتعمل Gear أقوى).`;
+      advice = `✅ تمام جداً! معاك زيادة <strong style="color:var(--emerald);">+${diff} DEX</strong> فوق شرط السلاح. تقدر تحط أي نقط جديدة في LUK.`;
     } else {
       const missing = Math.abs(diff);
-      const saunaNote = missing <= 10 ? " (تقدر تعوّضه فوراً بـ Blue/Red Sauna Robe 10x DEX 100% بـ 350k عند Tulkas!)" : ` (محتاج ${missing} نقطة من Base DEX أو Gear زي Sauna +10 و ZHelm +15 وغيرها).`;
+      const saunaNote = missing <= 10 ? " (تقدر تعوّضه فوراً بـ Blue/Red Sauna Robe 10x DEX 100% بـ 350k عند Tulkas!)" : ` (محتاج ${missing} نقطة من Base DEX أو Gear زي Sauna +10).`;
       advice = `⚠️ ناقصك <strong style="color:var(--crimson);">${missing} DEX</strong> عشان تلبس السلاح المطلوب${saunaNote}`;
     }
 
@@ -1085,12 +1261,12 @@
     if (viewName === "stages") {
       renderStageStepper();
       renderStageCard();
+    } else if (viewName === "beginner") {
+      renderBeginnerView();
     } else if (viewName === "travel") {
       renderTravelAtlasView();
     } else if (viewName === "gear") {
       renderGearView();
-    } else if (viewName === "quests") {
-      renderQuestsView();
     } else if (viewName === "tools") {
       renderToolsView();
     }
@@ -1113,49 +1289,71 @@
     document.getElementById("stageStepper")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  function openLightbox(src, title, caption) {
+  function openImageLightbox(src, title, caption) {
     const modal = document.getElementById("lightboxModal");
-    const img = document.getElementById("lightboxImg");
+    const host = document.getElementById("lightboxVisualHost");
     const ttl = document.getElementById("lightboxTitle");
     const cap = document.getElementById("lightboxCaption");
-    if (!modal || !img) return;
-    img.src = src;
-    img.alt = caption || title || "";
-    if (ttl) ttl.textContent = title || "معاينة الخريطة";
+    if (!modal || !host) return;
+    host.innerHTML = `<img class="lightbox-plain-img" src="${esc(src)}" alt="${esc(caption || title || "")}" />`;
+    if (ttl) ttl.textContent = title || "معاينة الصورة";
     if (cap) cap.textContent = caption || "";
+    modal.hidden = false;
+  }
+
+  function openAnnotatedMapLightbox(canvasWrapEl) {
+    const modal = document.getElementById("lightboxModal");
+    const host = document.getElementById("lightboxVisualHost");
+    const ttl = document.getElementById("lightboxTitle");
+    const cap = document.getElementById("lightboxCaption");
+    if (!modal || !host) return;
+
+    const cloneWrap = canvasWrapEl.cloneNode(true);
+    const zoomPill = cloneWrap.querySelector(".wm-zoom-hint");
+    if (zoomPill) zoomPill.remove();
+
+    host.innerHTML = "";
+    host.appendChild(cloneWrap);
+
+    const card = canvasWrapEl.closest(".wm-annotated-card");
+    const legend = card?.querySelector(".wm-legend-grid");
+    if (legend) {
+      host.appendChild(legend.cloneNode(true));
+    }
+
+    if (ttl) ttl.textContent = canvasWrapEl.dataset.wmTitle || "خريطة العالم والطريق";
+    if (cap) cap.textContent = canvasWrapEl.dataset.wmSub || "";
     modal.hidden = false;
   }
 
   function closeLightbox() {
     const modal = document.getElementById("lightboxModal");
+    const host = document.getElementById("lightboxVisualHost");
+    if (host) host.innerHTML = "";
     if (modal) modal.hidden = true;
   }
 
-  function refreshQuestsList() {
-    const el = document.getElementById("questsListContainer");
-    if (el) el.innerHTML = renderQuestsListHtml();
-  }
-
   function wireEvents() {
-    // Top Navigation
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // Level Jump
+    document.getElementById("openBeginnerQuickBtn")?.addEventListener("click", () => {
+      switchView("beginner");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
     document.getElementById("levelJumpBtn")?.addEventListener("click", jumpToLevel);
     document.getElementById("levelJumpInput")?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") jumpToLevel();
     });
 
-    // Lightbox close triggers
     document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
     document.getElementById("lightboxBackdrop")?.addEventListener("click", closeLightbox);
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
 
-    // Delegated clicks across dynamic content
     document.addEventListener("click", (e) => {
       const stageBtn = e.target.closest(".stage-step-btn");
       if (stageBtn) {
@@ -1192,6 +1390,14 @@
         return;
       }
 
+      if (e.target.closest("#jumpToQuizSolverBtn")) {
+        switchView("tools");
+        setTimeout(() => {
+          document.getElementById("quizSearchInput")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 60);
+        return;
+      }
+
       const dropTabBtn = e.target.closest(".subtab-btn[data-drop-tab]");
       if (dropTabBtn) {
         state.gearDropTab = dropTabBtn.dataset.dropTab;
@@ -1203,12 +1409,9 @@
         return;
       }
 
-      if (e.target.closest("#resetQuestsBtn")) {
-        state.doneQuests.clear();
-        saveQuests();
-        updateQuestProgressPill();
-        renderStageStepper();
-        renderQuestsView();
+      const wmCanvas = e.target.closest(".wm-canvas-wrap");
+      if (wmCanvas && !wmCanvas.closest("#lightboxVisualHost")) {
+        openAnnotatedMapLightbox(wmCanvas);
         return;
       }
 
@@ -1216,39 +1419,13 @@
       if (zoomFig) {
         const src = zoomFig.dataset.src || zoomFig.querySelector("img")?.getAttribute("src");
         if (src) {
-          openLightbox(src, zoomFig.dataset.title, zoomFig.dataset.caption);
+          openImageLightbox(src, zoomFig.dataset.title, zoomFig.dataset.caption);
         }
       }
     });
 
-    // Delegated change/input events for checkboxes, filters & calculators
     document.addEventListener("change", (e) => {
-      if (e.target.classList.contains("quest-checkbox")) {
-        const id = e.target.dataset.questId;
-        if (e.target.checked) state.doneQuests.add(id);
-        else state.doneQuests.delete(id);
-        saveQuests();
-        updateQuestProgressPill();
-        renderStageStepper();
-        const card = e.target.closest(".quest-card");
-        if (card) card.classList.toggle("completed", e.target.checked);
-        const summaryTitle = document.getElementById("questViewSummaryTitle");
-        if (summaryTitle) {
-          summaryTitle.textContent = `📜 متابع مهمات الـ Night Lord (تم إنجاز ${state.doneQuests.size} من أصل ${QUESTS.length} مهمة)`;
-        }
-        return;
-      }
-
-      if (e.target.id === "questStageSelect") {
-        state.questStageFilter = e.target.value;
-        refreshQuestsList();
-      } else if (e.target.id === "questPrioritySelect") {
-        state.questPriorityFilter = e.target.value;
-        refreshQuestsList();
-      } else if (e.target.id === "questStatusSelect") {
-        state.questStatusFilter = e.target.value;
-        refreshQuestsList();
-      } else if (e.target.id === "quizCategorySelect") {
+      if (e.target.id === "quizCategorySelect") {
         state.quizCategory = e.target.value;
         const tbody = document.getElementById("quizTableBody");
         const countEl = document.getElementById("quizCountText");
@@ -1269,10 +1446,6 @@
         state.gearDropQuery = e.target.value;
         const el = document.getElementById("gearDropTableBody");
         if (el) el.innerHTML = renderGearDropRowsHtml();
-      } else if (e.target.id === "questSearchInput") {
-        state.questQuery = e.target.value;
-        const el = document.getElementById("questsListContainer");
-        if (el) el.innerHTML = renderQuestsListHtml();
       } else if (e.target.id === "quizSearchInput") {
         state.quizQuery = e.target.value;
         const tbody = document.getElementById("quizTableBody");
@@ -1293,7 +1466,6 @@
   function init() {
     loadStorage();
     renderPatch20Banner();
-    updateQuestProgressPill();
     wireEvents();
     switchView(state.view);
   }
