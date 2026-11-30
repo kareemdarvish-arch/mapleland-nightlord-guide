@@ -78,7 +78,7 @@ window.NL_BEGINNER_GUIDE = {
       img: "assets/npcs/regular_cab.png",
       where: "Lith Harbor (في النص وسط X=228) · Henesys (أقصى الشمال وسط X=76) · Kerning City (يمين تحت X=273) · Ellinia (في النص تحت X=88)",
       cost: "سعر رمزي قليل (خصم 90% للمبتدئ)",
-      use: "بدل ما تمشي 5–6 خرائط بين مدن Victoria Island، اضغط عليه واختار اسم المدينة بالكوري يوصلك في ثانية.",
+      use: "بدل ما تمشي 5–6 خرائط بين مدن Victoria، اضغط عليه واختار: 헤네시스 (Henesys) / 엘리니아 (Ellinia) / 커닝시티 (Kerning City) / 페리온 (Perion) / 리스항구 (Lith Harbor). المدينة اللي إنت فيها بتتشال من القائمة!",
       minimap: "assets/maps/kerning_city_minimap.png",
       portal: { w: 344, h: 125, x: 273, y: 87, label: "مكان التاكسي في Kerning يمين تحت" }
     },
@@ -87,7 +87,7 @@ window.NL_BEGINNER_GUIDE = {
       img: "assets/npcs/vip_cab.png",
       where: "Lith Harbor (شمال نص الشارع X=178) و Ellinia (يمين فوق قرب المحطة X=126)",
       cost: "10,000 ميزو",
-      use: "بينزلك مباشرة جوه Ant Tunnel Park (개미굴 광장) في قلب كهف Sleepywood بدل ما تمشي 9 خرائط في الضلمة!",
+      use: "اختار الاختيار #1: «개미굴 광장 (Ant Tunnel Park)» ← ثم «예 (موافق)»! بينزلك مباشرة في قلب كهف Sleepywood بدل المشي 9 خرائط.",
       minimap: "assets/maps/lith_harbor_minimap.png",
       portal: { w: 398, h: 128, x: 178, y: 57, label: "VIP Cab في Lith وسط الشارع" }
     },
@@ -95,8 +95,8 @@ window.NL_BEGINNER_GUIDE = {
       npc: "Danger Zone Bullet Taxi (تاكسي المناطق الخطرة — 총알택시)",
       img: "assets/npcs/danger_taxi.png",
       where: "El Nath (أقصى اليمين تحت X=346) · Ludibrium (شمال تحت قرب برج Eos X=108) · Leafre (يمين وسط X=266)",
-      cost: "El Nath: 45,000 | Ludi/Leafre: متدرج",
-      use: "بينقلك فوراً لمناطق الخطر والتدريب (زي Ice Valley 2 في طريق التحول التالت) بدل المشي الطويل.",
+      cost: "El Nath: 45k | Leafre: 55k / 200k",
+      use: "في El Nath اختار #1 «얼음골짜기 2 (Ice Valley 2 — 45k)». في Leafre اختار #1 «용의 숲 입구 (55k)» أو #2 «용의 둥지 입구 (200k لـ Newts!)». في Ludi اختار #1 «시간의 통로».",
       minimap: "assets/maps/el_nath_minimap.png",
       portal: { w: 377, h: 113, x: 346, y: 94, label: "تاكسي El Nath أقصى اليمين تحت" }
     },
@@ -105,7 +105,7 @@ window.NL_BEGINNER_GUIDE = {
       img: "assets/npcs/spinel.png",
       where: "في الشارع في كل مدينة: Henesys (نص تحت 211) · Kerning (نص تحت 203) · Orbis (يمين تحت 202) · Ludi (يمين تحت 275) · Leafre (شمال وسط 72)",
       cost: "3,000 ميزو (ذهاب وعودة)",
-      use: "بتسفرك لماليزيا (Trend Zone Metropolis — مهم جداً لفل 85–110!) أو لليابان، ومن نفس المكان بترجّعك مدينتك.",
+      use: "اضغط #1 «예» ← اختار #3 «말레이시아 (Malaysia)» (وسط: 1.버섯신사/일본 · 2.쇼와마을 · 3.말레이시아 · 4.대만 · 5.중국) ← #1 «예 (3,000 메소)»!",
       minimap: "assets/maps/henesys_minimap.png",
       portal: { w: 465, h: 86, x: 211, y: 62, label: "Spinel في نص Henesys تحت" }
     },
@@ -114,7 +114,7 @@ window.NL_BEGINNER_GUIDE = {
       img: "assets/npcs/camel_cab.png",
       where: "في صحراء Sahel 1 (فوق يمين على المنصة X=79) وبجوار بوابات Ariant",
       cost: "1,500 ميزو",
-      use: "بينقلك فوراً بين مدينة Ariant ومدينة Magatia (معامل C-2 و 201/202) بدل قطع الصحراء مشي.",
+      use: "في Sahel 1 اختار #1 «마가티아 (Magatia — 1,500 메소)» ← وفي الرجوع من الصحراء اختار #1 «아리안트 (Ariant)».",
       minimap: "assets/maps/sahel_1_minimap.png",
       portal: { w: 107, h: 58, x: 79, y: 21, label: "الجمل Camel Cab يمين فوق" }
     },
@@ -123,28 +123,80 @@ window.NL_BEGINNER_GUIDE = {
       img: "assets/npcs/npc_dolphin.png",
       where: "Aquarium (شمال وسط X=75) و Herb Town Pier (تخرج من أقصى الشمال تحت في Herb Town)",
       cost: "10,000 ميزو",
-      use: "بيطيرك تحت البحر في ثانية واحدة بين Aquarium (Squids) و Herb Town (Red-Nose Pirates) و The Sharp Unknown!"
+      use: "في Aquarium اختار #1 «백초마을 (Herb Town — 10k)» أو #2 «뾰족한 사각지대 (1k)». من Herb Town Pier اختار #1 «아쿠아리움 (Aquarium — 10k)»!"
     },
     {
       npc: "Crane (الطائر الأبيض — 학)",
       img: "assets/npcs/npc_crane.png",
       where: "Herb Town (في النص فوق الخشب X=116) · Mu Lung Temple (أقصى اليمين) · Orbis Station",
       cost: "1,500 – 6,000 ميزو",
-      use: "أسرع وسيلة سفر بين Orbis وقرية الباندا Mu Lung و Herb Town."
+      use: "في Mu Lung اختار «백초마을 (Herb Town — 1,500 메소)» أو «오르비스 (Orbis — 6,000 메소)»! وفي مطار Orbis هو البوابة #5 «무릉 (Mu Lung)»."
     },
     {
       npc: "Corba (التنين الطائر — 코르바)",
       img: "assets/npcs/corba.png",
       where: "تخرج من Leafre أقصى اليمين فوق (X=322) للمحطة وتكلم التنين العجوز في آخر الرصيف",
       cost: "ببلاش! (من Lv.90+)",
-      use: "بيحوّلك لتنين ويطيرك في السماء لحد معبد الزمن Temple of Time (خرائط 90–136+)."
+      use: "كلم 코르바 واضغط #1 «예 / 변신 (تحويل لتنين)» — بيحوّلك لتنين ويطيرك لحد معبد الزمن Temple of Time (시간의 신전)."
     },
     {
       npc: "Shanks (قبطان السفينة — 샹크스)",
       img: "assets/npcs/shanks.png",
       where: "أقصى اليمين وسط في ميناء Southperry (جزيرة المبتدئين)",
       cost: "150 ميزو (أو مجاناً للمبتدئ)",
-      use: "بينقلك عند لفل 10 من جزيرة البداية لـ Victoria Island (ميناء Lith Harbor) عشان تتحول Rogue!"
+      use: "عند Lv.10 كلّمه واختار #1 «예 / 리스항구로 출발한다 (150 메소)» عشان ينقلك لميناء Lith Harbor في قارة Victoria!"
+    }
+  ],
+  menuGuides: [
+    {
+      id: "menu-regular-cab",
+      title: "🚕 1. قوائم تاكسي المدن (빅토리아 중형택시) — اسم كل مدينة + ترتيبها",
+      subtitle: "⚠️ خلي بالك: المدينة اللي إنت واقف جواها حالياً بتتشال من القائمة، والترتيب الكلاسيكي هو (헤네시스 · 엘리니아 · 커닝시티 · 페리온 · 리스항구 · 노틸러스) — فدايماً طابق الحروف الكورية المرسومة جنب الرقم:",
+      items: [
+        { opt: "من Lith (리스항구) → Kerning", kr: "#3 커닝시티", ar: "الاختيار #3 (بعد 헤네시스 #1، 엘리니아 #2)", pick: true },
+        { opt: "من Lith (리스항구) → Henesys", kr: "#1 헤네시스", ar: "الاختيار #1 في الترتيب الكلاسيكي", pick: true },
+        { opt: "من Kerning (커닝시티) → Henesys", kr: "#1 헤네시스", ar: "الاختيار #1 (لو الترتيب أبجدي هتلاقي 헤네시스 في الآخر)", pick: true },
+        { opt: "من Henesys (헤네시스) → Ellinia", kr: "#1 / #2 엘리니아", ar: "الاختيار #1 في الكلاسيكي (بعد إزالة 헤네시스) — طابق كلمة 엘리니아", pick: true },
+        { opt: "من Kerning (커닝시티) → Ellinia", kr: "#2 / #3 엘리니아", ar: "الاختيار #2 بعد 헤네시스 — طابق كلمة 엘리니아", pick: true }
+      ]
+    },
+    {
+      id: "menu-orbis-airport",
+      title: "✈️ 2. مطار أورابيس (오르비스 정거장) ومحطة Ellinia — تشتري أي تذكرة وترتب أي رقم؟",
+      subtitle: "في مطار Orbis (오르비스 정거장 입구): كلّم موظفة الشباك «이프» في النص (X=104) ← اختار #1 «다른 지역으로 이동하고 싶습니다» ← وبعدين اختار رقم وجهتك من القائمة:",
+      items: [
+        { opt: "مطار Ellinia (قبل أورابيس)", kr: "죠엘 #1 오르비스행 티켓 → 체리 #1 예", ar: "من محطة Ellinia (X=60 죠엘 20k) ← ثم البوابة يمين (체리 X=129) واضغط #1 «예» ← وادخل الكابينة!", pick: true },
+        { opt: "Orbis → Ludibrium (30–50)", kr: "#1 루디브리엄 (루디브리엄행)", ar: "الاختيار #1 في مطار Orbis (سفينة آمنة لمدينة الألعاب Ludi)", pick: true },
+        { opt: "Orbis → Victoria (الرجوع)", kr: "#2 엘리니아 (빅토리아행)", ar: "الاختيار #2 في مطار Orbis (سفينة العودة لـ Ellinia)", pick: false },
+        { opt: "Orbis → Ariant (20–30 / 55–70)", kr: "#3 아리안트 (아리안트행)", ar: "الاختيار #3 في مطار Orbis (لسفينة الصحراء Ariant و Sahel 2 و Magatia!)", pick: true },
+        { opt: "Orbis → Leafre (82–136+)", kr: "#4 리프레 (리프레행)", ar: "الاختيار #4 في مطار Orbis (لسفينة Newts و 4th Job — طابق 리프레!)", pick: true },
+        { opt: "Orbis → Mu Lung (قراصنة)", kr: "#5 무릉 (무릉도원행 — 학 6k)", ar: "الاختيار #5 / أقصى يمين المطار عند الطائر 학 للوصول لـ Mu Lung ← Herb Town", pick: false }
+      ]
+    },
+    {
+      id: "menu-spinel-tour",
+      title: "🌍 3. مرشدة السفر العالمي Spinel (스피넬) — طريق ماليزيا بـ 3,000 ميزو",
+      subtitle: "واقف في نص كل مدينة رئيسية: كلّم 스피넬 ← اضغط #1 «예 (نعم)» ← ثم اختار الوجهة ← وأكّد #1 «예 (3,000 메소)»:",
+      items: [
+        { opt: "#1 اليابان (مشروم شيرين)", kr: "#1 버섯신사 / 일본", ar: "اليابان (Kaede Castle)", pick: false },
+        { opt: "#2 اليابان (شوا)", kr: "#2 쇼와마을", ar: "منطقة Showa", pick: false },
+        { opt: "#3 ماليزيا (الهدف #1!)", kr: "#3 말레이시아", ar: "✅ ماليزيا (82–105: Baichrola لـ Ilbi و Gallopera لـ GFA 60%!) — طابق حروف 말레이시아", pick: true },
+        { opt: "#4 تايوان", kr: "#4 대만 (서문정 / 야시장)", ar: "Night Market (Saitgil 1 بارتي فقط)", pick: false },
+        { opt: "#5 الصين", kr: "#5 중국 (상해 와이탄)", ar: "الصين (كويست Ilbi القديم)", pick: false }
+      ]
+    },
+    {
+      id: "menu-other-rides",
+      title: "🐬 4. باقي المواصلات السريعة (VIP, Bullet Taxi, الدولفين, الجمل, القبطان)",
+      subtitle: "أرقام الاختيارات المباشرة وأسامي الخرائط بالكوري عشان متضغطش غلطة وتصرف فلوس على الفاضي:",
+      items: [
+        { opt: "قبطان Southperry (Lv.10)", kr: "샹크스 → #1 예 (리스항구 150메소)", ar: "السفينة لـ Victoria Island (Lith Harbor)", pick: true },
+        { opt: "VIP Cab (모범택시 10k)", kr: "#1 개미굴 광장 → 예", ar: "Ant Tunnel Park (من Lith أو Ellinia)", pick: true },
+        { opt: "Bullet Taxi El Nath (45k)", kr: "#1 얼음골짜기 2 → 예", ar: "Ice Valley 2 (للتحول التالت 70 و Dead Trees)", pick: true },
+        { opt: "Bullet Taxi Leafre (55k / 200k)", kr: "#1 용의 숲 입구 (55k) | #2 용의 둥지 입구 (200k)", ar: "#1 بـ 55k لأول الغابة / #2 بـ 200k يختصرك لقرب Newts ☆!", pick: true },
+        { opt: "دولفين Aquarium (돌고래 10k)", kr: "#1 백초마을 (Herb Town 10k) | #2 뾰족한 사각지대 (1k)", ar: "ومن Herb Town Pier للرجوع: #1 아쿠아리움 (10k)", pick: true },
+        { opt: "جمل الصحراء (낙타 택시 1.5k)", kr: "في Sahel 1: #1 마가티아 (1,500메소)", ar: "ينقلك فوراً جوه Magatia (معامل C-2 و 201)", pick: true }
+      ]
     }
   ],
   townMerchants: [

@@ -186,7 +186,10 @@ window.NL_PROMPTS = {
     const stepsText = (route.steps || [])
       .map((s, idx) => {
         const portal = s.fromPortal?.label ? ` [مخرج: ${s.fromPortal.label}]` : "";
-        return `خطوة ${idx + 1}: من ${s.fromKr} (${s.fromEn})${portal} --(${s.portalHint})--> إلى ${s.toKr} (${s.toEn}) :: ${s.text}`;
+        const menuTxt = s.menuPick?.items
+          ? ` {من قائمة ${s.menuPick.npc}: ${s.menuPick.items.map((it) => `${it.opt} ${it.kr} (${it.ar})${it.pick ? " [✅ اختار ده]" : ""}`).join(" | ")}}`
+          : "";
+        return `خطوة ${idx + 1}: من ${s.fromKr} (${s.fromEn})${portal} --(${s.portalHint})--> إلى ${s.toKr} (${s.toEn})${menuTxt} :: ${s.text}`;
       })
       .join("\n");
     return {

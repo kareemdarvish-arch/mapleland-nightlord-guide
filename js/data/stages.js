@@ -114,10 +114,17 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/maple_amherst_minimap.png",
               toMinimap: "assets/maps/maple_southperry_minimap.png",
               fromPortal: { w: 175, h: 66, x: 152, y: 49, label: "أقصى اليمين تحت ↑" },
-              portalHint: "أقصى اليمين تحت ← كمل يمين للميناء",
+              portalHint: "أقصى اليمين تحت ← القبطان 샹크스 ← #1 예 (리스항구 150메소)",
               toKr: "사우스페리 (الميناء)", toEn: "Southperry",
-              npcImg: "assets/npcs/shanks.png", npcName: "الكابتن Shanks يمين الميناء",
-              text: "📍 مكانك الحالي: جوه قرية Amherst. ◀ 1) انزل للأرض تحت وامشي لأقصى اليمين خالص (عند البوابة المحددة بالدائرة الحمراء على الـ Minimap واضغط ↑). 2) كمل ماشي ناحية اليمين في الخريطتين الجايين واضرب Red Snail لحد ما توصل ميناء Southperry (هتلاقي البحر وسفينة كبيرة على يمين الميناء). 3) لما تبقى Lv.10 + DEX 25 كلّم القبطان Shanks (على المنصة اليمين عند السفينة) واختار Victoria Island (리스항구)."
+              npcImg: "assets/npcs/shanks.png", npcName: "الكابتن Shanks (샹크스) يمين الميناء",
+              menuPick: {
+                npc: "الكابتن Shanks (샹크스 — ميناء Southperry)",
+                items: [
+                  { opt: "#1", kr: "예 (빅토리아 아일랜드 / 리스항구 150메소)", ar: "موافق أركب السفينة لـ Lith Harbor", pick: true },
+                  { opt: "#2", kr: "아니오", ar: "لا، خليك في الجزيرة", pick: false }
+                ]
+              },
+              text: "📍 مكانك الحالي: جوه قرية Amherst. ◀ 1) انزل للأرض تحت وامشي لأقصى اليمين خالص (عند البوابة المحددة بالدائرة الحمراء على الـ Minimap واضغط ↑). 2) كمل ماشي ناحية اليمين في الخريطتين الجايين واضرب Red Snail لحد ما توصل ميناء Southperry (هتلاقي البحر وسفينة كبيرة على يمين الميناء). 3) لما تبقى Lv.10 + DEX 25 كلّم القبطان Shanks (샹크스) واختار الاختيار #1 «예 (موافق — 150 메소)» عشان ينقلك لـ Victoria Island (리스항구 / Lith Harbor)."
             },
             {
               fromKr: "리스항구 (Lith Harbor)", fromEn: "Lith Harbor → Kerning City",
@@ -125,14 +132,24 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/kerning_city_minimap.png",
               fromPortal: { w: 398, h: 128, x: 228, y: 52, label: "التاكسي في النص ↑ (أو بوابة أقصى اليمين 384,102)" },
               toPortal: { w: 344, h: 125, x: 249, y: 87, label: "مقر الحرامية يمين تحت ↑" },
-              portalHint: "التاكسي في وسط المدينة (أو بوابة أقصى اليمين تحت للمشي)",
+              portalHint: "التاكسي في وسط المدينة ← اختار #3 커닝시티 (Kerning)",
               toKr: "커닝시티 (Kerning City)", toEn: "Kerning City",
-              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في نص Lith Harbor X=228)",
+              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (빅토리아 중형택시 في نص Lith X=228)",
+              menuPick: {
+                npc: "التاكسي الأصفر في Lith Harbor (중형택시)",
+                items: [
+                  { opt: "#1", kr: "헤네시스", ar: "Henesys", pick: false },
+                  { opt: "#2", kr: "엘리니아", ar: "Ellinia", pick: false },
+                  { opt: "#3", kr: "커닝시티", ar: "✅ Kerning City (هدفك دلوقتي!)", pick: true },
+                  { opt: "#4", kr: "페리온", ar: "Perion", pick: false }
+                ],
+                note: "ملاحظة: لأنك واقف في 리스항구 (Lith) فمش بتظهر في القائمة — طابق الحروف «커닝시티» (عادة رقم #3 في الكلاسيكي أو #4 لو أبجدي بعد 노틸러스) واضغط #1 «예»!"
+              },
               extraNpcs: [
                 { img: "assets/npcs/npc_mina.png", name: "Mina (بياعة المانا والبوشن يمين تحت X=321)", note: "في Lith Dept Store" },
                 { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بيشحن النجمات ويبيع مانا!" }
               ],
-              text: "📍 مكانك الحالي: نزلت من السفينة في ميناء Lith Harbor! ◀ الطريقة السريعة: اطلع المنصة الوسطانية في نص المدينة بالظبط هتلاقي التاكسي الأصفر (Regular Cab — عليه العلامة الحمراء فوق عند X=228) كلّمه واختار Kerning City (커닝시티) — للمبتدئين التاكسي رخيص جداً (خصم 90%) وبيوصّلك في ثانية! ◀ لما توصل Kerning: لو احتجت بوشن دم أو مانا أو شحن نجمات أدخل الصيدلية (Kerning Pharmacy في النص يمين عند X=224 عند Dr. Faymus)، ومقر التحول الأول يمين تحت (X=249) والتاكسي يمين تحت (X=273). ◀ لو عايز تمشي من Lith ببلاش: امشي في Lith أقصى اليمين تحت (X=384) ← 3-Way Road ← أقصى الشمال فوق للوصول لـ Kerning City."
+              text: "📍 مكانك الحالي: نزلت من السفينة في ميناء Lith Harbor! ◀ الطريقة السريعة: اطلع المنصة الوسطانية في نص المدينة بالظبط هتلاقي التاكسي الأصفر (중형택시 Regular Cab — عليه العلامة الحمراء فوق عند X=228) كلّمه واختار «커닝시티 (Kerning City)» (الاختيار #3 في قائمة المدن — طابق الحروف 커닝시티 ثم اضغط 예)! للمبتدئين التاكسي رخيص جداً (خصم 90%). ◀ لما توصل Kerning: لو احتجت بوشن دم أو مانا أو شحن نجمات أدخل الصيدلية (X=224 عند Dr. Faymus)، ومقر التحول الأول يمين تحت (X=249) والتاكسي يمين تحت (X=273). ◀ لو عايز تمشي من Lith ببلاش: امشي في Lith أقصى اليمين تحت (X=384) ← 3-Way Road ← أقصى الشمال فوق للوصول لـ Kerning City."
             }
           ]
         }
@@ -362,14 +379,24 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/kerning_city_minimap.png",
               toMinimap: "assets/maps/henesys_minimap.png",
               toPortal: { w: 465, h: 86, x: 9, y: 58, label: "HHG1 أقصى الشمال ↓" },
-              portalHint: "كـلّـم التاكسي الأصفر في نص Kerning ← اختار Henesys",
+              portalHint: "كـلّـم التاكسي الأصفر في Kerning ← اختار #1 헤네시스 (Henesys)",
               toKr: "헤네시스 (사냥터 1)", toEn: "Henesys & HHG1",
               npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في Kerning يمين تحت X=273 ← يوصلك Henesys أقصى الشمال X=76)",
               extraNpcs: [
                 { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بوشن وشحن نجمات" },
                 { img: "assets/npcs/npc_luna.png", name: "Luna (متجر Henesys Market X=256)", note: "مانا و HP في Henesys" }
               ],
-              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على التاكسي الأصفر (Regular Cab) واختار Henesys (헤네시스). 2) التاكسي هينزلك في أقصى شمال Henesys (عند X=76)! لو عايز HHG1 امشي علطول لأقصى الشمال تحت (X=9) واضغط (↑). ولو عايز تشتري مانا في Henesys ادخل باب Henesys Market في النص تحت (X=256 ← Dept Store عند Luna)!"
+              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على التاكسي الأصفر (Regular Cab)، ومن القائمة اختار #1 헤네시스 (Henesys — أول اختيار لأن Kerning مش ظاهرة وانت جواها!) ثم 예 (موافق). 2) التاكسي هينزلك في أقصى شمال Henesys (عند X=76)! لو عايز HHG1 امشي علطول لأقصى الشمال تحت (X=9) واضغط (↑). ولو عايز تشتري مانا في Henesys ادخل باب Henesys Market في النص تحت (X=256 ← Dept Store عند Luna)!",
+              menuPick: {
+                npc: "قائمة Regular Cab وانت في 커닝시티 (Kerning City)",
+                items: [
+                  { opt: "#1", kr: "헤네시스", ar: "Henesys — اضغط ده!", pick: true },
+                  { opt: "#2", kr: "엘리니아", ar: "Ellinia" },
+                  { opt: "#3", kr: "페리온", ar: "Perion" },
+                  { opt: "#4", kr: "리스항구", ar: "Lith Harbor" }
+                ],
+                note: "ملاحظة: لو الترتيب ظهر أبجدي (가나다) في النسخة، دور بالعين على نفس الحروف: 헤네시스."
+              }
             },
             {
               fromKr: "헤네시스 → 동쪽 풀숲", fromEn: "Henesys → East Grass → Pig Farm ☆",
@@ -425,28 +452,54 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/henesys_minimap.png",
               toMinimap: "assets/maps/ellinia_minimap.png",
               toPortal: { w: 179, h: 321, x: 131, y: 99, label: "الرصيف يمين فوق ↑" },
-              portalHint: "التاكسي الأصفر ← اختر Ellinia ← اطلع يمين فوق",
+              portalHint: "التاكسي الأصفر ← اختر #1/#2 엘리니아 (Ellinia) ← اطلع يمين فوق",
               toKr: "엘리니아 정거장", toEn: "Ellinia → Ellinia Station",
               npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (التاكسي في النص)",
-              text: "📍 مكانك الحالي: في Henesys أو Kerning City. ◀ 1) كلم التاكسي الأصفر في نص المدينة واختار Ellinia (엘리니아). 2) أول ما تنزل Ellinia اطلع لفوق عن طريق السلالم/المنصات وامشي ناحية اليمين في الجزء اللي فوق (عند العلامة الحمراء X=131, Y=99) وادخل البوابة المضيئة تدخل رصيف المحطة (Ellinia Station)."
+              text: "📍 مكانك الحالي: في Henesys أو Kerning City. ◀ 1) كلم التاكسي الأصفر في نص المدينة: لو انت في Henesys اختار #1 엘리니아 (Ellinia)، ولو انت في Kerning اختار #2 엘리니아 (Ellinia — بعد #1 헤네시스) ثم 예 (موافق). 2) أول ما تنزل Ellinia اطلع لفوق عن طريق السلالم/المنصات وامشي ناحية اليمين في الجزء اللي فوق (عند العلامة الحمراء X=131, Y=99) وادخل البوابة المضيئة تدخل رصيف المحطة (Ellinia Station).",
+              menuPick: {
+                npc: "قائمة Regular Cab للذهاب لـ 엘리니아 (Ellinia)",
+                items: [
+                  { opt: "#1 (من Henesys)", kr: "엘리니아", ar: "أول خيار لو انت في Henesys!", pick: true },
+                  { opt: "#2 (من Kerning)", kr: "엘리니아", ar: "تاني خيار لو في Kerning (بعد #1 헤네시스)", pick: true },
+                  { opt: "باقي المدن", kr: "페리온 / 커닝시티 / 리스항구", ar: "Perion / Kerning / Lith" }
+                ],
+                note: "المدينة اللي انت واقف فيها مبتظهرش في القائمة — دور علطول على الحروف: 엘리니아."
+              }
             },
             {
               fromKr: "엘리니아 정거장", fromEn: "Ellinia Station → Orbis Ship",
               fromMinimap: "assets/maps/ellinia_station_minimap.png",
               toMinimap: "assets/maps/orbis_station_minimap.png",
-              portalHint: "تذكرة <To Orbis> + استخبى في الـ Cabin!",
+              portalHint: "Joel (죠엘 X=60) ← #1 오르비스행 티켓 | ثم Cherry (체리 X=129) ← #1 예!",
               toKr: "오르비스 정거장", toEn: "Orbis Station",
               npcImg: "assets/mobs/crimson_balrog.png", npcName: "تحذير السفينة: ادخل الـ Cabin!",
-              text: "📍 مكانك الحالي: رصيف Ellinia Station. ◀ 1) اشترِ تذكرة <To Orbis / 오르비스행> من الموظف اللي في المحطة واستنى السفينة تيجي وكلّم البواب تدخل. 2) تحذير مهم جداً للمبتدئ: أول ما السفينة تتحرك في السماء انزل الباب اللي في نص السفينة (الـ Cabin المقفول) واقعد جواه لحد ما توصل عشان وحوش Crimson Balrog متقتلكش على السطح!"
+              text: "📍 مكانك الحالي: رصيف Ellinia Station. ◀ 1) اشترِ التذكرة من الموظف Joel (죠엘 X=60): اختار #1 오르비스행 티켓 (تذكرة لـ Orbis بـ 20,000 ميزو) ← اضغط 예. 2) لما السفينة تفتح، كلم الموظفة Cherry (체리 X=129) واختار #1 예 / 탑승하겠습니다 تدخل السفينة. 3) تحذير مهم جداً للمبتدئ: أول ما السفينة تتحرك في السماء انزل الباب اللي في نص السفينة (الـ Cabin المقفول) واقعد جواه لحد ما توصل عشان وحوش Crimson Balrog متقتلكش على السطح!",
+              menuPick: {
+                npc: "محطة 엘리니아 정거장 (Ellinia Station)",
+                items: [
+                  { opt: "Joel #1", kr: "오르비스행 티켓 (20,000 메소)", ar: "شراء تذكرة السفر لـ Orbis", pick: true },
+                  { opt: "Cherry #1", kr: "예 / 탑승하겠습니다", ar: "ركوب السفينة لما تيجي" }
+                ]
+              }
             },
             {
               fromKr: "오르비스 정거장", fromEn: "Orbis Station → Ariant Ship",
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/ariant_minimap.png",
               toPortal: { w: 367, h: 57, x: 302, y: 39, label: "بوابة الصحراء أقصى اليمين تحت ↑" },
-              portalHint: "رصيف <아리안트행 / To Ariant> جوه نفس المحطة",
+              portalHint: "موظف التذاكر 이프 (X=104) ← #1 다른 지역 ← #3 아리안트 (Ariant)",
               toKr: "아리안트", toEn: "Ariant City",
-              text: "📍 مكانك الحالي: نزلت في Orbis Station (محطة السفر المركزية). ◀ متخرجش من المحطة للمدينة! خليك جوه ودور على الرصيف التاني المكتوب عليه <To Ariant / 아리안트행> ← اشترِ التذكرة وادخل السفينة (الرحلة آمنة وسريعة لمدينة الصحراء Ariant)."
+              text: "📍 مكانك الحالي: نزلت في Orbis Station (오르비스 정거장 — محطة السفر المركزية). ◀ متخرجش من المحطة للمدينة! خليك جوه عند الموظف 이프 (X=104): اضغط #1 다른 지역으로 이동하고 싶습니다 (عايز أسافر لمنطقة تانية) ← هتطلعلك لستة الـ 5 قارات، اختار رقم #3 아리안트 (Ariant)! بعدها ادخل الرصيف والبوابة لحد مدينة الصحراء Ariant.",
+              menuPick: {
+                npc: "مطار Orbis — موظف التذاكر 이프 (X=104)",
+                items: [
+                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium (برج الألعاب)" },
+                  { opt: "#2", kr: "엘리니아", ar: "Ellinia (Victoria)" },
+                  { opt: "#3", kr: "아리안트", ar: "Ariant — اضغط #3 للسفر للصحراء!", pick: true },
+                  { opt: "#4", kr: "리프레", ar: "Leafre (الغابات)" },
+                  { opt: "#5", kr: "무릉", ar: "Mu Lung (عن طريق Crane)" }
+                ]
+              }
             },
             {
               fromKr: "아리안트 → 사헬지대 2", fromEn: "Ariant (أقصى اليمين تحت!) → Sahel 2 ☆",
@@ -478,14 +531,21 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/ant_park_minimap.png",
               fromPortal: { w: 398, h: 128, x: 178, y: 57, label: "VIP Cab الأسود شمال الوسط" },
               toPortal: { w: 244, h: 187, x: 20, y: 82, label: "بوابة Ant Tunnel II أقصى الشمال" },
-              portalHint: "VIP Cab الأسود بـ 10k ← ينزلك في Ant Tunnel Park!",
+              portalHint: "VIP Cab الأسود (10k) ← #1 개미굴 광장 (Ant Tunnel Park) ← #1 예",
               toKr: "개미굴 광장 → 개미굴 1·2", toEn: "Ant Tunnel Park & 1/2",
               npcImg: "assets/npcs/vip_cab.png", npcName: "VIP Cab (الأسود بـ 10k: Lith X=178 · Ellinia يمين فوق X=126)",
               extraNpcs: [
                 { img: "assets/npcs/npc_mobile_store.png", name: "24 Hr Mobile Store (عربة البوشن جوه Ant Tunnel Park!)", note: "بوشن وشحن نجمات جوه الكهف" },
                 { img: "assets/npcs/npc_mr_oh.png", name: "Mr. Oh (المخزن في Sleepywood X=59)", note: "واقف بره شمال تحت" }
               ],
-              text: "📍 مكانك الحالي: Ellinia (واقف يمين فوق X=126 قرب المحطة) أو Lith Harbor (واقف شمال وسط الشارع X=178). ◀ 1) كلم التاكسي الأسود (VIP Cab) وادفع 10,000 ميزو هينزلك جوه Ant Tunnel Park (개미굴 광장) وسط الكهف! 2) ميزة رهيبة جوه Ant Tunnel Park: هتلاقي قدامك عربة الأكل (24 Hr Mobile Store) تبيعلك بوشن دم ومانا وتشحن النجمات من غير ما تطلع للمدينة! 3) بوابة Ant Tunnel II في أقصى الشمال فوق شوية (X=20, Y=82)."
+              text: "📍 مكانك الحالي: Ellinia (واقف يمين فوق X=126 قرب المحطة) أو Lith Harbor (واقف شمال وسط الشارع X=178). ◀ 1) كلم التاكسي الأسود (VIP Cab) واختار #1 개미굴 광장 (Ant Tunnel Park — 10,000 ميزو) ← ثم #1 예، هينزلك جوه Ant Tunnel Park وسط الكهف! 2) ميزة رهيبة جوه Ant Tunnel Park: هتلاقي قدامك عربة الأكل (24 Hr Mobile Store) تبيعلك بوشن دم ومانا وتشحن النجمات من غير ما تطلع للمدينة! 3) بوابة Ant Tunnel II في أقصى الشمال فوق شوية (X=20, Y=82).",
+              menuPick: {
+                npc: "التاكسي الأسود VIP Cab (빅토리아 모범택시)",
+                items: [
+                  { opt: "#1", kr: "개미굴 광장 (10,000 메소)", ar: "ساحة كهف النمل Ant Tunnel Park", pick: true },
+                  { opt: "تأكيد", kr: "예", ar: "موافق — توصيل فوري جوه الكهف" }
+                ]
+              }
             },
             {
               fromKr: "슬리피우드", fromEn: "Sleepywood (لو جاي مشي ببلاش)",
@@ -706,9 +766,19 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/ludibrium_minimap.png",
               toPortal: { w: 403, h: 101, x: 10, y: 85, label: "باب Eos أقصى الشمال تحت ↑" },
-              portalHint: "رصيف <루디브리엄행 / To Ludibrium>",
+              portalHint: "مطار Orbis (이프 X=104) ← #1 다른 지역 ← #1 루디브리엄 (Ludibrium)",
               toKr: "루디브리엄", toEn: "Ludibrium Village",
-              text: "📍 مكانك الحالي: داخل Orbis Station (أو في مدينة Orbis وطلعّت أقصى اليمين فوق للمحطة). ◀ روح للرصيف المكتوب عليه <To Ludibrium / 루디브리엄행> ← اشترِ التذكرة وادخل السفينة/القطار (الرحلة أمان وبدون بالروج) عشان تنزل في مدينة الألعاب Ludibrium."
+              text: "📍 مكانك الحالي: داخل Orbis Station (오르비스 정거장) — أو لو في مدينة Orbis اطلع للمطار أقصى اليمين فوق. ◀ كلّم موظفة التذاكر 이프 (X=104) واضغط #1 다른 지역으로 이동하고 싶습니다 ← ثم اختار الاختيار الأول #1 루디브리엄 (Ludibrium)! وبعدها ادخل البوابة للسفينة/القطار (الرحلة أمان وبدون بالروج) تنزلك في مدينة الألعاب Ludibrium.",
+              menuPick: {
+                npc: "مطار Orbis — قائمة موظفة التذاكر 이프 (X=104)",
+                items: [
+                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium — اضغط #1!", pick: true },
+                  { opt: "#2", kr: "엘리니아", ar: "Ellinia (Victoria)" },
+                  { opt: "#3", kr: "아리안트", ar: "Ariant" },
+                  { opt: "#4", kr: "리프레", ar: "Leafre" },
+                  { opt: "#5", kr: "무릉", ar: "Mu Lung" }
+                ]
+              }
             },
             {
               fromKr: "루디브리엄", fromEn: "Ludibrium → Eos Tower 100F → 94F",
@@ -971,10 +1041,17 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/sahel_1_minimap.png",
               fromPortal: { w: 124, h: 77, x: 116, y: 59, label: "أقصى اليمين تحت ← Sahel 1" },
               toPortal: { w: 107, h: 58, x: 99, y: 40, label: "أقصى اليمين تحت ← Magatia (أو الجمل 79,21)" },
-              portalHint: "من Sahel 2 امشي أقصى اليمين تحت ← في Sahel 1 كمل أقصى اليمين تحت (أو الجمل فوق يمين)",
+              portalHint: "من Sahel 2 أقصى اليمين تحت ← في Sahel 1 امشي أقصى اليمين أو الجمل (#1 마가티아)",
               toKr: "마가티아 (المدينة)", toEn: "Magatia Town",
-              npcImg: "assets/npcs/camel_cab.png", npcName: "Camel Cab (الجمل بـ 1,500 ميزو)",
-              text: "📍 مكانك الحالي: صحراء Sahel 2. ◀ 1) امشي في Sahel 2 لأقصى اليمين خالص تحت (X=116) واضغط (↑) ← تدخل Sahel 1. 2) في Sahel 1 يا إما تكمل أقصى اليمين تحت (X=99) تدخل Magatia مشي، أو تنط فوق يمين تكلّم الجمل Camel Cab (X=79, Y=21) ينقلك جوه مدينة Magatia في ثانية."
+              npcImg: "assets/npcs/camel_cab.png", npcName: "Camel Cab (낙타 택시 — بـ 1,500 ميزو)",
+              text: "📍 مكانك الحالي: صحراء Sahel 2. ◀ 1) امشي في Sahel 2 لأقصى اليمين خالص تحت (X=116) واضغط (↑) ← تدخل Sahel 1. 2) في Sahel 1 يا إما تكمل أقصى اليمين تحت (X=99) تدخل Magatia مشي، أو تنط فوق يمين تكلّم الجمل Camel Cab (낙타 택시 عند X=79, Y=21) وتختار #1 마가티아 (Magatia بـ 1,500 ميزو) ← #1 예 ينقلك جوه مدينة Magatia في ثانية!",
+              menuPick: {
+                npc: "Camel Cab (낙타 택시 — في Sahel 1 فوق يمين X=79)",
+                items: [
+                  { opt: "#1", kr: "마가티아 (1,500 메소) → 예", ar: "Magatia — يدخلك المدينة فوراً!", pick: true },
+                  { opt: "عند الرجوع", kr: "아리안트 (1,500 메소)", ar: "Ariant (ترجع للصحراء)" }
+                ]
+              }
             },
             {
               fromKr: "마가티아", fromEn: "Magatia Town → Lab C-2 / 201 / 202",
@@ -1004,13 +1081,21 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/herb_town_minimap.png",
               fromPortal: { w: 447, h: 96, x: 14, y: 68, label: "أقصى الشمال تحت ← طريق Herb Town" },
               toPortal: { w: 274, h: 72, x: 222, y: 57, label: "مخرج المزارع والكهوف يمين تحت ↑" },
-              portalHint: "من Mu Lung أقصى الشمال تحت لـ Herb Town (أو Dolphin من Aquarium بـ 10k)",
+              portalHint: "مطار Orbis #5 무릉 (أو الطائر 학) ← ثم 백초마을 | أو Dolphin #1 백초마을 (10k)",
               toKr: "백초마을 (مخرج يمين تحت)", toEn: "Herb Town",
-              npcImg: "assets/npcs/npc_crane.png", npcName: "Crane (الطائر فوق X=116 بين Orbis و Mu Lung و Herb Town)",
+              npcImg: "assets/npcs/npc_crane.png", npcName: "Crane (الطائر 학 فوق X=116 بين Orbis و Mu Lung و Herb Town)",
               extraNpcs: [
-                { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين في الرصيف X=9)", note: "ينقلك من Aquarium بـ 10k" }
+                { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين 돌고래 في الرصيف X=9)", note: "ينقلك من Aquarium بـ #1 백초마을" }
               ],
-              text: "📍 مكانك الحالي: Orbis Station أو Aquarium. ◀ طريقتين للوصول: (A) من Orbis اركب الطائر Crane لقرية Mu Lung ← ومن قرية Mu Lung امشي لأقصى الشمال تحت (X=14) تخرج لطريق الغابة وتكمل لحد Herb Town (أو كلّم Crane جوه Herb Town فوق الخشب X=116 عند الرجوع!). (B) من Aquarium كلم الدولفين تحت في الميه وادفع 10,000 ميزو ينزلك فوراً في رصيف Herb Town (أقصى شمال القرية)!"
+              text: "📍 مكانك الحالي: مطار Orbis Station أو Aquarium. ◀ طريقتين للوصول: (A) من مطار Orbis: عند الموظفة 이프 اختار #1 다른 지역 ← ثم #5 무릉 (Mu Lung — 6,000 ميزو بالطائر 학)، ولما تنزل Mu Lung كلّم Crane تاني واختار 백초마을 (Herb Town بـ 1,500 ميزو)! (B) من Aquarium: كلم الدولفين (돌고래) واختار #1 백초마을 (10,000 ميزو) ← #1 예 ينزلك فوراً في رصيف Herb Town (أقصى شمال القرية)!",
+              menuPick: {
+                npc: "خيارات Orbis / Crane (학) / Dolphin (돌고래)",
+                items: [
+                  { opt: "مطار Orbis #5", kr: "무릉 (Mu Lung — 6,000 메소)", ar: "من Orbis إلى Mu Lung عن طريق Crane", pick: true },
+                  { opt: "في Mu Lung (학)", kr: "백초마을 (Herb Town — 1,500 메소)", ar: "من Mu Lung إلى Herb Town", pick: true },
+                  { opt: "من Aquarium (돌고래 #1)", kr: "백초마을 (10,000 메소) → 예", ar: "توصيل فوري تحت الماء لـ Herb Town!", pick: true }
+                ]
+              }
             },
             {
               fromKr: "백초마을 → 빨간코 소굴 2·3", fromEn: "Herb Town (أقصى اليمين تحت!) → Red-Nose 2 & 3",
@@ -1039,10 +1124,16 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/ant_park_minimap.png",
               toMinimap: "assets/maps/golem_ruins_minimap.png",
               fromPortal: { w: 244, h: 187, x: 11, y: 145, label: "أقصى الشمال تحت ↑ (Sleepy Dungeons)" },
-              portalHint: "VIP Cab (10k) لـ Ant Tunnel Park ← أقصى الشمال تحت حتى Dungeon 4 ← بوابة ☆!",
+              portalHint: "VIP Cab (10k) ← #1 개미굴 광장 → أقصى الشمال تحت حتى Dungeon 4 ☆",
               toKr: "무너진 골렘의 성터 (☆)", toEn: "Golem's Castle Ruins ☆ (40 غرفة)",
               npcImg: "assets/npcs/vip_cab.png", npcName: "VIP Cab (التاكسي الأسود بـ 10k)",
-              text: "📍 مكانك الحالي: Ellinia أو Lith Harbor (و عايز Golem ☆). ◀ 1) كلم التاكسي الأسود VIP Cab ينزلك جوه Ant Tunnel Park (개미굴 광장). 2) امشي أقصى الشمال تحت خالص (عند X=11, Y=145 — البوابة السفلية الشمال، مش الفوقانية!) وادخل من خريطة للتانية لحد Sleepy Dungeon 4. 3) جواها تلاقي البوابة المضيئة عليها ☆ تدخلك قلعة الجولم (40 أوضة فاضية لوحدك!)."
+              text: "📍 مكانك الحالي: Ellinia أو Lith Harbor (و عايز Golem ☆). ◀ 1) كلم التاكسي الأسود VIP Cab واختار #1 개미굴 광장 (Ant Tunnel Park — 10,000 ميزو) ← #1 예. 2) من هناك امشي أقصى الشمال تحت خالص (عند X=11, Y=145 — البوابة السفلية الشمال، مش الفوقانية!) وادخل من خريطة للتانية لحد Sleepy Dungeon 4. 3) جواها تلاقي البوابة المضيئة عليها ☆ تدخلك قلعة الجولم (40 أوضة فاضية لوحدك!).",
+              menuPick: {
+                npc: "VIP Cab (빅토리아 모범택시 — 10k)",
+                items: [
+                  { opt: "#1", kr: "개미굴 광장 (10,000 메소) → 예", ar: "Ant Tunnel Park — ثم امشي أقصى الشمال تحت!", pick: true }
+                ]
+              }
             },
             {
               fromKr: "엘나스 → 죽은 나무의 숲 2·4", fromEn: "El Nath → Bullet Taxi → Dead Trees 2 & 4",
@@ -1050,10 +1141,16 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/dead_trees_2_minimap.png",
               fromPortal: { w: 377, h: 113, x: 346, y: 94, label: "تاكسي 45k أقصى اليمين تحت" },
               toPortal: { w: 169, h: 83, x: 144, y: 66, label: "أقصى اليمين تحت ← 3 و 4" },
-              portalHint: "أقصى يمين El Nath (Bullet Taxi 45k لـ Ice Valley 2) ← Jeff ← طريق الأشجار الميتة تحت يمين",
+              portalHint: "Bullet Taxi El Nath (45k) ← #1 엘나스 산맥 : 얼음골짜기2 ← Jeff",
               toKr: "죽은 나무의 숲 2 · 4", toEn: "Forest of Dead Trees 2 & 4",
-              npcImg: "assets/npcs/danger_taxi.png", npcName: "Bullet Taxi (45,000 ميزو أقصى يمين El Nath)",
-              text: "📍 مكانك الحالي: مدينة El Nath الثلجية. ◀ 1) امشي لأقصى اليمين خالص في الشارع تحت (عند X=346) كلّم التاكسي الأسود بـ 45k يوديك Ice Valley 2. 2) اطلع الحبل اللي في أقصى الشمال فوق عند Jeff وادخل لبوابة Sharp Cliff 1 ← في Sharp Cliff 1 و 2 اسلك البوابة اللي تحت/يمين تدخل Forest of Dead Trees 1 ← امشي يمين تحت توصل Dead Trees 2 → 3 → 4!"
+              npcImg: "assets/npcs/danger_taxi.png", npcName: "Bullet Taxi (위험지역 총알택시 — 45k أقصى يمين El Nath)",
+              text: "📍 مكانك الحالي: مدينة El Nath الثلجية. ◀ 1) امشي لأقصى اليمين خالص في الشارع تحت (عند X=346) كلّم التاكسي الأسود واختار #1 엘나스 산맥 : 얼음골짜기2 (Ice Valley 2 بـ 45,000 ميزو) ← #1 예. 2) اطلع الحبل اللي في أقصى الشمال فوق عند Jeff وادخل لبوابة Sharp Cliff 1 ← في Sharp Cliff 1 و 2 اسلك البوابة اللي تحت/يمين تدخل Forest of Dead Trees 1 ← امشي يمين تحت توصل Dead Trees 2 → 3 → 4!",
+              menuPick: {
+                npc: "Bullet Taxi في El Nath (위험지역 총알택시)",
+                items: [
+                  { opt: "#1", kr: "엘나스 산맥 : 얼음골짜기2 (45,000 메소) → 예", ar: "Ice Valley 2 (بوابة Jeff على الحبل فوق شمال)", pick: true }
+                ]
+              }
             }
           ]
         }
@@ -1302,10 +1399,20 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/henesys_minimap.png",
               toMinimap: "assets/maps/malaysia_trend_minimap.png",
               toPortal: { w: 306, h: 89, x: 299, y: 73, label: "أقصى اليمين تحت ← Muddy Banks" },
-              portalHint: "كـلّـم Spinel (بـ 3,000 ميزو) ← اختار ماليزيا (말레이시아)",
+              portalHint: "كـلّـم Spinel (스피넬) ← #1 예 ← #3 말레이시아 (Malaysia) ← #1 예 (3k)",
               toKr: "트렌드 존 메트로폴리스", toEn: "Trend Zone Metropolis (Malaysia)",
-              npcImg: "assets/npcs/spinel.png", npcName: "Spinel (بـ 3,000 ميزو)",
-              text: "📍 مكانك الحالي: أي مدينة رئيسية (Henesys, Kerning, Orbis, Ludi). ◀ كلّم البنت Spinel وادفع 3,000 ميزو واختار ماليزيا (말레이시아) هتلاقي نفسك نزلت في Trend Zone. من هنا امشي أقصى اليمين تحت (X=299) وادخل كل بوابة يمين: Outskirts → Muddy Banks 1 → 2 → 3 → قرية Kampung Village!"
+              npcImg: "assets/npcs/spinel.png", npcName: "Spinel (스피넬 — بـ 3,000 ميزو)",
+              text: "📍 مكانك الحالي: أي مدينة رئيسية (Henesys, Kerning, Orbis, Ludi). ◀ كلّم البنت Spinel (스피넬) واختار #1 예 (أيوة أسافر) ← ثم اختار الاختيار رقم #3 말레이시아 (Malaysia) ← ثم أكد #1 예 (خصم 3,000 ميزو) — هتنزل فوراً في Trend Zone! من هنا امشي أقصى اليمين تحت (X=299) وادخل كل بوابة يمين: Outskirts → Muddy Banks 1 → 2 → 3 → قرية Kampung Village!",
+              menuPick: {
+                npc: "Spinel World Tour (스피넬 — سفر ماليزيا 3,000 ميزو)",
+                items: [
+                  { opt: "#1", kr: "버섯신사 / 일본", ar: "اليابان" },
+                  { opt: "#2", kr: "쇼와마을", ar: "Showa" },
+                  { opt: "#3", kr: "말레이시아 (3,000 메소)", ar: "ماليزيا — اضغط #3 ثم 예!", pick: true },
+                  { opt: "#4", kr: "대만", ar: "تايوان" },
+                  { opt: "#5", kr: "중국", ar: "الصين" }
+                ]
+              }
             },
             {
               fromKr: "캄풍 마을 → 테마파크 3 → 스푸키", fromEn: "Kampung Village → Theme Park 3 → Spooky Ent.",
@@ -1336,7 +1443,7 @@ window.NL_STAGES = [
               fromPortal: { w: 403, h: 101, x: 222, y: 80, label: "برج الساعة في النص تحت ↑" },
               portalHint: "انزل برج الساعة في نص Ludi ← Whirlpool of Time ← Forgotten Path 4",
               toKr: "사라진 시간 / 삐뚤어진 시간", toEn: "Lost Time & Twisted Time (Party Only)",
-              text: "📍 مكانك الحالي: مدينة Ludibrium (فقط لو رايح مع بارتي!). ◀ 1) ادخل برج الساعة من البوابة اللي في النص تحت (X=222) وانزل للـ Terrace ثم Crossroad of Time ← انزل البوابة اللي في النص تحت لحد Whirlpool of Time. 2) البوابة شمال أو يمين في Whirlpool توديك Lost Time (사라진 시간)، ولـ Dual Pirates (삐뚤어진 시간): انزل من قاع Whirlpool لـ Path of Time ← اخرج أقصى اليمين تحت (Forgotten Path 1→4) ← ادخل البوابة السفلية يمين. (وللـ بارتي الأشهر Saitgil 1 فموجود في تايوان Night Market عبر Spinel)."
+              text: "📍 مكانك الحالي: مدينة Ludibrium (فقط لو رايح مع بارتي!). ◀ 1) ادخل برج الساعة من البوابة اللي في النص تحت (X=222) وانزل للـ Terrace ثم Crossroad of Time ← انزل البوابة اللي في النص تحت لحد Whirlpool of Time. 2) البوابة شمال أو يمين في Whirlpool توديك Lost Time (사라진 시간)، ولـ Dual Pirates (삐뚤어진 시간): انزل من قاع Whirlpool لـ Path of Time ← اخرج أقصى اليمين تحت (Forgotten Path 1→4) ← ادخل البوابة السفلية يمين. (وللـ بارتي الأشهر Saitgil 1 فموجود في تايوان Night Market عبر Spinel #4 대만)."
             }
           ]
         },
@@ -1351,14 +1458,24 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/leafre_minimap.png",
               toPortal: { w: 336, h: 102, x: 11, y: 80, label: "مخرج الغابة أقصى الشمال تحت ↑!" },
-              portalHint: "سفينة <To Leafre> ← في قرية Leafre امشي لأقصى الشمال تحت (X=11)",
+              portalHint: "مطار Orbis (이프 X=104): #1 다른 지역 ← #4 리프레 (Leafre) | في القرية أقصى الشمال تحت (X=11)",
               toKr: "리프레 (أقصى الشمال تحت)", toEn: "Leafre → West Leafre Forest",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر المانا والبوشن شمال تحت Leafre X=110)",
               extraNpcs: [
                 { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "تاكسي مناطق الغابة" },
                 { img: "assets/npcs/npc_koscu.png", name: "Koscu (المخزن في النص تحت X=138)", note: "تخزين الأغراض في Leafre" }
               ],
-              text: "📍 مكانك الحالي: محطة Orbis Station (اركب سفينة To Leafre / 리프레행). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba فقط)! ◀ 1) لو عايز بوشنات مانا أو تشحن نجمات الأول، ادخل باب Department Store (شمال تحت في القرية X=110 عند «Sly»). 2) بعدها امشي لأقصى «الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!"
+              text: "📍 مكانك الحالي: مطار Orbis Station (عند 이프 X=104: اضغط #1 다른 지역 ← اختار الاختيار #4 리프레 (Leafre)!). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba فقط)! ◀ 1) لو عايز بوشنات مانا أو تشحن نجمات الأول، ادخل باب Department Store (شمال تحت في القرية X=110 عند «Sly»). 2) بعدها امشي لأقصى «الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!",
+              menuPick: {
+                npc: "مطار Orbis — قائمة موظفة التذاكر 이프 (X=104)",
+                items: [
+                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium" },
+                  { opt: "#2", kr: "엘리니아", ar: "Ellinia" },
+                  { opt: "#3", kr: "아리안트", ar: "Ariant" },
+                  { opt: "#4", kr: "리프레", ar: "Leafre — اضغط #4!", pick: true },
+                  { opt: "#5", kr: "무릉", ar: "Mu Lung" }
+                ]
+              }
             },
             {
               fromKr: "미나르 서쪽 경계", fromEn: "Minar West → Round Table ☆ أو Crossroad",
@@ -1587,13 +1704,22 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png",
               fromPortal: { w: 153, h: 87, x: 143, y: 70, label: "Kampung أقصى اليمين تحت ↑" },
               toPortal: { w: 138, h: 79, x: 130, y: 62, label: "أقصى اليمين تحت في TP3 ← Spooky Ent." },
-              portalHint: "من Kampung أقصى اليمين تحت ← كمل حتى Theme Park 3 ← أقصى اليمين تحت توصل Spooky Ent.",
+              portalHint: "Spinel (#3 말레이시아) ← ثم من Kampung أقصى اليمين تحت لـ Theme Park 3 → Spooky Ent.",
               toKr: "스푸키 월드 입구 (갤러페라)", toEn: "Spooky World Entrance (Gallopera)",
-              npcImg: "assets/npcs/spinel.png", npcName: "Spinel (توصلك ماليزيا بـ 3,000 ميزو من أي مدينة)",
+              npcImg: "assets/npcs/spinel.png", npcName: "Spinel (스피넬 — توصلك ماليزيا بـ 3,000 ميزو)",
               extraNpcs: [
                 { img: "assets/npcs/npc_ali.png", name: "Ali (بياع المانا وشحن النجمات في Kampung X=33)", note: "واقف بره شمال تحت" }
               ],
-              text: "📍 مكانك الحالي: مدينة Kampung في ماليزيا (أو تعال بـ Spinel 3k). ◀ 1) اشترِ بوشن وشحن من التاجر Ali (شمال تحت في Kampung X=33). 2) امشي في Kampung أقصى اليمين تحت (X=143) ← Hibiscus 1→2 ← Theme Park 1→2→3 ← وفي Theme Park 3 امشي أقصى اليمين تحت (X=130) واضغط (↑) تدخل Spooky World Entrance!"
+              text: "📍 مكانك الحالي: مدينة Kampung في ماليزيا (أو لو جاي من بره كلّم Spinel ← #1 예 ← #3 말레이시아 ← #1 예 بـ 3,000 ميزو). ◀ 1) اشترِ بوشن وشحن من التاجر Ali (شمال تحت في Kampung X=33). 2) امشي في Kampung أقصى اليمين تحت (X=143) ← Hibiscus 1→2 ← Theme Park 1→2→3 ← وفي Theme Park 3 امشي أقصى اليمين تحت (X=130) واضغط (↑) تدخل Spooky World Entrance!",
+              menuPick: {
+                npc: "Spinel World Tour (스피넬 — سفر ماليزيا 3,000 ميزو)",
+                items: [
+                  { opt: "#1", kr: "버섯신사 / 일본", ar: "اليابان" },
+                  { opt: "#2", kr: "쇼와마을", ar: "Showa" },
+                  { opt: "#3", kr: "말레이시아 (3,000 메소)", ar: "ماليزيا — اضغط #3!", pick: true },
+                  { opt: "#4 / #5", kr: "대만 / 중국", ar: "تايوان / الصين" }
+                ]
+              }
             }
           ]
         },
@@ -1601,7 +1727,7 @@ window.NL_STAGES = [
           id: "rt-5-newts",
           tier: "solo",
           title: "2. الطريق السولو #1 (105–120): عش التنانين المحمي في Leafre (Newt Secured Zone ☆)",
-          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Crossroad أقصى الشمال تحت ← Dragon Nest Entrance ← Destroyed Nest (Newts ☆)",
+          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Crossroad ← Destroyed Nest ☆ (أو Bullet Taxi #2 بـ 200k)",
           steps: [
             {
               fromKr: "리프레 → 숲의 갈림길", fromEn: "Leafre (أقصى الشمال تحت) → Forest Crossroad → Dragon Forest",
@@ -1609,13 +1735,20 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/forest_crossroad_minimap.png",
               fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (West Leafre)" },
               toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Canyon!)" },
-              portalHint: "من Leafre أقصى الشمال تحت (X=11) ← ثم في Crossroad أقصى الشمال تحت تاني (X=15)!",
+              portalHint: "مشي من أقصى الشمال تحت (X=11) ← أو Bullet Taxi (X=266) ← #2 용의 둥지 입구 (200k shortcut!)",
               toKr: "용의 숲 입구", toEn: "Entrance to Dragon Forest",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن شمال تحت Leafre X=110)",
               extraNpcs: [
-                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "واقف جوه القرية" }
+                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Bullet Taxi (يمين وسط Leafre X=266)", note: "#1 بـ 55k / #2 بـ 200k للـ Newts!" }
               ],
-              text: "📍 مكانك الحالي: وسط قرية Leafre (هات احتياجك من المانا والبوشن وشحن النجمات من «Sly» جوه Department Store شمال تحت X=110 الأول!). ◀ 1) امشي في قرية Leafre لـ «أقصى الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) ← تخرج على West Leafre Forest. 2) كمل شمال عبر Minar West و Steep Hill لحد Forest: Crossroad. 3) في Crossroad: «سيب البوابة العلوية اللي فوق يمين» واطلع عند الأرض اللي «أقصى الشمال تحت» (عند X=15, Y=86 المحددة بالأحمر) واضغط (↑) تدخل Dragon Forest / Canyon!"
+              text: "📍 مكانك الحالي: وسط قرية Leafre (هات احتياجك من المانا والبوشن وشحن النجمات من «Sly» جوه Department Store شمال تحت X=110 الأول!). ◀ طريقتين: (الاختصار بفلوس) كلّم Bullet Taxi يمين وسط القرية (X=266) واختار #2 미나르숲 : 용의 둥지 입구 بـ 200,000 ميزو يوديك عند عش التنانين فوراً (أو #1 용의 숲 입구 بـ 55k لأول الغابة)! (المشي ببلاش) امشي أقصى «الشمال تحت» (X=11) ← كمل شمال حتى Forest: Crossroad ← ثم أقصى الشمال تحت (X=15, Y=86) إلى Dragon Forest!",
+              menuPick: {
+                npc: "Bullet Taxi في قرية Leafre (위험지역 총알택시 X=266)",
+                items: [
+                  { opt: "#1", kr: "미나르숲 : 용의 숲 입구 (55,000 메소)", ar: "أول غابة التنانين Entrance to Dragon Forest" },
+                  { opt: "#2", kr: "미나르숲 : 용의 둥지 입구 (200,000 메소)", ar: "أقرب نقطة لـ Newts ☆ — اختصار 200k!", pick: true }
+                ]
+              }
             },
             {
               fromKr: "용의 둥지 입구", fromEn: "Entrance to Dragon Nest → Newt ☆ & Left Behind ☆",
@@ -1641,14 +1774,20 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/aquarium_minimap.png",
               fromPortal: { w: 331, h: 146, x: 319, y: 126, label: "برج Orbis أقصى اليمين تحت ↑" },
               toPortal: { w: 197, h: 94, x: 189, y: 73, label: "مخرج أقصى اليمين تحت ← East Sea" },
-              portalHint: "من Orbis أقصى اليمين تحت انزل قاع البرج للميه (أو بالدولفين من Herb Town) ← في Aquarium أقصى اليمين تحت!",
+              portalHint: "برج Orbis B1 (ببلاش) | أو Dolphin من Herb Town: #1 아쿠아리움 (10,000 ميزو)",
               toKr: "아쿠아리움 → 동쪽 바다", toEn: "Aquarium Town → East Sea",
               npcImg: "assets/npcs/npc_oannes.png", npcName: "Oannes (متجر المانا والبوشن في نص Aquarium X=80)",
               extraNpcs: [
-                { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين شمال وسط X=75)", note: "سفر بـ 10k بين Herb Town و Aqua" },
+                { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين 돌고래 X=75)", note: "#1 아쿠아리움 بـ 10k" },
                 { img: "assets/npcs/npc_gerrard.png", name: "Gerrard (المخزن جوه المتجر X=80)", note: "تخزين الميزو والأسلحة" }
               ],
-              text: "📍 مكانك الحالي: مدينة Orbis (أو Herb Town). ◀ 1) من Orbis امشي أقصى اليمين تحت وادخل برج Orbis Tower ← انزل لأدنى طابق B1/B2 هتدخل البحر وتعوم لمدينة Aquarium (أو من رصيف أقصى شمال Herb Town ادفع 10k للدولفين يوصّلك Aquarium فوراً). 2) في نص Aquarium بالظبط (X=80, Y=44) فيه باب المتجر تلاقي جواه بياع البوشن والمانا وشحن النجمات «Oannes» والمخزن «Gerrard»! 3) لما تجهز، امشي في Aquarium لأقصى اليمين تحت (X=189 المحدد بالأحمر) واضغط (↑) تخرج لبحر East Sea."
+              text: "📍 مكانك الحالي: مدينة Orbis (أو Herb Town). ◀ 1) من Orbis (بعد ما تيجي لمطار Orbis عند 이프) امشي أقصى اليمين تحت وادخل برج Orbis Tower ← انزل لأدنى طابق B1/B2 هتدخل البحر وتعوم لمدينة Aquarium؛ أو من رصيف أقصى شمال Herb Town كلّم الدولفين (돌고래) واختار #1 아쿠아리움 (10,000 ميزو) ← #1 예 يوصّلك Aquarium فوراً! 2) في نص Aquarium بالظبط (X=80, Y=44) فيه باب المتجر تلاقي جواه بياع البوشن والمانا وشحن النجمات «Oannes» والمخزن «Gerrard»! 3) لما تجهز، امشي في Aquarium لأقصى اليمين تحت (X=189) واضغط (↑) تخرج لبحر East Sea.",
+              menuPick: {
+                npc: "Dolphin (돌고래 — في رصيف Herb Town X=9)",
+                items: [
+                  { opt: "#1", kr: "아쿠아리움 (10,000 메소) → 예", ar: "Aquarium — توصيل فوري من Herb Town!", pick: true }
+                ]
+              }
             },
             {
               fromKr: "아쿠아리움 동쪽 바다", fromEn: "East Sea → Dangerous Sea Gorge 1 → 2 (Squids)",
@@ -1674,10 +1813,16 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/tot_three_doors_minimap.png",
               fromPortal: { w: 336, h: 102, x: 322, y: 31, label: "رصيف Leafre أقصى اليمين فوق ↑" },
               toPortal: { w: 281, h: 59, x: 166, y: 47, label: "بوابة Memory في النص تحت ↑" },
-              portalHint: "أقصى اليمين فوق في Leafre Station ← كلّم Corba (Lv.90+) ← ثم Three Doors في النص تحت!",
+              portalHint: "أقصى اليمين فوق في Leafre Station ← 코르바 (Corba): #1 예 / 변신!",
               toKr: "세 개의 문 → 추억의 길 1", toEn: "Three Doors → Memory Lane 1",
-              npcImg: "assets/npcs/corba.png", npcName: "Corba (أقصى يمين محطة Leafre)",
-              text: "📍 مكانك الحالي: قرية Leafre (ولا تنسى إن Corba في يمين القرية، عكس طريق التنانين اللي شمال!). ◀ 1) امشي في Leafre لأقصى اليمين فوق (X=322, Y=31 المحددة بالأحمر) وادخل رصيف Leafre Station. 2) امشي لأقصى يمين الرصيف كلّم NPC Corba يحولك تنين ويطيرك في السماء ناحية معبد الزمن Temple of Time. 3) جوه Three Doors اضغط (↑) عند البوابة الضوئية اللي في النص تحت (X=166) تبدأ Memory Lane 1!"
+              npcImg: "assets/npcs/corba.png", npcName: "Corba (코르바 — أقصى يمين محطة Leafre)",
+              text: "📍 مكانك الحالي: قرية Leafre (ولا تنسى إن Corba في يمين القرية، عكس طريق التنانين اللي شمال!). ◀ 1) امشي في Leafre لأقصى اليمين فوق (X=322, Y=31 المحددة بالأحمر) وادخل رصيف Leafre Station. 2) امشي لأقصى يمين الرصيف كلّم NPC Corba (코르바) واختار #1 예 / 변신 يحولك تنين ويطيرك في السماء ناحية معبد الزمن Temple of Time. 3) جوه Three Doors اضغط (↑) عند البوابة الضوئية اللي في النص تحت (X=166) تبدأ Memory Lane 1!",
+              menuPick: {
+                npc: "Corba (코르바 — أقصى يمين محطة Leafre)",
+                items: [
+                  { opt: "#1", kr: "예 / 변신한다 (التحويل لتنين)", ar: "اطير نحو معبد الزمن Temple of Time!", pick: true }
+                ]
+              }
             }
           ]
         }
@@ -1895,10 +2040,20 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/destroyed_nest_minimap.png",
               fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت في Leafre ↑" },
               toPortal: { w: 106, h: 94, x: 9, y: 74, label: "بوابة الخروج أقصى الشمال تحت" },
-              portalHint: "من Leafre أقصى الشمال تحت ← Crossroad أقصى الشمال تحت ← Dragon Nest Ent. شمال → Newts ☆",
+              portalHint: "Bullet Taxi Leafre (X=266): #2 미나르숲 : 용의 둥지 입구 (200k) | أو مشي من أقصى الشمال تحت (X=11)",
               toKr: "뉴트 보호구역 (☆ 30 غرفة)", toEn: "Newt Secured Zone ☆",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن وشحن النجمات شمال تحت X=110)",
-              text: "📍 مكانك الحالي: قرية Leafre (هات بوشنات وشحن من Sly أولاً). ◀ 1) اخرج من Leafre أقصى الشمال تحت (X=11) وكمل حتى Crossroad ← انزل شمال تحت تاني إلى Dragon Canyon → Wyvern Canyon → Entrance to Dragon Nest ← ثم البوابة الشمال إلى Destroyed Dragon Nest وفيها بوابة ☆ لـ 30 أوضة خاصة لحد ما تفتح TT 20."
+              extraNpcs: [
+                { img: "assets/npcs/danger_taxi.png", name: "Bullet Taxi (يمين وسط Leafre X=266)", note: "#2 용의 둥지 입구 (200k)" }
+              ],
+              text: "📍 مكانك الحالي: قرية Leafre (هات بوشنات وشحن من Sly X=110 أولاً). ◀ 1) للاختصار: كلّم Bullet Taxi (X=266) واختار #2 미나르숲 : 용의 둥지 입구 بـ 200,000 ميزو (أو #1 용의 숲 입구 بـ 55k). (أو مشي ببلاش): اخرج من Leafre أقصى الشمال تحت (X=11) حتى Crossroad أقصى الشمال تحت → Entrance to Dragon Nest ← ثم البوابة الشمال إلى Destroyed Dragon Nest وفيها بوابة ☆ لـ 30 أوضة خاصة لحد ما تفتح TT 20.",
+              menuPick: {
+                npc: "Bullet Taxi في قرية Leafre (위험지역 총알택시 X=266)",
+                items: [
+                  { opt: "#1", kr: "미나르숲 : 용의 숲 입구 (55,000 메소)", ar: "أول غابة التنانين" },
+                  { opt: "#2", kr: "미나르숲 : 용의 둥지 입구 (200,000 메소)", ar: "اختصار مباشر لعش التنانين Newts ☆!", pick: true }
+                ]
+              }
             }
           ]
         },
@@ -1906,7 +2061,7 @@ window.NL_STAGES = [
           id: "rt-6-regrets-obliv1",
           tier: "solo",
           title: "2. الطريق السولو #1 (Lv.129–136+): خرائط Regrets 4 و Oblivion 1–2",
-          summaryTime: "🚩 تبدأ منين؟ Corba أقصى يمين Leafre ← Three Doors | 🎯 رايح فين؟ Memory 1→5 ← بوابة أقصى اليمين في كل خريطة ← Regrets 2–4 ← Oblivion 1–2",
+          summaryTime: "🚩 تبدأ منين؟ Corba أقصى يمين Leafre (#1 예 / 변신) ← Three Doors | 🎯 رايح فين؟ Memory 1→5 ← بوابة أقصى اليمين في كل خريطة ← Regrets 2–4 ← Oblivion 1–2",
           steps: [
             {
               fromKr: "세 개의 문 → 후회의 길 2~4", fromEn: "Three Doors → Memory 1..5 → Regrets 2..4",
@@ -1914,13 +2069,20 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/tot_regrets_2_minimap.png",
               fromPortal: { w: 281, h: 59, x: 166, y: 47, label: "بوابة الدخول في النص تحت ↑" },
               toPortal: { w: 156, h: 113, x: 78, y: 100, label: "بوابة صعود مخفية في النص تحت ↑" },
-              portalHint: "من Three Doors في النص تحت ← كل خريطة تقتل 999 وحش وتعدّي من البوابة أقصى اليمين للي بعدها",
+              portalHint: "من محطة Leafre (코르바 #1 예 / 변신) ← Three Doors في النص تحت ← كل خريطة 999 وحش!",
               toKr: "후회의 길 2~4 / 망각의 길 1~2", toEn: "Regrets 2–4 & Oblivion 1–2",
               npcImg: "assets/npcs/npc_temple_keeper.png", npcName: "Temple Keeper (حارس معبد الزمن في Three Doors X=40)",
               extraNpcs: [
-                { img: "assets/npcs/npc_sly.png", name: "Sly (متجر Leafre لشحن النجمات X=110)", note: "استعمل Return Scroll للرجوع" }
+                { img: "assets/npcs/npc_sly.png", name: "Sly (متجر Leafre لشحن النجمات X=110)", note: "استعمل Return Scroll للرجوع" },
+                { img: "assets/npcs/corba.png", name: "Corba (코르바 محطة Leafre يمين)", note: "#1 예 / 변신 للطيران للـ ToT" }
               ],
-              text: "📍 مكانك الحالي: داخل معبد الزمن Three Doors (على شمالك تحت X=40 واقف الـ «Temple Keeper»، وتذكّر إن مفيش بياع مانا جوه المعبد فلازم تشتري بوشناتك وتعمل شحن النجمات من «Sly» في Leafre X=110 الأول!). ◀ 1) ادخل البوابة في النص تحت (X=166) على Memory Lane 1 ← وبعد ما تقتل 999 وحش في كل خريطة وتكلم الحارس عند البوابة، كمل من البوابة الموجودة في أقصى اليمين تحت/فوق لـ Memory 5 → استراحة Three Doors → ثم بوابة Regrets 1→4 (Red Craven بيقع في Regrets 4!) ثم Oblivion 1–2!"
+              text: "📍 مكانك الحالي: داخل معبد الزمن Three Doors (بعد ما كلمت Corba في محطة Leafre أقصى اليمين X=322 واخترت #1 예 / 변신 — وعلى شمالك تحت X=40 واقف الـ «Temple Keeper»، وتذكّر إن مفيش بياع مانا جوه المعبد فلازم تشتري بوشناتك وتعمل شحن النجمات من «Sly» في Leafre X=110 الأول!). ◀ 1) ادخل البوابة في النص تحت (X=166) على Memory Lane 1 ← وبعد ما تقتل 999 وحش في كل خريطة وتكلم الحارس عند البوابة، كمل من البوابة الموجودة في أقصى اليمين تحت/فوق لـ Memory 5 → استراحة Three Doors → ثم بوابة Regrets 1→4 (Red Craven بيقع في Regrets 4!) ثم Oblivion 1–2!",
+              menuPick: {
+                npc: "Corba (코르바 — أقصى يمين محطة Leafre للوصول للـ ToT)",
+                items: [
+                  { opt: "#1", kr: "예 / 변신한다 (تحويل لتنين طائر)", ar: "اطير نحو Three Doors → Memory 1", pick: true }
+                ]
+              }
             }
           ]
         },

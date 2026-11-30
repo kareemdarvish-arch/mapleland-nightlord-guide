@@ -313,6 +313,29 @@
     `;
   }
 
+  function renderMenuPickBox(mp) {
+    if (!mp || !mp.items || !mp.items.length) return "";
+    return `
+      <div class="menu-pick-box">
+        <div class="menu-pick-head">📋 ${esc(mp.npc || "اختيارات القائمة بالكوري (اضغط الاختيار المظلّل)")}</div>
+        <div class="menu-pick-rows">
+          ${mp.items
+            .map(
+              (it) => `
+            <div class="menu-pick-item${it.pick ? " is-target" : ""}">
+              <span class="menu-pick-num">${esc(it.opt)}</span>
+              <span class="menu-pick-kr">${it.pick ? "✅ " : ""}${esc(it.kr)}</span>
+              <span>(${esc(it.ar)})</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${mp.note ? `<div class="menu-pick-note">${esc(mp.note)}</div>` : ""}
+      </div>
+    `;
+  }
+
   function renderDetailedRoutes(routes) {
     if (!routes || !routes.length) return "";
     return routes
@@ -339,6 +362,7 @@
                   <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
                 </div>
                 <div>${esc(st.text)}</div>
+                ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
                 ${
                   st.npcImg || (st.extraNpcs && st.extraNpcs.length)
                     ? `
@@ -1462,8 +1486,8 @@
 
       <div class="panel-box">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🚕 3. أشكال وأماكن التاكسيات ووسائل السفر في اللعبة (بالصور + مكانهم عالـ Minimap!)</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("taxis", "التاكسيات وسفر القارات في MapleLand", (BEGINNER.travelNpcs || []).map((t) => `${t.npc} (${t.cost}): ${t.use}`).join(" | ")), "🤖 برومبت AI: شرح كل التاكسيات والمواصلات", true) : ""}
+          <h3 style="margin:0;">🚕 3. أشكال وأماكن التاكسيات ووسائل السفر في اللعبة (بالصور + قوائم الاختيار بالكوري بالرقم!)</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("taxis", "التاكسيات وسفر القارات والقوائم الكورية في MapleLand", (BEGINNER.travelNpcs || []).map((t) => `${t.npc} (${t.cost}): ${t.use}`).join(" | ") + " | القوائم الكورية: " + (BEGINNER.menuGuides || []).map((m) => `${m.title}: ` + (m.items || []).map((i) => `${i.opt} ${i.kr}`).join(" / ")).join(" || ")), "🤖 برومبت AI: شرح كل التاكسيات والقوائم الكورية", true) : ""}
         </div>
         <div class="grid-2">
           ${(BEGINNER.travelNpcs || [])
@@ -1484,6 +1508,29 @@
             )
             .join("")}
         </div>
+        ${
+          (BEGINNER.menuGuides || []).length
+            ? `
+          <div style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);">
+            <h4 style="margin:0 0 6px;color:var(--gold);font-size:1.05rem;">📋 دليل القوائم الكورية بالرقم (التاكسي + مطار أورابيس + Spinel + باقي المواصلات)</h4>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 12px;">أول ما تفتح قائمة السفر وتلاقيها كلها كوري: بص هنا وطابق «رقم الاختيار» + «شكل الحروف الكورية»:</p>
+            <div class="korean-menus-grid">
+              ${(BEGINNER.menuGuides || [])
+                .map(
+                  (mg) => `
+                <div class="korean-menu-card" id="${esc(mg.id || "")}">
+                  <h5>${esc(mg.title)}</h5>
+                  <p>${esc(mg.subtitle)}</p>
+                  ${renderMenuPickBox({ npc: "ترتيب الاختيارات في اللعبة", items: mg.items })}
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+            : ""
+        }
       </div>
 
       <div class="panel-box" id="beginnerTownMerchantsSection">
