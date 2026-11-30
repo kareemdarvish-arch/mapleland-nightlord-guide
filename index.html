@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261129d" />
+  <link rel="stylesheet" href="styles/main.css?v=20261130a" />
 </head>
 <body>
   <!-- Top Header -->
@@ -20,7 +20,7 @@
         </div>
         <div class="brand-text">
           <h1>دليل Night Lord المصوّر للمبتدئين <span class="badge-20">MapleLand 2.0</span></h1>
-          <p class="brand-sub">مسار واحد واضح: السولو #1 أولاً ← الجروب تحته ← البدائل والحاجات الإضافية تحت خالص (Lv.0 → Lv.136)</p>
+          <p class="brand-sub">مسار واحد واضح: السولو #1 أولاً ← الجروب تحته ← البدائل والحاجات الإضافية تحت خالص + مهمات التخصصات الـ 4 وبرومبتات AI في كل حتة</p>
         </div>
       </div>
 
@@ -33,6 +33,9 @@
         <button id="openBeginnerQuickBtn" type="button" class="progress-pill btn-beginner-pill">
           <span class="pill-dot"></span>
           <span>👶 أول مرة تلعب؟ ابدأ هنا</span>
+        </button>
+        <button id="openAiPromptHubBtn" type="button" class="btn-ai-prompt-hero" title="اكتب أي سؤال أو موقف في اللعبة واحصل على برومبت عربي جاهز للـ AI">
+          <span>🤖 صانع برومبتات AI</span>
         </button>
       </div>
     </div>
@@ -85,7 +88,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p>كل خرائط الفارمينج، توزيع السكيلات، الأسلحة، وحسابات الـ EXP مبنية على مقالات <strong>MapleLand 2.0 (نوفمبر 2026)</strong> على <a href="https://tamagotch.tistory.com/category/Game/%EB%A9%94%EC%9D%B4%ED%94%8C%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">tamagotch.tistory.com</a>.</p>
-      <p class="footer-note">الدليل مصمم على وضع الفارمينج الصافي (بدون أي مهمات جانبية مملة — فقط خطوات التحول الوظيفي الـ 4 الإجبارية عشان تقدر تترقى لـ Night Lord).</p>
+      <p class="footer-note">الدليل مصمم على وضع الفارمينج الصافي — شامل الـ 4 مهمات تحول إجبارية واختياراتها الكورية الصح + زراير برومبتات الـ AI بالشرح الممل في كل قسم.</p>
     </div>
   </footer>
 
@@ -104,13 +107,75 @@
     </div>
   </div>
 
+  <!-- Universal Arabic AI Prompt Modal -->
+  <div id="aiPromptModal" class="lightbox-modal" hidden>
+    <div class="lightbox-backdrop" id="aiPromptBackdrop"></div>
+    <div class="lightbox-dialog ai-prompt-dialog" role="dialog" aria-modal="true" aria-labelledby="aiPromptTitle">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="aiPromptTitle">🤖 برومبت AI جاهز للشرح بالتفصيل الممل</h3>
+          <p id="aiPromptSubtitle" class="ai-prompt-sub"></p>
+        </div>
+        <button id="aiPromptClose" type="button" class="lightbox-close" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="lightbox-body ai-prompt-body">
+        <div id="aiCopyToast" class="ai-copy-status">✅ اتنسخ البرومبت تلقائياً! افتح ChatGPT أو Gemini أو Claude واعمل Paste فوراً.</div>
+
+        <details class="ai-custom-builder" id="aiCustomBuilderDetails">
+          <summary>✍️ أو اكتب موقفك / سؤالك الخاص عشان الموقع يصيغلك برومبت AI مخصص</summary>
+          <div class="ai-custom-grid">
+            <div class="calc-field">
+              <label for="aiCustomLvl">لفلك الحالي (اختياري)</label>
+              <input id="aiCustomLvl" type="number" min="0" max="200" placeholder="مثلاً: 42" />
+            </div>
+            <div class="calc-field">
+              <label for="aiCustomCat">الجزئية</label>
+              <select id="aiCustomCat">
+                <option value="أول مرة ألعب وخايف أغلط">أول مرة ألعب وخايف أغلط</option>
+                <option value="الطريق والبوابات والمدن">الطريق والبوابات والمدن</option>
+                <option value="مهمات التخصص والاختيارات الكوري">مهمات التخصص والاختيارات الكوري</option>
+                <option value="أماكن الفارمينج وضرب الوحوش">أماكن الفارمينج وضرب الوحوش</option>
+                <option value="توزيع النقط AP والمهارات SP">توزيع النقط AP والمهارات SP</option>
+                <option value="الجير، النجمات، والسكرولات">الجير، النجمات، والسكرولات</option>
+              </select>
+            </div>
+            <div class="calc-field ai-custom-full">
+              <label for="aiCustomQuestion">اكتب مشكلتك أو الحاجة اللي عايز تتفصل لك بالممل</label>
+              <input id="aiCustomQuestion" type="text" placeholder="مثلاً: تايه في Orbis Station ومش لاقي سفينة Ariant أو مش عارف أحط Shadow Partner في الكيبورد..." />
+            </div>
+          </div>
+          <button type="button" id="aiCustomGenerateBtn" class="btn-gold-sm" style="margin-top:8px;">✨ ولّد برومبت مخصص وانسخه</button>
+        </details>
+
+        <div class="ai-mod-row">
+          <span class="ai-mod-title">⚙️ إضافات تخلي الـ AI يشرح أطول وأوضح:</span>
+          <div class="ai-mod-chips">
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="beginner" checked /> <span>👶 عاملني كإني مبتدئ تماماً</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="korean" checked /> <span>🇰🇷 طلّع كل الكلمات الكوري وترجمها</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="keys" /> <span>⌨️ فصّل كل زرار وكليك بالماوس</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="rescue" /> <span>🛟 ضيف خطة الإنقاذ لو تهت أو غلطت</span></label>
+          </div>
+        </div>
+
+        <textarea id="aiPromptTextarea" class="ai-prompt-textarea" rows="12" aria-label="نص البرومبت العربي الجاهز للـ AI"></textarea>
+
+        <div class="ai-prompt-actions">
+          <button type="button" id="aiCopyBtn" class="btn-ai-copy-main">📋 نسخ البرومبت مرة تانية (Copy)</button>
+          <span class="ai-paste-hint">بعد النسخ اضغط <kbd>Ctrl+V</kbd> جوه ChatGPT / Gemini / Claude</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="js/data/meta20.js?v=20261129d"></script>
-  <script src="js/data/beginner.js?v=20261129d"></script>
-  <script src="js/data/stages.js?v=20261129d"></script>
-  <script src="js/data/travel.js?v=20261129d"></script>
-  <script src="js/data/gear.js?v=20261129d"></script>
-  <script src="js/data/tools.js?v=20261129d"></script>
-  <script src="js/app.js?v=20261129d"></script>
+  <script src="js/data/meta20.js?v=20261130a"></script>
+  <script src="js/data/beginner.js?v=20261130a"></script>
+  <script src="js/data/jobs.js?v=20261130a"></script>
+  <script src="js/data/prompts.js?v=20261130a"></script>
+  <script src="js/data/stages.js?v=20261130a"></script>
+  <script src="js/data/travel.js?v=20261130a"></script>
+  <script src="js/data/gear.js?v=20261130a"></script>
+  <script src="js/data/tools.js?v=20261130a"></script>
+  <script src="js/app.js?v=20261130a"></script>
 </body>
 </html>

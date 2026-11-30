@@ -5,6 +5,8 @@
 
   const META_20 = window.NL_META_20 || [];
   const BEGINNER = window.NL_BEGINNER_GUIDE || {};
+  const ALL_JOBS = window.NL_ALL_JOBS || { quests: [] };
+  const PROMPTS = window.NL_PROMPTS || null;
   const STAGES = window.NL_STAGES || [];
   const TRAVEL_ATLAS = window.NL_TRAVEL_ATLAS || [];
   const GEAR_DATA = window.NL_GEAR_DATA || {};
@@ -15,7 +17,7 @@
     { id: "maps", label: "⚔️ خطة التلفيل (السولو #1 أولاً)" },
     { id: "travel", label: "🗺️ الخريطة الكبيرة + الطريق بالتفصيل" },
     { id: "gear", label: "🛡️ الجير والأسلحة للمرحلة" },
-    { id: "job", label: "👑 التحول الوظيفي (الإجباري فقط)" }
+    { id: "job", label: "👑 مهمات التخصصات والاختيارات (1→4)" }
   ];
 
   const state = {
@@ -32,6 +34,9 @@
   };
 
   let wmUid = 0;
+  let promptUid = 0;
+  const promptRegistry = new Map();
+  let currentBasePrompt = { title: "", subtitle: "", prompt: "" };
 
   function esc(val) {
     if (val === null || val === undefined) return "";
@@ -46,6 +51,82 @@
   function formatNum(n) {
     if (!Number.isFinite(n)) return "0";
     return Math.round(n).toLocaleString("en-US");
+  }
+
+  function renderAiBtn(promptSpec, label = "🤖 برومبت AI: اشرحلي الحتة دي بالتفصيل الممل", compact = false) {
+    if (!PROMPTS || !promptSpec || !promptSpec.prompt) return "";
+    promptUid += 1;
+    const pid = `p_${promptUid}`;
+    promptRegistry.set(pid, promptSpec);
+    return `<button type="button" class="btn-ai-prompt ${compact ? "btn-ai-prompt-xs" : ""}" data-ai-prompt="${pid}">${esc(label)}</button>`;
+  }
+
+  async function copyTextToClipboard(text) {
+    if (!text) return false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyPromptModifiers(basePrompt) {
+    const modTexts = {
+      beginner: "عاملني كإني مبتدئ تماماً بأول مرة أفتح اللعبة وفسر كل اختصار أو مصطلح من الصفر.",
+      korean: "اكتب لي كل الأسامي والأزرار والقوائم بالحروف الكوري + معناها بالإنجليزي والمصري.",
+      keys: "فصّل بالضبط كل زرار في الكيبورد أو نقرة بالماوس أعملها على الشاشة بالترتيب.",
+      rescue: "ضيف في الآخر خطة إنقاذ واضحة: لو تهت، حطيت نقطة غلطة، أو مت، أعمل إيه فوراً."
+    };
+    const checked = [...document.querySelectorAll(".ai-mod-check:checked")]
+      .map((cb) => modTexts[cb.value])
+      .filter(Boolean);
+    if (!checked.length) return basePrompt;
+    return `${basePrompt}\n\n⚙️ تعليمات إضافية للأسلوب:\n${checked.map((line) => `- ${line}`).join("\n")}`;
+  }
+
+  async function openAiPromptModal(promptSpec, openCustom = false) {
+    const modal = document.getElementById("aiPromptModal");
+    const ttl = document.getElementById("aiPromptTitle");
+    const sub = document.getElementById("aiPromptSubtitle");
+    const ta = document.getElementById("aiPromptTextarea");
+    const toast = document.getElementById("aiCopyToast");
+    const customDetails = document.getElementById("aiCustomBuilderDetails");
+    if (!modal || !ta) return;
+
+    currentBasePrompt = promptSpec || { title: "صانع برومبتات AI", subtitle: "", prompt: "" };
+    if (ttl) ttl.textContent = `🤖 ${currentBasePrompt.title || "برومبت AI جاهز للشرح الممل"}`;
+    if (sub) sub.textContent = currentBasePrompt.subtitle || "";
+    const finalPrompt = applyPromptModifiers(currentBasePrompt.prompt || "");
+    ta.value = finalPrompt;
+    if (customDetails) customDetails.open = Boolean(openCustom);
+    modal.hidden = false;
+
+    const copied = finalPrompt ? await copyTextToClipboard(finalPrompt) : false;
+    if (toast) {
+      toast.textContent = copied
+        ? "✅ اتنسخ البرومبت تلقائياً! افتح ChatGPT أو Gemini أو Claude واعمل Paste فوراً."
+        : "📋 البرومبت جاهز تحت — اضغط «نسخ البرومبت» واعمِل Paste في أي AI.";
+    }
+  }
+
+  function closeAiPromptModal() {
+    const modal = document.getElementById("aiPromptModal");
+    if (modal) modal.hidden = true;
   }
 
   function loadStorage() {
@@ -171,7 +252,10 @@
             <h3>🗺️ ${esc(wm.title)}</h3>
             ${wm.subtitle ? `<p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">${esc(wm.subtitle)}</p>` : ""}
           </div>
-          <span class="map-badge badge-primary">اضغط على الخريطة للتكبير بالأسهم</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="map-badge badge-primary">اضغط على الخريطة للتكبير بالأسهم</span>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forWorldMap(wm), "🤖 برومبت قراءة الخريطة بالـ AI", true) : ""}
+          </div>
         </div>
         <div class="wm-canvas-wrap" style="aspect-ratio:${esc(wm.width || 640)} / ${esc(wm.height || 470)};" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
           <img src="${esc(wm.image)}" alt="${esc(wm.title)}" width="${esc(wm.width || 640)}" height="${esc(wm.height || 470)}" />
@@ -237,7 +321,10 @@
       <div class="route-card"${route.id ? ` id="route-${esc(route.id)}"` : ""}>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
           <h4 style="margin:0;color:var(--gold);font-size:1.05rem;">📍 ${esc(route.title)}</h4>
-          ${route.summaryTime ? `<span class="q-tag q-must">${esc(route.summaryTime)}</span>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            ${route.summaryTime ? `<span class="q-tag q-must">${esc(route.summaryTime)}</span>` : ""}
+            ${PROMPTS ? renderAiBtn(PROMPTS.forRoute(route), "🤖 برومبت AI: شرح الطريق خطوة بخطوة", true) : ""}
+          </div>
         </div>
         <div class="route-steps">
           ${(route.steps || [])
@@ -333,7 +420,10 @@
 
     const renderSkillRouteCard = (r) => `
       <div class="panel-box">
-        <h3>🎯 ${esc(r.name)}</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <h3 style="margin:0;">🎯 ${esc(r.name)}</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forSkillRoute(stage, r), "🤖 برومبت AI: شرح الترتيب والكيبورد بالممل", true) : ""}
+        </div>
         <p>${esc(r.desc)}</p>
         <div class="skill-visual-grid">
           ${(r.sequence || [])
@@ -365,7 +455,10 @@
     const avoidHtml = b.avoidSkill
       ? `
       <div class="panel-box" style="border-color:rgba(239,68,68,0.45);">
-        <h3 style="color:#fca5a5;">🚫 مهارة ممنوع تحط فيها نقط!</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="color:#fca5a5;margin:0;">🚫 مهارة ممنوع تحط فيها نقط!</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forAvoidSkill(stage, b.avoidSkill), "🤖 برومبت AI: ليه ممنوع ولو غلطت أعمل إيه؟", true) : ""}
+        </div>
         <div class="skill-visual-card skill-avoid" style="max-width:440px;">
           <span class="skill-order-badge">ممنوع 0 SP</span>
           <div class="skill-icon-box">
@@ -392,7 +485,7 @@
           </div>
         </summary>
         <div class="tier-details-body">
-          ${b.partyRouteNote ? `<div class="callout callout-info"><strong>👥 تعديل مسار البارتي:</strong><div>${esc(b.partyRouteNote)}</div></div>` : ""}
+          ${b.partyRouteNote ? `<div class="callout callout-info"><strong>👥 تعديل مسار البارتي:</strong><div>${esc(b.partyRouteNote)}</div>${PROMPTS ? `<div class="ai-btn-bar">${renderAiBtn(PROMPTS.forStageSummary(stage), "🤖 برومبت AI: السولو vs البارتي هنا", true)}</div>` : ""}</div>` : ""}
           ${extraRoutes.map(renderSkillRouteCard).join("")}
         </div>
       </details>
@@ -426,6 +519,7 @@
               ? `<div class="callout callout-purple"><strong>⚡ حاجات مهمة في باتش MapleLand 2.0</strong><ul class="map-meta-list">${b.patch20Alerts.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`
               : ""
           }
+          ${PROMPTS ? `<div class="ai-btn-bar" style="margin-bottom:8px;">${renderAiBtn(PROMPTS.forBuildExtras(stage), "🤖 برومبت AI: اشرحلي ملاحظات البيلد وباتش 2.0 بالتفصيل الممل", true)}</div>` : ""}
         </div>
       </details>
     `
@@ -441,7 +535,10 @@
           <span class="tier-pill-best">SOLO #1 META</span>
         </div>
         <div class="panel-box">
-          <h3>📈 توزيع نقط القوة (اضغط S في الكيبورد)</h3>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <h3 style="margin:0;">📈 توزيع نقط القوة (اضغط S في الكيبورد)</h3>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forStats(stage), "🤖 برومبت AI: شرح الـ DEX والـ LUK هنا بالممل", true) : ""}
+          </div>
           <p style="font-size:0.96rem;margin-bottom:0;">${esc(b.statRule)}</p>
         </div>
         ${soloRoutesHtml}
@@ -458,7 +555,7 @@
     return "badge-primary";
   }
 
-  function renderSpotCard(spot, isSolo) {
+  function renderSpotCard(stage, spot, isSolo) {
     const hasTwo = Boolean(spot.render && spot.minimap);
     const mobsHtml = (spot.mobSprites || []).length
       ? `
@@ -492,7 +589,10 @@
             <span class="map-giant-kr">${esc(spot.krName)}</span>
             <span class="map-giant-sub">${esc(spot.name)}${spot.enName ? ` (${esc(spot.enName)})` : ""}</span>
             <span class="map-lvl-pill">${esc(spot.levelRec)}</span>
-            ${spot.routeId ? `<div><button type="button" class="btn-goto-route" data-goto-route="${esc(spot.routeId)}">🧭 إزاي أروح المكان ده بالتفصيل؟ (بوابات وخرائط خطوة بخطوة) ◀</button></div>` : ""}
+            <div class="ai-btn-bar">
+              ${spot.routeId ? `<button type="button" class="btn-goto-route" style="margin-top:0;" data-goto-route="${esc(spot.routeId)}">🧭 إزاي أروح المكان ده بالتفصيل؟ ◀</button>` : ""}
+              ${PROMPTS ? renderAiBtn(PROMPTS.forHuntingSpot(stage, spot), "🤖 برومبت AI: شرح طريقة الفارم هنا بالممل", true) : ""}
+            </div>
           </div>
           <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
         </div>
@@ -536,8 +636,9 @@
         <div class="callout callout-info" style="margin-bottom:14px;">
           <strong>⚔️ خطة الفارمينج السولو في ${esc(stage.levelRange)} (بدون مهمات!)</strong>
           <div>${esc(m.moveRuleSummary)}</div>
+          ${PROMPTS ? `<div class="ai-btn-bar">${renderAiBtn(PROMPTS.forStageSummary(stage), "🤖 برومبت AI: اشرحلي خطة التلفيل في المرحلة دي خطوة بخطوة", true)}</div>` : ""}
         </div>
-        ${soloSpots.map((s) => renderSpotCard(s, true)).join("")}
+        ${soloSpots.map((s) => renderSpotCard(stage, s, true)).join("")}
       </div>
     `;
 
@@ -551,7 +652,7 @@
           </div>
         </summary>
         <div class="tier-details-body">
-          ${partySpots.map((s) => renderSpotCard(s, false)).join("")}
+          ${partySpots.map((s) => renderSpotCard(stage, s, false)).join("")}
         </div>
       </details>
     `
@@ -567,7 +668,7 @@
           </div>
         </summary>
         <div class="tier-details-body">
-          ${altSpots.map((s) => renderSpotCard(s, false)).join("")}
+          ${altSpots.map((s) => renderSpotCard(stage, s, false)).join("")}
         </div>
       </details>
     `
@@ -577,7 +678,10 @@
       m.minidungeons && m.minidungeons.length
         ? `
         <div class="panel-box" style="margin-bottom:12px;">
-          <h3>🚪 غرف الفارمينج الخاصة (Minidungeon ☆) لو الخريطة العادية زحمة</h3>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">🚪 غرف الفارمينج الخاصة (Minidungeon ☆) لو الخريطة العادية زحمة</h3>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forMinidungeons(stage), "🤖 برومبت AI: شرح غرف الـ ☆", true) : ""}
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -673,6 +777,7 @@
                 <h4>🏙️ ${esc(tm.city)}</h4>
                 <span class="skill-kr-big">${esc(tm.krCity)}</span>
               </div>
+              ${PROMPTS ? renderAiBtn(PROMPTS.forTownMerchant(tm), "🤖 برومبت AI للمدينة", true) : ""}
             </div>
             ${tm.minimap ? `<div style="text-align:center;">${renderMiniMapThumb(tm.minimap, "خريطة المدينة", tm.krCity, tm.city, tm.portal)}</div>` : ""}
             <div class="city-npc-row potion-row">
@@ -861,7 +966,10 @@
             <h3>🥇 الجير الأساسي #1 المطلوب في ${esc(stage.levelRange)}</h3>
             <p>ركّز على القطع دي الأول عشان ما تضيعش فلوسك قبل اللبس الأعلى.</p>
           </div>
-          <span class="tier-pill-best">CORE GEAR</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="tier-pill-best">CORE GEAR</span>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forStageGear(stage), "🤖 برومبت AI: خطة شراء وتسعير الجير بالممل", true) : ""}
+          </div>
         </div>
         <div class="callout callout-tip" style="margin-bottom:14px;">
           <strong>🛡️ تشتري وتلبس إيه في ${esc(stage.levelRange)}؟</strong>
@@ -873,21 +981,47 @@
     `;
   }
 
-  function renderStageJobPanel(stage) {
-    const j = stage.jobAdvance || {};
-    if (!j.hasJobChange) {
-      return `
-        <div class="callout callout-tip">
-          <strong>🌿 وضع الفارمينج الصافي 100% — مفيش أي مهمات هنا!</strong>
-          <div>${esc(j.note || "ركز بالكامل في ضرب الوحوش ورفع الليفل في الخرائط اللي في التبويب اللي جنبه.")}</div>
+  function renderJobChoicesBox(choices) {
+    if (!choices) return "";
+    const picksHtml = (choices.pick || [])
+      .map(
+        (p) => `
+      <div class="job-choice-card">
+        <span class="job-choice-kr">✅ اضغط: ${esc(p.kr)}</span>
+        <span class="job-choice-ar">${esc(p.ar)}</span>
+        <span class="job-choice-where">📌 فين؟ ${esc(p.where)}</span>
+      </div>
+    `
+      )
+      .join("");
+    const avoidsHtml = (choices.avoid || [])
+      .map(
+        (a) => `
+      <div class="job-choice-card avoid">
+        <span class="job-choice-kr">🚫 إياك تضغط: ${esc(a.kr)}</span>
+        <span class="job-choice-ar">${esc(a.ar)}</span>
+        <span class="job-choice-where">⚠️ ليه؟ ${esc(a.warning)}</span>
+      </div>
+    `
+      )
+      .join("");
+    return `
+      <div class="job-choices-box">
+        <h4>🎯 اختار إيه بالضبط في القوائم والحوارات الكوري؟ (عشان ما تغلطش التخصص!)</h4>
+        <div style="font-size:0.86rem;color:var(--text-muted);">${esc(choices.summary)}</div>
+        <div class="job-choice-grid">
+          ${picksHtml}
+          ${avoidsHtml}
         </div>
-      `;
-    }
+      </div>
+    `;
+  }
 
-    const extraNpcsHtml = (j.extraNpcs || []).length
+  function renderSingleJobCard(job) {
+    const extraNpcsHtml = (job.extraNpcs || []).length
       ? `
         <div class="mob-strip" style="padding:10px 0 0;">
-          ${j.extraNpcs
+          ${job.extraNpcs
             .map(
               (n) => `
             <div class="npc-inline-card">
@@ -901,29 +1035,57 @@
       `
       : "";
 
+    const post120Html =
+      job.post120Quests && job.post120Quests.length
+        ? `
+        <div class="panel-box" style="margin-top:14px;border-color:rgba(168,85,247,0.45);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <h4 style="margin:0;color:#d8b4fe;">📚 مهمات مهارات ما بعد لفل 120 + الـ Mastery Books</h4>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forPost120Skills(job.post120Quests), "🤖 برومبت AI: شرح كتب ومهمات 120+ بالممل", true) : ""}
+          </div>
+          <div class="post120-grid">
+            ${job.post120Quests
+              .map(
+                (q) => `
+              <div class="post120-card">
+                <img src="${esc(q.icon)}" alt="${esc(q.skill)}" />
+                <div>
+                  <strong style="display:block;font-size:0.85rem;color:var(--gold);">${esc(q.skill)}</strong>
+                  <span style="font-size:0.79rem;color:var(--text-muted);line-height:1.45;display:block;margin-top:2px;">${esc(q.how)}</span>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+        : "";
+
     return `
-      <div class="callout callout-purple">
-        <strong>👑 ده التحول الوظيفي الإجباري فقط — عشان تفتح سكيلات وظيفتك الجديدة (باقي اللعبة فارمينج من غير كويستات!)</strong>
-        <div>اللفل المطلوب: <strong>${esc(j.level)}</strong></div>
-      </div>
-      <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:12px;">
-          <div class="mob-sprite-box" style="width:64px;height:64px;">
-            <img src="${esc(j.npcImg)}" alt="${esc(j.npcName)}" class="pixel-art" />
+      <div class="panel-box" style="margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <div class="mob-sprite-box" style="width:64px;height:64px;">
+              <img src="${esc(job.npcImg)}" alt="${esc(job.npcName)}" class="pixel-art" />
+            </div>
+            <div>
+              <span class="job-card-badge">${esc(job.badge || job.level)} · ${esc(job.level)}</span>
+              <h3 style="margin:0;">${esc(job.title)}</h3>
+              <div class="map-giant-kr" style="font-size:1.02rem;margin-top:3px;">${esc(job.mapKr)}</div>
+              <div style="font-size:0.86rem;color:var(--text-muted);">الشخصية (NPC): <strong>${esc(job.npcName)}</strong></div>
+            </div>
           </div>
-          <div>
-            <h3 style="margin:0;">${esc(j.title)}</h3>
-            <div class="map-giant-kr" style="font-size:1.05rem;margin-top:3px;">${esc(j.mapKr)}</div>
-            <div style="font-size:0.86rem;color:var(--text-muted);">الشخصية (NPC): <strong>${esc(j.npcName)}</strong></div>
-          </div>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), `🤖 برومبت AI: حوارات واختيارات ${job.level} بالكوري`, true) : ""}
         </div>
         <div class="callout callout-warn">
-          <strong>✅ شروط لازم تكون جاهزة قبل ما تروح:</strong>
-          <div>${esc(j.prereq)}</div>
+          <strong>✅ شروط لازم تكون جاهزة قبل ما تبدأ:</strong>
+          <div>${esc(job.prereq)}</div>
         </div>
+        ${renderJobChoicesBox(job.choicesMustPick)}
         ${extraNpcsHtml}
         <div class="route-steps" style="margin-top:14px;">
-          ${(j.steps || [])
+          ${(job.steps || [])
             .map(
               (st, idx) => `
             <div class="route-step">
@@ -935,18 +1097,78 @@
             .join("")}
         </div>
         ${
-          stage.id === "stage-4"
+          job.id === "job-3"
             ? `<div style="margin-top:12px;"><button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:10px 16px;font-size:0.92rem;">🧮 افتح أداة حل امتحان الـ 3rd Job (60 سؤال فوراً)</button></div>`
             : ""
         }
-        ${j.screenshot ? `<div style="margin-top:14px;">${renderFigure(j.screenshot, j.screenshotCaption || j.title, j.title, j.title)}</div>` : ""}
+        ${job.screenshot ? `<div style="margin-top:14px;">${renderFigure(job.screenshot, job.screenshotCaption || job.title, job.title, job.title)}</div>` : ""}
+        ${job.afterTip ? `<div class="callout callout-tip" style="margin-top:12px;"><strong>⚡ أول خطوة بعد ما تتحول مباشرة:</strong><div>${esc(job.afterTip)}</div></div>` : ""}
+        ${post120Html}
       </div>
     `;
+  }
+
+  function renderStageJobPanel(stage) {
+    const quests = ALL_JOBS.quests || [];
+    const stageJobMap = {
+      "stage-0": { jobId: "job-1", heading: "👑 التحول المطلوب عند نهاية المرحلة دي (Lv.10: Rogue)" },
+      "stage-1": { jobId: "job-2", heading: "🔜 التحول القادم ليك في نهاية الطريق (Lv.30: Assassin)", prepNote: "التحول الأول (Rogue Lv.10) تم في بداية المرحلة — خلي بالك تفضل تصرف كل نقط الـ SP لـ 0 عشان أول ما توصل Lv.30 تنفذ مهمة الـ Assassin هنا:" },
+      "stage-2": { jobId: "job-2", heading: "👑 التحول المطلوب في المرحلة دي (Lv.30: Assassin)" },
+      "stage-3": { jobId: "job-3", heading: "🔜 التحول القادم ليك عند نهاية المرحلة (Lv.70: Hermit)", prepNote: "ما بين Lv.50 و Lv.70 كلها فارمينج — لكن من بدري جهّز 2x Dark Crystal واحفظ مهمة التحول التالت دي عشان أول ما تدق Lv.70:" },
+      "stage-4": { jobId: "job-3", heading: "👑 التحول المطلوب في المرحلة دي (Lv.70: Hermit)" },
+      "stage-5": { jobId: "job-4", heading: "🔜 التحول الأخير بعد المرحلة دي (Lv.120: Night Lord)", prepNote: "تركيزك من Lv.100 لـ Lv.120 تحوّش 10,000,000 ميزو و SP = 0 عشان يوم ما توصل 120 تنفذ مهمة الـ Night Lord دي بالترتيب الصح:" },
+      "stage-6": { jobId: "job-4", heading: "👑 التحول الرابع والنهائي (Lv.120: Night Lord) + مهارات 120+" }
+    };
+    const cfg = stageJobMap[stage.id] || { jobId: "job-1", heading: "👑 مهمة التحول" };
+    const featured = quests.find((q) => q.id === cfg.jobId) || quests[0];
+    const others = quests.filter((q) => !featured || q.id !== featured.id);
+
+    const introBanner = `
+      <div class="tier-section-solo">
+        <div class="tier-solo-banner">
+          <div>
+            <h3>${esc(cfg.heading)}</h3>
+            <p>${esc(ALL_JOBS.intro?.desc || "المهمات الـ 4 الإجبارية فقط في اللعبة + الاختيارات الكوري الصح اللي تضغط عليها.")}</p>
+          </div>
+          <span class="tier-pill-best">4th Path Checklist</span>
+        </div>
+        ${cfg.prepNote ? `<div class="callout callout-info" style="margin-bottom:12px;"><strong>🧭 وضع المرحلة (${esc(stage.levelRange)}):</strong><div>${esc(cfg.prepNote)}</div></div>` : ""}
+        ${featured ? renderSingleJobCard(featured) : ""}
+      </div>
+    `;
+
+    const othersHtml = others.length
+      ? `
+      <div class="panel-box">
+        <h3>📚 باقي مهمات التخصصات الـ 4 كلها (اضغط على أي تخصص عشان تشوف خطواته واختياراته الكوري)</h3>
+        ${others
+          .map(
+            (q) => `
+          <details class="tier-details tier-alts">
+            <summary>
+              <div>
+                <span>${esc(q.badge)} — ${esc(q.title)}</span>
+                <span class="tier-summary-sub">${esc(q.choicesMustPick?.pick?.[q.choicesMustPick.pick.length - 1]?.kr || q.krJobTitle)}</span>
+              </div>
+            </summary>
+            <div class="tier-details-body">
+              ${renderSingleJobCard(q)}
+            </div>
+          </details>
+        `
+          )
+          .join("")}
+      </div>
+    `
+      : "";
+
+    return `${introBanner}${othersHtml}`;
   }
 
   function renderStageCard() {
     const container = document.getElementById("stageContent");
     if (!container || !STAGES.length) return;
+    promptRegistry.clear();
     const stage = STAGES[state.stageIdx] || STAGES[0];
     const qs = stage.quickStart || {};
 
@@ -959,14 +1181,17 @@
 
     container.innerHTML = `
       <div class="stage-hero">
-        <div class="stage-hero-title">
-          <div class="stage-icon-box">
-            <img src="${esc(stage.icon)}" alt="${esc(stage.jobTitle)}" class="pixel-art" />
+        <div class="stage-hero-title" style="justify-content:space-between;width:100%;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="stage-icon-box">
+              <img src="${esc(stage.icon)}" alt="${esc(stage.jobTitle)}" class="pixel-art" />
+            </div>
+            <div>
+              <h2>${esc(stage.fullTitle)}</h2>
+              <p>${esc(stage.jobTitle)} <span class="kr-tag">${esc(stage.krJob)}</span></p>
+            </div>
           </div>
-          <div>
-            <h2>${esc(stage.fullTitle)}</h2>
-            <p>${esc(stage.jobTitle)} <span class="kr-tag">${esc(stage.krJob)}</span></p>
-          </div>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forStageSummary(stage), "🤖 برومبت AI يلخّصلك المرحلة دي بالتفصيل الممل") : ""}
         </div>
       </div>
 
@@ -1031,7 +1256,10 @@
           <span>${esc(item.q)}</span>
           <span class="q-tag q-lvl">إجابة</span>
         </summary>
-        <div class="faq-body">${esc(item.a)}</div>
+        <div class="faq-body">
+          <div>${esc(item.a)}</div>
+          ${PROMPTS ? `<div class="ai-btn-bar">${renderAiBtn(PROMPTS.forFaq(item), "🤖 عايز شرح أطول للسؤال ده بالـ AI؟ انسخ برومبت", true)}</div>` : ""}
+        </div>
       </details>
     `
       )
@@ -1048,6 +1276,7 @@
       <div class="callout callout-tip">
         <strong style="font-size:1.12rem;">👶 ${esc(intro.title)}</strong>
         <div style="font-size:0.96rem;">${esc(intro.desc)}</div>
+        ${PROMPTS ? `<div class="ai-btn-bar">${renderAiBtn(PROMPTS.forBeginnerTopic("korean-screen", "مرشد كامل لأول مرة تفتح اللعبة بالكوري", intro.desc), "🤖 برومبت AI: لسه داخل اللعبة أول مرة — امشي معايا من الصفر", true)}</div>` : ""}
       </div>
 
       <div class="panel-box">
@@ -1055,7 +1284,10 @@
 
         <!-- UI WALKTHROUGH A: ABILITY WINDOW (S) -->
         <div class="ui-walkthrough-card">
-          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">أولاً: إزاي تحط نقط القوة (AP) في شاشة <span class="mono">S</span></h4>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">أولاً: إزاي تحط نقط القوة (AP) في شاشة <span class="mono">S</span></h4>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stats-ui", "شرح شاشة النقط AP (S)", "LUK أهم رقم، DEX على قد السلاح (25 عند 10، 40 عند Meba)، وممنوع لمس STR و INT."), "🤖 برومبت AI: شرح شاشة S بالتفصيل", true) : ""}
+          </div>
           <div class="ui-walkthrough-grid">
             <div class="maple-win">
               <div class="maple-win-head">
@@ -1092,7 +1324,10 @@
 
         <!-- UI WALKTHROUGH B: SKILL WINDOW (K) -->
         <div class="ui-walkthrough-card">
-          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">ثانياً: إزاي تطور المهارات (SP) وتفتح شاشة <span class="mono">K</span></h4>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">ثانياً: إزاي تطور المهارات (SP) وتفتح شاشة <span class="mono">K</span></h4>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("skills-ui", "شرح شاشة المهارات SP (K)", "فتح K بالضغط عليها، التبديل بين تبويبات 1차/2차/3차/4차، التفرقة بين Passive و Active."), "🤖 برومبت AI: شرح شاشة K", true) : ""}
+          </div>
           <div class="ui-walkthrough-grid">
             <div class="maple-win">
               <div class="maple-win-head">
@@ -1142,7 +1377,10 @@
 
         <!-- UI WALKTHROUGH C: DRAG ONTO KEYBOARD + PRESET -->
         <div class="ui-walkthrough-card">
-          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">ثالثاً: إزاي تحط المهارة والبوشن في الكيبورد عشان تستعملهم (وزيادة: أفضل توزيع أزرار!)</h4>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">ثالثاً: إزاي تحط المهارة والبوشن في الكيبورد عشان تستعملهم (وزيادة: أفضل توزيع أزرار!)</h4>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("keyboard-ui", "ترتيب الكيبورد والـ QuickSlots", "وضع الضربة، النط Alt، اللم Z، البوشنات، والماكرو."), "🤖 برومبت AI: شرح تظبيط الكيبورد بالممل", true) : ""}
+          </div>
           <div class="callout callout-info" style="margin-top:0;">
             <strong>🖱️ الطريقة في 3 ثواني:</strong>
             <div>افتح <strong>(K)</strong> للمهارات أو <strong>(I ← تبويب 소비)</strong> للبوشنات ◀ امسك الأيقونة بالماوس (كليك شمال متواصل) ◀ اسحبها وحطها فوق أي مربع في شريط الكيبورد اللي في أسفل يمين الشاشة! ودي التوزيعة المريحة تقدر تقلدها بالحرف:</div>
@@ -1165,7 +1403,10 @@
 
         <!-- UI WALKTHROUGH D: SHOP RECHARGE & PORTAL SCREENSHOT -->
         <div class="ui-walkthrough-card" style="margin-bottom:0;">
-          <h4 style="margin-top:0;color:var(--gold);font-size:1.04rem;">رابعاً: شكل شحن النجمات (<span class="mono">충전</span>) في المحل + شكل البوابة المضيئة (<span class="mono">↑</span>)</h4>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">رابعاً: شكل شحن النجمات (<span class="mono">충전</span>) في المحل + شكل البوابة المضيئة (<span class="mono">↑</span>)</h4>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stars-portal", "شحن النجمات (충전) واستخدام البوابات", (stars.steps || []).join(" | ")), "🤖 برومبت AI: شرح شحن النجمات والبوابات", true) : ""}
+          </div>
           <div class="grid-2">
             <div class="maple-win">
               <div class="maple-win-head">
@@ -1220,7 +1461,10 @@
       </div>
 
       <div class="panel-box">
-        <h3>🚕 3. أشكال وأماكن التاكسيات ووسائل السفر في اللعبة (بالصور + مكانهم عالـ Minimap!)</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">🚕 3. أشكال وأماكن التاكسيات ووسائل السفر في اللعبة (بالصور + مكانهم عالـ Minimap!)</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("taxis", "التاكسيات وسفر القارات في MapleLand", (BEGINNER.travelNpcs || []).map((t) => `${t.npc} (${t.cost}): ${t.use}`).join(" | ")), "🤖 برومبت AI: شرح كل التاكسيات والمواصلات", true) : ""}
+        </div>
         <div class="grid-2">
           ${(BEGINNER.travelNpcs || [])
             .map(
@@ -1254,7 +1498,10 @@
       </div>
 
       <div class="panel-box">
-        <h3>🇰🇷 5. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">🇰🇷 5. قاموس أهم 10 كلمات كوري بتشوفهم جوه الشاشات</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("korean-screen", "قراءة وترجمة الشاشات والرسائل الكورية", (BEGINNER.koreanDictionary || []).map((k) => `${k.kr}: ${k.mean}`).join(" | ")), "🤖 برومبت AI: ازاي أقرأ أي رسالة كوري تطلعلي", true) : ""}
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1382,7 +1629,10 @@
 
     view.innerHTML = `
       <div class="panel-box">
-        <h3>📊 1. أولوية تطوير الجير في MapleLand 2.0 (متشتريش بالترتيب الغلط!)</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">📊 1. أولوية تطوير الجير في MapleLand 2.0 (متشتريش بالترتيب الغلط!)</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("ترتيب أولوية شراء الجير والصرف في MapleLand 2.0", (GEAR_DATA.upgradePriority || []).map((p) => `${p.step}. ${p.goal}: ${p.item} -> ${p.rule}`)), "🤖 برومبت AI: شرح ترتيب الصرف وشراء السوق", true) : ""}
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1412,7 +1662,10 @@
       </div>
 
       <div class="panel-box">
-        <h3>🗡️ 2. سلسلة الـ Claws (아대) والـ DEX المطلوب من Lv.10 لـ Lv.120</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">🗡️ 2. سلسلة الـ Claws (아대) والـ DEX المطلوب من Lv.10 لـ Lv.120</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("اختيار الـ Claws وترقياتها وحساب الـ DEX من Lv.10 لـ Lv.120", (GEAR_DATA.claws || []).map((c) => `Lv.${c.level} ${c.name} (${c.reqDex}): ${c.note}`)), "🤖 برومبت AI: مقارنة كل الـ Claws وشرط الـ DEX", true) : ""}
+        </div>
         <div class="gear-grid">
           ${(GEAR_DATA.claws || [])
             .map(
@@ -1432,7 +1685,10 @@
       </div>
 
       <div class="panel-box">
-        <h3>⭐ 3. ترسانة النجمات (Throwing Stars / 표창) في ميتا نوفمبر 2026</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">⭐ 3. ترسانة النجمات (Throwing Stars / 표창) في ميتا نوفمبر 2026</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("مقارنة نجمات Throwing Stars في 2026 (Subi إلى Hwabi)", (GEAR_DATA.stars || []).map((s) => `${s.name} (${s.att}): ${s.advice}`)), "🤖 برومبت AI: أشتري أني نجمات ومتى أشحنها؟", true) : ""}
+        </div>
         <div class="gear-grid">
           ${(GEAR_DATA.stars || [])
             .map(
@@ -1473,6 +1729,7 @@
                   <li><strong>الطريق الدقيق:</strong> ${esc(m.path)}</li>
                   <li><strong>أهم السكرولات الحصرية:</strong> ${esc(m.exclusive)}</li>
                 </ul>
+                ${PROMPTS ? `<div class="ai-btn-bar">${renderAiBtn(PROMPTS.forScrollMerchant(m), "🤖 برومبت AI: شرح الطريق لتاجر السكرول ده", true)}</div>` : ""}
               </div>
             </div>
           `
@@ -1482,7 +1739,10 @@
       </div>
 
       <div class="panel-box">
-        <h3>🦊 5. جداول دروب دروع الحرامي الكاملة من الوحوش</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">🦊 5. جداول دروب دروع الحرامي الكاملة من الوحوش</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("دروب الدروع والخوذ والقفازات للحرامي + المقارنة بالشراء", ["الـ Overall, Gloves, Shoes, Hats, Capes وليه التركيز دايماً على +ATT و +DEX مش الدفاع"]), "🤖 برومبت AI: أشتري الدروع دي ولا أفرمها؟", true) : ""}
+        </div>
         <div class="subtabs-bar" style="background:transparent;border:none;padding:0 0 12px;">
           ${dropCategories
             .map(
@@ -1652,6 +1912,7 @@
             <input id="calcExpHr" type="number" min="0" step="10000" value="300000" />
           </div>
           <div class="calc-result" id="expCalcResult"></div>
+          <div class="ai-btn-bar"><button type="button" class="btn-ai-prompt btn-ai-prompt-xs" data-ai-live-tool="exp">🤖 برومبت AI يحلل أرقام الـ EXP بتاعتك دلوقتي</button></div>
         </div>
 
         <div class="panel-box" style="margin-bottom:0;">
@@ -1677,6 +1938,7 @@
             <span>تفعيل بونص Maple Warrior Lv.19 (+10% من Base DEX)</span>
           </label>
           <div class="calc-result" id="dexCalcResult"></div>
+          <div class="ai-btn-bar"><button type="button" class="btn-ai-prompt btn-ai-prompt-xs" data-ai-live-tool="dex">🤖 برومبت AI يراجع الـ DEX والـ Claw معاك</button></div>
         </div>
 
         <div class="panel-box" style="margin-bottom:0;">
@@ -1702,11 +1964,15 @@
             <input id="calc10Hits" type="number" min="1" max="20" value="2" />
           </div>
           <div class="calc-result" id="tenMinCalcResult"></div>
+          <div class="ai-btn-bar"><button type="button" class="btn-ai-prompt btn-ai-prompt-xs" data-ai-live-tool="tenmin">🤖 برومبت AI يقيّم خريطتك من نتيجة الـ 10 دقايق</button></div>
         </div>
       </div>
 
       <div class="panel-box">
-        <h3>👥 بونص الـ Party EXP في MapleLand 2.0</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">👥 بونص الـ Party EXP في MapleLand 2.0</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("نظام الـ Party EXP في باتش 2.0 وقانون فرق الـ 6 لفلات", ["صاحب أعلى ضرر 20% والـ 80% بنسبة اللفل × بونص البارتي، بس فرق 6 لفلات يوقف الشير، والـ AFK دقيقتين يتحرم."]), "🤖 برومبت AI: شرح نظام البارتي في 2.0", true) : ""}
+        </div>
         <div class="callout callout-warn">
           <strong>⚠️ قاعدة 9 يناير 2026:</strong>
           <div>صاحب أعلى ضرر بياخد 20% والـ 80% بتتوزع بنسبة اللفل × البونص. بس لو فرق اللفل بينك وبين الوحش <strong>6 لفلات أو أكتر</strong>، بتاخد EXP على قد ضررك فقط! والـ AFK لأكتر من دقيقتين بيتشال من التوزيع.</div>
@@ -1738,7 +2004,10 @@
       </div>
 
       <div class="panel-box">
-        <h3>🚨 مصائد امتحان التحول التالت TOP 7 (عشان متخسرش Dark Crystal!)</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">🚨 مصائد امتحان التحول التالت TOP 7 (عشان متخسرش Dark Crystal!)</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("امتحان الصخرة (Holy Stone Quiz 60) في التحول التالت Lv.70", (TOOLS_DATA.top7Traps || []).map((t) => `${t.rank} ${t.keyword}: الغلط (${t.arTrap}) | الصح: ${t.answer}`)), "🤖 برومبت AI: شرح ألغاز امتحان الـ 3rd Job ومصائده", true) : ""}
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1803,6 +2072,7 @@
   function switchView(viewName) {
     state.view = viewName;
     saveUiState();
+    promptRegistry.clear();
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.view === viewName);
@@ -1902,6 +2172,34 @@
     if (modal) modal.hidden = true;
   }
 
+  function buildLiveToolPrompt(toolKey) {
+    if (!PROMPTS) return null;
+    if (toolKey === "exp") {
+      const start = document.getElementById("calcStartLvl")?.value || "50";
+      const pct = document.getElementById("calcCurPct")?.value || "0";
+      const target = document.getElementById("calcTargetLvl")?.value || "70";
+      const expHr = document.getElementById("calcExpHr")?.value || "300000";
+      const summary = document.getElementById("expCalcResult")?.textContent || "";
+      return PROMPTS.forToolsLive("حاسبة الـ EXP", `اللفل الحالي: Lv.${start} (${pct}%) -> المستهدف: Lv.${target} | سرعتي: ${expHr} EXP/ساعة | النتيجة: ${summary}`);
+    }
+    if (toolKey === "dex") {
+      const sel = document.getElementById("calcTargetClaw");
+      const targetLabel = sel?.options?.[sel.selectedIndex]?.text || "";
+      const base = document.getElementById("calcBaseDex")?.value || "80";
+      const gear = document.getElementById("calcGearDex")?.value || "35";
+      const mw = document.getElementById("calcMwToggle")?.checked ? "مفعّل MW19 (+10%)" : "بدون MW19";
+      const summary = document.getElementById("dexCalcResult")?.textContent || "";
+      return PROMPTS.forToolsLive("حاسبة الـ DEX والـ Claw", `الكلو المستهدفة: ${targetLabel} | Base DEX: ${base} | Gear DEX: ${gear} | ${mw} | النتيجة: ${summary}`);
+    }
+    const lvl = document.getElementById("calc10Lvl")?.value || "75";
+    const exp10 = document.getElementById("calc10Exp")?.value || "0";
+    const meso10 = document.getElementById("calc10Meso")?.value || "0";
+    const cost10 = document.getElementById("calc10Cost")?.value || "0";
+    const hits = document.getElementById("calc10Hits")?.value || "2";
+    const summary = document.getElementById("tenMinCalcResult")?.textContent || "";
+    return PROMPTS.forToolsLive("اختبار الـ 10 دقائق في 2.0", `Lv.${lvl} | EXP في 10 دقايق: ${exp10} | مكسب الميزو/دروب: ${meso10} | تكلفة بوشن ونجمات: ${cost10} | عدد الضربات لقتل الوحش: ${hits} | النتيجة: ${summary}`);
+  }
+
   function wireEvents() {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
@@ -1912,6 +2210,18 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    document.getElementById("openAiPromptHubBtn")?.addEventListener("click", () => {
+      const stage = STAGES[state.stageIdx] || STAGES[0];
+      const spec = PROMPTS
+        ? PROMPTS.forCustomQuestion(
+            stage ? `${stage.minLevel}–${stage.maxLevel}` : "",
+            "سؤال عام عن MapleLand 2.0 (Night Lord)",
+            "أهلاً! أنا حالياً في المرحلة دي وعايزك تشرحلي أعمل إيه بالتفصيل الممل أو تترجملي حاجة في اللعبة..."
+          )
+        : { title: "صانع برومبتات AI", subtitle: "", prompt: "" };
+      openAiPromptModal(spec, true);
+    });
+
     document.getElementById("levelJumpBtn")?.addEventListener("click", jumpToLevel);
     document.getElementById("levelJumpInput")?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") jumpToLevel();
@@ -1919,11 +2229,64 @@
 
     document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
     document.getElementById("lightboxBackdrop")?.addEventListener("click", closeLightbox);
+    document.getElementById("aiPromptClose")?.addEventListener("click", closeAiPromptModal);
+    document.getElementById("aiPromptBackdrop")?.addEventListener("click", closeAiPromptModal);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeAiPromptModal();
+      }
+    });
+
+    document.getElementById("aiCopyBtn")?.addEventListener("click", async () => {
+      const ta = document.getElementById("aiPromptTextarea");
+      const toast = document.getElementById("aiCopyToast");
+      if (!ta) return;
+      const ok = await copyTextToClipboard(ta.value);
+      if (toast) {
+        toast.textContent = ok
+          ? "✅ اتنسخ البرومبت المحدّث للحافظة! روح اعمل Ctrl+V في أي AI دلوقتي."
+          : "⚠️ حدّد النص تحت واضغط Ctrl+C للنسخ.";
+      }
+    });
+
+    document.getElementById("aiCustomGenerateBtn")?.addEventListener("click", () => {
+      if (!PROMPTS) return;
+      const lvl = document.getElementById("aiCustomLvl")?.value.trim() || "";
+      const cat = document.getElementById("aiCustomCat")?.value || "";
+      const q = document.getElementById("aiCustomQuestion")?.value.trim() || "";
+      const spec = PROMPTS.forCustomQuestion(lvl, cat, q);
+      openAiPromptModal(spec, true);
+    });
+
+    document.querySelectorAll(".ai-mod-check").forEach((cb) => {
+      cb.addEventListener("change", async () => {
+        const ta = document.getElementById("aiPromptTextarea");
+        const toast = document.getElementById("aiCopyToast");
+        if (!ta || !currentBasePrompt?.prompt) return;
+        ta.value = applyPromptModifiers(currentBasePrompt.prompt);
+        const ok = await copyTextToClipboard(ta.value);
+        if (toast && ok) {
+          toast.textContent = "✅ تم تحديث البرومبت بالإضافة الجديدة ونسخه تلقائياً!";
+        }
+      });
     });
 
     document.addEventListener("click", (e) => {
+      const aiPromptBtn = e.target.closest("[data-ai-prompt]");
+      if (aiPromptBtn) {
+        const spec = promptRegistry.get(aiPromptBtn.dataset.aiPrompt);
+        if (spec) openAiPromptModal(spec, false);
+        return;
+      }
+
+      const aiLiveBtn = e.target.closest("[data-ai-live-tool]");
+      if (aiLiveBtn) {
+        const spec = buildLiveToolPrompt(aiLiveBtn.dataset.aiLiveTool);
+        if (spec) openAiPromptModal(spec, false);
+        return;
+      }
+
       const stageBtn = e.target.closest(".stage-step-btn");
       if (stageBtn) {
         state.stageIdx = Number(stageBtn.dataset.stageIdx) || 0;
