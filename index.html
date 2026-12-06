@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليل Night Lord الكامل للمبتدئين — MapleLand 2.0 (Lv.0 → Lv.136)</title>
-  <meta name="description" content="دليل مصور ومنظم للمبتدئ وأول مرة تلعب MapleLand 2.0: تلفيل فارمينج صافي (Lv.0–136) لـ Night Lord بصور المهارات والوحوش والخرائط الكبيرة المرسوم عليها الطريق." />
+  <title>دليل النايت لورد المصوّر من الصفر (سولو 100%) — خطوة بخطوة حسب لفلك</title>
+  <meta name="description" content="دليل عربي مصور ومنظم لأول مرة تلعب MapleLand الكورية: سولو 100% بدون أحداث مؤقتة، بيعرضلك بس اللي محتاجه في لفلك الحالي مع شرح الطريق شاشة بشاشة بالحروف الكورية." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261130c" />
+  <link rel="stylesheet" href="styles/main.css?v=20261206a" />
 </head>
 <body>
   <!-- Top Header -->
@@ -16,48 +16,52 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon">
-          <img src="assets/skills/triple_throw.png" alt="Night Lord" class="pixel-art" />
+          <img src="assets/skills/triple_throw.png" alt="سيد الليل" class="pixel-art" />
         </div>
         <div class="brand-text">
-          <h1>دليل Night Lord المصوّر للمبتدئين <span class="badge-20">MapleLand 2.0</span></h1>
-          <p class="brand-sub">مسار واحد واضح: السولو #1 أولاً ← الجروب تحته ← البدائل والحاجات الإضافية تحت خالص + مهمات التخصصات الـ 4 وبرومبتات AI في كل حتة</p>
+          <h1>دليل حرامي النجوم المصوّر من الصفر <span class="badge-20">سولو 100% · بدون أحداث مؤقتة</span></h1>
+          <p class="brand-sub">مش بيرمي عليك معلومات كتير! اختار لفلك وهتشوف بس خطوتك دلوقتي بالعربي البسيط وبالكلمة الكوري زي ما مرسومة في اللعبة</p>
         </div>
       </div>
 
       <div class="header-controls">
-        <div class="level-jump-box" title="اكتب لفلك الحالي عشان تروح لمرحلتك علطول">
-          <label for="levelJumpInput">لفلك الحالي:</label>
+        <div class="level-jump-box" title="اكتب لفلك الحالي وشوف خطوتك دلوقتي فوراً">
+          <label for="levelJumpInput">لفلك كام؟</label>
           <input id="levelJumpInput" type="number" min="0" max="136" placeholder="0 - 136" />
-          <button id="levelJumpBtn" type="button" class="btn-gold-sm">وديني مرحلتي</button>
+          <button id="levelJumpBtn" type="button" class="btn-gold-sm">وريني خطوتي</button>
         </div>
         <button id="openBeginnerQuickBtn" type="button" class="progress-pill btn-beginner-pill">
           <span class="pill-dot"></span>
-          <span>👶 أول مرة تلعب؟ ابدأ هنا</span>
+          <span>👶 أول مرة تلعب خالص؟</span>
         </button>
         <button id="openAiPromptHubBtn" type="button" class="btn-ai-prompt-hero" title="اكتب أي سؤال أو موقف في اللعبة واحصل على برومبت عربي جاهز للـ AI">
-          <span>🤖 صانع برومبتات AI</span>
+          <span>🤖 اسأل الـ AI بالعربي</span>
         </button>
       </div>
     </div>
 
     <!-- Primary Top Navigation -->
     <nav class="main-nav" aria-label="الأقسام الرئيسية">
-      <button class="nav-btn active" data-view="stages">⚔️ مسار الفارمينج (0 → 136)</button>
-      <button class="nav-btn" data-view="beginner">👶 دليل المبتدئ (أول مرة تلعب)</button>
-      <button class="nav-btn" data-view="travel">🗺️ الخرائط الكبيرة والطرق المرسومة</button>
-      <button class="nav-btn" data-view="gear">🛡️ الأسلحة، النجمات، والـ Scrolls</button>
-      <button class="nav-btn" data-view="tools">🧮 أدوات + امتحان الـ 3rd Job (Quiz 60)</button>
+      <button class="nav-btn active" data-view="mylevel">🎯 خطوتك في لفلك الحالي</button>
+      <button class="nav-btn" data-view="beginner">👶 أساسيات أول مرة تلعب</button>
+      <button class="nav-btn" data-view="stages">📚 كل المراحل (0 → 136)</button>
+      <button class="nav-btn" data-view="travel">🗺️ الخرائط الكبيرة والطرق</button>
+      <button class="nav-btn" data-view="gear">🛡️ الأسلحة والنجوم والسوق</button>
+      <button class="nav-btn" data-view="tools">🧮 حاسبات + امتحان لفل 70</button>
     </nav>
   </header>
 
   <!-- Main Workspace -->
   <main class="main-container">
+    <!-- VIEW 0 (DEFAULT): FOCUSED MY CURRENT LEVEL WIZARD -->
+    <section id="view-mylevel" class="view-section active"></section>
+
     <!-- VIEW 1: PURE FARMING STAGES (0 -> 136) -->
-    <section id="view-stages" class="view-section active">
+    <section id="view-stages" class="view-section">
       <details class="banner-20" id="patch20Summary">
         <summary>
-          <span class="banner-title">⚡ قواعد الفارمينج الصافي في MapleLand 2.0 اللي لازم تعرفها قبل ما تتحرك (اضغط للتفاصيل)</span>
-          <span class="banner-hint">تحديث نوفمبر 2026</span>
+          <span class="banner-title">⚡ 6 قواعد ذهبية للعب الفردي (سولو 100%) من غير مهمات ولا تشتيت (اضغط للفتح)</span>
+          <span class="banner-hint">داتا دائمة محدّثة</span>
         </summary>
         <div class="banner-grid" id="patch20Grid"></div>
       </details>
@@ -87,8 +91,8 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>كل خرائط الفارمينج، توزيع السكيلات، الأسلحة، وحسابات الـ EXP مبنية على مقالات <strong>MapleLand 2.0 (نوفمبر 2026)</strong> على <a href="https://tamagotch.tistory.com/category/Game/%EB%A9%94%EC%9D%B4%ED%94%8C%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">tamagotch.tistory.com</a>.</p>
-      <p class="footer-note">الدليل مصمم على وضع الفارمينج الصافي — شامل الـ 4 مهمات تحول إجبارية واختياراتها الكورية الصح + زراير برومبتات الـ AI بالشرح الممل في كل قسم.</p>
+      <p>كل خرائط التلفيل الفردي، توزيع المهارات، الأسلحة، وحسابات الخبرة متأكد منها ومحدّثة لنسخة <strong>MapleLand الدائمة (بدون أحداث مؤقتة)</strong> بناءً على مراجع <a href="https://tamagotch.tistory.com/category/Game/%EB%A9%94%EC%9D%B4%ED%94%8C%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">tamagotch.tistory.com</a>.</p>
+      <p class="footer-note">مصمم خصيصاً للاعب أول مرة يفتح اللعبة — سولو 100% من لفل 0 لحد 136، بالعربي البسيط وبمطابقة الشكل الكوري خطوة بخطوة.</p>
     </div>
   </footer>
 
@@ -168,14 +172,15 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/data/meta20.js?v=20261130b"></script>
-  <script src="js/data/beginner.js?v=20261130b"></script>
-  <script src="js/data/jobs.js?v=20261130b"></script>
-  <script src="js/data/prompts.js?v=20261130b"></script>
-  <script src="js/data/stages.js?v=20261130b"></script>
-  <script src="js/data/travel.js?v=20261130b"></script>
-  <script src="js/data/gear.js?v=20261130b"></script>
-  <script src="js/data/tools.js?v=20261130b"></script>
-  <script src="js/app.js?v=20261130b"></script>
+  <script src="js/data/meta20.js?v=20261206a"></script>
+  <script src="js/data/beginner.js?v=20261206a"></script>
+  <script src="js/data/jobs.js?v=20261206a"></script>
+  <script src="js/data/prompts.js?v=20261206a"></script>
+  <script src="js/data/stages.js?v=20261206a"></script>
+  <script src="js/data/travel.js?v=20261206a"></script>
+  <script src="js/data/gear.js?v=20261206a"></script>
+  <script src="js/data/tools.js?v=20261206a"></script>
+  <script src="js/data/level_guide.js?v=20261206a"></script>
+  <script src="js/app.js?v=20261206c"></script>
 </body>
 </html>

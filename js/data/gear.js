@@ -1,33 +1,33 @@
 window.NL_GEAR_DATA = {
   upgradePriority: [
-    { step: 1, goal: "استمرار التلفيل", item: "2–3+ مجموعات Throwing Stars + بوشنات", rule: "أهم حاجة في الأول عدد شنط النجمات عشان متفضلش ترجع المدينة كل شوية." },
-    { step: 2, goal: "تقليل الضربات لـ 3 أو أقل", item: "تغيير الـ Claw (아대)", rule: "لو بتضرب الوحش في 4 ضربات أو أكتر، غيّر الـ Claw الأول قبل ما تفكر في نجمات غالية!" },
-    { step: 3, goal: "قوة الضرب الأساسية", item: "قفازات هجوم (Attack Work Gloves)", rule: "ابدأ بـ Work Gloves +5 ATT من السوق (أو دروب GFA 60% من Platoon Chronos / Neo Huroid / Gallopera)." },
-    { step: 4, goal: "لبس الأسلحة الأعلى", item: "DEX من اللبس (Sauna Robe DEX 100%)", rule: "اشترِ Sauna Robe وسكرلها 10x Overall DEX 100% عند Tulkas بـ 350k ميزو عشان تاخد +10 DEX مضمونة طول اللعبة!" },
-    { step: 5, goal: "تطوير النجمات", item: "Ilbi Throwing-Stars (뇌전 +25 ATT)", rule: "بعد ما تظبط الـ Claw والـ Gloves. في 2.0 سعر الـ Ilbi نزل لـ 400k–860k، فاشترِها جاهزة!" },
-    { step: 6, goal: "الـ End-Game", item: "Zakum Helm / Targa / Pink Cape / Earrings", rule: "قارن تكلفة التصنيع مع الجاهز (+5% ضريبة 거래소). ومتصرفش كل فلوسك على النجمات قبل Lv.120 عشان تحجز ميزانية Triple Throw 20!" }
+    { step: 1, goal: "متعطّلش نفسك في الرجوع", item: "2–3 علب نجوم رمي (표창) + بوشنات دم وطاقة", rule: "أهم حاجة في البداية تشيل معاك كذا علبة نجوم عشان تقعد تصطاد فترة طويلة قبل ما ترجع تشحنهم (충전)." },
+    { step: 2, goal: "تموّت الوحش في 1–3 ضربات", item: "تطوير سلاح اليد (아대)", rule: "لو الوحش بياخد منك 4 ضربات أو أكتر، غيّر سلاح اليد الأول قبل ما تشتري نجوم غالية!" },
+    { step: 3, goal: "تقوية كل رمية", item: "جوانتي الشغل البني المطور هجوم (노가다 목장갑)", rule: "اشترِ من شاشة السوق (거래소) جوانتي بني عليه +5 هجوم أو أكتر — بيزود ضرر كل نجمة بترمّيها!" },
+    { step: 4, goal: "توفير نقط الدقة (DEX)", item: "روب الحمام المطور دقة (가운 + 전민 100%)", rule: "اشترِ روب (파란색 가운 للولد / 빨간색 가운 للبنت) وركّب عليه 10 لفات دقة 100% عند التاجر (툴카스) بـ 350 ألف ميزو يديك +10 DEX مضمونة طول اللعبة!" },
+    { step: 5, goal: "ترقية النجوم", item: "نجوم الرعد القوية (뇌전 수리검 +25 هجوم)", rule: "بعد ما تظبط السلاح والجوانتي، اشتري نجوم (뇌전 수리검) جاهزة من السوق (거래소) بسعر 400–860 ألف ميزو!" },
+    { step: 6, goal: "التجهيز للفل 120 سولو", item: "تحويش 10 مليون للتحول الرابع + تطوير لفل 100", rule: "الطاقية البني الخوص (갈색 삿갓) أو طواقي الحرامي من السوق بيكفوك سولو 100%! ووفّر 10 مليون ميزو للفة التخصص الرابع السولو (비밀의 주술서)." }
   ],
 
   claws: [
-    { level: 10, name: "Garnier (가르니아)", icon: "assets/items/claw_garnier.png", reqDex: "25 DEX", source: "شراء من متجر أسلحة Kerning City أو هدية 1st Job", note: "البدء الأساسي من لفل 10 لـ 15." },
-    { level: 15, name: "Meba (메바)", icon: "assets/items/claw_meba.png", reqDex: "40 DEX", source: "متجر Kerning City / Free Market", note: "أسرع Attack Speed! ناس كتير بتحتفظ بيها لحد Lv.35 عشان سرعتها عالية." },
-    { level: 25, name: "Bronze / Dark Guardian (가디언)", icon: "assets/items/claw_bronze_guardian.png", reqDex: "55 DEX", source: "متجر / دروب / تصنيع", note: "غيّر لها فقط لو مش قادر تجيب 2–3 ضربات بـ Meba." },
-    { level: 35, name: "Maple Claw (메이플 클로)", icon: "assets/items/claw_maple.png", reqDex: "0 DEX (ميزة LUK-only!)", source: "Free Market / دروب", note: "أساسي لو ماشي All-LUK أو لسه مرفعتش DEX عالي، أو استخدم 35/40제 Claw مسكرلة 100% (7x = +7 ATT) عند Tulkas/Mirgel." },
-    { level: 43, name: "Maple Kandayo (메이플 칸다요)", icon: "assets/items/claw_kandayo.png", reqDex: "0 DEX", source: "Free Market / 3rd Anniv", note: "ممتازة جداً من Lv.43 لـ 60+ خصوصاً لو مسكرلة ATT." },
-    { level: 50, name: "Steel / Dark Slain (슬레인)", icon: "assets/items/claw_dark_slain.png", reqDex: "90 DEX", source: "Malady (Sapphire Slain) / السوق", note: "للـ Normal DEX Assassin في مرحلة Lv.50–60." },
-    { level: 60, name: "Black Scarab / Maple Skanda (Lv.64)", icon: "assets/items/claw_maple_skanda.png", reqDex: "Scarab: 100 DEX | Skanda: 0 DEX", source: "السوق / إيفنت", note: "Skanda بتشيل عنك هم الـ DEX تماماً، و Black Scarab ممتازة للـ Normal DEX." },
-    { level: 70, name: "Shinobi Bracer / Casters (Lv.70–80)", icon: "assets/items/claw_shinobi.png", reqDex: "Shinobi Bracer: 110 DEX", source: "السوق / دروب", note: "Casters & Shinobi Bracer نقلة ضخمة في فترة Hermit Lv.70–100." },
-    { level: 100, name: "Red Craven (레드 크리븐)", icon: "assets/items/claw_red_craven.png", reqDex: "140 DEX", source: "Road of Regrets 4 (후회의 길4) / السوق", note: "الـ Claw الأساسية عند الدخول للـ Night Lord Lv.100–120+!" },
-    { level: 120, name: "Reverse Lampion (리버스 람피온)", icon: "assets/items/claw_reverse_lampion.png", reqDex: "160 DEX (مرتفع!)", source: "تصنيع Piece of Time في Temple of Time", note: "سلاح الـ End-Game في MapleLand 2.0 — اعمل حساب DEX 160 من بدري!" }
+    { level: 10, name: "سلاح البداية جيرنير (가르니아)", copyKr: "가르니아", icon: "assets/items/claw_garnier.png", reqDex: "محتاج 25 DEX", source: "محل أسلحة مدينة كيرنينج (커닝시티) بـ 2,500 ميزو", note: "أول سلاح تلبسه في إيدك من لفل 10 لحد 15." },
+    { level: 15, name: "سلاح ميبا السريع (메바)", copyKr: "메바", icon: "assets/items/claw_meba.png", reqDex: "محتاج 40 DEX", source: "محل أسلحة كيرنينج أو شاشة السوق (거래소)", note: "سرعة رميه عالية جداً! تقدر تطوّره بـ 7 لفات 100% ويفضل معاك مستريح لحد لفل 35." },
+    { level: 25, name: "سلاح الجارديان (브론즈 가디언 / 다크 가디언)", copyKr: "가디언", icon: "assets/items/claw_bronze_guardian.png", reqDex: "محتاج 55 DEX", source: "محلات الأسلحة أو شاشة السوق (거래소)", note: "تلبسه لو احتجت هجوم أعلى من ميبا في صحراء لفل 25." },
+    { level: 35, name: "سلاح بونين المضمون (다크 보닌) أو (메이플 클로)", copyKr: "보닌", icon: "assets/items/claw_maple.png", reqDex: "بونين: 70–80 DEX | مايبل: 0 DEX", source: "شاشة السوق (거래소) بشكل دايم", note: "للعب الفردي المضمون اشترِ (보닌) لفل 40 من السوق وطوّره 100%، أو (메이플 클로) لو لقيتها رخيصة من غير شرط دقة." },
+    { level: 43, name: "سلاح كاندايو من السوق (메이플 칸다요)", copyKr: "메이플 칸다요", icon: "assets/items/claw_kandayo.png", reqDex: "بدون شرط دقة (0 DEX)", source: "شاشة السوق بين اللاعبين (거래소)", note: "اختياري ممتاز من لفل 43 لو لقيت سعره حنين في السوق — ولو غالي كمّل لبونين ثم سلاين عادي!" },
+    { level: 50, name: "سلاح سلاين الأساسي (다크 슬레인 / 스틸 슬레인)", copyKr: "슬레인", icon: "assets/items/claw_dark_slain.png", reqDex: "محتاج 90 DEX", source: "شاشة السوق (거래소) أو بيقع من الوحوش", note: "السلاح الأساسي المضمون بدون أي أحداث في مرحلة لفل 50 لحد 60." },
+    { level: 60, name: "سلاح الخنفساء السودا (블랙 스카라브 / 갑충) أو (메이플 스칸다)", copyKr: "스카라브", icon: "assets/items/claw_maple_skanda.png", reqDex: "الخنفساء: 100 DEX | سكاندا: 0 DEX", source: "شاشة السوق (거래소) بشكل دايم", note: "(블랙 스카라브) متوفر ورخيص دايماً في السوق للفل 60، و(메이플 스칸다) اختياري عند لفل 64 لو متاح بسعر مناسب." },
+    { level: 70, name: "سلاح شينوبي أو كاسترز (시노비 브레이서 / 캐스터스)", copyKr: "시노비 브레이서", icon: "assets/items/claw_shinobi.png", reqDex: "شينوبي: 110 DEX | كاسترز: 120 DEX", source: "شاشة السوق (거래소) أو دروب الوحوش", note: "نقلة هجوم ضخمة من لفل 70 لحد لفل 100." },
+    { level: 100, name: "سلاح ريد كريفن الشهير (레드 크리븐)", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", reqDex: "محتاج 140 DEX", source: "شاشة السوق (거래소) أو بيقع في (후회의 길 4)", note: "السلاح الأساسي الأقوى من لفل 100 لحد ما تبقى نايت لورد وتعدي 120!" },
+    { level: 120, name: "سلاح ريفيرس لامبيون (리버스 람피온)", copyKr: "리버스 람피온", icon: "assets/items/claw_reverse_lampion.png", reqDex: "محتاج 160 DEX", source: "تصنيع في معبد الزمن أو شاشة السوق (거래소)", note: "أقوى سلاح نهائي في لفل 120+ — اعمل حساب 160 DEX مع بف (메이플 용사)!" }
   ],
 
   stars: [
-    { level: 10, name: "Subi Throwing-Stars (수비)", att: "+15 ATT", icon: "assets/items/star_subi.png", advice: "اشتري 2–3 مجموعات في بداية Lv.10 من متجر Kerning City عشان الشحن." },
-    { level: 10, name: "Wolbi / Mokbi / Kumbi", att: "+17 / +19 / +21 ATT", icon: "assets/items/star_kumbi.png", advice: "اترقّى لـ Kumbi (+21) أول ما ميزوك يسمح — رخيصة وبتفضل معاك كتير." },
-    { level: 40, name: "Tobi Throwing-Stars (토비)", att: "+23 ATT", icon: "assets/items/star_tobi.png", advice: "الاختيار العملي في Lv.40–70 لو ميزانية الـ Ilbi لسه مش جاهزة." },
-    { level: 50, name: "Steely Throwing-Knives (스틸리)", att: "+25 ATT", icon: "assets/items/star_steely.png", advice: "نفس هجوم Ilbi (+25) بس بسعة أقل شوية." },
-    { level: 70, name: "Ilbi Throwing-Stars (뇌전 수리검)", att: "+25 ATT", icon: "assets/items/star_ilbi.png", advice: "سعرها نزل في نوفمبر 2026 لـ 400k–860k بسبب باتش ماليزيا (Baichrola). اشتريها جاهزة من السوق بس بعد ما تظبط الـ Claw والـ Work Gloves!" },
-    { level: 70, name: "Hwabi Throwing-Stars (화비)", att: "+27 ATT", icon: "assets/items/star_hwabi.png", advice: "للـ End-Game Night Lord بس غالية جداً — متشتريهاش على حساب Triple Throw 20/30 أو Red Craven!" }
+    { level: 10, name: "نجوم البداية سوبي (수비 표창)", copyKr: "수비 표창", att: "+15 هجوم", icon: "assets/items/star_subi.png", advice: "اشترِ 2 أو 3 علب أول ما تتحول لفل 10 من صيدلية كيرنينج عشان متخلصش منك بسرعة." },
+    { level: 15, name: "نجوم كومبي الاقتصادية (금비 표창)", copyKr: "금비 표창", att: "+21 هجوم", icon: "assets/items/star_kumbi.png", advice: "سعرها رخيص جداً في السوق (거래소) وبتزود ضربتك +6 هجوم فرق عن نجوم البداية!" },
+    { level: 35, name: "نجوم توبي المتوسطة (토비 표창)", copyKr: "토비 표창", att: "+23 هجوم", icon: "assets/items/star_tobi.png", advice: "أحسن نجمة عملية ورخيصة تمشي بيها من لفل 30 لحد لفل 70." },
+    { level: 50, name: "نجوم ستيلي (스틸리 표창)", copyKr: "스틸리 표창", att: "+25 هجوم", icon: "assets/items/star_steely.png", advice: "نفس قوة الإلبي (+25) بس بتشيل عدد طلقات أقل شوية." },
+    { level: 70, name: "نجوم الرعد إلبي (뇌전 수리검)", copyKr: "뇌전 수리검", att: "+25 هجوم", icon: "assets/items/star_ilbi.png", advice: "بتقع من وحوش ملاهي ماليزيا (바이크롤라) وسعرها رخص في السوق لـ 400–860 ألف ميزو — اشتريها جاهزة بعد تظبيط السلاح!" },
+    { level: 100, name: "نجوم النار هوابي (화비 표창)", copyKr: "화비 표창", att: "+27 هجوم", icon: "assets/items/star_hwabi.png", advice: "للمستويات العالية بعد لفل 120 — إياك تشتريها وتضيع فلوس تحويشة التخصص الرابع!" }
   ],
 
   scrollMerchants: [
@@ -80,14 +80,12 @@ window.NL_GEAR_DATA = {
 
   dropTables: {
     hats: [
-      { level: "10–30", item: "متجر Kerning (Bandana/Hood/Guise)", monsters: "شراء أفضل من التضييع في الدروب", source: "Kerning Armor Shop (900–30k)" },
-      { level: "35", item: "Dark / Blue / Brown Burgler (버글러)", monsters: "Block Golem (0.01%), Jr. Pepe, Iron Hog", source: "El Nath / Ludibrium Shop (100k)" },
-      { level: "40", item: "Dark / Green Pilfer (필퍼)", monsters: "Stumpy (0.07%), Luster Pixie (0.01%), Nependeath", source: "Dark = LUK, Green = DEX" },
-      { level: "50", item: "Zakum Helmet (자쿰의 투구) / Dark Identity", monsters: "Zakum (الأساسية لحد Lv.90+) / Croco / Dark Stone Golem", source: "لو ناوي تجيب Zakum Helm ماتصرفش على الخوذ قبلها!" },
-      { level: "60", item: "Dark / Silver / Bronze Hidehood (하이드후드)", monsters: "Dark Stone Golem (0.007%), Master Soul Teddy (0.008%), Coolie Zombie (0.006%)", source: "White Hidehood تصنيع Fiona فقط" },
-      { level: "70", item: "Purple / Blood / Blue Rook (루크)", monsters: "Tauromacis (0.007%), Nine-Tailed Fox (0.09%), Lycanthrope (0.01%)", source: "Blood Rook فرصة دروب عالية عند الثعلب" },
-      { level: "80", item: "Brown / Green Pirate Hat (피레타햇)", monsters: "Viking (0.008%), Death Teddy (0.007%), Taurospear", source: "تستخدم لو معكش Zakum/Targa" },
-      { level: "90+", item: "Targa Hat (LUK) / Scarlion Hat (DEX) / Canal Hood (Lv.100)", monsters: "Targa/Scarlion Boss (ماليزيا) | Skelegon / Oblivion Priest (Lv.100)", source: "Targa/Scarlion أقوى من Zakum Helm!" }
+      { level: "10–25", item: "طواقي محل كيرنينج البسيطة", monsters: "شراء جاهز أسهل من الانتظار", source: "محل دروع مدينة كيرنينج (커닝시티 방어구점)" },
+      { level: "25–80 (السولو #1!)", item: "الطاقية الخوص البني أو الخضرا (갈색 삿갓 / 초록색 삿갓)", monsters: "أفضل وأرخص طاقية للعب الفردي بدون زعماء!", source: "شاشة السوق (거래소) — بتديك دقة وحظ عالي وتفضل معاك لحد لفل 80+ مستريح!" },
+      { level: "40", item: "طاقية الحرامي بيلفر (다크 필퍼 / 그린 필퍼)", monsters: "بتقع من (스텀피 0.07%) و (러스터픽시 0.01%)", source: "السودا للحظ (LUK) والخضرا للدقة (DEX) في السوق (거래소)" },
+      { level: "50 (اختياري لاحقاً)", item: "خوذة زاكوم (자쿰의 투구) أو (다크 아이덴티티)", monsters: "(자쿰 — خدمة لقط 먹자 اختيارية) أو دروب الجولم", source: "مش إجبارية خالص للسولو! الطاقية الخوص (갈색 삿갓) بتغنيك عنها لحد ما تحوش فلوس براحتك." },
+      { level: "60–80", item: "طاقية (다크 하이드후드) ثم طاقية القراصنة (브라운 피레타햇)", monsters: "الجولم الأسود / الزومبي / القراصنة", source: "متوفرة رخيصة في شاشة السوق (거래소) للسولو" },
+      { level: "90–100+", item: "طاقية كانال هود (다크 카날후드) أو تارجا (타르가 모자)", monsters: "بتقع من تنانين (스켈레곤) وحراس النسيان", source: "(다크 카날후드) بتتباع في السوق للسولو، و(타르가) اختيارية من زعماء ماليزيا" }
     ],
     gloves: [
       { level: "10–20", item: "Work Gloves (노가다 목장갑) / Bronze Steal Line", monsters: "Crow (0.006%)", source: "Work Gloves (+5 ATT+) من السوق، أو Bronze Steal Line من كويست Nella Lv.20!" },
