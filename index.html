@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليل النايت لورد المصوّر من الصفر (سولو 100%) — خطوة بخطوة حسب لفلك</title>
-  <meta name="description" content="دليل عربي مصور ومنظم لأول مرة تلعب MapleLand الكورية: سولو 100% بدون أحداث مؤقتة، بيعرضلك بس اللي محتاجه في لفلك الحالي مع شرح الطريق شاشة بشاشة بالحروف الكورية." />
+  <title>دليل MapleLand (메이플랜드) المصوّر لحرامي النجوم — خطوة بخطوة حسب مكانك الحالي</title>
+  <meta name="description" content="دليل عربي مصور ومنظم للعبة MapleLand (메이플랜드) الكورية على MapleStory Worlds: شكل اللعبة، عمل شخصية واسم كوري بالـ AI، جزيرة المبتدئين، وتلفيل سولو 100% يعرض فقط خطوتك في مكانك الحالي." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261206a" />
+  <link rel="stylesheet" href="styles/main.css?v=20261214a" />
 </head>
 <body>
   <!-- Top Header -->
@@ -16,11 +16,11 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon">
-          <img src="assets/skills/triple_throw.png" alt="سيد الليل" class="pixel-art" />
+          <img src="assets/ui/mapleland_leaf_icon.png" alt="MapleLand 메이플랜드" />
         </div>
         <div class="brand-text">
-          <h1>دليل حرامي النجوم المصوّر من الصفر <span class="badge-20">سولو 100% · بدون أحداث مؤقتة</span></h1>
-          <p class="brand-sub">مش بيرمي عليك معلومات كتير! اختار لفلك وهتشوف بس خطوتك دلوقتي بالعربي البسيط وبالكلمة الكوري زي ما مرسومة في اللعبة</p>
+          <h1>دليل MapleLand <span class="kr-tag" style="font-size:0.95rem;">메이플랜드</span> المصوّر لحرامي النجوم <span class="badge-20">سولو 100% · داتا أصلية</span></h1>
+          <p class="brand-sub">بيديك بس المعلومة اللي محتاجها في المكان اللي واقف فيه حالياً — من تحميل اللعبة وعمل اسم كوري بالـ AI لحد لفل 136!</p>
         </div>
       </div>
 
@@ -30,9 +30,9 @@
           <input id="levelJumpInput" type="number" min="0" max="136" placeholder="0 - 136" />
           <button id="levelJumpBtn" type="button" class="btn-gold-sm">وريني خطوتي</button>
         </div>
-        <button id="openBeginnerQuickBtn" type="button" class="progress-pill btn-beginner-pill">
+        <button id="openOnboardingQuickBtn" type="button" class="progress-pill btn-beginner-pill" title="شكل اللعبة + عمل الشخصية والاسم الكوري + جزيرة المبتدئين">
           <span class="pill-dot"></span>
-          <span>👶 أول مرة تلعب خالص؟</span>
+          <span>🚀 لسه هعمل شخصية؟</span>
         </button>
         <button id="openAiPromptHubBtn" type="button" class="btn-ai-prompt-hero" title="اكتب أي سؤال أو موقف في اللعبة واحصل على برومبت عربي جاهز للـ AI">
           <span>🤖 اسأل الـ AI بالعربي</span>
@@ -42,19 +42,23 @@
 
     <!-- Primary Top Navigation -->
     <nav class="main-nav" aria-label="الأقسام الرئيسية">
-      <button class="nav-btn active" data-view="mylevel">🎯 خطوتك في لفلك الحالي</button>
-      <button class="nav-btn" data-view="beginner">👶 أساسيات أول مرة تلعب</button>
-      <button class="nav-btn" data-view="stages">📚 كل المراحل (0 → 136)</button>
-      <button class="nav-btn" data-view="travel">🗺️ الخرائط الكبيرة والطرق</button>
+      <button class="nav-btn active" data-view="mylevel">🧭 أنا فين دلوقتي؟ (حسب لفلك)</button>
+      <button class="nav-btn" data-view="onboarding">🚀 عمل الشخصية وجزيرة البداية</button>
+      <button class="nav-btn" data-view="beginner">👶 الزراير والتاكسيات والقاموس</button>
       <button class="nav-btn" data-view="gear">🛡️ الأسلحة والنجوم والسوق</button>
+      <button class="nav-btn" data-view="travel">🗺️ الخرائط الكبيرة</button>
+      <button class="nav-btn" data-view="stages">📚 كل المراحل (0 → 136)</button>
       <button class="nav-btn" data-view="tools">🧮 حاسبات + امتحان لفل 70</button>
     </nav>
   </header>
 
   <!-- Main Workspace -->
   <main class="main-container">
-    <!-- VIEW 0 (DEFAULT): FOCUSED MY CURRENT LEVEL WIZARD -->
+    <!-- VIEW 0 (DEFAULT): FOCUSED MY CURRENT PLACE & LEVEL WIZARD -->
     <section id="view-mylevel" class="view-section active"></section>
+
+    <!-- VIEW 0B: GAME IDENTITY, CHARACTER CREATION, AI KOREAN NAME & MAPLE ISLAND (1 STEP AT A TIME) -->
+    <section id="view-onboarding" class="view-section"></section>
 
     <!-- VIEW 1: PURE FARMING STAGES (0 -> 136) -->
     <section id="view-stages" class="view-section">
@@ -172,15 +176,16 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/data/meta20.js?v=20261206a"></script>
-  <script src="js/data/beginner.js?v=20261206a"></script>
-  <script src="js/data/jobs.js?v=20261206a"></script>
-  <script src="js/data/prompts.js?v=20261206a"></script>
-  <script src="js/data/stages.js?v=20261206a"></script>
-  <script src="js/data/travel.js?v=20261206a"></script>
-  <script src="js/data/gear.js?v=20261206a"></script>
-  <script src="js/data/tools.js?v=20261206a"></script>
-  <script src="js/data/level_guide.js?v=20261206a"></script>
-  <script src="js/app.js?v=20261206c"></script>
+  <script src="js/data/meta20.js?v=20261214a"></script>
+  <script src="js/data/beginner.js?v=20261214a"></script>
+  <script src="js/data/jobs.js?v=20261214a"></script>
+  <script src="js/data/prompts.js?v=20261214a"></script>
+  <script src="js/data/stages.js?v=20261214a"></script>
+  <script src="js/data/travel.js?v=20261214a"></script>
+  <script src="js/data/gear.js?v=20261214a"></script>
+  <script src="js/data/tools.js?v=20261214a"></script>
+  <script src="js/data/level_guide.js?v=20261214a"></script>
+  <script src="js/data/onboarding.js?v=20261214a"></script>
+  <script src="js/app.js?v=20261214a"></script>
 </body>
 </html>

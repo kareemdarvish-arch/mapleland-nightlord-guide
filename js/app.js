@@ -12,6 +12,7 @@
   const GEAR_DATA = window.NL_GEAR_DATA || {};
   const TOOLS_DATA = window.NL_TOOLS_DATA || {};
   const LEVEL_GUIDE = window.NL_LEVEL_GUIDE || null;
+  const ONBOARDING = window.NL_ONBOARDING || { STEPS: [], SAMPLE_KOREAN_NAMES: [] };
 
   const SUBTABS = [
     { id: "build", label: "📊 النقط والمهارات" },
@@ -25,6 +26,17 @@
     view: "mylevel",
     myLevel: 1,
     myStep: "spot",
+    myRouteId: "",
+    myStationIdx: 0,
+    myTownId: "",
+    myJobId: "",
+    myJobStepIdx: 0,
+    onboardingIdx: 0,
+    nameIdea: "",
+    nameStyle: "nightlord_cool",
+    diceRoll: { str: 4, dex: 9, int: 4, luk: 8, rolls: 0 },
+    beginnerTab: "move",
+    beginnerTownId: "kerning",
     stageIdx: 0,
     subtab: "build",
     travelQuery: "",
@@ -136,7 +148,7 @@
     try {
       const savedUi = JSON.parse(localStorage.getItem(STORAGE_UI_KEY) || "{}");
       if (savedUi && typeof savedUi === "object") {
-        if (["mylevel", "stages", "beginner", "travel", "gear", "tools"].includes(savedUi.view)) {
+        if (["mylevel", "onboarding", "stages", "beginner", "travel", "gear", "tools"].includes(savedUi.view)) {
           state.view = savedUi.view;
         }
         if (Number.isInteger(savedUi.myLevel) && savedUi.myLevel >= 0 && savedUi.myLevel <= 136) {
@@ -144,6 +156,12 @@
         }
         if (["job", "spot", "route", "build", "gear"].includes(savedUi.myStep)) {
           state.myStep = savedUi.myStep;
+        }
+        if (Number.isInteger(savedUi.onboardingIdx) && savedUi.onboardingIdx >= 0 && savedUi.onboardingIdx < (ONBOARDING.STEPS?.length || 9)) {
+          state.onboardingIdx = savedUi.onboardingIdx;
+        }
+        if (["move", "ui", "taxis", "towns", "dict", "faq"].includes(savedUi.beginnerTab)) {
+          state.beginnerTab = savedUi.beginnerTab;
         }
         if (Number.isInteger(savedUi.stageIdx) && savedUi.stageIdx >= 0 && savedUi.stageIdx < STAGES.length) {
           state.stageIdx = savedUi.stageIdx;
@@ -163,6 +181,8 @@
           view: state.view,
           myLevel: state.myLevel,
           myStep: state.myStep,
+          onboardingIdx: state.onboardingIdx,
+          beginnerTab: state.beginnerTab,
           stageIdx: state.stageIdx,
           subtab: state.subtab
         })
@@ -1374,22 +1394,23 @@
     if (!view) return;
     const intro = BEGINNER.intro || {};
     const stars = BEGINNER.starRule || {};
+    const allTowns = BEGINNER.townMerchants || [];
 
-    view.innerHTML = `
-      <div class="callout callout-tip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-        <div style="flex:1;min-width:260px;">
-          <strong style="font-size:1.12rem;">👶 ${esc(intro.title)}</strong>
-          <div style="font-size:0.96rem;">${esc(intro.desc)}</div>
-          ${PROMPTS ? `<div class="ai-btn-bar">${renderAiBtn(PROMPTS.forBeginnerTopic("korean-screen", "مرشد كامل لأول مرة تفتح اللعبة بالكوري", intro.desc), "🤖 برومبت AI: لسه داخل اللعبة أول مرة — امشي معايا من الصفر", true)}</div>` : ""}
-        </div>
-        <button type="button" class="btn-next-wizard" data-go-mylevel="1">🎯 ارجع لخطوتك في لفلك الحالي ⬅️</button>
-      </div>
+    const topics = [
+      { id: "move", label: "👣 1. الحركة والبوابات" },
+      { id: "ui", label: "🖼️ 2. شاشات S و K والكيبورد" },
+      { id: "taxis", label: "🚕 3. التاكسي الأبيض والسفن" },
+      { id: "towns", label: "🏪 4. بيّاع البوشن في مدينتك" },
+      { id: "dict", label: "🇰🇷 5. القاموس الكوري" },
+      { id: "faq", label: "❓ 6. أسئلة المبتدئين" }
+    ];
+    const activeTab = topics.some((t) => t.id === state.beginnerTab) ? state.beginnerTab : "move";
 
-      ${
-        (BEGINNER.movementBasics || []).length
-          ? `
-        <div class="panel-box">
-          <h3>👣 0. أول مرة تتحرك في اللعبة؟ 6 حركات أساسية تفهمك كل حاجة في دقيقة!</h3>
+    let topicHtml = "";
+    if (activeTab === "move") {
+      topicHtml = `
+        <div class="panel-box" style="margin-bottom:0;">
+          <h3>👣 أول مرة تتحرك في MapleLand؟ 6 حركات تفهمك اللعبة كلها في دقيقة!</h3>
           <div class="movement-basics-grid">
             ${(BEGINNER.movementBasics || [])
               .map(
@@ -1403,290 +1424,312 @@
               )
               .join("")}
           </div>
-        </div>
-      `
-          : ""
-      }
-
-      <div class="panel-box">
-        <h3>🖼️ 1. محاكاة شاشات اللعبة خطوة بخطوة (هتشوف قدامك إيه بالظبط؟)</h3>
-
-        <!-- UI WALKTHROUGH A: ABILITY WINDOW (S) -->
-        <div class="ui-walkthrough-card">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">أولاً: إزاي تحط نقط القوة (AP) في شاشة <span class="mono">S</span></h4>
-            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stats-ui", "شرح شاشة النقط AP (S)", "LUK أهم رقم، DEX على قد السلاح (25 عند 10، 40 عند Meba)، وممنوع لمس STR و INT."), "🤖 برومبت AI: شرح شاشة S بالتفصيل", true) : ""}
-          </div>
-          <div class="ui-walkthrough-grid">
-            <div class="maple-win">
-              <div class="maple-win-head">
-                <span>ABILITY (스탯창 — S)</span>
-                <span style="font-size:0.75rem;background:#10b981;color:#05261b;padding:1px 7px;border-radius:4px;">남은 AP: 5</span>
-              </div>
-              <div class="maple-win-body">
-                <div class="stat-ui-row highlight-ban">
-                  <span><strong>STR (힘)</strong> · القوة</span>
-                  <span>4 <span class="stat-plus-btn plus-ban">✕</span></span>
-                </div>
-                <div class="stat-ui-row highlight-sky">
-                  <span><strong>DEX (민첩)</strong> · لشرط السلاح فقط</span>
-                  <span>40 <span class="stat-plus-btn plus-active">▲</span></span>
-                </div>
-                <div class="stat-ui-row highlight-ban">
-                  <span><strong>INT (지능)</strong> · السحر</span>
-                  <span>4 <span class="stat-plus-btn plus-ban">✕</span></span>
-                </div>
-                <div class="stat-ui-row highlight-gold">
-                  <span><strong>LUK (운)</strong> · قوتك الحقيقية!</span>
-                  <span>55 <span class="stat-plus-btn plus-gold">▲</span></span>
-                </div>
-              </div>
-            </div>
-            <div class="route-steps" style="margin:0;">
-              <div class="route-step"><span class="step-num">1</span><div>لما تطلع لفل، افتح قايمة <strong>스탯</strong> بالضغط على زرار <span class="mono">S</span> (هتلاقي معاك 5 نقط في <strong>남은 AP</strong>).</div></div>
-              <div class="route-step"><span class="step-num">2</span><div>قبل لفل 10: اضغط على السهم الأخضر جنب <strong>DEX (민첩)</strong> لحد ما يوصل الرقم <strong>25</strong> عشان التحول لـ Rogue.</div></div>
-              <div class="route-step"><span class="step-num">3</span><div>بعد لفل 10: ابص على السلاح (Claw) الجديد مكتوب عليه كام <strong>DEX</strong> (مثلاً 40 لـ Meba) ← ارفع DEX على قده بالظبط، وبعدين <strong>كل نقطك التانية حطها في LUK (운)</strong>!</div></div>
-              <div class="route-step"><span class="step-num">4</span><div>ممنوع تلمس <strong>STR (힘)</strong> أو <strong>INT (지능)</strong> أبداً!</div></div>
-            </div>
+          <div style="margin-top:14px;max-width:640px;">
+            ${renderFigure("assets/blog/1610_3.png", "ده شكل البوابة الزرقاء المضيئة جوه اللعبة! اقف في نصها واضغط سهم لفوق (↑) تدخل الشاشة اللي بعدها — وبوابات الـ Minidungeon ☆ بنفس الشكل!", "شكل البوابة الزرقاء المضيئة", "دخول البوابة المضيئة")}
           </div>
         </div>
+      `;
+    } else if (activeTab === "ui") {
+      topicHtml = `
+        <div class="panel-box">
+          <h3>🖼️ محاكاة شاشات اللعبة خطوة بخطوة (زرار S وزرار K والكيبورد وشحن النجوم 충전)</h3>
 
-        <!-- UI WALKTHROUGH B: SKILL WINDOW (K) -->
-        <div class="ui-walkthrough-card">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">ثانياً: إزاي تطور المهارات (SP) وتفتح شاشة <span class="mono">K</span></h4>
-            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("skills-ui", "شرح شاشة المهارات SP (K)", "فتح K بالضغط عليها، التبديل بين تبويبات 1차/2차/3차/4차، التفرقة بين Passive و Active."), "🤖 برومبت AI: شرح شاشة K", true) : ""}
+          <div class="ui-walkthrough-card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">أولاً: إزاي تحط نقط القوة (AP) في شاشة <span class="mono">S</span></h4>
+              ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stats-ui", "شرح شاشة النقط AP (S)", "LUK أهم رقم، DEX على قد السلاح (25 عند 10، 40 عند Meba)، وممنوع لمس STR و INT."), "🤖 برومبت AI: شرح شاشة S بالتفصيل", true) : ""}
+            </div>
+            <div class="ui-walkthrough-grid">
+              <div class="maple-win">
+                <div class="maple-win-head">
+                  <span>ABILITY (스탯창 — S)</span>
+                  <span style="font-size:0.75rem;background:#10b981;color:#05261b;padding:1px 7px;border-radius:4px;">남은 AP: 5</span>
+                </div>
+                <div class="maple-win-body">
+                  <div class="stat-ui-row highlight-ban">
+                    <span><strong>STR (힘)</strong> · القوة</span>
+                    <span>4 <span class="stat-plus-btn plus-ban">✕</span></span>
+                  </div>
+                  <div class="stat-ui-row highlight-sky">
+                    <span><strong>DEX (민첩)</strong> · لشرط السلاح فقط</span>
+                    <span>40 <span class="stat-plus-btn plus-active">▲</span></span>
+                  </div>
+                  <div class="stat-ui-row highlight-ban">
+                    <span><strong>INT (지능)</strong> · السحر</span>
+                    <span>4 <span class="stat-plus-btn plus-ban">✕</span></span>
+                  </div>
+                  <div class="stat-ui-row highlight-gold">
+                    <span><strong>LUK (운)</strong> · قوتك الحقيقية!</span>
+                    <span>55 <span class="stat-plus-btn plus-gold">▲</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="route-steps" style="margin:0;">
+                <div class="route-step"><span class="step-num">1</span><div>لما تطلع لفل، افتح قايمة <strong>스탯</strong> بالضغط على زرار <span class="mono">S</span> (هتلاقي معاك 5 نقط في <strong>남은 AP</strong>).</div></div>
+                <div class="route-step"><span class="step-num">2</span><div>قبل لفل 10: اضغط على السهم الأخضر جنب <strong>DEX (민첩)</strong> لحد ما يوصل الرقم <strong>25</strong> عشان التحول لحرامي.</div></div>
+                <div class="route-step"><span class="step-num">3</span><div>بعد لفل 10: بص على سلاحك الجديد محتاج كام <strong>DEX</strong> (مثلاً 40 لسلاح لفل 20) ← ارفع DEX على قده بالظبط، وبعدين <strong>كل نقطك التانية حطها في LUK (운)</strong>!</div></div>
+                <div class="route-step"><span class="step-num">4</span><div>ممنوع تلمس <strong>STR (힘)</strong> أو <strong>INT (지능)</strong> أبداً!</div></div>
+              </div>
+            </div>
           </div>
-          <div class="ui-walkthrough-grid">
-            <div class="maple-win">
+
+          <div class="ui-walkthrough-card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">ثانياً: إزاي تطور المهارات (SP) وتفتح شاشة <span class="mono">K</span></h4>
+              ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("skills-ui", "شرح شاشة المهارات SP (K)", "فتح K بالضغط عليها، التبديل بين تبويبات 1차/2차/3차/4차، التفرقة بين Passive و Active."), "🤖 برومبت AI: شرح شاشة K", true) : ""}
+            </div>
+            <div class="ui-walkthrough-grid">
+              <div class="maple-win">
+                <div class="maple-win-head">
+                  <span>SKILL (스킬창 — K)</span>
+                  <span style="font-size:0.75rem;background:#f59e0b;color:#171002;padding:1px 7px;border-radius:4px;">남은 SP: 3</span>
+                </div>
+                <div class="maple-win-body">
+                  <div class="maple-tabs-row">
+                    <div class="maple-tab active">1차 도적</div>
+                    <div class="maple-tab">2차 어쌔신</div>
+                    <div class="maple-tab">3차 허밋</div>
+                    <div class="maple-tab">4차 나이트로드</div>
+                  </div>
+                  <div class="skill-ui-row">
+                    <img src="assets/skills/keen_eyes.png" alt="Keen Eyes" />
+                    <div class="skill-ui-meta"><strong>킨 아이즈 (Keen Eyes)</strong><span>Lv.8 · تطويل المسافة</span></div>
+                    <span class="maple-action-tag tag-passive">تلقائية</span>
+                    <span class="stat-plus-btn plus-active">+</span>
+                  </div>
+                  <div class="skill-ui-row" style="border-color:#f59e0b;">
+                    <img src="assets/skills/lucky_seven.png" alt="Lucky Seven" />
+                    <div class="skill-ui-meta"><strong>럭키 세븐 (Lucky Seven)</strong><span>Lv.20 · الضربة الأساسية</span></div>
+                    <span class="maple-action-tag tag-drag">اسحب عالكيبورد!</span>
+                    <span class="stat-plus-btn plus-gold">+</span>
+                  </div>
+                  <div class="skill-ui-row" style="border-color:rgba(239,68,68,0.5);">
+                    <img src="assets/skills/double_stab.png" alt="Double Stab" />
+                    <div class="skill-ui-meta"><strong>더블 스탭 (Double Stab)</strong><span>مهارة خنجر — لا تستخدمها</span></div>
+                    <span class="maple-action-tag tag-ban">🚫 ممنوع</span>
+                  </div>
+                </div>
+              </div>
+              <div class="route-steps" style="margin:0;">
+                <div class="route-step"><span class="step-num">1</span><div>اضغط حرف <span class="mono">K</span> هتفتحلك شاشة <strong>스킬</strong>، ومع كل لفل بتاخد 3 نقط مهارة.</div></div>
+                <div class="route-step"><span class="step-num">2</span><div>لو اتحولت وظيفة جديدة عند لفل 30 أو 70 أو 120، دوس على التبويب الجديد فوق (<strong>2차 / 3차 / 4차</strong>) عشان تظهرلك المهارات الجديدة!</div></div>
+                <div class="route-step"><span class="step-num">3</span><div>اضغط زرار <strong>[+]</strong> جنب المهارة، واسحب مهارات الضرب والبافات بالماوس لشريط الكيبورد أسفل يمين الشاشة!</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-walkthrough-card">
+            <h4 style="margin:0 0 8px;color:var(--gold);font-size:1.04rem;">ثالثاً: أحسن توزيعة أزرار كيبورد جاهزة لحرامي النجوم</h4>
+            <div class="quickslot-grid">
+              ${(BEGINNER.quickslotPreset || [])
+                .map(
+                  (q) => `
+                <div class="quickslot-cell">
+                  <span class="quickslot-key">${esc(q.key)}</span>
+                  <img src="${esc(q.img)}" alt="${esc(q.label)}" />
+                  <span class="quickslot-label">${esc(q.label)}</span>
+                  <span class="quickslot-kr">${esc(q.kr)}</span>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="ui-walkthrough-card" style="margin-bottom:0;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">رابعاً: إزاي تشحن النجمات الفاضية (<span class="mono">충전</span>) بدل ما ترميها!</h4>
+              ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stars-portal", "شحن النجمات (충전)", (stars.steps || []).join(" | ")), "🤖 برومبت AI: شرح شحن النجمات", true) : ""}
+            </div>
+            <div class="maple-win" style="max-width:520px;">
               <div class="maple-win-head">
-                <span>SKILL (스킬창 — K)</span>
-                <span style="font-size:0.75rem;background:#f59e0b;color:#171002;padding:1px 7px;border-radius:4px;">남은 SP: 3</span>
+                <span>상점 (المتجر) · شحن 표창</span>
+                <span style="font-size:0.74rem;color:#6ee7b7;">إوعى ترمي النجمة الفاضية!</span>
               </div>
               <div class="maple-win-body">
                 <div class="maple-tabs-row">
-                  <div class="maple-tab active">1차 도적</div>
-                  <div class="maple-tab">2차 어쌔신</div>
-                  <div class="maple-tab">3차 허밋</div>
-                  <div class="maple-tab">4차 나이트로드</div>
-                </div>
-                <div class="skill-ui-row">
-                  <img src="assets/skills/keen_eyes.png" alt="Keen Eyes" />
-                  <div class="skill-ui-meta"><strong>킨 아이즈 (Keen Eyes)</strong><span>Lv.8 · تطويل المسافة</span></div>
-                  <span class="maple-action-tag tag-passive">Passive (تلقائي)</span>
-                  <span class="stat-plus-btn plus-active">+</span>
+                  <div class="maple-tab">장비 (لبس)</div>
+                  <div class="maple-tab active">소비 (بوشن & نجمات)</div>
+                  <div class="maple-tab">기타 (غنايم)</div>
                 </div>
                 <div class="skill-ui-row" style="border-color:#f59e0b;">
-                  <img src="assets/skills/lucky_seven.png" alt="Lucky Seven" />
-                  <div class="skill-ui-meta"><strong>럭키 세븐 (Lucky Seven)</strong><span>Lv.20 · الضربة الأساسية</span></div>
-                  <span class="maple-action-tag tag-drag">اسحب عالكيبورد!</span>
-                  <span class="stat-plus-btn plus-gold">+</span>
-                </div>
-                <div class="skill-ui-row">
-                  <img src="assets/skills/dark_sight.png" alt="Dark Sight" />
-                  <div class="skill-ui-meta"><strong>다크 사이트 (Dark Sight)</strong><span>الاختفاء</span></div>
-                  <span class="maple-action-tag tag-drag">اسحب عالكيبورد!</span>
-                  <span class="stat-plus-btn plus-active">+</span>
-                </div>
-                <div class="skill-ui-row" style="border-color:rgba(239,68,68,0.5);">
-                  <img src="assets/skills/double_stab.png" alt="Double Stab" />
-                  <div class="skill-ui-meta"><strong>더블 스탭 (Double Stab)</strong><span>مهارة خنجر — لا تستخدمها</span></div>
-                  <span class="maple-action-tag tag-ban">🚫 ممنوع</span>
+                  <img src="assets/items/star_kumbi.png" alt="Kumbi Star" />
+                  <div class="skill-ui-meta"><strong>금비 표창 (الكمية الحالية: 0)</strong><span>دوس على زرار الشحن الأصفر اللي جنبها جوه المحل</span></div>
+                  <span class="maple-action-tag tag-drag" style="background:var(--gold);color:#171002;font-weight:900;">충전 (شحن!)</span>
                 </div>
               </div>
-            </div>
-            <div class="route-steps" style="margin:0;">
-              <div class="route-step"><span class="step-num">1</span><div>اضغط حرف <span class="mono">K</span> هتفتحلك شاشة <strong>스킬 (Skill)</strong>، ومع كل لفل بتاخد 3 نقط SP.</div></div>
-              <div class="route-step"><span class="step-num">2</span><div>لو اتحولت وظيفة جديدة عند Lv.30 أو 70 أو 120، دوس على التبويب الجديد فوق (<strong>2차 / 3차 / 4차</strong>) عشان تظهرلك المهارات الجديدة!</div></div>
-              <div class="route-step"><span class="step-num">3</span><div>اضغط زرار <strong>[+]</strong> جنب المهارة حسب الترتيب المكتوب في مرحلتك (مثلاً Keen Eyes 8 ثم Lucky Seven 20).</div></div>
-              <div class="route-step"><span class="step-num">4</span><div>المهارات اللي مكتوب جنبها <strong>Passive</strong> بتشتغل لوحدها، أما المهارات الـ <strong>Active</strong> لازم تمسكها بالماوس وتسحبها للكيبورد!</div></div>
             </div>
           </div>
         </div>
 
-        <!-- UI WALKTHROUGH C: DRAG ONTO KEYBOARD + PRESET -->
-        <div class="ui-walkthrough-card">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">ثالثاً: إزاي تحط المهارة والبوشن في الكيبورد عشان تستعملهم (وزيادة: أفضل توزيع أزرار!)</h4>
-            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("keyboard-ui", "ترتيب الكيبورد والـ QuickSlots", "وضع الضربة، النط Alt، اللم Z، البوشنات، والماكرو."), "🤖 برومبت AI: شرح تظبيط الكيبورد بالممل", true) : ""}
-          </div>
-          <div class="callout callout-info" style="margin-top:0;">
-            <strong>🖱️ الطريقة في 3 ثواني:</strong>
-            <div>افتح <strong>(K)</strong> للمهارات أو <strong>(I ← تبويب 소비)</strong> للبوشنات ◀ امسك الأيقونة بالماوس (كليك شمال متواصل) ◀ اسحبها وحطها فوق أي مربع في شريط الكيبورد اللي في أسفل يمين الشاشة! ودي التوزيعة المريحة تقدر تقلدها بالحرف:</div>
-          </div>
-          <div class="quickslot-grid">
-            ${(BEGINNER.quickslotPreset || [])
+        <div class="panel-box" style="margin-bottom:0;">
+          <h3>⌨️ ملخص اختصارات الكيبورد السريعة</h3>
+          <div class="hotkey-grid">
+            ${(BEGINNER.hotkeys || [])
               .map(
-                (q) => `
-              <div class="quickslot-cell">
-                <span class="quickslot-key">${esc(q.key)}</span>
-                <img src="${esc(q.img)}" alt="${esc(q.label)}" />
-                <span class="quickslot-label">${esc(q.label)}</span>
-                <span class="quickslot-kr">${esc(q.kr)}</span>
+                (hk) => `
+              <div class="hotkey-card">
+                <div class="keycap">${esc(hk.key)}</div>
+                <div>
+                  <strong style="display:block;font-size:0.92rem;color:var(--text-main);">${esc(hk.title)}</strong>
+                  <span style="font-size:0.81rem;color:var(--text-muted);">${esc(hk.desc)}</span>
+                </div>
               </div>
             `
               )
               .join("")}
           </div>
         </div>
-
-        <!-- UI WALKTHROUGH D: SHOP RECHARGE & PORTAL SCREENSHOT -->
-        <div class="ui-walkthrough-card" style="margin-bottom:0;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">رابعاً: شكل شحن النجمات (<span class="mono">충전</span>) في المحل + شكل البوابة المضيئة (<span class="mono">↑</span>)</h4>
-            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stars-portal", "شحن النجمات (충전) واستخدام البوابات", (stars.steps || []).join(" | ")), "🤖 برومبت AI: شرح شحن النجمات والبوابات", true) : ""}
+      `;
+    } else if (activeTab === "taxis") {
+      topicHtml = `
+        <div class="panel-box" style="margin-bottom:0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;">🚕 التاكسي الأبيض (중형택시) والسفن والقوائم الكورية بالرقم في MapleLand</h3>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("taxis", "التاكسيات وسفر القارات والقوائم الكورية في MapleLand", (BEGINNER.travelNpcs || []).map((t) => `${t.npc} (${t.cost}): ${t.use}`).join(" | ")), "🤖 برومبت AI: شرح التاكسيات والسفن", true) : ""}
+          </div>
+          <div class="callout callout-warn" style="margin-bottom:12px;">
+            <strong>⚠️ فرق مهم جداً في MapleLand:</strong>
+            <div>التاكسي العادي بين المدن لونه <strong>أبيض وعلامته خضرا (중형택시 — بـ 1,000 ميزو أو 100 للمبتدئ)</strong>! أما العربية <strong>السودا (모범택시)</strong> فهي تاكسي الكهوف الخطرة (إوعى تركبها في ميناء البداية لإنها بتحدفك في كهف النمل «سجن المبتدئين»!).</div>
           </div>
           <div class="grid-2">
-            <div class="maple-win">
-              <div class="maple-win-head">
-                <span>상점 (المتجر) · شحن 표창</span>
-                <span style="font-size:0.74rem;color:#6ee7b7;">لا ترمي النجمة الفاضية!</span>
+            ${(BEGINNER.travelNpcs || [])
+              .map(
+                (n) => `
+              <div class="gear-card" style="flex-direction:column;align-items:stretch;">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <div class="mob-sprite-box"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
+                  <div class="gear-info" style="flex:1;">
+                    <span class="gear-slot-tag">${esc(n.cost)}</span>
+                    <h4>${esc(n.npc)}</h4>
+                    <p><strong>تلاقيه فين بالظبط:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
+                  </div>
+                </div>
+                ${n.minimap ? `<div style="margin-top:8px;">${renderMiniMapThumb(n.minimap, "مكان المواصلات", n.npc, n.where, n.portal)}</div>` : ""}
               </div>
-              <div class="maple-win-body">
-                <div class="maple-tabs-row">
-                  <div class="maple-tab">장비 (لبس)</div>
-                  <div class="maple-tab active">소비 (بوشن & نجمات)</div>
-                  <div class="maple-tab">기타 (Etc)</div>
-                </div>
-                <div class="skill-ui-row" style="border-color:#f59e0b;">
-                  <img src="assets/items/star_kumbi.png" alt="Kumbi Star" />
-                  <div class="skill-ui-meta"><strong>금비 표창 (الكمية الحالية: 0)</strong><span>اضغط عليها بالماوس داخل المحل</span></div>
-                  <span class="maple-action-tag tag-drag" style="background:var(--gold);color:#171002;font-weight:900;">충전 (شحن!)</span>
-                </div>
-                <div class="skill-ui-row">
-                  <img src="assets/items/potion_white.png" alt="White Potion" />
-                  <div class="skill-ui-meta"><strong>하얀 포션 (HP 300)</strong><span>اشتري من المحل وحطها على زرار 1</span></div>
-                </div>
-                <div class="skill-ui-row">
-                  <img src="assets/items/return_scroll.png" alt="Return Scroll" />
-                  <div class="skill-ui-meta"><strong>귀환 주문서</strong><span>اشترِ لفة عشان ترجع المدينة في ثانية!</span></div>
-                </div>
-              </div>
-            </div>
-            <div>
-              ${renderFigure("assets/blog/1610_3.png", "ده شكل البوابة الزرقاء المضيئة جوه اللعبة! اقف في نصها واضغط سهم لفوق (↑) تدخل الخريطة اللي بعدها — وبوابات الـ Minidungeon ☆ بنفس الشكل!", "شكل البوابة الزرقاء المضيئة", "دخول البوابة المضيئة")}
-            </div>
+            `
+              )
+              .join("")}
           </div>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <h3>⌨️ 2. ملخص اختصارات الكيبورد</h3>
-        <div class="hotkey-grid">
-          ${(BEGINNER.hotkeys || [])
-            .map(
-              (hk) => `
-            <div class="hotkey-card">
-              <div class="keycap">${esc(hk.key)}</div>
-              <div>
-                <strong style="display:block;font-size:0.92rem;color:var(--text-main);">${esc(hk.title)}</strong>
-                <span style="font-size:0.81rem;color:var(--text-muted);">${esc(hk.desc)}</span>
+          ${
+            (BEGINNER.menuGuides || []).length
+              ? `
+            <div style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);">
+              <h4 style="margin:0 0 6px;color:var(--gold);font-size:1.05rem;">📋 دليل القوائم الكورية بالرقم (طابق الرقم والحروف الكورية!)</h4>
+              <div class="korean-menus-grid">
+                ${(BEGINNER.menuGuides || [])
+                  .map(
+                    (mg) => `
+                  <div class="korean-menu-card" id="${esc(mg.id || "")}">
+                    <h5>${esc(mg.title)}</h5>
+                    <p>${esc(mg.subtitle)}</p>
+                    ${renderMenuPickBox({ npc: "ترتيب الاختيارات في MapleLand", items: mg.items })}
+                  </div>
+                `
+                  )
+                  .join("")}
               </div>
             </div>
           `
-            )
-            .join("")}
+              : ""
+          }
         </div>
-      </div>
-
-      <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">🚕 3. أشكال وأماكن التاكسيات ووسائل السفر في اللعبة (بالصور + قوائم الاختيار بالكوري بالرقم!)</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("taxis", "التاكسيات وسفر القارات والقوائم الكورية في MapleLand", (BEGINNER.travelNpcs || []).map((t) => `${t.npc} (${t.cost}): ${t.use}`).join(" | ") + " | القوائم الكورية: " + (BEGINNER.menuGuides || []).map((m) => `${m.title}: ` + (m.items || []).map((i) => `${i.opt} ${i.kr}`).join(" / ")).join(" || ")), "🤖 برومبت AI: شرح كل التاكسيات والقوائم الكورية", true) : ""}
-        </div>
-        <div class="grid-2">
-          ${(BEGINNER.travelNpcs || [])
-            .map(
-              (n) => `
-            <div class="gear-card" style="flex-direction:column;align-items:stretch;">
-              <div style="display:flex;gap:12px;align-items:flex-start;">
-                <div class="mob-sprite-box"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
-                <div class="gear-info" style="flex:1;">
-                  <span class="gear-slot-tag">${esc(n.cost)}</span>
-                  <h4>${esc(n.npc)}</h4>
-                  <p><strong>تلاقيه فين بالظبط:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
-                </div>
-              </div>
-              ${n.minimap ? `<div style="margin-top:8px;">${renderMiniMapThumb(n.minimap, "مكان التاكسي", n.npc, n.where, n.portal)}</div>` : ""}
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-        ${
-          (BEGINNER.menuGuides || []).length
-            ? `
-          <div style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);">
-            <h4 style="margin:0 0 6px;color:var(--gold);font-size:1.05rem;">📋 دليل القوائم الكورية بالرقم (التاكسي + مطار أورابيس + Spinel + باقي المواصلات)</h4>
-            <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 12px;">أول ما تفتح قائمة السفر وتلاقيها كلها كوري: بص هنا وطابق «رقم الاختيار» + «شكل الحروف الكورية»:</p>
-            <div class="korean-menus-grid">
-              ${(BEGINNER.menuGuides || [])
+      `;
+    } else if (activeTab === "towns") {
+      const selectedTown = state.beginnerTownId || "kerning";
+      const townIdsToShow = state.townQuery.trim()
+        ? null
+        : selectedTown === "all"
+        ? null
+        : [selectedTown];
+      topicHtml = `
+        <div class="panel-box" id="beginnerTownMerchantsSection" style="margin-bottom:0;">
+          <h3>🏪 اختار المدينة اللي إنت واقف فيها حالياً — وهتشوف بيّاع البوشن والتاكسي بتاعها بس!</h3>
+          <div class="town-picker-bar">
+            <label for="beginnerTownSelect" style="font-weight:800;font-size:0.9rem;color:#7dd3fc;">📍 أنا واقف دلوقتي في مدينة:</label>
+            <select id="beginnerTownSelect" class="town-picker-select">
+              ${allTowns
                 .map(
-                  (mg) => `
-                <div class="korean-menu-card" id="${esc(mg.id || "")}">
-                  <h5>${esc(mg.title)}</h5>
-                  <p>${esc(mg.subtitle)}</p>
-                  ${renderMenuPickBox({ npc: "ترتيب الاختيارات في اللعبة", items: mg.items })}
-                </div>
-              `
+                  (tm) => `<option value="${esc(tm.id)}" ${selectedTown === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
                 )
                 .join("")}
-            </div>
+              <option value="all" ${selectedTown === "all" ? "selected" : ""}>📚 عرض كل الـ 15 مدينة تحت بعض</option>
+            </select>
           </div>
-        `
-            : ""
-        }
-      </div>
-
-      <div class="panel-box" id="beginnerTownMerchantsSection">
-        <h3>🧪 4. بيّاع المانا والدم + شحن النجمات (충전) + التاكسي والمخزن في كل مدينة (15 مدينة بالصور!)</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 10px;">عشان متتوهش وانت في أي مدينة: شوف صورة البياع اللي تشتري منه المانا (MP) والدم (HP) وتشحن منه النجمات (충전)، وفين التاكسي، وفين المخزن — وعلمنا مكانهم بالدايرة الحمراء على خريطة كل مدينة:</p>
-        <div class="filter-bar">
-          <input type="search" id="townSearchInput" placeholder="ابحث باسم المدينة (مثلاً: Kerning, Henesys, Magatia, Ariant, Leafre, El Nath, Orbis, Malaysia)..." value="${esc(state.townQuery)}" />
+          <div class="filter-bar">
+            <input type="search" id="townSearchInput" placeholder="أو ابحث باسم أي مدينة بالعربي أو الكوري أو الإنجليزي (مثلاً: 커닝시티, Kerning, Magatia, Leafre)..." value="${esc(state.townQuery)}" />
+          </div>
+          <div id="townMerchantsContainer" class="${townIdsToShow ? "single-city-wrap" : ""}">
+            ${renderTownMerchantCards(townIdsToShow, state.townQuery)}
+          </div>
         </div>
-        <div id="townMerchantsContainer">
-          ${renderTownMerchantCards(null, state.townQuery)}
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;">🇰🇷 5. قاموس أهم الكلمات والأزرار الكورية اللي بتظهر قدامك في الشاشة</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("korean-screen", "قراءة وترجمة الشاشات والرسائل الكورية", (BEGINNER.koreanDictionary || []).map((k) => `${k.kr}: ${k.mean}`).join(" | ")), "🤖 برومبت AI: ازاي أقرأ أي رسالة كوري تطلعلي", true) : ""}
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الكلمة الكوري زي ما مرسومة في اللعبة</th>
-                <th>معناها بالمصري البسيط</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${(BEGINNER.koreanDictionary || [])
-                .map(
-                  (d) => `
+      `;
+    } else if (activeTab === "dict") {
+      topicHtml = `
+        <div class="panel-box" style="margin-bottom:0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">🇰🇷 قاموس أهم الكلمات والأزرار الكورية اللي بتظهر قدامك في MapleLand</h3>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("korean-screen", "قراءة وترجمة الشاشات والرسائل الكورية", (BEGINNER.koreanDictionary || []).map((k) => `${k.kr}: ${k.mean}`).join(" | ")), "🤖 برومبت AI: ازاي أقرأ أي رسالة كوري تطلعلي", true) : ""}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
                 <tr>
-                  <td><span class="skill-kr-big" style="font-size:1.04rem;">${esc(d.kr)}</span></td>
-                  <td>${esc(d.mean)}</td>
+                  <th>الكلمة الكوري زي ما مرسومة في اللعبة</th>
+                  <th>معناها بالمصري البسيط</th>
                 </tr>
-              `
-                )
-                .join("")}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                ${(BEGINNER.koreanDictionary || [])
+                  .map(
+                    (d) => `
+                  <tr>
+                    <td><span class="skill-kr-big" style="font-size:1.04rem;">${esc(d.kr)}</span></td>
+                    <td>${esc(d.mean)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else {
+      topicHtml = `
+        <div class="panel-box" id="beginnerFaqSection" style="margin-bottom:0;">
+          <h3>❓ أسئلة المبتدئين المشهورة (كل سؤال ييجي في بالك لو أول مرة تلعب!)</h3>
+          <div class="filter-bar">
+            <input type="search" id="faqSearchInput" placeholder="ابحث عن أي سؤال (مثلاً: كيبورد، نجمات، بوابة، زحمة، سفينة، تحول، بوشن)..." value="${esc(state.faqQuery)}" />
+          </div>
+          <div id="faqListContainer">
+            ${renderFaqListHtml()}
+          </div>
+        </div>
+      `;
+    }
+
+    view.innerHTML = `
+      <div class="callout callout-tip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+        <div style="flex:1;min-width:260px;">
+          <strong style="font-size:1.08rem;">👶 ${esc(intro.title)}</strong>
+          <div style="font-size:0.92rem;">بدل الزحمة: اختار الحاجة الوحيدة اللي عايز تعرفها دلوقتي من الزراير تحت!</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-lvl-adj" data-go-onboarding="0">🚀 شرح عمل الشخصية وجزيرة البداية</button>
+          <button type="button" class="btn-next-wizard" data-go-mylevel="1">🧭 ارجع لمكاني ولفلي الحالي ⬅️</button>
         </div>
       </div>
 
-      <div class="panel-box" id="beginnerFaqSection">
-        <h3>❓ 6. أسئلة المبتدئين المشهورة (كل سؤال ييجي في بالك لو أول مرة تلعب!)</h3>
-        <div class="filter-bar">
-          <input type="search" id="faqSearchInput" placeholder="ابحث عن أي سؤال (مثلاً: كيبورد، نجمات، بوابة، زحمة، سفينة، تحول، بوشن)..." value="${esc(state.faqQuery)}" />
-        </div>
-        <div id="faqListContainer">
-          ${renderFaqListHtml()}
-        </div>
+      <div class="beginner-topic-tabs" role="tablist" aria-label="أقسام أساسيات المبتدئين">
+        ${topics
+          .map(
+            (t) => `<button type="button" class="beginner-topic-btn ${activeTab === t.id ? "active" : ""}" data-beginner-tab="${esc(t.id)}">${esc(t.label)}</button>`
+          )
+          .join("")}
       </div>
+
+      ${topicHtml}
     `;
   }
 
@@ -2249,6 +2292,440 @@
     return null;
   }
 
+  function rollMapleDice(forcePerfect = false) {
+    state.diceRoll.rolls = (state.diceRoll.rolls || 0) + 1;
+    if (forcePerfect || state.diceRoll.rolls % 3 === 0) {
+      const dexPart = 6 + Math.floor(Math.random() * 6); // 6..11
+      const lukPart = 17 - dexPart;
+      state.diceRoll = { str: 4, dex: dexPart, int: 4, luk: lukPart, rolls: state.diceRoll.rolls };
+      return;
+    }
+    const vals = [4, 4, 4, 4];
+    for (let i = 0; i < 9; i++) {
+      vals[Math.floor(Math.random() * 4)] += 1;
+    }
+    state.diceRoll = { str: vals[0], dex: vals[1], int: vals[2], luk: vals[3], rolls: state.diceRoll.rolls };
+  }
+
+  function renderOnboardingView() {
+    const view = document.getElementById("view-onboarding");
+    if (!view || !ONBOARDING.STEPS || !ONBOARDING.STEPS.length) return;
+    promptRegistry.clear();
+
+    const steps = ONBOARDING.STEPS;
+    const idx = Math.max(0, Math.min(steps.length - 1, state.onboardingIdx || 0));
+    state.onboardingIdx = idx;
+    const st = steps[idx];
+
+    const nameGenHtml = st.hasNameGenerator
+      ? `
+        <div class="ai-name-box">
+          <strong style="display:block;font-size:1.02rem;color:#e9d5ff;">🤖 صانع الأسماء الكورية لشخصيتك بالـ AI (يطابق قوانين MapleLand 100%)</strong>
+          <span style="font-size:0.85rem;color:#cbd5e1;">اكتب اسمك بالعربي أو فكرة بتحبها، وهنفتحلك برومبت AI منسوخ جاهز يطلّعلك 15 اسم كوري فخم ونادر عشان تلزقه بـ <kbd>Ctrl+V</kbd> جوه اللعبة:</span>
+          <div class="ai-name-form">
+            <div class="calc-field" style="margin:0;">
+              <label for="obNameIdeaInput">اسمك أو اللقب اللي تحبه بالعربي</label>
+              <input id="obNameIdeaInput" type="text" placeholder="مثلاً: كريم، شبح الليل، نجم البرق، قمر الظلام..." value="${esc(state.nameIdea)}" />
+            </div>
+            <div class="calc-field" style="margin:0;">
+              <label for="obNameStyleSelect">ستايل الاسم الكوري</label>
+              <select id="obNameStyleSelect">
+                <option value="nightlord_cool" ${state.nameStyle === "nightlord_cool" ? "selected" : ""}>🔥 فخم وهيبة لحرامي النجوم</option>
+                <option value="arabic_phonetic" ${state.nameStyle === "arabic_phonetic" ? "selected" : ""}>🗣️ على نفس نطق اسمي العربي بالكوري</option>
+                <option value="short_rare" ${state.nameStyle === "short_rare" ? "selected" : ""}>💎 قصير ونادر (حرفين أو 3 مش مكرر)</option>
+              </select>
+            </div>
+            <button type="button" id="obGenerateAiNameBtn" class="btn-ai-copy-main" style="white-space:nowrap;">✨ ولّد 15 اسم كوري بالـ AI</button>
+          </div>
+
+          <div style="margin-top:14px;">
+            <span style="font-size:0.83rem;font-weight:800;color:#fde68a;">⚡ أو انسخ اسم كوري فخم جاهز فوراً (بمعناه ونطقه):</span>
+            <div class="ai-name-samples">
+              ${(ONBOARDING.SAMPLE_KOREAN_NAMES || [])
+                .map(
+                  (nm) => `
+                <div class="name-sample-chip">
+                  <div>
+                    <strong>${esc(nm.kr)}</strong>
+                    <small>${esc(nm.mean)} · (${esc(nm.pron)})</small>
+                  </div>
+                  ${renderCopyKrBtn(nm.kr, "انسخ")}
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="dup-check-mock">
+            <span style="font-weight:900;color:#7dd3fc;">🔍 شكل فحص الاسم جوه اللعبة:</span>
+            <span class="kr-tag">خانة الاسم ← Ctrl+V</span>
+            <span class="kr-tag" style="background:rgba(245,158,11,0.2);color:#fef08a;">اضغط زرار: 중복확인</span>
+            <span style="color:#6ee7b7;font-weight:800;">✅ 사용 가능한 이름 = متاح!</span>
+            <span style="color:#fca5a5;font-weight:800;">🚫 이미 사용중 = مستخدم (جرّب غيره)</span>
+          </div>
+        </div>
+      `
+      : "";
+
+    const d = state.diceRoll || { str: 4, dex: 9, int: 4, luk: 8 };
+    const isPerfect44 = d.str === 4 && d.int === 4;
+    const diceSimHtml = st.hasDiceSimulator
+      ? `
+        <div class="dice-sim-box">
+          <div class="maple-win" style="margin:0;">
+            <div class="maple-win-head">
+              <span>توزيع النرد (주사위)</span>
+              <span style="font-size:0.74rem;color:${isPerfect44 ? "#6ee7b7" : "#fca5a5"};">${isPerfect44 ? "✅ 4/4 جاهز!" : "🚫 ارمي تاني!"}</span>
+            </div>
+            <div class="maple-win-body">
+              <div class="dice-stat-row ${d.str === 4 ? "is-perfect" : "is-wrong"}">
+                <span><strong>STR (힘)</strong> · لازم 4!</span>
+                <span>${d.str} ${d.str === 4 ? "✅" : "✕"}</span>
+              </div>
+              <div class="dice-stat-row">
+                <span><strong>DEX (민첩)</strong> · عادي أي رقم</span>
+                <span>${d.dex}</span>
+              </div>
+              <div class="dice-stat-row ${d.int === 4 ? "is-perfect" : "is-wrong"}">
+                <span><strong>INT (지능)</strong> · لازم 4!</span>
+                <span>${d.int} ${d.int === 4 ? "✅" : "✕"}</span>
+              </div>
+              <div class="dice-stat-row">
+                <span><strong>LUK (운)</strong> · عادي أي رقم</span>
+                <span>${d.luk}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="callout ${isPerfect44 ? "callout-tip" : "callout-warn"}" style="margin-top:0;">
+              <strong>${isPerfect44 ? "🎉 هو ده الشكل الصح (STR = 4 و INT = 4)!" : "⚠️ الرقمين STR أو INT أعلى من 4 — إوعى تدوس موافق!"}</strong>
+              <div>${
+                isPerfect44
+                  ? "أول ما تشوف STR قدامها 4 وكمان INT قدامها 4 جوه اللعبة زي الشاشة دي بالظبط: وقّف دوس على النرد فوراً واضغط الزرار اللي تحت (확인 = موافق)!"
+                  : "في اللعبة افضل دوس على رسمة النرد (주사위) لحد ما STR تنزل لـ 4 و INT تنزل لـ 4 في نفس اللحظة!"
+              }</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button type="button" id="obRollDiceBtn" class="btn-roll-dice">🎲 جرّب دوسة النرد (주사위)</button>
+              <button type="button" id="obForce44Btn" class="btn-lvl-adj">⚡ وريني الشكل الصح (4/4) فوراً</button>
+            </div>
+          </div>
+        </div>
+      `
+      : "";
+
+    const npcsHtml =
+      st.npcCards && st.npcCards.length
+        ? `
+        <div class="npc-strip-row" style="margin:12px 0;">
+          ${st.npcCards
+            .map(
+              (nc) => `
+            <div class="npc-inline-card">
+              <img src="${esc(nc.img)}" alt="${esc(nc.name)}" class="pixel-art" />
+              <div>
+                <strong>${esc(nc.name)}</strong>
+                <span style="display:block;font-size:0.78rem;color:var(--text-muted);">${esc(nc.note || "")}</span>
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `
+        : "";
+
+    view.innerHTML = `
+      <div class="onboarding-shell">
+        <div class="ob-hero-strip">
+          <div>
+            <h2>🚀 رحلة البداية في MapleLand (메이플랜드): من تحميل اللعبة لحد باب مدرب الحرامية</h2>
+            <p>خطوة واحدة بس قدام عينك في كل شاشة — امشي معاها بالترتيب ومستحيل تغلط أو تتوه!</p>
+          </div>
+          <button type="button" class="btn-lvl-adj" data-go-mylevel="1">🧭 عندي شخصية خلاص ← وديني للفلي</button>
+        </div>
+
+        <div class="ob-progress-bar" role="tablist" aria-label="خطوات البداية وعمل الشخصية">
+          ${steps
+            .map(
+              (s, i) => `
+            <button type="button" class="ob-step-pill ${i === idx ? "active" : i < idx ? "is-done" : ""}" data-ob-idx="${i}">
+              ${i < idx ? "✅ " : ""}${esc(s.shortTab)}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+
+        <article class="ob-focus-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;">
+            <div>
+              <span class="ob-card-badge">${esc(st.badge)}</span>
+              <h3>${esc(st.title)}</h3>
+              <div class="ob-kr-headline">
+                <span class="map-giant-kr" style="font-size:1.02rem;">${esc(st.krHeadline)}</span>
+                ${st.copyKr ? renderCopyKrBtn(st.copyKr, "انسخ الكلمة الكوري") : ""}
+              </div>
+            </div>
+            ${
+              PROMPTS
+                ? renderAiBtn(
+                    PROMPTS.forCustomQuestion(
+                      "0-10",
+                      "عمل الشخصية وجزيرة المبتدئين في MapleLand",
+                      `أنا حالياً في (${st.title} — ${st.krHeadline}): ${st.summaryAr}. اشرحلي الخطوة دي بالتفصيل الممل وبالكلمات الكورية.`
+                    ),
+                    "🤖 اشرحلي الخطوة دي بالـ AI",
+                    true
+                  )
+                : ""
+            }
+          </div>
+
+          <div class="callout callout-info" style="margin:6px 0 12px;">
+            <div>${esc(st.summaryAr)}</div>
+          </div>
+
+          ${st.bannerImg ? `<div class="ob-banner-wrap">${renderFigure(st.bannerImg, st.bannerCaption || st.title, st.title, st.title)}</div>` : ""}
+          ${st.minimapImg ? `<div style="max-width:440px;margin:10px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title)}</div>` : ""}
+          ${nameGenHtml}
+          ${diceSimHtml}
+          ${npcsHtml}
+          ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
+
+          <ul class="ob-bullet-list">
+            ${(st.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}
+          </ul>
+
+          <div class="my-next-step-bar">
+            <button type="button" class="btn-lvl-adj" id="obPrevBtn" ${idx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
+            ${
+              st.finishToLevel10Job
+                ? `<button type="button" class="btn-next-wizard" id="obFinishToLvl10Btn">🎉 وصلت كيرنينج لفل 10! افتح خطوة التحول لحرامي (도적) ⬅️</button>`
+                : `<button type="button" class="btn-next-wizard" id="obNextBtn">✅ عملت الخطوة دي — هات الخطوة ${idx + 2} ⬅️</button>`
+            }
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
+  function renderFocusedVisualStep(vStep) {
+    if (!vStep) return "";
+    return `
+      <div style="margin-top:10px;">
+        <div class="route-transition-bar" style="margin-bottom:8px;">
+          <span class="map-name-chip">${esc(vStep.fromKr)} (${esc(vStep.fromEn)})</span>
+          <span class="portal-dir-pill">◀ ${esc(vStep.portalHint)} ◀</span>
+          <span class="map-name-chip target-chip">${esc(vStep.toKr)} (${esc(vStep.toEn)})</span>
+        </div>
+        ${vStep.menuPick ? renderMenuPickBox(vStep.menuPick) : ""}
+        ${
+          vStep.npcImg || (vStep.extraNpcs && vStep.extraNpcs.length)
+            ? `
+              <div class="npc-strip-row">
+                ${
+                  vStep.npcImg
+                    ? `<div class="npc-inline-card"><img src="${esc(vStep.npcImg)}" alt="${esc(vStep.npcName)}" class="pixel-art" /><div><strong>${esc(vStep.npcName)}</strong><span style="display:block;font-size:0.78rem;color:var(--text-muted);">الشخصية اللي هتتعامل معاها في المحطة دي</span></div></div>`
+                    : ""
+                }
+                ${(vStep.extraNpcs || [])
+                  .map(
+                    (ex) => `<div class="npc-inline-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);"><img src="${esc(ex.img)}" alt="${esc(ex.name)}" class="pixel-art" /><div><strong>${esc(ex.name)}</strong><span style="display:block;font-size:0.78rem;color:#6ee7b7;">${esc(ex.note || "")}</span></div></div>`
+                  )
+                  .join("")}
+              </div>
+            `
+            : ""
+        }
+        ${
+          vStep.fromMinimap || vStep.toMinimap
+            ? `
+              <div class="step-minimap-pair" style="margin-top:10px;">
+                ${renderMiniMapThumb(vStep.fromMinimap, "مكانك دلوقتي", vStep.fromKr, vStep.fromEn, vStep.fromPortal)}
+                <span class="mini-arrow-mid">◀ ${esc(vStep.portalHint)} ◀</span>
+                ${renderMiniMapThumb(vStep.toMinimap, "البوابة بتوديك", vStep.toKr, vStep.toEn, vStep.toPortal)}
+              </div>
+            `
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  function renderFocusedRouteStepper(routeId, foundRoute, stage, lvl) {
+    const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[routeId] || [];
+    const route = foundRoute?.route || null;
+    if (state.myRouteId !== routeId) {
+      state.myRouteId = routeId;
+      state.myStationIdx = 0;
+    }
+
+    if (!chain.length && route) {
+      return renderDetailedRoutes([route]);
+    }
+
+    const sIdx = Math.max(0, Math.min(chain.length - 1, state.myStationIdx || 0));
+    state.myStationIdx = sIdx;
+    const sc = chain[sIdx];
+    const rSteps = route?.steps || [];
+    const mappedIdx = Number.isInteger(sc.stepIdx) ? Math.min(rSteps.length - 1, sc.stepIdx) : Math.min(rSteps.length - 1, sIdx);
+    const visualStep = rSteps.length && mappedIdx >= 0 ? rSteps[mappedIdx] : null;
+    const cleanKrForCopy = (sc.kr || "").split("→")[0].split("(")[0].replace("☆", "").trim();
+    const isLastStation = sIdx >= chain.length - 1;
+    const worldMapsHtml = (stage?.travel?.annotatedMaps || []).slice(0, 1).map(renderAnnotatedWorldMap).join("");
+
+    return `
+      <div class="station-focus-shell">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <strong style="color:#6ee7b7;font-size:1.02rem;">🧭 إنت واقف في أني شاشة دلوقتي؟ (محطة ${sIdx + 1} من ${chain.length})</strong>
+            <div style="font-size:0.83rem;color:#cbd5e1;">بنعرضلك بس المحطة اللي إنت واقف فيها حالياً — كل ما تعدي بوابة دوس «عملتها واللي بعدها»!</div>
+          </div>
+          ${route && PROMPTS ? renderAiBtn(PROMPTS.forRoute(route), "🤖 برومبت AI للطريق", true) : ""}
+        </div>
+
+        <div class="station-pills-bar" role="tablist" aria-label="محطات الطريق">
+          ${chain
+            .map(
+              (item, i) => `
+            <button type="button" class="station-pill ${i === sIdx ? "active" : i < sIdx ? "is-done" : ""}" data-station-idx="${i}">
+              ${i < sIdx ? "✅ " : ""}${esc(item.num)}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+
+        <div class="station-focus-card">
+          <div class="station-focus-head">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="screen-num-pill">${esc(sc.num)}</span>
+              <span class="screen-dir-icon">${esc(sc.icon)}</span>
+              <span class="screen-kr-sign" style="font-size:1.02rem;">${esc(sc.kr)}</span>
+            </div>
+            ${cleanKrForCopy ? renderCopyKrBtn(cleanKrForCopy, "انسخ اسم المكان") : ""}
+          </div>
+
+          <div class="station-big-action">
+            <strong>👣 تعمل إيه في الشاشة دي حالاً:</strong> ${esc(sc.ar)}
+          </div>
+
+          ${renderFocusedVisualStep(visualStep)}
+
+          <div class="station-focus-nav">
+            <button type="button" class="btn-lvl-adj" id="prevStationBtn" ${sIdx <= 0 ? "disabled" : ""}>➡️ المحطة اللي قبلها</button>
+            ${
+              isLastStation
+                ? `<button type="button" class="btn-next-wizard" data-my-step="build">🎯 وصلت الخريطة! أحط نقط لفل ${lvl} فين؟ ⬅️</button>`
+                : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ عملتها ودخلت الشاشة اللي بعدها (${sIdx + 2}/${chain.length}) ⬅️</button>`
+            }
+          </div>
+        </div>
+      </div>
+
+      ${renderMovementPrimerAccordion()}
+
+      <details class="tier-details tier-alts" style="margin-top:10px;">
+        <summary>
+          <div>
+            <span>📋 عايز تشوف كل محطات الطريق تحت بعض أو خريطة القارة الكبيرة (زرار W)؟ اضغط هنا</span>
+            <span class="tier-summary-sub">مخفية هنا عشان الشاشة تفضل رايقة ومركزة على محطتك الحالية بس</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          ${worldMapsHtml}
+          ${route ? renderDetailedRoutes([route]) : renderScreenChainBox(routeId)}
+        </div>
+      </details>
+    `;
+  }
+
+  function renderFocusedJobStepper(job, lvl) {
+    if (!job) return "";
+    if (state.myJobId !== job.id) {
+      state.myJobId = job.id;
+      state.myJobStepIdx = 0;
+    }
+    const steps = job.steps || [];
+    const jIdx = Math.max(0, Math.min(Math.max(0, steps.length - 1), state.myJobStepIdx || 0));
+    state.myJobStepIdx = jIdx;
+    const isLast = jIdx >= steps.length - 1;
+
+    return `
+      <div class="panel-box" style="margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <div class="mob-sprite-box" style="width:58px;height:58px;">
+              <img src="${esc(job.npcImg)}" alt="${esc(job.npcName)}" class="pixel-art" />
+            </div>
+            <div>
+              <span class="job-card-badge">${esc(job.badge || job.level)}</span>
+              <h3 style="margin:0;">${esc(job.title)}</h3>
+              <div class="map-giant-kr" style="font-size:0.98rem;margin-top:2px;">${esc(job.mapKr)} · ${esc(job.npcName)}</div>
+            </div>
+          </div>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), "🤖 برومبت AI للمهمة بالكوري", true) : ""}
+        </div>
+
+        <div class="callout callout-warn" style="margin-bottom:10px;">
+          <strong>✅ اتأكد الأول قبل ما تبدأ:</strong>
+          <div>${esc(job.prereq)}</div>
+        </div>
+
+        ${renderJobChoicesBox(job.choicesMustPick)}
+
+        <div class="station-focus-shell" style="margin-top:12px;">
+          <strong style="color:#6ee7b7;font-size:0.96rem;">👣 امشي خطوة واحدة في المرة (الخطوة ${jIdx + 1} من ${steps.length}):</strong>
+          <div class="station-pills-bar">
+            ${steps
+              .map(
+                (_, i) => `
+              <button type="button" class="station-pill ${i === jIdx ? "active" : i < jIdx ? "is-done" : ""}" data-job-step-idx="${i}">
+                ${i < jIdx ? "✅ " : ""}خطوة ${i + 1}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="station-focus-card">
+            <div class="station-big-action" style="margin-bottom:0;">
+              <strong>الخطوة ${jIdx + 1}:</strong> ${esc(steps[jIdx] || "")}
+            </div>
+            ${
+              job.id === "job-3"
+                ? `<div style="margin-top:10px;"><button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:9px 15px;">🧮 افتح حلال الـ 60 سؤال لامتحان الصخرة (بحث فوري بالكوري)</button></div>`
+                : ""
+            }
+            <div class="station-focus-nav">
+              <button type="button" class="btn-lvl-adj" id="prevJobStepBtn" ${jIdx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
+              ${
+                isLast
+                  ? `<button type="button" class="btn-next-wizard" data-my-step="spot">🎉 خلصت التخصص! أضرب فين في لفل ${lvl}؟ ⬅️</button>`
+                  : `<button type="button" class="btn-next-wizard" id="nextJobStepBtn">✅ خلصت الخطوة دي — هات خطوة ${jIdx + 2} ⬅️</button>`
+              }
+            </div>
+          </div>
+        </div>
+
+        ${job.afterTip ? `<div class="callout callout-tip" style="margin-top:12px;margin-bottom:0;"><strong>⚡ أول ما تتحول فوراً:</strong><div>${esc(job.afterTip)}</div></div>` : ""}
+      </div>
+
+      <details class="tier-details tier-alts">
+        <summary>
+          <div>
+            <span>📄 عرض كل خطوات وصور التخصص ده تحت بعض</span>
+            <span class="tier-summary-sub">اضغط لو حابب تقرأ المهمة كاملة في بطاقة واحدة</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">${renderSingleJobCard(job)}</div>
+      </details>
+    `;
+  }
+
   function setMyLevel(rawLvl, preferredStep = null) {
     const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
     const prevPlan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(state.myLevel) : null;
@@ -2257,6 +2734,13 @@
     const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(lvl) : null;
     if (plan) {
       state.stageIdx = plan.bracket.stageIdx;
+      if (!prevPlan || prevPlan.bracket.townId !== plan.bracket.townId || !state.myTownId) {
+        state.myTownId = plan.bracket.townId;
+      }
+      if (!prevPlan || prevPlan.bracket.routeId !== plan.bracket.routeId) {
+        state.myRouteId = plan.bracket.routeId;
+        state.myStationIdx = 0;
+      }
       if (preferredStep) {
         state.myStep = preferredStep;
       } else if (changed && plan.jobAlert?.urgent) {
@@ -2286,21 +2770,29 @@
     const stage = STAGES[br.stageIdx] || STAGES[0];
     const hasJobTab = Boolean(plan.jobAlert);
     const activeStep = !hasJobTab && state.myStep === "job" ? "spot" : state.myStep;
+    const allTowns = BEGINNER.townMerchants || [];
+    const activeTownId = allTowns.some((t) => t.id === state.myTownId) ? state.myTownId : br.townId;
 
     const presets = [
-      { l: 1, label: "أول مرة أفتح اللعبة (لفل 1)" },
+      { l: 1, label: "لفل 1 (جزيرة البداية)" },
       { l: 10, label: "لفل 10 (تخصص 1)" },
-      { l: 15, label: "لفل 15" },
-      { l: 20, label: "لفل 20" },
       { l: 30, label: "لفل 30 (تخصص 2)" },
-      { l: 42, label: "لفل 42" },
-      { l: 55, label: "لفل 55" },
       { l: 70, label: "لفل 70 (تخصص 3)" },
-      { l: 85, label: "لفل 85" },
-      { l: 105, label: "لفل 105" },
-      { l: 120, label: "لفل 120 (تخصص 4)" },
-      { l: 130, label: "لفل 130" }
+      { l: 120, label: "لفل 120 (تخصص 4)" }
     ];
+
+    const onboardCalloutHtml =
+      lvl < 10
+        ? `
+      <div class="where-now-onboard-bar">
+        <div>
+          <strong style="color:#fde68a;font-size:0.98rem;">🚀 لسه هتحمّل MapleLand أو بتعمل شخصية جديدة أو في جزيرة المبتدئين؟</strong>
+          <div style="font-size:0.85rem;color:#cbd5e1;">شوف شكل اللعبة الرسمي + صانع الاسم الكوري بالـ AI + نرد (4/4) + خطوات جزيرة البداية والتاكسي الأبيض خطوة بخطوة!</div>
+        </div>
+        <button type="button" class="btn-gold-sm" data-go-onboarding="0" style="padding:9px 15px;font-size:0.88rem;">🚀 افتح دليل البداية وعمل الشخصية ◀</button>
+      </div>
+    `
+        : "";
 
     const jobBannerHtml = plan.jobAlert
       ? `
@@ -2311,7 +2803,7 @@
         </div>
         ${
           activeStep !== "job"
-            ? `<button type="button" class="btn-gold-sm" data-my-step="job" style="padding:9px 15px;font-size:0.9rem;">👑 افتح خطوات التخصص بالصور ◀</button>`
+            ? `<button type="button" class="btn-gold-sm" data-my-step="job" style="padding:9px 15px;font-size:0.9rem;">👑 افتح خطوات التخصص خطوة بخطوة ◀</button>`
             : ""
         }
       </div>
@@ -2321,13 +2813,7 @@
     let stepBodyHtml = "";
     if (activeStep === "job" && plan.jobAlert) {
       const jobObj = (ALL_JOBS.quests || []).find((q) => q.id === plan.jobAlert.jobId) || ALL_JOBS.quests?.[0];
-      stepBodyHtml = `
-        ${jobObj ? renderSingleJobCard(jobObj) : ""}
-        <div class="my-next-step-bar">
-          <span style="font-size:0.88rem;color:var(--text-muted);">خلصت خطوات التخصص خلاص؟</span>
-          <button type="button" class="btn-next-wizard" data-my-step="spot">الخطوة الجاية: أضرب فين في لفل ${lvl}؟ ⬅️</button>
-        </div>
-      `;
+      stepBodyHtml = renderFocusedJobStepper(jobObj, lvl);
     } else if (activeStep === "spot") {
       stepBodyHtml = `
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
@@ -2339,11 +2825,11 @@
               ${renderCopyKrBtn(br.spotKr.split("·")[0].replace("☆", "").trim(), "انسخ اسم الخريطة")}
             </div>
           </div>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forCustomQuestion(String(lvl), "شرح الفارمينج في لفلي الحالي", `أنا دلوقتي لفل ${lvl} وفي خريطة ${br.spotKr} (${br.spotTitleAr}) — اشرحلي أقف فين بالظبط وأضرب إزاي خطوة بخطوة.`), "🤖 اشرحلي الخريطة دي بالـ AI", true) : ""}
+          ${PROMPTS ? renderAiBtn(PROMPTS.forCustomQuestion(String(lvl), "شرح الفارمينج في لفلي الحالي", `أنا دلوقتي لفل ${lvl} وفي خريطة ${br.spotKr} (${br.spotTitleAr}) في لعبة MapleLand — اشرحلي أقف فين بالظبط وأضرب إزاي خطوة بخطوة.`), "🤖 اشرحلي الخريطة دي بالـ AI", true) : ""}
         </div>
 
         <div class="callout callout-tip" style="margin-bottom:14px;">
-          <strong>🎯 تعمل إيه حالاً في لفل ${lvl}؟</strong>
+          <strong>🎯 تعمل إيه حالاً في المكان ده (لفل ${lvl})؟</strong>
           <div style="font-size:0.96rem;">${esc(br.whatToDoNow)}</div>
         </div>
 
@@ -2353,7 +2839,7 @@
         </div>
 
         <div>
-          <strong style="display:block;font-size:0.9rem;color:#c4b5fd;margin-bottom:8px;">👾 شكل الوحش اللي هتضربه هناك (واسمه بالكوري):</strong>
+          <strong style="display:block;font-size:0.9rem;color:#c4b5fd;margin-bottom:8px;">👾 الوحش اللي هتضربه هناك (واسمه بالكوري):</strong>
           <div class="mob-strip" style="padding:0;">
             ${(br.mobs || [])
               .map(
@@ -2372,33 +2858,16 @@
         </div>
 
         <div class="my-next-step-bar">
-          <span style="font-size:0.88rem;color:var(--text-muted);">عرفت شكل المكان والوحش؟ يلا نشوف إزاي تروحه من غير ما تتوه!</span>
-          <button type="button" class="btn-next-wizard" data-my-step="route">2️⃣ وريني إزاي أروح هناك شاشة بشاشة ⬅️</button>
+          <span style="font-size:0.88rem;color:var(--text-muted);">لسه موصلتش الخريطة دي؟ امشي معانا محطة بمحطة!</span>
+          <button type="button" class="btn-next-wizard" data-my-step="route">2️⃣ وريني إزاي أروح هناك محطة بمحطة ⬅️</button>
         </div>
       `;
     } else if (activeStep === "route") {
       const found = findRouteById(br.routeId);
-      const worldMapsHtml = (stage?.travel?.annotatedMaps || []).slice(0, 1).map(renderAnnotatedWorldMap).join("");
       stepBodyHtml = `
-        ${renderMovementPrimerAccordion()}
-        ${found ? renderDetailedRoutes([found.route]) : renderScreenChainBox(br.routeId)}
-        ${
-          worldMapsHtml
-            ? `
-          <details class="tier-details tier-alts" style="margin-top:12px;">
-            <summary>
-              <div>
-                <span>🗺️ عايز تشوف الطريق مرسوم بالأسهم على خريطة القارة الكبيرة (زرار W)؟ اضغط هنا</span>
-                <span class="tier-summary-sub">اضغط على الخريطة بعد الفتح لو حابب تكبّرها بملء الشاشة</span>
-              </div>
-            </summary>
-            <div class="tier-details-body">${worldMapsHtml}</div>
-          </details>
-        `
-            : ""
-        }
+        ${renderFocusedRouteStepper(br.routeId, found, stage, lvl)}
         <div class="my-next-step-bar">
-          <button type="button" class="btn-lvl-adj" data-my-step="spot">➡️ ارجع لصورة المكان</button>
+          <button type="button" class="btn-lvl-adj" data-my-step="spot">➡️ ارجع لصورة مكان الصيد</button>
           <button type="button" class="btn-next-wizard" data-my-step="build">3️⃣ وصلت! أحط نقط لفل ${lvl} فين؟ ⬅️</button>
         </div>
       `;
@@ -2408,7 +2877,7 @@
       stepBodyHtml = `
         <div class="my-build-two-col">
           <div class="panel-box" style="margin:0;">
-            <span class="map-badge badge-primary" style="display:inline-block;margin-bottom:8px;">أولاً: شاشة نقط القوة (دوس زرار S — 능력치)</span>
+            <span class="map-badge badge-primary" style="display:inline-block;margin-bottom:8px;">أولاً: شاشة نقط القوة (دوس زرار S — 스탯)</span>
             <h3 style="margin:0 0 8px;color:var(--gold);">${esc(st.headline)}</h3>
             <p style="margin:0 0 10px;font-size:0.93rem;">${esc(st.detail)}</p>
             <div class="callout callout-warn" style="margin:0;">
@@ -2436,7 +2905,7 @@
 
         <div class="my-next-step-bar">
           <button type="button" class="btn-lvl-adj" data-my-step="route">➡️ ارجع لشرح الطريق</button>
-          <button type="button" class="btn-next-wizard" data-my-step="gear">4️⃣ شوف سلاحك وبيّاع البوشن في لفل ${lvl} ⬅️</button>
+          <button type="button" class="btn-next-wizard" data-my-step="gear">4️⃣ سلاحي وخدمات المدينة اللي واقف فيها ⬅️</button>
         </div>
       `;
     } else {
@@ -2453,7 +2922,7 @@
                 <span class="gear-slot-tag">🗡️ سلاح إيدك في لفل ${lvl} (아대)</span>
                 <h4>${esc(wp.ar)} <span class="kr-tag">${esc(wp.kr)}</span></h4>
                 <p>${esc(wp.howAr)}</p>
-                ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ الاسم الكوري للبحث في السوق 거래소")}</div>` : ""}
+                ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق 거래소 / 메랜지지")}</div>` : ""}
               </div>
             </div>
           `
@@ -2468,7 +2937,7 @@
                 <span class="gear-slot-tag">⭐ نجوم الرمي في لفل ${lvl} (표창)</span>
                 <h4>${esc(sr.ar)} <span class="kr-tag">${esc(sr.kr)}</span></h4>
                 <p>${esc(sr.howAr)}</p>
-                ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ الاسم الكوري للبحث في السوق 거래소")}</div>` : ""}
+                ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق 거래소 / 메랜지지")}</div>` : ""}
               </div>
             </div>
           `
@@ -2477,8 +2946,29 @@
         </div>
 
         <div class="panel-box" style="margin-bottom:0;">
-          <h4 style="margin:0 0 8px;color:var(--gold);">🧪 منين تشتري الدم والطاقة وتشحن النجوم (충전) في مدينتك الحالية؟</h4>
-          ${renderTownMerchantCards([br.townId])}
+          <div class="town-picker-bar">
+            <div>
+              <strong style="color:var(--gold);font-size:0.96rem;">🏪 إنت واقف في أني مدينة حالياً؟</strong>
+              <div style="font-size:0.8rem;color:#cbd5e1;">بنعرضلك بس بيّاع البوشن وشحن النجمات (충전) والتاكسي بتاع المدينة اللي إنت فيها دلوقتي:</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
+                ${allTowns
+                  .map(
+                    (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+                  )
+                  .join("")}
+              </select>
+              ${
+                activeTownId !== br.townId
+                  ? `<button type="button" class="btn-lvl-adj" id="resetMyTownBtn" style="padding:7px 11px;font-size:0.78rem;">🔄 مدينة لفلي الأساسية</button>`
+                  : ""
+              }
+            </div>
+          </div>
+          <div class="single-city-wrap">
+            ${renderTownMerchantCards([activeTownId])}
+          </div>
         </div>
 
         <div class="my-next-step-bar">
@@ -2497,8 +2987,8 @@
         <div class="my-level-hero">
           <div class="my-level-hero-top">
             <div class="my-level-title">
-              <h2>🎯 إنت في لفل كام دلوقتي؟ <span class="kr-tag">${esc(br.jobKr)} · ${esc(br.jobAr)}</span></h2>
-              <p>اختار لفلك تحت — هتشوف بس المكان الوحيد والمهارة الوحيدة والطريق اللي محتاجهم دلوقتي بدون أي زحمة!</p>
+              <h2>🧭 أنا في لفل كام وفين دلوقتي؟ <span class="kr-tag">${esc(br.jobKr)} · ${esc(br.jobAr)}</span></h2>
+              <p>مفيش زحمة معلومات! اختار لفلك وتحت هتشوف بس الخطوة والمكان الوحيد اللي محتاجه حالياً في MapleLand.</p>
             </div>
             <div class="my-level-controls">
               <button type="button" class="btn-lvl-adj" id="myLvlMinus" ${lvl <= 0 ? "disabled" : ""}>➖ لفل أقل</button>
@@ -2512,25 +3002,29 @@
 
           <div class="my-level-slider-row">
             <input id="myLvlSlider" class="my-level-slider" type="range" min="0" max="136" value="${lvl}" aria-label="شريط اختيار اللفل من 0 إلى 136" />
-            <div class="my-level-presets">
-              ${presets
-                .map(
-                  (p) => `<button type="button" class="btn-lvl-preset ${p.l === lvl ? "active" : ""}" data-lvl-preset="${p.l}">${esc(p.label)}</button>`
-                )
-                .join("")}
+            <div class="my-level-presets" style="justify-content:space-between;align-items:center;">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${presets
+                  .map(
+                    (p) => `<button type="button" class="btn-lvl-preset ${p.l === lvl ? "active" : ""}" data-lvl-preset="${p.l}">${esc(p.label)}</button>`
+                  )
+                  .join("")}
+              </div>
+              <button type="button" class="btn-lvl-preset" data-go-onboarding="0" style="border-color:rgba(56,189,248,0.55);color:#7dd3fc;">🚀 عمل شخصية / اسم كوري بالـ AI</button>
             </div>
           </div>
         </div>
 
+        ${onboardCalloutHtml}
         ${jobBannerHtml}
 
-        <div class="my-step-tabs" role="tablist" aria-label="خطوات لفلك الحالي">
+        <div class="my-step-tabs" role="tablist" aria-label="خطوات مكانك الحالي">
           ${
             hasJobTab
               ? `
             <button type="button" class="my-step-tab is-job-tab ${activeStep === "job" ? "active" : ""}" data-my-step="job">
               <span>👑 0️⃣ مهمة التخصص!</span>
-              <small>خطوات سولو 100% بالاختيار الكوري</small>
+              <small>خطوة واحدة في المرة بالكوري</small>
             </button>
           `
               : ""
@@ -2541,15 +3035,15 @@
           </button>
           <button type="button" class="my-step-tab ${activeStep === "route" ? "active" : ""}" data-my-step="route">
             <span>2️⃣ إزاي أروح هناك؟</span>
-            <small>شاشة بشاشة بالأسهم والكوري</small>
+            <small>محطة واحدة بس حسب مكانك</small>
           </button>
           <button type="button" class="my-step-tab ${activeStep === "build" ? "active" : ""}" data-my-step="build">
             <span>3️⃣ أحط النقط فين؟</span>
             <small>زرار (S) وزرار (K) للفل ${lvl}</small>
           </button>
           <button type="button" class="my-step-tab ${activeStep === "gear" ? "active" : ""}" data-my-step="gear">
-            <span>4️⃣ سلاحي وبوشناتي</span>
-            <small>نسخ الكوري للسوق + بيّاع مدينتك</small>
+            <span>4️⃣ سلاحي ومدينتي</span>
+            <small>بيّاع وتاكسي مدينتك الحالية فقط</small>
           </button>
         </div>
 
@@ -2574,6 +3068,8 @@
 
     if (viewName === "mylevel") {
       renderMyLevelView();
+    } else if (viewName === "onboarding") {
+      renderOnboardingView();
     } else if (viewName === "stages") {
       renderStageStepper();
       renderStageCard();
@@ -2695,6 +3191,11 @@
 
     document.getElementById("openBeginnerQuickBtn")?.addEventListener("click", () => {
       switchView("beginner");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("openOnboardingQuickBtn")?.addEventListener("click", () => {
+      switchView("onboarding");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -2820,6 +3321,125 @@
       if (e.target.closest("[data-go-mylevel]")) {
         switchView("mylevel");
         window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const goObBtn = e.target.closest("[data-go-onboarding]");
+      if (goObBtn) {
+        const obIdx = parseInt(goObBtn.dataset.goOnboarding, 10);
+        if (!Number.isNaN(obIdx)) state.onboardingIdx = obIdx;
+        switchView("onboarding");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const obPill = e.target.closest("[data-ob-idx]");
+      if (obPill) {
+        state.onboardingIdx = Number(obPill.dataset.obIdx) || 0;
+        saveUiState();
+        renderOnboardingView();
+        return;
+      }
+
+      if (e.target.closest("#obPrevBtn")) {
+        state.onboardingIdx = Math.max(0, (state.onboardingIdx || 0) - 1);
+        saveUiState();
+        renderOnboardingView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (e.target.closest("#obNextBtn")) {
+        const maxOb = (ONBOARDING.STEPS?.length || 1) - 1;
+        state.onboardingIdx = Math.min(maxOb, (state.onboardingIdx || 0) + 1);
+        saveUiState();
+        renderOnboardingView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (e.target.closest("#obFinishToLvl10Btn")) {
+        setMyLevel(10, "job");
+        switchView("mylevel");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (e.target.closest("#obGenerateAiNameBtn")) {
+        const ideaEl = document.getElementById("obNameIdeaInput");
+        const styleEl = document.getElementById("obNameStyleSelect");
+        state.nameIdea = ideaEl ? ideaEl.value : state.nameIdea;
+        state.nameStyle = styleEl ? styleEl.value : state.nameStyle;
+        if (ONBOARDING.buildKoreanNamePrompt) {
+          const spec = ONBOARDING.buildKoreanNamePrompt(state.nameIdea, state.nameStyle);
+          openAiPromptModal(spec, false);
+        }
+        return;
+      }
+
+      if (e.target.closest("#obRollDiceBtn")) {
+        rollMapleDice(false);
+        renderOnboardingView();
+        return;
+      }
+
+      if (e.target.closest("#obForce44Btn")) {
+        rollMapleDice(true);
+        renderOnboardingView();
+        return;
+      }
+
+      const stationPill = e.target.closest("[data-station-idx]");
+      if (stationPill) {
+        state.myStationIdx = Number(stationPill.dataset.stationIdx) || 0;
+        renderMyLevelView();
+        return;
+      }
+
+      if (e.target.closest("#prevStationBtn")) {
+        state.myStationIdx = Math.max(0, (state.myStationIdx || 0) - 1);
+        renderMyLevelView();
+        return;
+      }
+
+      if (e.target.closest("#nextStationBtn")) {
+        state.myStationIdx = (state.myStationIdx || 0) + 1;
+        renderMyLevelView();
+        document.querySelector(".station-focus-shell")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      const jobStepPill = e.target.closest("[data-job-step-idx]");
+      if (jobStepPill) {
+        state.myJobStepIdx = Number(jobStepPill.dataset.jobStepIdx) || 0;
+        renderMyLevelView();
+        return;
+      }
+
+      if (e.target.closest("#prevJobStepBtn")) {
+        state.myJobStepIdx = Math.max(0, (state.myJobStepIdx || 0) - 1);
+        renderMyLevelView();
+        return;
+      }
+
+      if (e.target.closest("#nextJobStepBtn")) {
+        state.myJobStepIdx = (state.myJobStepIdx || 0) + 1;
+        renderMyLevelView();
+        return;
+      }
+
+      if (e.target.closest("#resetMyTownBtn")) {
+        const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(state.myLevel) : null;
+        state.myTownId = plan ? plan.bracket.townId : "";
+        renderMyLevelView();
+        return;
+      }
+
+      const begTabBtn = e.target.closest("[data-beginner-tab]");
+      if (begTabBtn) {
+        state.beginnerTab = begTabBtn.dataset.beginnerTab || "move";
+        saveUiState();
+        renderBeginnerView();
         return;
       }
 
@@ -2975,6 +3595,15 @@
         if (!Number.isNaN(v)) {
           setMyLevel(v);
         }
+      } else if (e.target.id === "myCurrentTownSelect") {
+        state.myTownId = e.target.value;
+        renderMyLevelView();
+      } else if (e.target.id === "beginnerTownSelect") {
+        state.beginnerTownId = e.target.value;
+        state.townQuery = "";
+        renderBeginnerView();
+      } else if (e.target.id === "obNameStyleSelect") {
+        state.nameStyle = e.target.value;
       } else if (["calcTargetClaw", "calcMwToggle"].includes(e.target.id)) {
         updateDexCalc();
       }
@@ -2993,7 +3622,14 @@
       } else if (e.target.id === "townSearchInput") {
         state.townQuery = e.target.value;
         const el = document.getElementById("townMerchantsContainer");
-        if (el) el.innerHTML = renderTownMerchantCards(null, state.townQuery);
+        if (el) {
+          const selectedTown = state.beginnerTownId || "kerning";
+          const townIds = state.townQuery.trim() ? null : selectedTown === "all" ? null : [selectedTown];
+          el.className = townIds ? "single-city-wrap" : "";
+          el.innerHTML = renderTownMerchantCards(townIds, state.townQuery);
+        }
+      } else if (e.target.id === "obNameIdeaInput") {
+        state.nameIdea = e.target.value;
       } else if (e.target.id === "travelSearchInput") {
         state.travelQuery = e.target.value;
         const el = document.getElementById("travelResultsContainer");

@@ -134,22 +134,22 @@ window.NL_STAGES = [
               toPortal: { w: 344, h: 125, x: 249, y: 87, label: "مقر الحرامية يمين تحت ↑" },
               portalHint: "التاكسي في وسط المدينة ← اختار #3 커닝시티 (Kerning)",
               toKr: "커닝시티 (Kerning City)", toEn: "Kerning City",
-              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (빅토리아 중형택시 في نص Lith X=228)",
+              npcImg: "assets/npcs/regular_cab.png", npcName: "التاكسي الأبيض العادي (빅토리아 중형택시 في نص Lith X=228)",
               menuPick: {
-                npc: "التاكسي الأصفر في Lith Harbor (중형택시)",
+                npc: "التاكسي الأبيض في ليث هاربر (중형택시 — بـ 100 ميزو للمبتدئ)",
                 items: [
                   { opt: "#1", kr: "헤네시스", ar: "Henesys", pick: false },
                   { opt: "#2", kr: "엘리니아", ar: "Ellinia", pick: false },
                   { opt: "#3", kr: "커닝시티", ar: "✅ Kerning City (هدفك دلوقتي!)", pick: true },
                   { opt: "#4", kr: "페리온", ar: "Perion", pick: false }
                 ],
-                note: "ملاحظة: لأنك واقف في 리스항구 (Lith) فمش بتظهر في القائمة — طابق الحروف «커닝시티» (عادة رقم #3 في الكلاسيكي أو #4 لو أبجدي بعد 노틸러스) واضغط #1 «예»!"
+                note: "ملاحظة: لأنك واقف في 리스항구 (Lith) فمش بتظهر في القائمة — طابق الحروف «커닝시티» واضغط #1 «예»! وإوعى تركب التاكسي الأسود (모범택시) اللي جنبه!"
               },
               extraNpcs: [
                 { img: "assets/npcs/npc_mina.png", name: "Mina (بياعة المانا والبوشن يمين تحت X=321)", note: "في Lith Dept Store" },
                 { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بيشحن النجمات ويبيع مانا!" }
               ],
-              text: "📍 مكانك الحالي: نزلت من السفينة في ميناء Lith Harbor! ◀ الطريقة السريعة: اطلع المنصة الوسطانية في نص المدينة بالظبط هتلاقي التاكسي الأصفر (중형택시 Regular Cab — عليه العلامة الحمراء فوق عند X=228) كلّمه واختار «커닝시티 (Kerning City)» (الاختيار #3 في قائمة المدن — طابق الحروف 커닝시티 ثم اضغط 예)! للمبتدئين التاكسي رخيص جداً (خصم 90%). ◀ لما توصل Kerning: لو احتجت بوشن دم أو مانا أو شحن نجمات أدخل الصيدلية (X=224 عند Dr. Faymus)، ومقر التحول الأول يمين تحت (X=249) والتاكسي يمين تحت (X=273). ◀ لو عايز تمشي من Lith ببلاش: امشي في Lith أقصى اليمين تحت (X=384) ← 3-Way Road ← أقصى الشمال فوق للوصول لـ Kerning City."
+              text: "📍 مكانك الحالي: نزلت من السفينة في ميناء Lith Harbor! ◀ الطريقة السريعة: اطلع المنصة الوسطانية في نص المدينة بالظبط هتلاقي عربية التاكسي البيضا (중형택시 — عليها علامة TAXI خضرا عند X=228، وإوعى تركب العربية السودا اللي جنبها!) كلّم التاكسي الأبيض واختار «커닝시티 (Kerning City)» (الاختيار #3 — طابق الحروف 커닝시티 ثم اضغط 예)! التذكرة بـ 1,000 ميزو (و 100 ميزو بس خصم للمبتدئ قبل التحول). ◀ لما توصل Kerning: لو احتجت بوشن دم أو مانا أو شحن نجمات أدخل الصيدلية (X=224 عند Dr. Faymus)، ومقر التحول الأول يمين تحت (X=249) والتاكسي الأبيض يمين تحت (X=273)."
             }
           ]
         }
@@ -379,16 +379,16 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/kerning_city_minimap.png",
               toMinimap: "assets/maps/henesys_minimap.png",
               toPortal: { w: 465, h: 86, x: 9, y: 58, label: "HHG1 أقصى الشمال ↓" },
-              portalHint: "كـلّـم التاكسي الأصفر في Kerning ← اختار #1 헤네시스 (Henesys)",
+              portalHint: "كـلّـم التاكسي الأبيض في Kerning ← اختار #1 헤네시스 (بـ 1,000 ميزو)",
               toKr: "헤네시스 (사냥터 1)", toEn: "Henesys & HHG1",
-              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في Kerning يمين تحت X=273 ← يوصلك Henesys أقصى الشمال X=76)",
+              npcImg: "assets/npcs/regular_cab.png", npcName: "التاكسي الأبيض 중형택시 (في Kerning يمين تحت X=273 ← يوصلك Henesys أقصى الشمال X=76)",
               extraNpcs: [
                 { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بوشن وشحن نجمات" },
                 { img: "assets/npcs/npc_luna.png", name: "Luna (متجر Henesys Market X=256)", note: "مانا و HP في Henesys" }
               ],
-              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على التاكسي الأصفر (Regular Cab)، ومن القائمة اختار #1 헤네시스 (Henesys — أول اختيار لأن Kerning مش ظاهرة وانت جواها!) ثم 예 (موافق). 2) التاكسي هينزلك في أقصى شمال Henesys (عند X=76)! لو عايز HHG1 امشي علطول لأقصى الشمال تحت (X=9) واضغط (↑). ولو عايز تشتري مانا في Henesys ادخل باب Henesys Market في النص تحت (X=256 ← Dept Store عند Luna)!",
+              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على عربية التاكسي البيضا (중형택시 — بـ 1,000 ميزو)، ومن القائمة اختار #1 헤네시스 (Henesys — أول اختيار لأن Kerning مش ظاهرة وانت جواها!) ثم 예 (موافق). 2) التاكسي هينزلك في أقصى شمال Henesys (عند X=76)! لو عايز HHG1 امشي علطول لأقصى الشمال تحت (X=9) واضغط (↑). ولو عايز تشتري مانا في Henesys ادخل باب Henesys Market في النص تحت (X=256 ← عند Luna)!",
               menuPick: {
-                npc: "قائمة Regular Cab وانت في 커닝시티 (Kerning City)",
+                npc: "قائمة التاكسي الأبيض (중형택시) وانت في 커닝시티",
                 items: [
                   { opt: "#1", kr: "헤네시스", ar: "Henesys — اضغط ده!", pick: true },
                   { opt: "#2", kr: "엘리니아", ar: "Ellinia" },
@@ -425,7 +425,7 @@ window.NL_STAGES = [
               toKr: "공사장 → 추락주의", toEn: "Construction Site → Caution Falling Down",
               npcImg: "assets/npcs/npc_dr_faymus.png", npcName: "Dr. Faymus (صيدلية Kerning X=224)",
               extraNpcs: [
-                { img: "assets/npcs/regular_cab.png", name: "Regular Cab (يمين تحت X=273)", note: "تاكسي Kerning" },
+                { img: "assets/npcs/regular_cab.png", name: "التاكسي الأبيض (중형택시 يمين تحت X=273)", note: "تاكسي Kerning للمدن" },
                 { img: "assets/npcs/npc_mr_hong.png", name: "Mr. Hong (أقصى الشمال تحت X=51)", note: "المخزن (Storage)" }
               ],
               text: "📍 مكانك الحالي: وسط مدينة Kerning City (لو عايز بوشن أو تشحن نجمات عدّي على صيدلية Dr. Faymus X=224 الأول!). ◀ 1) امشي ناحية الشمال خالص على الأرض تحت (هتعدي على المخزن Mr. Hong X=51 لحد آخر الشارع عند X=19 المحدد بالأحمر على الـ Minimap) — هتلاقي بوابة مضيئة واضغط (↑) تدخل Construction Site (커닝시티 공사장). 2) جوه Construction Site اطلع المنصات لفوق واتجه ناحية الشمال فوق (تحت الدائرة الحمراء التانية X=74, Y=26 — عند يافطة المثلث الأصفر Caution) واضغط (↑) تدخل Caution Falling Down (추락주의)!"
@@ -452,12 +452,12 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/henesys_minimap.png",
               toMinimap: "assets/maps/ellinia_minimap.png",
               toPortal: { w: 179, h: 321, x: 131, y: 99, label: "الرصيف يمين فوق ↑" },
-              portalHint: "التاكسي الأصفر ← اختر #1/#2 엘리니아 (Ellinia) ← اطلع يمين فوق",
+              portalHint: "التاكسي الأبيض ← اختر #1/#2 엘리니아 ← اطلع يمين فوق ليافطة SIXTOPIA",
               toKr: "엘리니아 정거장", toEn: "Ellinia → Ellinia Station",
-              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (التاكسي في النص)",
-              text: "📍 مكانك الحالي: في Henesys أو Kerning City. ◀ 1) كلم التاكسي الأصفر في نص المدينة: لو انت في Henesys اختار #1 엘리니아 (Ellinia)، ولو انت في Kerning اختار #2 엘리니아 (Ellinia — بعد #1 헤네시스) ثم 예 (موافق). 2) أول ما تنزل Ellinia اطلع لفوق عن طريق السلالم/المنصات وامشي ناحية اليمين في الجزء اللي فوق (عند العلامة الحمراء X=131, Y=99) وادخل البوابة المضيئة تدخل رصيف المحطة (Ellinia Station).",
+              npcImg: "assets/npcs/regular_cab.png", npcName: "التاكسي الأبيض 중형택시 (بـ 1,000 ميزو)",
+              text: "📍 مكانك الحالي: في Henesys أو Kerning City. ◀ 1) دوس مرتين على عربية التاكسي البيضا (중형택시): لو انت في Henesys اختار #1 엘리니아، ولو انت في Kerning اختار #2 엘리니아 (بعد #1 헤네시스) ثم 예 (1,000 ميزو). 2) أول ما تنزل Ellinia اطلع لفوق عن طريق السلالم/المنصات وامشي ناحية اليمين في الجزء اللي فوق عند البوابة اللي فوقيها يافطة (SIXTOPIA) عند (X=131, Y=99) ودوس (↑) تدخل رصيف المحطة (엘리니아 정거장).",
               menuPick: {
-                npc: "قائمة Regular Cab للذهاب لـ 엘리니아 (Ellinia)",
+                npc: "قائمة التاكسي الأبيض (중형택시) للذهاب لـ 엘리니아",
                 items: [
                   { opt: "#1 (من Henesys)", kr: "엘리니아", ar: "أول خيار لو انت في Henesys!", pick: true },
                   { opt: "#2 (من Kerning)", kr: "엘리니아", ar: "تاني خيار لو في Kerning (بعد #1 헤네시스)", pick: true },
@@ -487,9 +487,10 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/ariant_minimap.png",
               toPortal: { w: 367, h: 57, x: 302, y: 39, label: "بوابة الصحراء أقصى اليمين تحت ↑" },
-              portalHint: "موظف التذاكر 이프 (X=104) ← #1 다른 지역 ← #3 아리안트 (Ariant)",
+              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #3 아리안트) ← ثم ادخل بوابة الرصيف عاليمين!",
               toKr: "아리안트", toEn: "Ariant City",
-              text: "📍 مكانك الحالي: نزلت في Orbis Station (오르비스 정거장 — محطة السفر المركزية). ◀ متخرجش من المحطة للمدينة! خليك جوه عند الموظف 이프 (X=104): اضغط #1 다른 지역으로 이동하고 싶습니다 (عايز أسافر لمنطقة تانية) ← هتطلعلك لستة الـ 5 قارات، اختار رقم #3 아리안트 (Ariant)! بعدها ادخل الرصيف والبوابة لحد مدينة الصحراء Ariant.",
+              npcImg: "assets/npcs/npc_orbis_ticket.png", npcName: "موظفة التذاكر 이프 (تشتري التذكرة ثم تدخل الرصيف يمين)",
+              text: "📍 مكانك الحالي: نزلت في مطار أورابيس (오르비스 정거장). ◀ متخرجش للمدينة! 1) كلّم موظفة شباك التذاكر «이프» (X=104) واشترِ تذكرة #3 «아리안트행 티켓» بـ 6,000 ميزو. 2) بعد شراء التذكرة، امشي عاليمين وادخل بوابة رصيف الصحراء وكلّم موظف الركوب (السفينة بتطلع كل 10 دقايق بالظبط: الدقيقة 00, 10, 20, 30, 40, 50 والرحلة 5 دقايق آمنة بدون وحوش!).",
               menuPick: {
                 npc: "مطار Orbis — موظف التذاكر 이프 (X=104)",
                 items: [
@@ -766,17 +767,17 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/ludibrium_minimap.png",
               toPortal: { w: 403, h: 101, x: 10, y: 85, label: "باب Eos أقصى الشمال تحت ↑" },
-              portalHint: "مطار Orbis (이프 X=104) ← #1 다른 지역 ← #1 루디브리엄 (Ludibrium)",
+              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #1 루디브리엄) ← ثم ادخل بوابة الرصيف عاليمين!",
               toKr: "루디브리엄", toEn: "Ludibrium Village",
-              text: "📍 مكانك الحالي: داخل Orbis Station (오르비스 정거장) — أو لو في مدينة Orbis اطلع للمطار أقصى اليمين فوق. ◀ كلّم موظفة التذاكر 이프 (X=104) واضغط #1 다른 지역으로 이동하고 싶습니다 ← ثم اختار الاختيار الأول #1 루디브리엄 (Ludibrium)! وبعدها ادخل البوابة للسفينة/القطار (الرحلة أمان وبدون بالروج) تنزلك في مدينة الألعاب Ludibrium.",
+              npcImg: "assets/npcs/npc_orbis_ticket.png", npcName: "موظفة التذاكر 이프 (تشتري التذكرة ثم تركب من الرصيف يمين)",
+              text: "📍 مكانك الحالي: داخل مطار أورابيس (오르비스 정거장) — أو لو في مدينة Orbis اطلع للمطار أقصى اليمين فوق. ◀ 1) كلّم موظفة شباك التذاكر «이프» (X=104) واشترِ تذكرة #1 «루디브리엄행 티켓» بـ 6,000 ميزو. 2) امشي يمين وادخل بوابة الرصيف وكلّم موظف البوابة للركوب (السفينة بتتحرك كل 10 دقايق بالظبط :00 و :10 و :20... والرحلة 5 دقايق أمان 100% بدون وحوش) تنزلك في مدينة الألعاب Ludibrium.",
               menuPick: {
-                npc: "مطار Orbis — قائمة موظفة التذاكر 이프 (X=104)",
+                npc: "مطار Orbis — شباك التذاكر 이프 (6,000 메소)",
                 items: [
-                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium — اضغط #1!", pick: true },
-                  { opt: "#2", kr: "엘리니아", ar: "Ellinia (Victoria)" },
-                  { opt: "#3", kr: "아리안트", ar: "Ariant" },
-                  { opt: "#4", kr: "리프레", ar: "Leafre" },
-                  { opt: "#5", kr: "무릉", ar: "Mu Lung" }
+                  { opt: "#1", kr: "루디브리엄행 티켓 (6,000 메소)", ar: "تذكرة لوديبريوم — اشترِ دي ثم ادخل الرصيف عاليمين!", pick: true },
+                  { opt: "#2", kr: "엘리니아행 티켓", ar: "إلينيا" },
+                  { opt: "#3", kr: "아리안트행 티켓", ar: "الصحراء أريانت" },
+                  { opt: "#4", kr: "리프레행 티켓", ar: "الغابة ليفري" }
                 ]
               }
             },
@@ -1080,18 +1081,18 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/herb_town_minimap.png",
               fromPortal: { w: 447, h: 96, x: 14, y: 68, label: "أقصى الشمال تحت ← طريق Herb Town" },
               toPortal: { w: 274, h: 72, x: 222, y: 57, label: "مخرج المزارع والكهوف يمين تحت ↑" },
-              portalHint: "مطار Orbis #5 무릉 (أو الطائر 학) ← ثم 백초마을 | أو Dolphin #1 백초마을 (10k)",
+              portalHint: "من مطار Orbis كلّم الطائر الأبيض (학) لـ 무릉 (6k فوري!) ← ثم 백초마을 (1.5k) | أو الدولفين #1 백초마을 (10k)",
               toKr: "백초마을 (مخرج يمين تحت)", toEn: "Herb Town",
-              npcImg: "assets/npcs/npc_crane.png", npcName: "Crane (الطائر 학 فوق X=116 بين Orbis و Mu Lung و Herb Town)",
+              npcImg: "assets/npcs/npc_crane.png", npcName: "الطائر الأبيض Crane (학 فوق X=116 — سفر فوري لـ Mu Lung و Herb Town)",
               extraNpcs: [
                 { img: "assets/npcs/npc_dolphin.png", name: "Dolphin (الدولفين 돌고래 في الرصيف X=9)", note: "ينقلك من Aquarium بـ #1 백초마을" }
               ],
-              text: "📍 مكانك الحالي: مطار Orbis Station أو Aquarium. ◀ طريقتين للوصول: (A) من مطار Orbis: عند الموظفة 이프 اختار #1 다른 지역 ← ثم #5 무릉 (Mu Lung — 6,000 ميزو بالطائر 학)، ولما تنزل Mu Lung كلّم Crane تاني واختار 백초마을 (Herb Town بـ 1,500 ميزو)! (B) من Aquarium: كلم الدولفين (돌고래) واختار #1 백초마을 (10,000 ميزو) ← #1 예 ينزلك فوراً في رصيف Herb Town (أقصى شمال القرية)!",
+              text: "📍 مكانك الحالي: مطار Orbis Station أو Aquarium. ◀ طريقتين للوصول في ثانية: (A) من مطار Orbis: كلّم الطائر الأبيض الكبير «학» (واقف في المطار بدون تذكرة ولا انتظار!) واختار «무릉 (6,000 메소)» يطيّرك في ثانية لـ Mu Lung، ولما تنزل كلّم الطائر «학» تاني واختار «백초마을 (1,500 메소)»! (B) من Aquarium: كلّم الدولفين (돌고래) واختار #1 백초마을 (10,000 ميزو) ← #1 예 ينزلك فوراً في رصيف Herb Town (أقصى شمال القرية)!",
               menuPick: {
-                npc: "خيارات Orbis / Crane (학) / Dolphin (돌고래)",
+                npc: "خيارات الطائر الأبيض (학) أو الدولفين (돌고래)",
                 items: [
-                  { opt: "مطار Orbis #5", kr: "무릉 (Mu Lung — 6,000 메소)", ar: "من Orbis إلى Mu Lung عن طريق Crane", pick: true },
-                  { opt: "في Mu Lung (학)", kr: "백초마을 (Herb Town — 1,500 메소)", ar: "من Mu Lung إلى Herb Town", pick: true },
+                  { opt: "في مطار Orbis (학)", kr: "무릉 (6,000 메소 — طيران فوري)", ar: "من Orbis إلى Mu Lung بدون انتظار سفينة!", pick: true },
+                  { opt: "في Mu Lung (학)", kr: "백초마을 (1,500 메소)", ar: "من Mu Lung إلى Herb Town", pick: true },
                   { opt: "من Aquarium (돌고래 #1)", kr: "백초마을 (10,000 메소) → 예", ar: "توصيل فوري تحت الماء لـ Herb Town!", pick: true }
                 ]
               }
@@ -1456,22 +1457,22 @@ window.NL_STAGES = [
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/leafre_minimap.png",
               toPortal: { w: 336, h: 102, x: 11, y: 80, label: "مخرج الغابة أقصى الشمال تحت ↑!" },
-              portalHint: "مطار Orbis (이프 X=104): #1 다른 지역 ← #4 리프레 (Leafre) | في القرية أقصى الشمال تحت (X=11)",
+              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #4 리프레) ← الرصيف يمين | في القرية أقصى الشمال تحت (X=11)",
               toKr: "리프레 (أقصى الشمال تحت)", toEn: "Leafre → West Leafre Forest",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر المانا والبوشن شمال تحت Leafre X=110)",
               extraNpcs: [
-                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "تاكسي مناطق الغابة" },
+                { img: "assets/npcs/npc_orbis_ticket.png", name: "موظفة التذاكر 이프 (في مطار Orbis)", note: "تذكرة #4 리프레 بـ 6,000 ميزو" },
+                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "تاكسي مدخل غابة التنين 55k" },
                 { img: "assets/npcs/npc_koscu.png", name: "Koscu (المخزن في النص تحت X=138)", note: "تخزين الأغراض في Leafre" }
               ],
-              text: "📍 مكانك الحالي: مطار Orbis Station (عند 이프 X=104: اضغط #1 다른 지역 ← اختار الاختيار #4 리프레 (Leafre)!). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba فقط)! ◀ 1) لو عايز بوشنات مانا أو تشحن نجمات الأول، ادخل باب Department Store (شمال تحت في القرية X=110 عند «Sly»). 2) بعدها امشي لأقصى «الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!",
+              text: "📍 مكانك الحالي: مطار Orbis Station (اشترِ من شباك الموظفة «이프» تذكرة #4 «리프레행 티켓» بـ 6,000 ميزو، ثم ادخل بوابة الرصيف عاليمين — السفينة بتتحرك كل 10 دقايق). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba فقط)! ◀ 1) لو عايز بوشنات مانا أو تشحن نجمات الأول، ادخل باب Department Store (شمال تحت في القرية X=110 عند «Sly»). 2) بعدها امشي لأقصى «الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!",
               menuPick: {
-                npc: "مطار Orbis — قائمة موظفة التذاكر 이프 (X=104)",
+                npc: "مطار Orbis — شباك التذاكر 이프 (6,000 메소)",
                 items: [
-                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium" },
-                  { opt: "#2", kr: "엘리니아", ar: "Ellinia" },
-                  { opt: "#3", kr: "아리안트", ar: "Ariant" },
-                  { opt: "#4", kr: "리프레", ar: "Leafre — اضغط #4!", pick: true },
-                  { opt: "#5", kr: "무릉", ar: "Mu Lung" }
+                  { opt: "#1", kr: "루디브리엄행 티켓", ar: "لوديبريوم" },
+                  { opt: "#2", kr: "엘리니아행 티켓", ar: "إلينيا" },
+                  { opt: "#3", kr: "아리안트행 티켓", ar: "الصحراء أريانت" },
+                  { opt: "#4", kr: "리프레행 티켓 (6,000 메소)", ar: "الغابة ليفري — اشترِ دي ثم ادخل الرصيف عاليمين!", pick: true }
                 ]
               }
             },
@@ -1724,26 +1725,25 @@ window.NL_STAGES = [
           id: "rt-5-newts",
           tier: "solo",
           title: "2. الطريق السولو #1 (105–120): عش التنانين المحمي في Leafre (Newt Secured Zone ☆)",
-          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Crossroad ← Destroyed Nest ☆ (أو Bullet Taxi #2 بـ 200k)",
+          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ التاكسي الأسود بـ 55k لأول الغابة (أو مشي شمال) ← عش التنانين المحمي ☆",
           steps: [
             {
-              fromKr: "리프레 → 숲의 갈림길", fromEn: "Leafre (أقصى الشمال تحت) → Forest Crossroad → Dragon Forest",
+              fromKr: "리프레 → 용의 숲 입구", fromEn: "Leafre → Bullet Taxi (55k) أو مشي شمال",
               fromMinimap: "assets/maps/leafre_minimap.png",
               toMinimap: "assets/maps/forest_crossroad_minimap.png",
-              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (West Leafre)" },
-              toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Canyon!)" },
-              portalHint: "مشي من أقصى الشمال تحت (X=11) ← أو Bullet Taxi (X=266) ← #2 용의 둥지 입구 (200k shortcut!)",
+              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (أو التاكسي 266,70)" },
+              toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Forest!)" },
+              portalHint: "التاكسي الأسود (X=266): #1 미나르숲 : 용의 숲 입구 (55,000 ميزو) | أو مشي من أقصى الشمال تحت",
               toKr: "용의 숲 입구", toEn: "Entrance to Dragon Forest",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن شمال تحت Leafre X=110)",
               extraNpcs: [
-                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Bullet Taxi (يمين وسط Leafre X=266)", note: "#1 بـ 55k / #2 بـ 200k للـ Newts!" }
+                { img: "assets/npcs/danger_taxi.png", name: "تاكسي المناطق الخطرة (يمين وسط Leafre X=266)", note: "#1 용의 숲 입구 بـ 55,000 ميزو" }
               ],
-              text: "📍 مكانك الحالي: وسط قرية Leafre (هات احتياجك من المانا والبوشن وشحن النجمات من «Sly» جوه Department Store شمال تحت X=110 الأول!). ◀ طريقتين: (الاختصار بفلوس) كلّم Bullet Taxi يمين وسط القرية (X=266) واختار #2 미나르숲 : 용의 둥지 입구 بـ 200,000 ميزو يوديك عند عش التنانين فوراً (أو #1 용의 숲 입구 بـ 55k لأول الغابة)! (المشي ببلاش) امشي أقصى «الشمال تحت» (X=11) ← كمل شمال حتى Forest: Crossroad ← ثم أقصى الشمال تحت (X=15, Y=86) إلى Dragon Forest!",
+              text: "📍 مكانك الحالي: وسط قرية الغابة (리프레 — هات بوشناتك واشحن نجومك من البياع Sly شمال تحت X=110 الأول!). ◀ طريقتين للوصول لـ (용의 숲 입구): (1) الاختصار السريع: كلّم التاكسي الأسود يمين وسط القرية (X=266) واختار وجهته الوحيدة #1 «미나르숲 : 용의 숲 입구 (55,000 메소)» ← 예 ينزّلك عند مدخل غابة التنانين فوراً! (2) المشي ببلاش: اخرج من أقصى الشمال تحت (X=11) ← كمل شمال لحد مفترق الغابة (숲의 갈림길) ← ادخل البوابة اللي في أقصى الشمال تحت (X=15).",
               menuPick: {
-                npc: "Bullet Taxi في قرية Leafre (위험지역 총알택시 X=266)",
+                npc: "تاكسي المناطق الخطرة في قرية الغابة (위험지역 총알택시 X=266)",
                 items: [
-                  { opt: "#1", kr: "미나르숲 : 용의 숲 입구 (55,000 메소)", ar: "أول غابة التنانين Entrance to Dragon Forest" },
-                  { opt: "#2", kr: "미나르숲 : 용의 둥지 입구 (200,000 메소)", ar: "أقرب نقطة لـ Newts ☆ — اختصار 200k!", pick: true }
+                  { opt: "#1", kr: "미나르숲 : 용의 숲 입구 (55,000 메소) → 예", ar: "الوجهة الوحيدة في MapleLand — تختصر نص الغابة!", pick: true }
                 ]
               }
             },
@@ -2036,18 +2036,17 @@ window.NL_STAGES = [
               toMinimap: "assets/maps/destroyed_nest_minimap.png",
               fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت في Leafre ↑" },
               toPortal: { w: 106, h: 94, x: 9, y: 74, label: "بوابة الخروج أقصى الشمال تحت" },
-              portalHint: "Bullet Taxi Leafre (X=266): #2 미나르숲 : 용의 둥지 입구 (200k) | أو مشي من أقصى الشمال تحت (X=11)",
+              portalHint: "التاكسي الأسود في Leafre (X=266): #1 미나르숲 : 용의 숲 입구 (55,000 ميزو) ← ثم 3 شاشات لعش التنانين",
               toKr: "뉴트 보호구역 (☆ 30 غرفة)", toEn: "Newt Secured Zone ☆",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن وشحن النجمات شمال تحت X=110)",
               extraNpcs: [
-                { img: "assets/npcs/danger_taxi.png", name: "Bullet Taxi (يمين وسط Leafre X=266)", note: "#2 용의 둥지 입구 (200k)" }
+                { img: "assets/npcs/danger_taxi.png", name: "تاكسي المناطق الخطرة (يمين وسط Leafre X=266)", note: "#1 용의 숲 입구 (55,000 ميزو)" }
               ],
-              text: "📍 مكانك الحالي: قرية Leafre (هات بوشنات وشحن من Sly X=110 أولاً). ◀ 1) للاختصار: كلّم Bullet Taxi (X=266) واختار #2 미나르숲 : 용의 둥지 입구 بـ 200,000 ميزو (أو #1 용의 숲 입구 بـ 55k). (أو مشي ببلاش): اخرج من Leafre أقصى الشمال تحت (X=11) حتى Crossroad أقصى الشمال تحت → Entrance to Dragon Nest ← ثم البوابة الشمال إلى Destroyed Dragon Nest وفيها بوابة ☆ لـ 30 أوضة خاصة لحد ما تفتح TT 20.",
+              text: "📍 مكانك الحالي: قرية الغابة (리프레 — هات بوشنات وشحن من Sly X=110 أولاً). ◀ 1) للاختصار: كلّم التاكسي الأسود (X=266) واختار #1 «미나르숲 : 용의 숲 입구 (55,000 메소)»، ومن هناك كمّل يمين/شمال عبر (용의 협곡 → 와이번의 협곡 → 용의 둥지 입구) ← ثم البوابة الشمال لـ (망가진 용의 둥지) وجواها بوابة النجمة الصفرا (☆) لـ 30 أوضة خاصة!",
               menuPick: {
-                npc: "Bullet Taxi في قرية Leafre (위험지역 총알택시 X=266)",
+                npc: "تاكسي المناطق الخطرة في قرية الغابة (위험지역 총알택시 X=266)",
                 items: [
-                  { opt: "#1", kr: "미나르숲 : 용의 숲 입구 (55,000 메소)", ar: "أول غابة التنانين" },
-                  { opt: "#2", kr: "미나르숲 : 용의 둥지 입구 (200,000 메소)", ar: "اختصار مباشر لعش التنانين Newts ☆!", pick: true }
+                  { opt: "#1", kr: "미나르숲 : 용의 숲 입구 (55,000 메소) → 예", ar: "مدخل غابة التنانين — يختصر نص الطريق!", pick: true }
                 ]
               }
             }

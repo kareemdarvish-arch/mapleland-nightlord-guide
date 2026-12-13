@@ -206,19 +206,18 @@ a:hover {
   margin: 0 auto;
   padding: 6px 20px 10px;
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
 .nav-btn {
   background: var(--bg-card);
   color: var(--text-muted);
   border: 1px solid var(--border);
-  padding: 8px 14px;
+  padding: 7px 12px;
   border-radius: var(--radius-sm);
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -2887,5 +2886,426 @@ tr:hover td {
   }
   .my-step-panel {
     padding: 15px;
+  }
+}
+
+/* ============================================================
+   ONBOARDING WIZARD (MAPLELAND IDENTITY, AI KOREAN NAME, 4/4 DICE, MAPLE ISLAND)
+   + 1-STATION-AT-A-TIME GPS STEPPER + 1-CITY PICKER + TABBED BEGINNER
+   ============================================================ */
+.onboarding-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ob-hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.95));
+}
+
+.ob-hero-strip h2 {
+  margin: 0 0 3px;
+  font-size: 1.18rem;
+  color: #ffffff;
+}
+
+.ob-hero-strip p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #fde68a;
+}
+
+.ob-progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ob-step-pill {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(13, 19, 33, 0.88);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+
+.ob-step-pill:hover {
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.ob-step-pill.is-done {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7f3d0;
+}
+
+.ob-step-pill.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #fbbf24;
+  color: #171002;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+}
+
+.ob-focus-card {
+  background: rgba(11, 16, 28, 0.95);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.ob-card-badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 900;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+
+.ob-focus-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.24rem;
+  color: #ffffff;
+}
+
+.ob-kr-headline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ob-banner-wrap {
+  max-width: 660px;
+  margin: 12px auto 14px;
+}
+
+.ob-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ob-bullet-list li {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #f1f5f9;
+}
+
+/* AI Korean Name Generator Card */
+.ai-name-box {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(168, 85, 247, 0.52);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.12), rgba(9, 13, 24, 0.92));
+}
+
+.ai-name-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 10px;
+}
+
+.ai-name-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.name-sample-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.name-sample-chip strong {
+  display: block;
+  font-size: 0.98rem;
+  color: #fef08a;
+}
+
+.name-sample-chip small {
+  display: block;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.dup-check-mock {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(6, 10, 19, 0.9);
+  border: 1px dashed rgba(56, 189, 248, 0.42);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+/* Interactive 4/4 Dice Roll Simulator */
+.dice-sim-box {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(16, 185, 129, 0.5);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(9, 13, 24, 0.94));
+  display: grid;
+  grid-template-columns: minmax(240px, 310px) 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.dice-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  border-radius: 7px;
+  margin-bottom: 6px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.88rem;
+}
+
+.dice-stat-row.is-perfect {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.2);
+  color: #a7f3d0;
+  font-weight: 900;
+}
+
+.dice-stat-row.is-wrong {
+  border-color: rgba(239, 68, 68, 0.65);
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+}
+
+.btn-roll-dice {
+  cursor: pointer;
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  color: #171002;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform 0.1s ease;
+}
+
+.btn-roll-dice:active {
+  transform: scale(0.96);
+}
+
+/* Compact "New Player / Maple Island" CTA inside MyLevel */
+.where-now-onboard-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  background: rgba(12, 25, 46, 0.88);
+}
+
+/* 1-Station-At-A-Time GPS Route Stepper */
+.station-focus-shell {
+  border: 1.5px solid rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(6, 24, 24, 0.72), rgba(9, 14, 26, 0.96));
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.station-pills-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 14px;
+}
+
+.station-pill {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.88);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+
+.station-pill:hover {
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.station-pill.is-done {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+}
+
+.station-pill.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: #6ee7b7;
+  color: #031c13;
+  font-weight: 900;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.28);
+}
+
+.station-focus-card {
+  background: rgba(13, 19, 34, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.station-focus-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.station-big-action {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #ffffff;
+  background: rgba(16, 185, 129, 0.1);
+  border-right: 4px solid #10b981;
+  border-radius: 9px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+
+.station-focus-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+/* 1-City-At-A-Time Town Selector */
+.town-picker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.town-picker-select {
+  background: #070b14;
+  color: #fef08a;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-width: 240px;
+}
+
+.single-city-wrap .city-merchants-grid {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+/* Tabbed Beginner 101 Topics (1 Topic at a Time) */
+.beginner-topic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.beginner-topic-btn {
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(13, 19, 33, 0.9);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 10px 15px;
+  border-radius: 11px;
+  transition: all 0.15s ease;
+}
+
+.beginner-topic-btn:hover {
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.beginner-topic-btn.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(16, 185, 129, 0.2));
+  border-color: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+}
+
+@media (max-width: 800px) {
+  .ai-name-form,
+  .dice-sim-box {
+    grid-template-columns: 1fr;
   }
 }
