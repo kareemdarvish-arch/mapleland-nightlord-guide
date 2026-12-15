@@ -102,8 +102,10 @@ window.NL_ALL_JOBS = {
         {
           title: "3. وسط كيرنينج: دخول باب البار (مقر الحرامية السري 도둑의 아지트)",
           mapKr: "커닝시티 → 도둑의 아지트",
-          mainImg: "assets/maps/kerning_city_render.jpg",
-          mainCaption: "وسط مدينة كيرنينج (커닝시티): دور على المبنى اللي عليه يافطة البار وانزل من بابه بسهم فوق (↑)",
+          mainImg: "assets/ui/guide_job1_kerning_bar.png",
+          mainCaption: "خريطة وسط كيرنينج المصوّرة: ① باب البار للتحول ← ② محل الأسلحة ← ③ صيدلية النجوم ← ④ التاكسي الأبيض",
+          subImg: "assets/maps/kerning_city_render.jpg",
+          subCaption: "شكل شارع مدينة كيرنينج (커닝시티) جوه اللعبة — باب البار يمين تحت (X=249)",
           minimapImg: "assets/maps/kerning_city_minimap.png",
           portal: { w: 344, h: 125, x: 249, y: 87, label: "باب البار (도둑의 아지트) يمين تحت X=249" },
           bullets: [
@@ -138,6 +140,8 @@ window.NL_ALL_JOBS = {
           copyKr: "수비 표창",
           mainImg: "assets/maps/kerning_pharmacy_render.jpg",
           mainCaption: "جوه صيدلية الدكتور (يمين باب البار X=224): تشتري منه نجوم سوبي وبوشنات وتشحن النجوم الفاضية (충전)!",
+          subImg: "assets/ui/guide_shop_recharge.png",
+          subCaption: "إزاي تشتري البوشنات وتشحن علب النجوم الفاضية بزرار (충전) جوه أي محل",
           items: [
             { img: "assets/items/claw_garnier.png", name: "سلاح جيرنير (가르니아)", note: "من محل الأسلحة بـ 2,500 ميزو" },
             { img: "assets/items/star_subi.png", name: "نجوم سوبي (수비 표창)", note: "اشتري 2 أو 3 علب من الصيدلية!" },
@@ -394,8 +398,10 @@ window.NL_ALL_JOBS = {
           title: "1. التجهيز من السوق (거래소) قبل ما تتحرك — متنساش ولا حاجة!",
           mapKr: "거래소 (السوق) + مهارات (K): 남은 SP = 0",
           copyKr: "어둠의 크리스탈",
-          mainImg: "assets/maps/el_nath_render.jpg",
-          mainCaption: "مدينة الثلج (엘나스) — جهّز مشترياتك من السوق والـ SP = 0 قبل السفر عشان ما ترجعش تاني!",
+          mainImg: "assets/ui/guide_job3_4_overview.png",
+          mainCaption: "خريطة خطوات التخصص التالت (لفل 70) والرابع (لفل 120) سولو 100% بالصور والترتيب",
+          subImg: "assets/maps/el_nath_render.jpg",
+          subCaption: "مدينة الثلج (엘나스) — البداية من بيت الحكماء يمين وسط المدينة",
           items: [
             { img: "assets/items/dark_crystal.png", name: "كريستالة ظلام (어둠의 크리스탈)", note: "اشتري 1 جاهزة من السوق (مش خام!)" },
             { img: "assets/items/all_cure.png", name: "دواء فك السحر (만병통치약)", note: "اشتري 10 عشان نسخة المدرب بتقفل المهارات" },
@@ -571,8 +577,10 @@ window.NL_ALL_JOBS = {
         {
           title: "1. البدء الإجباري من مدينة الثلج (엘나스) عند «아레크»",
           mapKr: "엘나스 장로의 관저 → 아레크의 소개장",
-          mainImg: "assets/maps/chief_residence_render.jpg",
-          mainCaption: "إوعى تروح الغابة مباشرة! لازم تروح بيت الحكماء في مدينة الثلج الأول تاخد شهادة أريك + تتأكد إن 남은 SP = 0",
+          mainImg: "assets/ui/guide_job3_4_overview.png",
+          mainCaption: "المسار الكامل للتخصص الرابع سولو 100% باللفة السحرية (10 مليون ميزو) بدون زعماء!",
+          subImg: "assets/maps/chief_residence_render.jpg",
+          subCaption: "جوه بيت الحكماء في مدينة الثلج (엘나스): خد شهادة التوصية من (아레크) الأول قبل السفر للغابة!",
           items: [
             { img: "assets/npcs/arec.png", name: "المدرب أريك (아레크)", note: "بيديك جواب التوصية للغابة" },
             { img: "assets/items/lucas_letter.png", name: "شهادة التوصية (전직 증명서)", note: "لازم تكون في شنطتك (I)" }

@@ -94,6 +94,7 @@ window.NL_ONBOARDING = (() => {
       title: "أول ما تنزل جزيرة المبتدئين: قرية المشروم ومهمة تفاحة روجر بالصور",
       krHeadline: "버섯마을 (قرية المشروم) → 히나 · 세라 · 로저",
       visuals: [
+        { src: "assets/ui/guide_maple_island_route.png", caption: "خريطة جزيرة المبتدئين الكاملة بالصور من قرية المشروم لحد مركب لفل 10 والتاكسي الأبيض!" },
         { src: "assets/maps/mushroom_town_render.jpg", caption: "شكل خريطة البداية وقرية المشروم (버섯마을) — دايماً امشي ناحية اليمين في الجزيرة!" }
       ],
       npcCards: [
@@ -127,6 +128,7 @@ window.NL_ONBOARDING = (() => {
       title: "ضرب القواقع وتوصيل رقم الـ DEX لـ 25 في شاشة (S) بالصور!",
       krHeadline: "달팽이 사냥터 1·2·3 → 두 갈래 길 (مفترق الطرق)",
       visuals: [
+        { src: "assets/ui/guide_controls_portals.png", caption: "زراير الحركة والضرب ودخول البوابات المضيئة بسهم فوق (↑) وقراءة الخريطة الصغيرة" },
         { src: "assets/maps/snail_field_render.jpg", caption: "شكل حقول القواقع: اضرب القواقع بـ (Ctrl) ولمّ الفلوس والصدف بـ (Z) وامشي دايماً يمين" },
         { src: "assets/ui/guide_stat_s_window.png", caption: "كل ما تطلع لفل: دوس (S) وحط نقطك في DEX لحد ما توصل 25 بالظبط!" }
       ],

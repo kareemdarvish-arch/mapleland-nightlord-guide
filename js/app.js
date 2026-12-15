@@ -200,13 +200,17 @@
     } catch (_) {}
   }
 
-  function renderFigure(src, caption, alt = "", title = "") {
+  function renderFigure(src, caption, alt = "", title = "", extraClass = "") {
     if (!src) return "";
+    const cls = typeof extraClass === "string" && extraClass.trim() ? ` ${esc(extraClass.trim())}` : "";
     return `
-      <figure class="zoomable-figure" data-src="${esc(src)}" data-title="${esc(title || caption || alt)}" data-caption="${esc(caption)}">
+      <figure class="zoomable-figure${cls}" data-src="${esc(src)}" data-title="${esc(title || caption || alt)}" data-caption="${esc(caption)}">
         <img src="${esc(src)}" alt="${esc(alt || caption)}" />
-        <span class="zoom-pill">🔍 تكبير الصورة</span>
-        ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}
+        ${
+          caption
+            ? `<figcaption><span class="zoom-pill">🔍 تكبير الصورة</span><span>${esc(caption)}</span></figcaption>`
+            : `<figcaption><span class="zoom-pill">🔍 تكبير الصورة</span></figcaption>`
+        }
       </figure>
     `;
   }
@@ -319,24 +323,29 @@
     const x = p.x;
     const y = p.y;
     const minDim = Math.min(W, H);
-    const rOuter = Math.max(5.5, Math.min(12, minDim * 0.14));
-    const rInner = Math.max(2.6, rOuter * 0.48);
-    const cross = rOuter + Math.max(3.5, rOuter * 0.45);
-    const sw = Math.max(1.2, rOuter * 0.22);
-    const arrowY = y - rOuter - Math.max(4, rOuter * 0.55) > 7 ? y - rOuter - 2 : y + rOuter + 9;
-    const arrowPts =
-      arrowY < y
-        ? `${x},${y - rOuter - 1} ${x - 4.5},${y - rOuter - 8} ${x + 4.5},${y - rOuter - 8}`
-        : `${x},${y + rOuter + 1} ${x - 4.5},${y + rOuter + 8} ${x + 4.5},${y + rOuter + 8}`;
+    const rOuter = Math.max(7, Math.min(14, minDim * 0.16));
+    const rInner = Math.max(3, rOuter * 0.48);
+    const cross = rOuter + Math.max(4, rOuter * 0.5);
+    const sw = Math.max(1.5, rOuter * 0.24);
+    const arrowAbove = y - rOuter - 10 > 6;
+    const arrowPts = arrowAbove
+      ? `${x},${y - rOuter - 1.5} ${x - 5.5},${y - rOuter - 10} ${x + 5.5},${y - rOuter - 10}`
+      : `${x},${y + rOuter + 1.5} ${x - 5.5},${y + rOuter + 10} ${x + 5.5},${y + rOuter + 10}`;
+    const boxW = Math.min(44, Math.max(30, W * 0.19));
+    const boxH = 13;
+    const bx = Math.max(2, Math.min(W - boxW - 2, x - boxW / 2));
+    const by = arrowAbove ? Math.max(2, y - rOuter - 24) : Math.min(H - boxH - 2, y + rOuter + 12);
 
     return `
       <svg class="wm-overlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
-        <circle cx="${x}" cy="${y}" r="${(rOuter * 1.45).toFixed(1)}" fill="rgba(239, 68, 68, 0.24)" stroke="#fde047" stroke-width="${(sw * 0.7).toFixed(2)}" stroke-dasharray="2.5 2" />
+        <circle cx="${x}" cy="${y}" r="${(rOuter * 1.5).toFixed(1)}" fill="rgba(239, 68, 68, 0.28)" stroke="#fde047" stroke-width="${(sw * 0.85).toFixed(2)}" stroke-dasharray="3 2" />
         <circle cx="${x}" cy="${y}" r="${rOuter.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="${sw.toFixed(2)}" />
-        <circle cx="${x}" cy="${y}" r="${rInner.toFixed(1)}" fill="#fef08a" stroke="#991b1b" stroke-width="${(sw * 0.6).toFixed(2)}" />
-        <line x1="${x - cross}" y1="${y}" x2="${x + cross}" y2="${y}" stroke="#ffffff" stroke-width="${(sw * 0.55).toFixed(2)}" opacity="0.9" />
-        <line x1="${x}" y1="${y - cross}" x2="${x}" y2="${y + cross}" stroke="#ffffff" stroke-width="${(sw * 0.55).toFixed(2)}" opacity="0.9" />
-        <polygon points="${arrowPts}" fill="#fef08a" stroke="#b91c1c" stroke-width="0.9" />
+        <circle cx="${x}" cy="${y}" r="${rInner.toFixed(1)}" fill="#fef08a" stroke="#991b1b" stroke-width="${(sw * 0.65).toFixed(2)}" />
+        <line x1="${x - cross}" y1="${y}" x2="${x + cross}" y2="${y}" stroke="#ffffff" stroke-width="${(sw * 0.65).toFixed(2)}" opacity="0.95" />
+        <line x1="${x}" y1="${y - cross}" x2="${x}" y2="${y + cross}" stroke="#ffffff" stroke-width="${(sw * 0.65).toFixed(2)}" opacity="0.95" />
+        <polygon points="${arrowPts}" fill="#fef08a" stroke="#b91c1c" stroke-width="1" />
+        <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="4" fill="rgba(185, 28, 28, 0.94)" stroke="#fef08a" stroke-width="1" />
+        <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 9.8).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="8.2" font-weight="900">هنا 🎯</text>
       </svg>
     `;
   }
@@ -506,16 +515,16 @@
             .join("")}
         </div>
 
-        <div class="callout callout-info" style="margin:6px 0;">
-          <strong>🚕 مكان التاكسي الأبيض وانت في ${esc(cur.cityAr)} (${esc(cur.cityKr)}):</strong>
-          <div>${esc(cur.whereInCityAr)}</div>
-        </div>
-
         ${renderMenuPickBox({
           npc: `قائمة التاكسي الأبيض وانت في ${cur.cityKr}`,
           npcImg: "assets/npcs/regular_cab.png",
           items: cur.options
         })}
+
+        <div class="callout callout-info" style="margin:10px 0 0;">
+          <strong>🚕 مكان التاكسي الأبيض وانت في ${esc(cur.cityAr)} (${esc(cur.cityKr)}):</strong>
+          <div>${esc(cur.whereInCityAr)}</div>
+        </div>
       </div>
     `;
   }
@@ -533,7 +542,11 @@
             ${PROMPTS ? renderAiBtn(PROMPTS.forRoute(route), "🤖 برومبت AI: شرح الطريق خطوة بخطوة", true) : ""}
           </div>
         </div>
-        ${route.id ? renderScreenChainBox(route.id) : ""}
+        ${
+          route.screenshot
+            ? `<div style="margin:12px 0;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title)}</div>`
+            : ""
+        }
         <div class="route-steps">
           ${(route.steps || [])
             .map(
@@ -546,8 +559,17 @@
                   <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
                   <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
                 </div>
-                <div>${esc(st.text)}</div>
-                ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
+                ${
+                  st.fromMinimap || st.toMinimap
+                    ? `
+                      <div class="step-minimap-pair">
+                        ${renderMiniMapThumb(st.fromMinimap, "مكانك دلوقتي", st.fromKr, st.fromEn, st.fromPortal)}
+                        <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
+                        ${renderMiniMapThumb(st.toMinimap, "البوابة بتوديك", st.toKr, st.toEn, st.toPortal)}
+                      </div>
+                    `
+                    : ""
+                }
                 ${
                   st.npcImg || (st.extraNpcs && st.extraNpcs.length)
                     ? `
@@ -566,28 +588,15 @@
                     `
                     : ""
                 }
-                ${
-                  st.fromMinimap || st.toMinimap
-                    ? `
-                      <div class="step-minimap-pair">
-                        ${renderMiniMapThumb(st.fromMinimap, "من", st.fromKr, st.fromEn, st.fromPortal)}
-                        <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
-                        ${renderMiniMapThumb(st.toMinimap, "إلى", st.toKr, st.toEn, st.toPortal)}
-                      </div>
-                    `
-                    : ""
-                }
+                ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
+                <div class="station-big-action" style="margin:10px 0 0;">${esc(st.text)}</div>
               </div>
             </div>
           `
             )
             .join("")}
         </div>
-        ${
-          route.screenshot
-            ? `<div style="margin-top:10px;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title)}</div>`
-            : ""
-        }
+        ${route.id ? renderScreenChainBox(route.id) : ""}
       </div>
     `
       )
@@ -744,11 +753,17 @@
           <span class="tier-pill-best">أحسن طريق فردي</span>
         </div>
         <div class="panel-box">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
             <h3 style="margin:0;">📈 توزيع نقط القوة (اضغط S في الكيبورد)</h3>
             ${PROMPTS ? renderAiBtn(PROMPTS.forStats(stage), "🤖 برومبت AI: شرح الـ DEX والـ LUK هنا بالممل", true) : ""}
           </div>
+          <div style="margin-bottom:12px;">
+            ${renderFigure("assets/ui/guide_stat_s_window.png", "شكل شاشة النقط (S) بالصور: حط DEX على قد السلاح وكل الباقي في LUK!", "شاشة النقط S", "شاشة النقط S")}
+          </div>
           <p style="font-size:0.96rem;margin-bottom:0;">${esc(b.statRule)}</p>
+        </div>
+        <div style="margin-bottom:14px;">
+          ${renderFigure("assets/ui/guide_skill_k_keyboard.png", "إزاي تطوّر المهارات في (K) بزرار [+] وتسحبها للكيبورد", "شاشة المهارات K والكيبورد", "شاشة المهارات K")}
         </div>
         ${soloRoutesHtml}
         ${avoidHtml}
@@ -806,12 +821,12 @@
           <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
         </div>
 
-        ${mobsHtml}
-
         <div class="map-media-grid ${hasTwo ? "two-col" : ""}">
-          ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name, false) : ""}
-          ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap اللي فوق شمال الشاشة: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`, false) : ""}
+          ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name) : ""}
+          ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap اللي فوق شمال الشاشة: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`, "is-pixel-minimap") : ""}
         </div>
+
+        ${mobsHtml}
 
         <div class="map-card-body">
           <div style="font-size:0.94rem;"><strong>💡 ليه تقف هنا (فارمينج صافي):</strong> ${esc(spot.why)}</div>
@@ -1384,13 +1399,13 @@
           </div>
           ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), `🤖 برومبت AI: حوارات واختيارات ${job.level} بالكوري`, true) : ""}
         </div>
-        <div class="callout callout-warn">
+        ${extraNpcsHtml}
+        ${stepsHtml}
+        <div class="callout callout-warn" style="margin-top:14px;">
           <strong>✅ شروط لازم تكون جاهزة قبل ما تبدأ:</strong>
           <div>${esc(job.prereq)}</div>
         </div>
         ${renderJobChoicesBox(job.choicesMustPick)}
-        ${extraNpcsHtml}
-        ${stepsHtml}
         ${job.afterTip ? `<div class="callout callout-tip" style="margin-top:12px;"><strong>⚡ أول خطوة بعد ما تتحول مباشرة:</strong><div>${esc(job.afterTip)}</div></div>` : ""}
         ${post120Html}
       </div>
@@ -1620,7 +1635,11 @@
     if (activeTab === "move") {
       topicHtml = `
         <div class="panel-box" style="margin-bottom:0;">
-          <h3>👣 أول مرة تتحرك في MapleLand؟ 6 حركات تفهمك اللعبة كلها في دقيقة!</h3>
+          <h3>👣 أول مرة تتحرك في MapleLand؟ شوف الصور أولاً وبعدين 6 حركات تفهمك اللعبة في دقيقة!</h3>
+          <div class="job-step-media-grid" style="margin-bottom:14px;">
+            ${renderFigure("assets/ui/guide_controls_portals.png", "دليل الحركة، الضرب، قراءة الخريطة الصغيرة فوق عالشمال، ودخول البوابات بالصور", "الحركة والبوابات", "أساسيات الحركة والبوابات")}
+            ${renderFigure("assets/blog/1610_3.png", "ده شكل البوابة الزرقاء المضيئة جوه اللعبة! اقف في نصها واضغط سهم لفوق (↑) تدخل الشاشة اللي بعدها — وبوابات الـ Minidungeon ☆ بنفس الشكل!", "شكل البوابة الزرقاء المضيئة", "دخول البوابة المضيئة")}
+          </div>
           <div class="movement-basics-grid">
             ${(BEGINNER.movementBasics || [])
               .map(
@@ -1633,9 +1652,6 @@
             `
               )
               .join("")}
-          </div>
-          <div style="margin-top:14px;max-width:640px;">
-            ${renderFigure("assets/blog/1610_3.png", "ده شكل البوابة الزرقاء المضيئة جوه اللعبة! اقف في نصها واضغط سهم لفوق (↑) تدخل الشاشة اللي بعدها — وبوابات الـ Minidungeon ☆ بنفس الشكل!", "شكل البوابة الزرقاء المضيئة", "دخول البوابة المضيئة")}
           </div>
         </div>
       `;
@@ -1757,7 +1773,10 @@
               <h4 style="margin:0;color:var(--gold);font-size:1.04rem;">رابعاً: إزاي تشحن النجمات الفاضية (<span class="mono">충전</span>) بدل ما ترميها!</h4>
               ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("stars-portal", "شحن النجمات (충전)", (stars.steps || []).join(" | ")), "🤖 برومبت AI: شرح شحن النجمات", true) : ""}
             </div>
-            <div class="maple-win" style="max-width:520px;">
+            <div style="margin-bottom:12px;">
+              ${renderFigure("assets/ui/guide_shop_recharge.png", "شرح مصور جوه المحل (상점): التاب التاني 소비 ثم اضغط زرار 충전 الأصفر عشان تشحن النجوم الفاضية!", "شحن النجمات في المتجر", "شحن النجمات 충전")}
+            </div>
+            <div class="maple-win" style="max-width:560px;">
               <div class="maple-win-head">
                 <span>상점 (المتجر) · شحن 표창</span>
                 <span style="font-size:0.74rem;color:#6ee7b7;">إوعى ترمي النجمة الفاضية!</span>
@@ -1804,8 +1823,9 @@
             <h3 style="margin:0;">🚕 التاكسي الأبيض (중형택시) والسفن والقوائم الكورية بالصور</h3>
             ${PROMPTS ? renderAiBtn(PROMPTS.forBeginnerTopic("taxis", "التاكسيات وسفر القارات والقوائم الكورية في MapleLand", (BEGINNER.travelNpcs || []).map((t) => `${t.npc} (${t.cost}): ${t.use}`).join(" | ")), "🤖 برومبت AI: شرح التاكسيات والسفن", true) : ""}
           </div>
-          <div style="margin-bottom:12px;">
+          <div class="job-step-media-grid" style="margin-bottom:14px;">
             ${renderFigure("assets/ui/guide_white_vs_black_taxi.png", "الفرق بين التاكسي الأبيض العادي للمدن (중형택시 ✅) والتاكسي الأسود الفخ (모범택시 🚫)", "التاكسي الأبيض والأسود", "التاكسي الأبيض مقابل الأسود")}
+            ${renderFigure("assets/ui/guide_orbis_ship_balrog.png", "دليل مركب إلينيا والكابينة (선실) ومطار أورابيس (이프) وتذاكر القارات بالصور", "مركب إلينيا ومطار أورابيس", "السفر بين القارات بالصور")}
           </div>
           ${renderWhiteTaxiInteractiveBox()}
           <div class="grid-2" style="margin-top:14px;">
@@ -1813,15 +1833,13 @@
               .map(
                 (n) => `
               <div class="gear-card" style="flex-direction:column;align-items:stretch;">
-                <div style="display:flex;gap:12px;align-items:flex-start;">
-                  <div class="mob-sprite-box"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
-                  <div class="gear-info" style="flex:1;">
-                    <span class="gear-slot-tag">${esc(n.cost)}</span>
-                    <h4>${esc(n.npc)}</h4>
-                    <p><strong>تلاقيه فين بالظبط:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
-                  </div>
+                ${n.minimap ? `<div>${renderMiniMapThumb(n.minimap, "مكان المواصلات على الخريطة", n.npc, n.where, n.portal)}</div>` : ""}
+                <div class="gear-icon-frame"><img src="${esc(n.img)}" alt="${esc(n.npc)}" class="pixel-art" /></div>
+                <div class="gear-info" style="flex:1;">
+                  <span class="gear-slot-tag">${esc(n.cost)}</span>
+                  <h4>${esc(n.npc)}</h4>
+                  <p><strong>تلاقيه فين بالظبط:</strong> ${esc(n.where)}<br/><strong>يعملك إيه:</strong> ${esc(n.use)}</p>
                 </div>
-                ${n.minimap ? `<div style="margin-top:8px;">${renderMiniMapThumb(n.minimap, "مكان المواصلات", n.npc, n.where, n.portal)}</div>` : ""}
               </div>
             `
               )
@@ -1838,8 +1856,8 @@
                     (mg) => `
                   <div class="korean-menu-card" id="${esc(mg.id || "")}">
                     <h5>${esc(mg.title)}</h5>
-                    <p>${esc(mg.subtitle)}</p>
                     ${renderMenuPickBox({ npc: mg.title, npcImg: mg.npcImg, items: mg.items })}
+                    <p style="margin-top:8px;margin-bottom:0;">${esc(mg.subtitle)}</p>
                   </div>
                 `
                   )
@@ -2097,9 +2115,12 @@
       </div>
 
       <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
           <h3 style="margin:0;">⭐ 3. نجوم الرمي (표창) بالترتيب + زرار نسخ الاسم الكوري للبحث في السوق</h3>
           ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("مقارنة نجوم الرمي من سوبي لحد هوابي", (GEAR_DATA.stars || []).map((s) => `${s.name} (${s.att}): ${s.advice}`)), "🤖 برومبت AI: أشتري أني نجوم وإزاي أشحنها؟", true) : ""}
+        </div>
+        <div style="margin-bottom:14px;">
+          ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن علب النجوم الفاضية بزرار (충전) جوه أي بياع بوشن بدل ما ترميها!", "شحن النجمات 충전", "شحن النجمات في المحل")}
         </div>
         <div class="gear-grid">
           ${(GEAR_DATA.stars || [])
@@ -2651,19 +2672,20 @@
             }
           </div>
 
-          <div class="callout callout-info" style="margin:6px 0 12px;">
-            <div>${esc(st.summaryAr)}</div>
-          </div>
-
           ${visualsHtml}
-          ${st.minimapImg ? `<div style="max-width:440px;margin:10px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title)}</div>` : ""}
-          ${nameGenHtml}
+          ${st.minimapImg ? `<div style="margin:12px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title, "is-pixel-minimap")}</div>` : ""}
           ${npcsHtml}
           ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
+
+          <div class="callout callout-info" style="margin:14px 0 12px;">
+            <div>${esc(st.summaryAr)}</div>
+          </div>
 
           <ul class="ob-bullet-list">
             ${(st.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}
           </ul>
+
+          ${nameGenHtml}
 
           <div class="my-next-step-bar">
             <button type="button" class="btn-lvl-adj" id="obPrevBtn" ${idx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
@@ -2678,50 +2700,75 @@
     `;
   }
 
-  function renderFocusedVisualStep(vStep) {
-    if (!vStep) return "";
-    return `
-      <div style="margin-top:10px;">
-        <div class="route-transition-bar" style="margin-bottom:8px;">
+  function renderFocusedVisualStep(vStep, sc, br, sIdx) {
+    const krCtx = `${sc?.kr || ""} ${vStep?.fromKr || ""} ${vStep?.toKr || ""}`;
+    let helperGuideHtml = "";
+    if (br?.routeId === "rt-0-amherst" && sIdx === 0) {
+      helperGuideHtml = renderFigure("assets/ui/guide_maple_island_route.png", "خريطة جزيرة المبتدئين الكاملة بالصور من قرية المشروم لحد الميناء والتاكسي الأبيض", "مسار جزيرة المبتدئين", "خريطة جزيرة المبتدئين");
+    } else if (krCtx.includes("죠엘") || krCtx.includes("체리") || krCtx.includes("선실") || krCtx.includes("오르비스 정거장")) {
+      helperGuideHtml = renderFigure("assets/ui/guide_orbis_ship_balrog.png", "خريطة سفر السفينة، الكابينة (선실) هرباً من بالروج، وتذاكر مطار أورابيس بالصور", "مركب إلينيا ومطار أورابيس", "دليل المركب والمطار");
+    } else if (krCtx.includes("중형택시")) {
+      helperGuideHtml = renderFigure("assets/ui/guide_white_vs_black_taxi.png", "التاكسي الأبيض العادي للمدن (중형택시 ✅) مقابل التاكسي الأسود الفخ (모범택시 🚫)", "التاكسي الأبيض والأسود", "التاكسي الأبيض مقابل الأسود");
+    }
+
+    const hasMinimaps = Boolean(vStep && (vStep.fromMinimap || vStep.toMinimap));
+    const visualMapsHtml = hasMinimaps
+      ? `
+        <div class="step-minimap-pair">
+          ${renderMiniMapThumb(vStep.fromMinimap, "مكانك دلوقتي", vStep.fromKr, vStep.fromEn, vStep.fromPortal)}
+          <span class="mini-arrow-mid">◀ ${esc(vStep.portalHint)} ◀</span>
+          ${renderMiniMapThumb(vStep.toMinimap, "البوابة بتوديك", vStep.toKr, vStep.toEn, vStep.toPortal)}
+        </div>
+      `
+      : br
+      ? `
+        <div class="job-step-media-grid" style="margin-top:8px;">
+          ${renderFigure(br.renderImg, `شكل الوجهة النهائية جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
+          ${br.minimapImg ? renderMiniMapThumb(br.minimapImg, "خريطة الوصول (فوق شمال الشاشة)", br.spotKr, br.spotTitleAr) : ""}
+        </div>
+      `
+      : "";
+
+    const transitionHtml = vStep
+      ? `
+        <div class="route-transition-bar" style="margin-bottom:10px;">
           <span class="map-name-chip">${esc(vStep.fromKr)} (${esc(vStep.fromEn)})</span>
           <span class="portal-dir-pill">◀ ${esc(vStep.portalHint)} ◀</span>
           <span class="map-name-chip target-chip">${esc(vStep.toKr)} (${esc(vStep.toEn)})</span>
         </div>
-        ${vStep.menuPick ? renderMenuPickBox(vStep.menuPick) : ""}
-        ${
-          vStep.npcImg || (vStep.extraNpcs && vStep.extraNpcs.length)
-            ? `
-              <div class="npc-strip-row">
-                ${
-                  vStep.npcImg
-                    ? `<div class="npc-inline-card"><img src="${esc(vStep.npcImg)}" alt="${esc(vStep.npcName)}" class="pixel-art" /><div><strong>${esc(vStep.npcName)}</strong><span style="display:block;font-size:0.78rem;color:var(--text-muted);">الشخصية اللي هتتعامل معاها في المحطة دي</span></div></div>`
-                    : ""
-                }
-                ${(vStep.extraNpcs || [])
-                  .map(
-                    (ex) => `<div class="npc-inline-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);"><img src="${esc(ex.img)}" alt="${esc(ex.name)}" class="pixel-art" /><div><strong>${esc(ex.name)}</strong><span style="display:block;font-size:0.78rem;color:#6ee7b7;">${esc(ex.note || "")}</span></div></div>`
-                  )
-                  .join("")}
-              </div>
-            `
-            : ""
-        }
-        ${
-          vStep.fromMinimap || vStep.toMinimap
-            ? `
-              <div class="step-minimap-pair" style="margin-top:10px;">
-                ${renderMiniMapThumb(vStep.fromMinimap, "مكانك دلوقتي", vStep.fromKr, vStep.fromEn, vStep.fromPortal)}
-                <span class="mini-arrow-mid">◀ ${esc(vStep.portalHint)} ◀</span>
-                ${renderMiniMapThumb(vStep.toMinimap, "البوابة بتوديك", vStep.toKr, vStep.toEn, vStep.toPortal)}
-              </div>
-            `
-            : ""
-        }
+      `
+      : "";
+
+    const npcsHtml =
+      vStep && (vStep.npcImg || (vStep.extraNpcs && vStep.extraNpcs.length))
+        ? `
+          <div class="npc-strip-row">
+            ${
+              vStep.npcImg
+                ? `<div class="npc-inline-card"><img src="${esc(vStep.npcImg)}" alt="${esc(vStep.npcName)}" class="pixel-art" /><div><strong>${esc(vStep.npcName)}</strong><span style="display:block;font-size:0.78rem;color:var(--text-muted);">الشخصية اللي هتتعامل معاها في المحطة دي</span></div></div>`
+                : ""
+            }
+            ${(vStep.extraNpcs || [])
+              .map(
+                (ex) => `<div class="npc-inline-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);"><img src="${esc(ex.img)}" alt="${esc(ex.name)}" class="pixel-art" /><div><strong>${esc(ex.name)}</strong><span style="display:block;font-size:0.78rem;color:#6ee7b7;">${esc(ex.note || "")}</span></div></div>`
+              )
+              .join("")}
+          </div>
+        `
+        : "";
+
+    return `
+      <div style="margin-top:8px;">
+        ${transitionHtml}
+        ${helperGuideHtml ? `<div style="margin-bottom:12px;">${helperGuideHtml}</div>` : ""}
+        ${visualMapsHtml}
+        ${npcsHtml}
+        ${vStep?.menuPick ? renderMenuPickBox(vStep.menuPick) : ""}
       </div>
     `;
   }
 
-  function renderFocusedRouteStepper(routeId, foundRoute, stage, lvl) {
+  function renderFocusedRouteStepper(routeId, foundRoute, stage, lvl, br) {
     const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[routeId] || [];
     const route = foundRoute?.route || null;
     if (state.myRouteId !== routeId) {
@@ -2775,11 +2822,11 @@
             ${cleanKrForCopy ? renderCopyKrBtn(cleanKrForCopy, "انسخ اسم المكان") : ""}
           </div>
 
-          <div class="station-big-action">
+          ${renderFocusedVisualStep(visualStep, sc, br, sIdx)}
+
+          <div class="station-big-action" style="margin-top:12px;">
             <strong>👣 تعمل إيه في الشاشة دي حالاً:</strong> ${esc(sc.ar)}
           </div>
-
-          ${renderFocusedVisualStep(visualStep)}
 
           <div class="station-focus-nav">
             <button type="button" class="btn-lvl-adj" id="prevStationBtn" ${sIdx <= 0 ? "disabled" : ""}>➡️ المحطة اللي قبلها</button>
@@ -2883,15 +2930,8 @@
           ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), "🤖 برومبت AI للمهمة بالكوري", true) : ""}
         </div>
 
-        <div class="callout callout-warn" style="margin-bottom:10px;">
-          <strong>✅ شروط الترقية قبل ما تبدأ:</strong>
-          <div>${esc(job.prereq)}</div>
-        </div>
-
-        ${renderJobChoicesBox(job.choicesMustPick)}
-
-        <div class="station-focus-shell" style="margin-top:12px;">
-          <strong style="color:#6ee7b7;font-size:0.98rem;">👣 خطوة واحدة في المرة بالصور (الخطوة ${jIdx + 1} من ${total}):</strong>
+        <div class="station-focus-shell" style="margin-top:6px;">
+          <strong style="color:#6ee7b7;font-size:1rem;">👣 خطوة واحدة في المرة بالصور الكبيرة (الخطوة ${jIdx + 1} من ${total}):</strong>
           <div class="station-pills-bar">
             ${Array.from({ length: total })
               .map(
@@ -2915,6 +2955,13 @@
             }
           </div>
         </div>
+
+        <div class="callout callout-warn" style="margin-top:14px;margin-bottom:10px;">
+          <strong>✅ شروط الترقية قبل ما تبدأ:</strong>
+          <div>${esc(job.prereq)}</div>
+        </div>
+
+        ${renderJobChoicesBox(job.choicesMustPick)}
 
         ${job.afterTip ? `<div class="callout callout-tip" style="margin-top:12px;margin-bottom:0;"><strong>⚡ أول ما تترقى فوراً:</strong><div>${esc(job.afterTip)}</div></div>` : ""}
         ${post120Short}
@@ -3028,7 +3075,7 @@
       const allBrackets = LEVEL_GUIDE.LEVEL_BRACKETS || [];
 
       stepBodyHtml = `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
           <div>
             <span class="map-badge badge-primary" style="margin-bottom:6px;display:inline-block;">🥇 المكان الوحيد الأفضل ليك في لفل ${lvl} (سولو 100%)</span>
             <h3 style="margin:0;font-size:1.25rem;color:#ffffff;">${esc(br.spotTitleAr)}</h3>
@@ -3038,6 +3085,35 @@
             </div>
           </div>
           ${PROMPTS ? renderAiBtn(PROMPTS.forCustomQuestion(String(lvl), "شرح الفارمينج في لفلي الحالي", `أنا دلوقتي لفل ${lvl} وفي خريطة ${br.spotKr} (${br.spotTitleAr}) في لعبة MapleLand — اشرحلي أقف فين بالظبط وأضرب إزاي خطوة بخطوة.`), "🤖 اشرحلي الخريطة دي بالـ AI", true) : ""}
+        </div>
+
+        <div class="job-step-media-grid" style="margin:0 0 14px;">
+          ${renderFigure(br.renderImg, `🖼️ شكل الخريطة الكبيرة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
+          ${renderFigure(br.minimapImg, `🧭 شكل الخريطة الصغيرة (فوق شمال الشاشة): طابق الحروف ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="display:block;font-size:0.94rem;color:#c4b5fd;margin-bottom:8px;">👾 شكل الوحوش اللي هتضربها هنا (واسمها بالكوري):</strong>
+          <div class="mob-strip" style="padding:0;">
+            ${(br.mobs || [])
+              .map(
+                (m) => `
+              <div class="mob-chip">
+                <div class="mob-sprite-box"><img src="${esc(m.img)}" alt="${esc(m.ar)}" /></div>
+                <div class="mob-info">
+                  <strong>${esc(m.ar)}</strong>
+                  <span>${esc(m.kr)}</span>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="callout callout-tip" style="margin-bottom:14px;">
+          <strong>🎯 تعمل إيه حالاً في المكان ده (لفل ${lvl})؟</strong>
+          <div style="font-size:0.96rem;">${esc(br.whatToDoNow)}</div>
         </div>
 
         <div class="when-to-leave-box">
@@ -3076,35 +3152,6 @@
           }
         </div>
 
-        <div class="callout callout-tip" style="margin-bottom:14px;">
-          <strong>🎯 تعمل إيه حالاً في المكان ده (لفل ${lvl})؟</strong>
-          <div style="font-size:0.96rem;">${esc(br.whatToDoNow)}</div>
-        </div>
-
-        <div class="map-media-grid two-col" style="padding:0;margin-bottom:14px;">
-          ${renderFigure(br.renderImg, `شكل الخريطة من جوه اللعبة: ${br.spotTitleAr}`, br.spotTitleAr, br.spotTitleAr)}
-          ${renderFigure(br.minimapImg, `شكل الخريطة الصغيرة (فوق عالشمال في الشاشة): ${br.spotKr}`, br.spotKr, br.spotKr)}
-        </div>
-
-        <div>
-          <strong style="display:block;font-size:0.9rem;color:#c4b5fd;margin-bottom:8px;">👾 الوحش اللي هتضربه هناك (واسمه بالكوري):</strong>
-          <div class="mob-strip" style="padding:0;">
-            ${(br.mobs || [])
-              .map(
-                (m) => `
-              <div class="mob-chip">
-                <div class="mob-sprite-box"><img src="${esc(m.img)}" alt="${esc(m.ar)}" /></div>
-                <div class="mob-info">
-                  <strong>${esc(m.ar)}</strong>
-                  <span>${esc(m.kr)}</span>
-                </div>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-
         <details class="tier-details tier-alts" style="margin-top:14px;">
           <summary>
             <div>
@@ -3141,7 +3188,7 @@
     } else if (activeStep === "route") {
       const found = findRouteById(br.routeId);
       stepBodyHtml = `
-        ${renderFocusedRouteStepper(br.routeId, found, stage, lvl)}
+        ${renderFocusedRouteStepper(br.routeId, found, stage, lvl, br)}
         <div class="my-next-step-bar">
           <button type="button" class="btn-lvl-adj" data-my-step="spot">➡️ ارجع لصورة مكان الصيد</button>
           <button type="button" class="btn-next-wizard" data-my-step="build">3️⃣ وصلت! أحط نقط لفل ${lvl} فين؟ ⬅️</button>
@@ -3151,33 +3198,37 @@
       const sk = plan.skill;
       const st = plan.stats;
       stepBodyHtml = `
-        <div class="my-build-two-col">
+        <div class="my-build-stack">
           <div class="panel-box" style="margin:0;">
-            <span class="map-badge badge-primary" style="display:inline-block;margin-bottom:8px;">أولاً: شاشة نقط القوة (دوس زرار S — 스탯)</span>
+            <span class="map-badge badge-primary" style="display:inline-block;margin-bottom:10px;">أولاً: شاشة نقط القوة (دوس زرار S — 스탯)</span>
+            <div style="margin-bottom:12px;">
+              ${renderFigure("assets/ui/guide_stat_s_window.png", "شكل شاشة (S) جوه اللعبة: حط في DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S")}
+            </div>
             <h3 style="margin:0 0 8px;color:var(--gold);">${esc(st.headline)}</h3>
-            <p style="margin:0 0 10px;font-size:0.93rem;">${esc(st.detail)}</p>
-            <div class="callout callout-warn" style="margin:0 0 10px;">
+            <p style="margin:0 0 10px;font-size:0.95rem;">${esc(st.detail)}</p>
+            <div class="callout callout-warn" style="margin:0;">
               <strong>🎯 سقف الدقة المطلوب في لفل ${lvl}: ${esc(st.dexTarget)}</strong>
               <div>🚫 إياك تحط ولا نقطة في <strong>STR (힘)</strong> أو <strong>INT (지능)</strong>! كل قوتك في <strong>LUK (운)</strong>.</div>
             </div>
-            ${renderFigure("assets/ui/guide_stat_s_window.png", "شكل شاشة (S) جوه اللعبة: حط في DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S")}
           </div>
 
           <div class="panel-box" style="margin:0;">
-            <span class="map-badge badge-mini" style="display:inline-block;margin-bottom:8px;">ثانياً: شاشة المهارات (دوس زرار K ← ${esc(sk.tabKr)})</span>
+            <span class="map-badge badge-mini" style="display:inline-block;margin-bottom:10px;">ثانياً: شاشة المهارات (دوس زرار K ← ${esc(sk.tabKr)})</span>
+            <div style="margin-bottom:12px;">
+              ${renderFigure("assets/ui/guide_skill_k_keyboard.png", "شكل شاشة المهارات (K) وإزاي تسحب المهارة بالماوس على الكيبورد", "شاشة المهارات K", "شاشة المهارات K والكيبورد")}
+            </div>
             <div class="my-skill-spotlight">
               <img src="${esc(sk.icon)}" alt="${esc(sk.arName)}" />
               <div>
-                <div style="font-size:1.08rem;font-weight:900;color:#fef08a;">${esc(sk.krName)}</div>
-                <div style="font-size:0.92rem;font-weight:700;color:#ffffff;">${esc(sk.arName)}</div>
+                <div style="font-size:1.12rem;font-weight:900;color:#fef08a;">${esc(sk.krName)}</div>
+                <div style="font-size:0.95rem;font-weight:700;color:#ffffff;">${esc(sk.arName)}</div>
               </div>
             </div>
             <div class="callout callout-tip" style="margin:0 0 10px;">
               <strong>✅ تعمل إيه بالنقط دلوقتي؟</strong>
               <div>${esc(sk.actionNow)}</div>
             </div>
-            <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-muted);"><strong>⌨️ إزاي تستعملها:</strong> ${esc(sk.howToUse)}</p>
-            ${renderFigure("assets/ui/guide_skill_k_keyboard.png", "شكل شاشة المهارات (K) وإزاي تسحب المهارة بالماوس على الكيبورد", "شاشة المهارات K", "شاشة المهارات K والكيبورد")}
+            <p style="margin:0;font-size:0.92rem;color:var(--text-muted);"><strong>⌨️ إزاي تستعملها:</strong> ${esc(sk.howToUse)}</p>
           </div>
         </div>
 
@@ -3221,6 +3272,10 @@
           `
               : `<div class="callout callout-info" style="margin:0;"><strong>⭐ نجوم الرمي تبدأ من لفل 10!</strong><div>أول ما توصل لفل 10 وتتحول حرامي هتشتري أول علب نجوم (수비 표창) من صيدلية كيرنينج.</div></div>`
           }
+        </div>
+
+        <div style="margin-bottom:14px;">
+          ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجمات الفاضية (충전) وشراء البوشنات جوه أي بياع في المدينة", "شحن النجمات في المتجر", "شحن النجمات 충전")}
         </div>
 
         <div class="panel-box" style="margin-bottom:0;">
