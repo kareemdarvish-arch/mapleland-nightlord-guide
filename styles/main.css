@@ -3309,3 +3309,348 @@ tr:hover td {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   WHEN-TO-LEAVE TRAFFIC BANNER + LEVEL TIMELINE + REALISTIC NPC/TAXI DIALOG + JOBS HUB
+   ============================================================ */
+.when-to-leave-box {
+  margin-bottom: 14px;
+  border-radius: 13px;
+  border: 2px solid rgba(245, 158, 11, 0.55);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.94));
+  padding: 14px 16px;
+}
+
+.wtl-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wtl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.wtl-stay-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  color: #a7f3d0;
+}
+
+.wtl-leave-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  background: rgba(245, 158, 11, 0.24);
+  border: 1.5px solid var(--gold);
+  color: #fef08a;
+}
+
+.leave-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.leave-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #f59e0b);
+  transition: width 0.25s ease;
+}
+
+.next-spot-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(9, 13, 24, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.next-spot-preview img {
+  width: 96px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.wtl-milestone-alert {
+  margin-top: 9px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.52);
+  color: #f3e8ff;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.level-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.roadmap-mini-card {
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 19, 34, 0.92);
+  border-radius: 11px;
+  padding: 9px;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.roadmap-mini-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.roadmap-mini-card.active {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+}
+
+.roadmap-mini-card img {
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+/* Realistic In-Game MapleLand NPC / Taxi Dialog Window */
+.maple-npc-dialog {
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 2px solid #60a5fa;
+  background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+.maple-npc-dialog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 13px;
+  background: linear-gradient(90deg, #1d4ed8, #1e3a8a);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.maple-npc-dialog-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  align-items: stretch;
+}
+
+.maple-npc-portrait {
+  width: 128px;
+  min-width: 112px;
+  background: rgba(7, 11, 22, 0.88);
+  border: 1.5px solid rgba(147, 197, 253, 0.35);
+  border-radius: 10px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.maple-npc-portrait img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.maple-npc-portrait span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fde68a;
+  line-height: 1.35;
+}
+
+.maple-npc-choices {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.maple-dialog-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: rgba(248, 250, 252, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.maple-dialog-row.is-target {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(245, 158, 11, 0.16));
+  border: 1.5px solid #34d399;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.maple-dialog-row.is-avoid {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1.5px solid #f87171;
+  color: #fecaca;
+}
+
+.maple-dialog-foot {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #93c5fd;
+}
+
+.maple-yes-btn {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.78rem;
+}
+
+/* Interactive White Taxi City Tabs */
+.taxi-city-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.taxi-city-pill {
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.9);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+
+.taxi-city-pill:hover {
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.taxi-city-pill.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #171002;
+  font-weight: 900;
+}
+
+/* Dedicated Jobs Hub & Illustrated Job Step Cards */
+.jobs-hub-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.job-hub-card {
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(13, 19, 34, 0.92);
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transition: all 0.15s ease;
+}
+
+.job-hub-card:hover {
+  border-color: var(--gold);
+}
+
+.job-hub-card.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(16, 185, 129, 0.14));
+  box-shadow: 0 5px 18px rgba(245, 158, 11, 0.2);
+}
+
+.job-hub-card img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.job-step-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.job-items-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+@media (max-width: 680px) {
+  .maple-npc-portrait {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}

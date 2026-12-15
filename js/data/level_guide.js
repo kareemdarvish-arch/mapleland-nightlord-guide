@@ -111,23 +111,27 @@ window.NL_LEVEL_GUIDE = (() => {
   const LEVEL_BRACKETS = [
     {
       min: 0, max: 9, stageIdx: 0,
+      leaveAtLevel: 10,
+      leaveReasonAr: "أول ما توصل لفل 10 و DEX = 25 بالظبط: اركب مركب القبطان (샹크스 #1) ← ثم التاكسي الأبيض رقم #3 (커닝시티) عشان تتحول حرامي نجوم! (مفيش رجوع للجزيرة تاني).",
       jobAr: "مبتدئ على جزيرة البداية", jobKr: "초보자",
       spotTitleAr: "حقول القواقع والفطر على جزيرة البداية",
       spotKr: "달팽이 사냥터 · 암허스트 서쪽",
       routeId: "rt-0-amherst",
-      renderImg: "assets/maps/maple_southperry_render.png",
-      minimapImg: "assets/maps/maple_amherst_minimap.png",
+      renderImg: "assets/maps/snail_field_render.jpg",
+      minimapImg: "assets/maps/snail_field_minimap.png",
       mobs: [
         { ar: "قوقع أخضر وأزرق (لفل 1–4)", kr: "달팽이 · 파란달팽이", img: "assets/mobs/snail.png" },
         { ar: "فطر صغير وقوقع أحمر (لفل 5–9)", kr: "스포아 · 빨간달팽이", img: "assets/mobs/red_snail.png" }
       ],
       whatToDoNow: "افضل ماشي بالسهم اليمين (➡️) من شاشة للتانية واضرب القواقع بزرار (Ctrl) لحد ما توصل لفل 10 بالظبط ويكون رقم الـ DEX في شاشة (S) وصل 25!",
-      weaponNow: { ar: "السيف أو الخنجر البدائي اللي معاك", kr: "기본 무기", copyKr: "", icon: "assets/mobs/snail.png", howAr: "متشتريش أي سلاح هنا! حوّش كل الفلوس اللي بتقع عالأرض بزرار (Z) عشان تركب المركب بـ 150 ميزو وتشتري النجوم في لفل 10." },
+      weaponNow: { ar: "السيف أو الخنجر البدائي اللي معاك", kr: "기본 무기", copyKr: "", icon: "assets/items/fruit_dagger.png", howAr: "متشتريش أي سلاح هنا! حوّش كل الفلوس اللي بتقع عالأرض بزرار (Z) عشان تشتري النجوم في لفل 10 (ومركب القبطان ببلاش بجواب لوكاس)." },
       starNow: null,
       townId: "amherst"
     },
     {
       min: 10, max: 14, stageIdx: 1,
+      leaveAtLevel: 15,
+      leaveReasonAr: "أول ما توصل لفل 15: سيب ساحة الصيد 1، البس سلاح (메바) السريع، وادخل مزرعة الخنازير الخاصة (돼지 농장 ☆) في أقصى يمين هينيسيس!",
       jobAr: "حرامي نجوم مبتدئ (التخصص الأول)", jobKr: "1차 도적 (로그)",
       spotTitleAr: "ساحة الصيد 1 على شمال هينيسيس",
       spotKr: "헤네시스 사냥터 1",
@@ -145,11 +149,13 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 15, max: 19, stageIdx: 1,
+      leaveAtLevel: 20,
+      leaveReasonAr: "أول ما توصل لفل 20: سيب الخنازير فوراً وسافر لأسرع خريطة سولو في اللعبة: صحراء ساهيل 2 (사헬지대 2 ☆) عن طريق التاكسي الأبيض لإلينيا ← مركب أورابيس ← أريانت!",
       jobAr: "حرامي نجوم (التخصص الأول)", jobKr: "1차 도적 (로그)",
       spotTitleAr: "مزرعة الخنازير الخاصة (30 أوضة فاضية ليك لوحدك ☆)",
       spotKr: "돼지 농장 ☆ (جوه 헤네시스 동쪽풀숲)",
       routeId: "rt-1-hen-pig",
-      renderImg: "assets/maps/hhg1_render.png",
+      renderImg: "assets/maps/pig_beach_render.png",
       minimapImg: "assets/maps/pig_beach_minimap.png",
       mobs: [
         { ar: "خنزير عادي", kr: "돼지 (Lv.7)", img: "assets/mobs/pig.png" },
@@ -162,6 +168,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 20, max: 29, stageIdx: 1,
+      leaveAtLevel: 30,
+      leaveReasonAr: "أول ما توصل لفل 30 بالظبط: ارجع لبار مدينة الحرامية كيرنينج (커닝시티) اعمل التخصص الثاني (어쌔신) وبعدها اطلع على برج إياوس دور 94 في لوديبريوم!",
       jobAr: "حرامي نجوم (التخصص الأول)", jobKr: "1차 도적 (로그)",
       spotTitleAr: "صحراء ساهيل 2 وتل العواصف الخاص (35 أوضة فاضية ☆)",
       spotKr: "사헬지대 2 · 모래바람 부는 언덕 ☆",
@@ -179,6 +187,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 30, max: 39, stageIdx: 2,
+      leaveAtLevel: 40,
+      leaveReasonAr: "أول ما توصل لفل 40: سيب برج إياوس، ارجع نص مدينة الألعاب لوديبريوم، وانزل تحت برج الساعة لممر الزمن 1 (시간의 길 1) عشان تلفات الجوانتي الغالية!",
       jobAr: "قاتل النجوم (التخصص الثاني)", jobKr: "2차 어쌔신",
       spotTitleAr: "برج الألعاب إياوس الدور 94 (أو مخبأ الأرانب الخاص ☆)",
       spotKr: "에오스탑 94층 · 북치는 토끼의 은신처 ☆",
@@ -196,6 +206,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 40, max: 45, stageIdx: 2,
+      leaveAtLevel: 46,
+      leaveReasonAr: "أول ما توصل لفل 46: انزل البوابة السفلية يمين من مفترق الساعة على طول لممر الزمن 4 (시간의 길 4) عند Master Chronos!",
       jobAr: "قاتل النجوم (التخصص الثاني)", jobKr: "2차 어쌔신",
       spotTitleAr: "ممر الزمن 1 تحت برج الساعة (فرصة لفات جوانتي غالية!)",
       spotKr: "시간의 길 1 (루디브리엄)",
@@ -212,6 +224,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 46, max: 53, stageIdx: 2,
+      leaveAtLevel: 54,
+      leaveReasonAr: "أول ما توصل لفل 54: سيب مدينة الألعاب لوديبريوم وسافر عن طريق أريانت بالجمل لمدينة العلم ماجاتيا — معمل C-2 المسطح (연구소 C-2 구역)!",
       jobAr: "قاتل النجوم (التخصص الثاني)", jobKr: "2차 어쌔신",
       spotTitleAr: "ممر الزمن 4 تحت برج الساعة (خبرة سريعة وبوشنات مجانية)",
       spotKr: "시간의 길 4 (루디브리엄)",
@@ -228,6 +242,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 54, max: 62, stageIdx: 3,
+      leaveAtLevel: 63,
+      leaveReasonAr: "أول ما توصل لفل 63: اطلع من المبنى اليمين C-2 وامشي على المبنى اللي في أقصى شمال ماجاتيا تدخل أوضة 201 (연구소 201호)!",
       jobAr: "قاتل النجوم (التخصص الثاني)", jobKr: "2차 어쌔신",
       spotTitleAr: "معمل ماجاتيا المسطح C-2 (أرض مستوية بدون سلالم!)",
       spotKr: "마가티아: 알카드노 연구소 C-2 구역",
@@ -245,6 +261,9 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 63, max: 81, stageIdx: 4,
+      leaveAtLevel: 82,
+      milestoneInside: "👑 مهم جداً في النص — عند لفل 70 بالظبط: وقّف صيد، روح اعمل مهمة التخصص التالت (허밋) عشان تفتح التوأم الخفي والقفزة المزدوجة، وارجع كمّل هنا لحد لفل 82!",
+      leaveReasonAr: "أول ما توصل لفل 82 (والتوأم الخفي بتاعك وصل 21): سيب ماجاتيا وسافر مع المرشدة سبينيل (#3 말레이시아 بـ 3,000 ميزو) لملاهي ماليزيا 3!",
       jobAr: "أواخر التخصص الثاني ← بداية التخصص الثالث (70)", jobKr: "어쌔신 → 3차 허밋",
       spotTitleAr: "معمل ماجاتيا أوضة 201 (سطر واحد آمن ومكسب عالي)",
       spotKr: "마가티아: 제뉴미스트 연구소 201호",
@@ -262,6 +281,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 82, max: 91, stageIdx: 4,
+      leaveAtLevel: 92,
+      leaveReasonAr: "أول ما توصل لفل 92: ادخل البوابة اللي في أقصى اليمين تحت جوه ملاهي 3 عشان تدخل مدخل الملاهي المسكونة (스푸키 월드 입구) عند أحصنة الملاهي!",
       jobAr: "الناسك الخفي (التخصص الثالث)", jobKr: "3차 허밋",
       spotTitleAr: "ملاهي ماليزيا 3 (سولو سريع + بيوقع نجوم إلبي!)",
       spotKr: "말레이시아: 판타지 테마파크 3",
@@ -278,6 +299,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 92, max: 104, stageIdx: 5,
+      leaveAtLevel: 105,
+      leaveReasonAr: "أول ما توصل لفل 105 (وتكون البست سلاح ريد كريفن لفل 100): سافر من أورابيس لقرية الغابة ليفري (리프레) وادخل عش التنانين المحمي الخاص (뉴트 보호구역 ☆)!",
       jobAr: "الناسك الخفي (التخصص الثالث)", jobKr: "3차 허밋",
       spotTitleAr: "مدخل الملاهي المسكونة بماليزيا (أماكن وقوف آمنة + لفات غالية!)",
       spotKr: "말레이시아: 스푸키 월드 입구",
@@ -294,6 +317,9 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 105, max: 128, stageIdx: 5,
+      leaveAtLevel: 129,
+      milestoneInside: "👑 مهم جداً في النص — عند لفل 120 بالظبط: روح مدينة الثلج لـ (아레크) ← غابة الكهنة ← العمدة (타타모) + 10 مليون ميزو واعمل التخصص الرابع (나이트로드) سولو، وارجع كمّل هنا لحد لفل 129!",
+      leaveReasonAr: "أول ما توصل لفل 129: طير مع التنين العجوز (코르바) لمعبد الزمن (시간의 신전) واشتغل سولو في ممر الندم 4 وطريق النسيان 1 و 2!",
       jobAr: "تأهيل 120 ← سيد الليل (التخصص الرابع سولو!)", jobKr: "허밋 → 4차 나이트로드",
       spotTitleAr: "عش التنانين المحمي الخاص (30 أوضة فاضية ليك لوحدك ☆)",
       spotKr: "리프레: 뉴트 보호구역 ☆",
@@ -311,6 +337,8 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     {
       min: 129, max: 136, stageIdx: 6,
+      leaveAtLevel: 136,
+      leaveReasonAr: "👑 وصلت نهاية الدليل في قمة السولو! تقدر تكمل هنا في طريق النسيان 2 أو تفتح (망각의 길 4 ☆) مع لبس أقوى أو بارتي.",
       jobAr: "سيد الليل (التخصص الرابع النهائي)", jobKr: "4차 나이트로드",
       spotTitleAr: "معبد الزمن: طريق الندم 4 ثم طريق النسيان 1 و 2",
       spotKr: "시간의 신전: 후회의 길 4 → 망각의 길 1·2",
@@ -742,10 +770,14 @@ window.NL_LEVEL_GUIDE = (() => {
 
   function getPlanForExactLevel(rawLevel) {
     const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLevel) || 0)));
-    const bracket = LEVEL_BRACKETS.find((b) => lvl >= b.min && lvl <= b.max) || LEVEL_BRACKETS[0];
+    const bIdx = LEVEL_BRACKETS.findIndex((b) => lvl >= b.min && lvl <= b.max);
+    const idx = bIdx >= 0 ? bIdx : 0;
+    const bracket = LEVEL_BRACKETS[idx];
+    const nextBracket = idx < LEVEL_BRACKETS.length - 1 ? LEVEL_BRACKETS[idx + 1] : null;
     return {
       level: lvl,
       bracket,
+      nextBracket,
       stats: getStatsAtLevel(lvl),
       skill: getSkillAtLevel(lvl),
       jobAlert: getJobAlert(lvl),
