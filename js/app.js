@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_UI_KEY = "nl_ml20_ui_v3";
+  const STORAGE_UI_KEY = "nl_ml20_ui_v4";
 
   const META_20 = window.NL_META_20 || [];
   const BEGINNER = window.NL_BEGINNER_GUIDE || {};
@@ -23,7 +23,11 @@
   ];
 
   const state = {
-    view: "mylevel",
+    view: "journey",
+    chapterId: "ch-start",
+    refTab: "weapons",
+    routeShowAll: false,
+    inlineQuizQuery: "",
     myLevel: 1,
     myStep: "spot",
     myRouteId: "",
@@ -150,11 +154,14 @@
     try {
       const savedUi = JSON.parse(localStorage.getItem(STORAGE_UI_KEY) || "{}");
       if (savedUi && typeof savedUi === "object") {
-        if (["mylevel", "onboarding", "jobs", "stages", "beginner", "travel", "gear", "tools"].includes(savedUi.view)) {
+        if (["journey", "gear", "travel", "tools"].includes(savedUi.view)) {
           state.view = savedUi.view;
         }
-        if (["job-1", "job-2", "job-3", "job-4"].includes(savedUi.activeJobId)) {
-          state.activeJobId = savedUi.activeJobId;
+        if (savedUi.chapterId && LEVEL_GUIDE?.JOURNEY_CHAPTERS?.some((c) => c.id === savedUi.chapterId)) {
+          state.chapterId = savedUi.chapterId;
+        }
+        if (["weapons", "cities", "controls"].includes(savedUi.refTab)) {
+          state.refTab = savedUi.refTab;
         }
         if (["lith", "kerning", "henesys", "ellinia", "perion"].includes(savedUi.taxiFromCity)) {
           state.taxiFromCity = savedUi.taxiFromCity;
@@ -162,20 +169,17 @@
         if (Number.isInteger(savedUi.myLevel) && savedUi.myLevel >= 0 && savedUi.myLevel <= 136) {
           state.myLevel = savedUi.myLevel;
         }
-        if (["job", "spot", "route", "build", "gear"].includes(savedUi.myStep)) {
-          state.myStep = savedUi.myStep;
-        }
         if (Number.isInteger(savedUi.onboardingIdx) && savedUi.onboardingIdx >= 0 && savedUi.onboardingIdx < (ONBOARDING.STEPS?.length || 9)) {
           state.onboardingIdx = savedUi.onboardingIdx;
+        }
+        if (Number.isInteger(savedUi.myJobStepIdx) && savedUi.myJobStepIdx >= 0) {
+          state.myJobStepIdx = savedUi.myJobStepIdx;
         }
         if (["move", "ui", "taxis", "towns", "dict", "faq"].includes(savedUi.beginnerTab)) {
           state.beginnerTab = savedUi.beginnerTab;
         }
         if (Number.isInteger(savedUi.stageIdx) && savedUi.stageIdx >= 0 && savedUi.stageIdx < STAGES.length) {
           state.stageIdx = savedUi.stageIdx;
-        }
-        if (SUBTABS.some((t) => t.id === savedUi.subtab)) {
-          state.subtab = savedUi.subtab;
         }
       }
     } catch (_) {}
@@ -187,25 +191,34 @@
         STORAGE_UI_KEY,
         JSON.stringify({
           view: state.view,
+          chapterId: state.chapterId,
+          refTab: state.refTab,
           myLevel: state.myLevel,
-          myStep: state.myStep,
           onboardingIdx: state.onboardingIdx,
-          activeJobId: state.activeJobId,
+          myJobStepIdx: state.myJobStepIdx,
           taxiFromCity: state.taxiFromCity,
           beginnerTab: state.beginnerTab,
-          stageIdx: state.stageIdx,
-          subtab: state.subtab
+          stageIdx: state.stageIdx
         })
       );
     } catch (_) {}
   }
 
-  function renderFigure(src, caption, alt = "", title = "", extraClass = "") {
+  function cleanKrLabel(val) {
+    if (!val) return "";
+    return String(val)
+      .replace(/\s*\([A-Za-z0-9\s,&'→\-.:/+]+\)/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function renderFigure(src, caption, alt = "", title = "", extraClass = "", lazy = false) {
     if (!src) return "";
     const cls = typeof extraClass === "string" && extraClass.trim() ? ` ${esc(extraClass.trim())}` : "";
+    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : "";
     return `
       <figure class="zoomable-figure${cls}" data-src="${esc(src)}" data-title="${esc(title || caption || alt)}" data-caption="${esc(caption)}">
-        <img src="${esc(src)}" alt="${esc(alt || caption)}" />
+        <img src="${esc(src)}" alt="${esc(alt || caption)}"${lazyAttr} />
         ${
           caption
             ? `<figcaption><span class="zoom-pill">🔍 تكبير الصورة</span><span>${esc(caption)}</span></figcaption>`
@@ -276,10 +289,11 @@
     `;
   }
 
-  function renderAnnotatedWorldMap(wm) {
+  function renderAnnotatedWorldMap(wm, lazy = false) {
     wmUid += 1;
     const uid = wmUid;
     const svgHtml = buildWorldMapSvgOverlay(wm, uid);
+    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : "";
     const legendHtml = (wm.nodes || [])
       .map(
         (n) => `
@@ -307,7 +321,7 @@
           </div>
         </div>
         <div class="wm-canvas-wrap" style="aspect-ratio:${esc(wm.width || 640)} / ${esc(wm.height || 470)};" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
-          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" width="${esc(wm.width || 640)}" height="${esc(wm.height || 470)}" />
+          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" width="${esc(wm.width || 640)}" height="${esc(wm.height || 470)}"${lazyAttr} />
           ${svgHtml}
           <span class="wm-zoom-hint">🔍 تكبير الخريطة والخطوط</span>
         </div>
@@ -350,15 +364,16 @@
     `;
   }
 
-  function renderMiniMapThumb(src, prefixLabel, kr, en, portalObj) {
+  function renderMiniMapThumb(src, prefixLabel, kr, en, portalObj, lazy = false) {
     if (!src) return "";
     const portalSvg = buildMinimapPortalSvg(portalObj);
     const noteText = portalObj && portalObj.label ? portalObj.label : "";
-    const capText = noteText ? `${en} · علامة البوابة: ${noteText}` : `${en} — اضغط للتكبير`;
+    const capText = noteText ? `${kr} · علامة البوابة: ${noteText}` : `${kr} — اضغط للتكبير`;
+    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : "";
     return `
       <div class="mini-map-thumb" data-src="${esc(src)}" data-title="${esc(prefixLabel)}: ${esc(kr)}" data-caption="${esc(capText)}">
         <div class="mini-map-canvas">
-          <img src="${esc(src)}" alt="${esc(en)}" />
+          <img src="${esc(src)}" alt="${esc(en || kr)}"${lazyAttr} />
           ${portalSvg}
         </div>
         <span>${esc(prefixLabel)}: ${esc(kr)} 🔍</span>
@@ -529,7 +544,7 @@
     `;
   }
 
-  function renderDetailedRoutes(routes) {
+  function renderDetailedRoutes(routes, lazy = false) {
     if (!routes || !routes.length) return "";
     return routes
       .map(
@@ -544,7 +559,7 @@
         </div>
         ${
           route.screenshot
-            ? `<div style="margin:12px 0;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title)}</div>`
+            ? `<div style="margin:12px 0;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title, "", lazy)}</div>`
             : ""
         }
         <div class="route-steps">
@@ -555,17 +570,17 @@
               <span class="step-num">${idx + 1}</span>
               <div style="flex:1;">
                 <div class="route-transition-bar">
-                  <span class="map-name-chip">${esc(st.fromKr)} (${esc(st.fromEn)})</span>
+                  <span class="map-name-chip">${esc(cleanKrLabel(st.fromKr) || st.fromKr)}</span>
                   <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
-                  <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
+                  <span class="map-name-chip target-chip">${esc(cleanKrLabel(st.toKr) || st.toKr)}</span>
                 </div>
                 ${
                   st.fromMinimap || st.toMinimap
                     ? `
                       <div class="step-minimap-pair">
-                        ${renderMiniMapThumb(st.fromMinimap, "مكانك دلوقتي", st.fromKr, st.fromEn, st.fromPortal)}
+                        ${renderMiniMapThumb(st.fromMinimap, "مكانك دلوقتي", cleanKrLabel(st.fromKr) || st.fromKr, st.fromEn, st.fromPortal, lazy)}
                         <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
-                        ${renderMiniMapThumb(st.toMinimap, "البوابة بتوديك", st.toKr, st.toEn, st.toPortal)}
+                        ${renderMiniMapThumb(st.toMinimap, "البوابة بتوديك", cleanKrLabel(st.toKr) || st.toKr, st.toEn, st.toPortal, lazy)}
                       </div>
                     `
                     : ""
@@ -1307,7 +1322,16 @@
 
         ${
           stepObj.openQuizBtn || (job.id === "job-3" && idx === total - 1)
-            ? `<div style="margin-top:12px;"><button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:10px 16px;font-size:0.92rem;">🧮 افتح أداة حل امتحان الصخرة الـ 60 سؤال فوراً (بحث بالكوري!)</button></div>`
+            ? `
+              <div class="inline-quiz-box">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                  <strong style="color:#fde68a;font-size:0.96rem;">🧮 حل الـ 5 أسئلة بتوع الصخرة فوراً هنا (انسخ أو اكتب أول كلمتين كوري من السؤال):</strong>
+                  <button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:5px 10px;">📖 الجدول الكامل للـ 60 سؤال</button>
+                </div>
+                <input type="search" id="inlineQuizSearchInput" style="width:100%;padding:9px 12px;border-radius:8px;background:#070b14;color:#fff;border:1.5px solid #38bdf8;font-family:inherit;font-size:0.92rem;" placeholder="اكتب أول كلمتين كوري من السؤال (مثلاً: 도둑، 하인즈، 아레크، 스톤볼)..." value="${esc(state.inlineQuizQuery)}" />
+                <div id="inlineQuizResults">${renderInlineQuizRowsHtml()}</div>
+              </div>
+            `
             : ""
         }
       </div>
@@ -1987,25 +2011,26 @@
     }
 
     return filtered
-      .map(
-        (reg) => `
+      .map((reg, rIdx) => {
+        const isLazy = rIdx > 0;
+        return `
       <div class="panel-box">
         <div style="margin-bottom:12px;">
           <h3 style="margin:0 0 4px;">🌍 ${esc(reg.region)}</h3>
           <span class="skill-kr-big">${esc(reg.krRegion)}</span>
         </div>
-        ${(reg.annotatedMaps || []).map(renderAnnotatedWorldMap).join("")}
+        ${(reg.annotatedMaps || []).map((wm) => renderAnnotatedWorldMap(wm, isLazy)).join("")}
         ${
           (reg.extraImages || []).length
             ? `<div class="map-media-grid ${(reg.extraImages || []).length > 1 ? "two-col" : ""}" style="padding:0;margin-bottom:14px;">${reg.extraImages
-                .map((ex) => renderFigure(ex.src, ex.caption, ex.caption, reg.region))
+                .map((ex) => renderFigure(ex.src, ex.caption, ex.caption, reg.region, "", isLazy))
                 .join("")}</div>`
             : ""
         }
-        ${renderDetailedRoutes(reg.routes)}
+        ${renderDetailedRoutes(reg.routes, isLazy)}
       </div>
-    `
-      )
+    `;
+      })
       .join("");
   }
 
@@ -2044,57 +2069,65 @@
       .join("");
   }
 
+  function renderInlineQuizRowsHtml() {
+    const q = (state.inlineQuizQuery || "").trim().toLowerCase();
+    const list = (TOOLS_DATA.quiz60 || []).filter((item) => {
+      if (!q) return true;
+      return `${item.no} ${item.questionKr} ${item.answerKr} ${item.arHint}`.toLowerCase().includes(q);
+    });
+    const shown = list.slice(0, 6);
+    if (!shown.length) {
+      return `<div style="color:#fca5a5;font-size:0.86rem;margin-top:8px;">مفيش سؤال مطابق لـ "${esc(state.inlineQuizQuery)}" — جرب حرفين كوري من السؤال (مثلاً: 도둑 أو 하인즈 أو 스톤볼).</div>`;
+    }
+    return shown
+      .map(
+        (it) => `
+      <div class="inline-quiz-row">
+        <div style="flex:1;min-width:220px;">
+          <strong style="color:#fde68a;font-size:0.88rem;">#${it.no} · ${esc(it.questionKr)}</strong>
+          <span style="display:block;font-size:0.78rem;color:#cbd5e1;">${esc(it.arHint)}</span>
+        </div>
+        <span class="tier-pill-best" style="font-size:0.84rem;">✅ ${esc(it.answerKr)}</span>
+      </div>
+    `
+      )
+      .join("");
+  }
+
   function renderGearView() {
     const view = document.getElementById("view-gear");
     if (!view) return;
+    promptRegistry.clear();
+
+    const refTab = ["weapons", "cities", "controls"].includes(state.refTab) ? state.refTab : "weapons";
+    const allTowns = BEGINNER.townMerchants || [];
+    const selectedTown = state.beginnerTownId || "kerning";
+    const townIdsToShow = state.townQuery.trim() ? null : selectedTown === "all" ? null : [selectedTown];
 
     const dropCategories = [
-      { key: "hats", label: "🎩 الخوذ (Hats)" },
-      { key: "gloves", label: "🧤 القفازات (Gloves)" },
-      { key: "shoes", label: "🥾 الأحذية (Shoes)" },
-      { key: "overallsAndSets", label: "👘 الأفرولات والطقم (Top/Bottom/Overall)" },
-      { key: "capesAndEarrings", label: "🧣 الكيب والحلقان (Cape & Earrings)" }
+      { key: "hats", label: "🎩 الخوذ" },
+      { key: "gloves", label: "🧤 القفازات" },
+      { key: "shoes", label: "🥾 الأحذية" },
+      { key: "overallsAndSets", label: "👘 الأفرولات والطقم" },
+      { key: "capesAndEarrings", label: "🧣 الكيب والحلقان" }
     ];
 
-    view.innerHTML = `
+    let tabBody = "";
+    if (refTab === "weapons") {
+      tabBody = `
       <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;">📊 1. أولوية تطوير الجير في MapleLand 2.0 (متشتريش بالترتيب الغلط!)</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("ترتيب أولوية شراء الجير والصرف في MapleLand 2.0", (GEAR_DATA.upgradePriority || []).map((p) => `${p.step}. ${p.goal}: ${p.item} -> ${p.rule}`)), "🤖 برومبت AI: شرح ترتيب الصرف وشراء السوق", true) : ""}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">🛒 إزاي تشتري سلاح أو نجوم من السوق الكوري (بدون كتابة كوري!)</h3>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("اختيار الأسلحة وترقياتها وشراء السوق من لفل 10 لـ 120", (GEAR_DATA.claws || []).map((c) => `Lv.${c.level} ${c.name} (${c.reqDex}): ${c.note}`)), "🤖 برومبت AI: شرح السوق والأسلحة", true) : ""}
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الترتيب</th>
-                <th>الهدف</th>
-                <th>الجير المطلوب</th>
-                <th>القاعدة الذهبية في 2.0</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${(GEAR_DATA.upgradePriority || [])
-                .map(
-                  (p) => `
-                <tr>
-                  <td><span class="step-num">${p.step}</span></td>
-                  <td><strong>${esc(p.goal)}</strong></td>
-                  <td><span class="kr-tag">${esc(p.item)}</span></td>
-                  <td>${esc(p.rule)}</td>
-                </tr>
-              `
-                )
-                .join("")}
-            </tbody>
-          </table>
+        <div class="job-step-media-grid" style="margin-bottom:14px;">
+          ${renderFigure("assets/ui/guide_market_search_buy.png", "انسخ الكلمة الكوري من هنا ← افتح السوق (거래소) ← الصق بـ Ctrl+V ← اختار الأرخص واشترِ!", "الشراء من السوق الكوري", "الشراء من السوق الكوري")}
+          ${renderFigure("assets/ui/guide_shop_recharge.png", "ولما النجوم تفضى (0개) إوعى ترميها! دوس زرار (충전) جوه أي بياع بوشن عشان تشحنها!", "شحن النجمات 충전", "شحن النجمات في المحل")}
         </div>
       </div>
 
       <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;">🗡️ 2. أسلحة الحرامي (아대) من لفل 10 لـ 120 + زرار نسخ الاسم الكوري للبحث في السوق</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("اختيار الأسلحة وترقياتها وحساب الدقة DEX من لفل 10 لـ 120", (GEAR_DATA.claws || []).map((c) => `Lv.${c.level} ${c.name} (${c.reqDex}): ${c.note}`)), "🤖 برومبت AI: مقارنة الأسلحة وشرط الـ DEX", true) : ""}
-        </div>
+        <h3 style="margin:0 0 12px;">🗡️ 1. أسلحة الحرامي (아대) من لفل 10 لـ 120 + زرار نسخ الاسم الكوري</h3>
         <div class="gear-grid">
           ${(GEAR_DATA.claws || [])
             .map(
@@ -2103,7 +2136,7 @@
               <div class="gear-icon-frame"><img src="${esc(c.icon)}" alt="${esc(c.name)}" class="pixel-art" /></div>
               <div class="gear-info">
                 <span class="gear-slot-tag">لفل ${c.level} · ${esc(c.reqDex)}</span>
-                <h4>${esc(c.name)}</h4>
+                <h4>${esc(cleanKrLabel(c.name) || c.name)}</h4>
                 <p><strong>تجيبه منين:</strong> ${esc(c.source)}<br/>${esc(c.note)}</p>
                 ${c.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(c.copyKr, "انسخ للبحث في السوق")}</div>` : ""}
               </div>
@@ -2115,13 +2148,7 @@
       </div>
 
       <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h3 style="margin:0;">⭐ 3. نجوم الرمي (표창) بالترتيب + زرار نسخ الاسم الكوري للبحث في السوق</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("مقارنة نجوم الرمي من سوبي لحد هوابي", (GEAR_DATA.stars || []).map((s) => `${s.name} (${s.att}): ${s.advice}`)), "🤖 برومبت AI: أشتري أني نجوم وإزاي أشحنها؟", true) : ""}
-        </div>
-        <div style="margin-bottom:14px;">
-          ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن علب النجوم الفاضية بزرار (충전) جوه أي بياع بوشن بدل ما ترميها!", "شحن النجمات 충전", "شحن النجمات في المحل")}
-        </div>
+        <h3 style="margin:0 0 12px;">⭐ 2. نجوم الرمي (표창) بالترتيب + زرار نسخ الاسم الكوري للسوق</h3>
         <div class="gear-grid">
           ${(GEAR_DATA.stars || [])
             .map(
@@ -2130,7 +2157,7 @@
               <div class="gear-icon-frame"><img src="${esc(s.icon)}" alt="${esc(s.name)}" class="pixel-art" /></div>
               <div class="gear-info">
                 <span class="gear-slot-tag">لفل ${s.level} · ${esc(s.att)}</span>
-                <h4>${esc(s.name)}</h4>
+                <h4>${esc(cleanKrLabel(s.name) || s.name)}</h4>
                 <p>${esc(s.advice)}</p>
                 ${s.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(s.copyKr, "انسخ للبحث في السوق")}</div>` : ""}
               </div>
@@ -2144,8 +2171,8 @@
       <details class="tier-details tier-alts" style="margin-bottom:14px;">
         <summary>
           <div>
-            <span>📜 4. أماكن تجار لفات التقوية المضمونة 100% (اضغط للفتح لما تحب تطوّر روب الحمام أو الجزمة!)</span>
-            <span class="tier-summary-sub">مخفية هنا عشان الصفحة تفضل هادية ومنظمة — افتحها وقت الشراء</span>
+            <span>📜 3. أماكن تجار لفات التقوية 100% (روب الحمام والجزمة — اضغط للفتح)</span>
+            <span class="tier-summary-sub">تاجر أريانت تولكاس (트루카스) وتاجر إياوس 44 (미르겔)</span>
           </div>
         </summary>
         <div class="tier-details-body">
@@ -2182,16 +2209,12 @@
       <details class="tier-details tier-extras">
         <summary>
           <div>
-            <span>🦊 5. جداول الطواقي واللبس والجوانتيات اللي بتقع من الوحوش (اضغط للفتح)</span>
-            <span class="tier-summary-sub">الطاقية الخوص (갈색 삿갓) والجوانتي البني (노가다 목장갑) هما أهم قطعتين للسولو!</span>
+            <span>🦊 4. جداول الطواقي واللبس والجوانتيات (اضغط للفتح)</span>
+            <span class="tier-summary-sub">الطاقية الخوص (갈색 삿갓) والجوانتي البني (노가다 목장갑) هما الأهم</span>
           </div>
         </summary>
         <div class="tier-details-body">
           <div class="panel-box" style="margin-bottom:0;">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <h3 style="margin:0;">جداول دروع الحرامي الكاملة</h3>
-              ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("دروب الدروع والطواقي والجوانتيات للحرامي + المقارنة بالشراء", ["التركيز دايماً على +هجوم و +DEX مش الدفاع"]), "🤖 برومبت AI: أشتري اللبس ده ولا أصطاده؟", true) : ""}
-            </div>
             <div class="subtabs-bar" style="background:transparent;border:none;padding:0 0 12px;">
               ${dropCategories
                 .map(
@@ -2202,7 +2225,7 @@
                 .join("")}
             </div>
             <div class="filter-bar">
-              <input type="search" id="gearDropSearchInput" placeholder="ابحث باسم القطعة أو الوحش أو اللفل (مثلاً: 삿갓, 가운, Pilfer)..." value="${esc(state.gearDropQuery)}" />
+              <input type="search" id="gearDropSearchInput" placeholder="ابحث باسم القطعة أو الوحش أو اللفل (مثلاً: 삿갓, 가운)..." value="${esc(state.gearDropQuery)}" />
             </div>
             <div class="table-wrap">
               <table>
@@ -2222,6 +2245,112 @@
           </div>
         </div>
       </details>
+      `;
+    } else if (refTab === "cities") {
+      tabBody = `
+      <div class="panel-box">
+        <h3 style="margin:0 0 10px;">🚕 التاكسي الأبيض (중형택시 ✅) والسفن بين القارات بالصور</h3>
+        <div class="job-step-media-grid" style="margin-bottom:14px;">
+          ${renderFigure("assets/ui/guide_white_vs_black_taxi.png", "الفرق بين التاكسي الأبيض للمدن (중형택시 ✅) والتاكسي الأسود الفخ (모범택시 🚫)", "التاكسي الأبيض والأسود", "التاكسي الأبيض مقابل الأسود")}
+          ${renderFigure("assets/ui/guide_orbis_ship_balrog.png", "دليل مركب إلينيا والكابينة (선실) ومطار أورابيس (이프) بالصور", "مركب إلينيا ومطار أورابيس", "السفر بين القارات بالصور")}
+        </div>
+        ${renderWhiteTaxiInteractiveBox()}
+      </div>
+
+      <div class="panel-box" id="beginnerTownMerchantsSection" style="margin-bottom:0;">
+        <h3>🏪 اختار المدينة اللي واقف فيها حالياً — شوف خريطتها وبيّاع البوشن وشحن النجمات (충전) والتاكسي</h3>
+        <div class="town-picker-bar">
+          <label for="beginnerTownSelect" style="font-weight:800;font-size:0.9rem;color:#7dd3fc;">📍 أنا واقف دلوقتي في مدينة:</label>
+          <select id="beginnerTownSelect" class="town-picker-select">
+            ${allTowns
+              .map(
+                (tm) => `<option value="${esc(tm.id)}" ${selectedTown === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+              )
+              .join("")}
+            <option value="all" ${selectedTown === "all" ? "selected" : ""}>📚 عرض كل الـ 15 مدينة</option>
+          </select>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="townSearchInput" placeholder="أو ابحث باسم المدينة بالعربي أو الكوري (مثلاً: 커닝시티, كيرنينج, ماجاتيا, ليفري)..." value="${esc(state.townQuery)}" />
+        </div>
+        <div id="townMerchantsContainer" class="${townIdsToShow ? "single-city-wrap" : ""}">
+          ${renderTownMerchantCards(townIdsToShow, state.townQuery)}
+        </div>
+      </div>
+      `;
+    } else {
+      tabBody = `
+      <div class="panel-box">
+        <h3>⌨️ دليل الزراير والبوابات وشاشات [S] و [K] بالصور</h3>
+        <div class="job-step-media-grid" style="margin-bottom:14px;">
+          ${renderFigure("assets/ui/guide_controls_portals.png", "الحركة، الضرب، دخول البوابات بسهم فوق (↑)، ورموز الخريطة الصغيرة فوق عالشمال", "الحركة والبوابات", "أساسيات الحركة والبوابات")}
+          ${renderFigure("assets/ui/guide_stat_s_window.png", "شاشة نقط القوة (S): DEX على قد السلاح وكل الباقي في LUK", "شاشة النقط S", "توزيع النقط S")}
+          ${renderFigure("assets/ui/guide_skill_k_keyboard.png", "شاشة المهارات (K): تطوير المهارات بزرار [+] وسحبها بالماوس على الكيبورد", "شاشة المهارات K", "شاشة المهارات K")}
+          ${renderFigure("assets/ui/guide_shop_recharge.png", "شحن النجوم الفاضية بزرار (충전) جوه أي بياع بوشن", "شحن النجوم 충전", "شحن النجوم")}
+        </div>
+        <h4 style="margin:10px 0 8px;color:var(--gold);">⌨️ أفضل ترتيب زراير كيبورد جاهز:</h4>
+        <div class="quickslot-grid">
+          ${(BEGINNER.quickslotPreset || [])
+            .map(
+              (q) => `
+            <div class="quickslot-cell">
+              <span class="quickslot-key">${esc(q.key)}</span>
+              <img src="${esc(q.img)}" alt="${esc(q.label)}" />
+              <span class="quickslot-label">${esc(q.label)}</span>
+              <span class="quickslot-kr">${esc(q.kr)}</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>🇰🇷 قاموس الكلمات الكورية المهمة جوه اللعبة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الكلمة الكوري زي ما مرسومة في اللعبة</th>
+                <th>معناها بالمصري البسيط</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(BEGINNER.koreanDictionary || [])
+                .map(
+                  (d) => `
+                <tr>
+                  <td><span class="skill-kr-big" style="font-size:1.04rem;">${esc(d.kr)}</span></td>
+                  <td>${esc(d.mean)}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-box" id="beginnerFaqSection" style="margin-bottom:0;">
+        <h3>❓ أسئلة سريعة للمبتدئ</h3>
+        <div class="filter-bar">
+          <input type="search" id="faqSearchInput" placeholder="ابحث عن أي سؤال (مثلاً: كيبورد، نجمات، بوابة، سفينة، تحول)..." value="${esc(state.faqQuery)}" />
+        </div>
+        <div id="faqListContainer">
+          ${renderFaqListHtml()}
+        </div>
+      </div>
+      `;
+    }
+
+    view.innerHTML = `
+      <div class="ref-sub-pills" role="tablist" aria-label="أقسام المرجع">
+        <button type="button" class="beginner-topic-btn ${refTab === "weapons" ? "active" : ""}" data-ref-tab="weapons">🗡️ 1. الأسلحة والنجوم والسوق</button>
+        <button type="button" class="beginner-topic-btn ${refTab === "cities" ? "active" : ""}" data-ref-tab="cities">🏪 2. بيّاع البوشن والتاكسي في كل مدينة</button>
+        <button type="button" class="beginner-topic-btn ${refTab === "controls" ? "active" : ""}" data-ref-tab="controls">⌨️ 3. زراير اللعبة والقاموس الكوري</button>
+        <button type="button" class="btn-next-wizard" data-go-journey="1" style="margin-right:auto;">🚀 ارجع لرحلتك خطوة بخطوة ⬅️</button>
+      </div>
+      ${tabBody}
     `;
   }
 
@@ -2529,15 +2658,74 @@
     return null;
   }
 
-  function renderOnboardingView() {
-    const view = document.getElementById("view-onboarding");
-    if (!view || !ONBOARDING.STEPS || !ONBOARDING.STEPS.length) return;
-    promptRegistry.clear();
+  function goToChapter(chapterId, resetStep = true) {
+    const chapters = LEVEL_GUIDE?.JOURNEY_CHAPTERS || [];
+    const ch = chapters.find((c) => c.id === chapterId) || chapters[0];
+    if (!ch) return;
+    state.chapterId = ch.id;
+    state.myLevel = ch.focusLvl || 1;
+    state.routeShowAll = false;
+    state.myStationIdx = 0;
+    if (resetStep) {
+      if (ch.type === "job") {
+        state.myJobId = ch.jobId;
+        state.myJobStepIdx = 0;
+      } else if (ch.type === "onboarding") {
+        state.onboardingIdx = 0;
+      }
+    }
+    const hdrInput = document.getElementById("levelJumpInput");
+    if (hdrInput) hdrInput.value = String(state.myLevel);
+    saveUiState();
+    if (state.view !== "journey") {
+      switchView("journey");
+    } else {
+      renderJourneyView();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-    const steps = ONBOARDING.STEPS;
+  function renderJourneyChapterBar(chapters, ch, chIdx) {
+    return `
+      <div class="journey-topbar">
+        <div class="journey-topbar-row">
+          <div>
+            <span class="ob-card-badge" style="margin-bottom:4px;">المرحلة ${chIdx + 1} من ${chapters.length} · رحلة موحدة من الصفر لـ 136</span>
+            <h2 style="margin:0;font-size:1.22rem;color:#ffffff;">${esc(ch.shortLabel)}</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <label for="journeyChapterSelect" style="font-size:0.84rem;font-weight:800;color:#7dd3fc;">📍 نطّ لأي مرحلة:</label>
+            <select id="journeyChapterSelect" class="town-picker-select" style="min-width:230px;">
+              ${chapters
+                .map(
+                  (c, i) => `<option value="${esc(c.id)}" ${c.id === ch.id ? "selected" : ""}>${i + 1}. ${esc(c.shortLabel)}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+        </div>
+        <div class="journey-chapter-strip" role="tablist" aria-label="مراحل الرحلة الكاملة">
+          ${chapters
+            .map(
+              (c, i) => `
+            <button type="button" class="journey-ch-pill ${c.type === "job" ? "is-job" : ""} ${c.id === ch.id ? "active" : i < chIdx ? "is-done" : ""}" data-chapter-id="${esc(c.id)}">
+              ${i < chIdx ? "✅ " : ""}${esc(c.shortLabel)}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderJourneyOnboarding(ch, chIdx, chapters) {
+    const steps = ONBOARDING.STEPS || [];
     const idx = Math.max(0, Math.min(steps.length - 1, state.onboardingIdx || 0));
     state.onboardingIdx = idx;
     const st = steps[idx];
+    if (!st) return "";
+    const nextCh = chapters[chIdx + 1];
 
     const visualsList = st.visuals && st.visuals.length
       ? st.visuals
@@ -2546,62 +2734,7 @@
       : [];
 
     const visualsHtml = visualsList.length
-      ? `
-        <div class="job-step-media-grid" style="margin-bottom:14px;">
-          ${visualsList.map((v) => renderFigure(v.src, v.caption || st.title, st.title, st.title)).join("")}
-        </div>
-      `
-      : "";
-
-    const nameGenHtml = st.hasNameGenerator
-      ? `
-        <div class="ai-name-box">
-          <strong style="display:block;font-size:1.02rem;color:#e9d5ff;">🤖 صانع الأسماء الكورية لشخصيتك بالـ AI (يطابق قوانين MapleLand 100%)</strong>
-          <span style="font-size:0.85rem;color:#cbd5e1;">اكتب اسمك بالعربي أو فكرة بتحبها، وهنفتحلك برومبت AI منسوخ جاهز يطلّعلك 15 اسم كوري فخم ونادر عشان تلزقه بـ <kbd>Ctrl+V</kbd> جوه اللعبة:</span>
-          <div class="ai-name-form">
-            <div class="calc-field" style="margin:0;">
-              <label for="obNameIdeaInput">اسمك أو اللقب اللي تحبه بالعربي</label>
-              <input id="obNameIdeaInput" type="text" placeholder="مثلاً: كريم، شبح الليل، نجم البرق، قمر الظلام..." value="${esc(state.nameIdea)}" />
-            </div>
-            <div class="calc-field" style="margin:0;">
-              <label for="obNameStyleSelect">ستايل الاسم الكوري</label>
-              <select id="obNameStyleSelect">
-                <option value="nightlord_cool" ${state.nameStyle === "nightlord_cool" ? "selected" : ""}>🔥 فخم وهيبة لحرامي النجوم</option>
-                <option value="arabic_phonetic" ${state.nameStyle === "arabic_phonetic" ? "selected" : ""}>🗣️ على نفس نطق اسمي العربي بالكوري</option>
-                <option value="short_rare" ${state.nameStyle === "short_rare" ? "selected" : ""}>💎 قصير ونادر (حرفين أو 3 مش مكرر)</option>
-              </select>
-            </div>
-            <button type="button" id="obGenerateAiNameBtn" class="btn-ai-copy-main" style="white-space:nowrap;">✨ ولّد 15 اسم كوري بالـ AI</button>
-          </div>
-
-          <div style="margin-top:14px;">
-            <span style="font-size:0.83rem;font-weight:800;color:#fde68a;">⚡ أو انسخ اسم كوري فخم جاهز فوراً (بمعناه ونطقه):</span>
-            <div class="ai-name-samples">
-              ${(ONBOARDING.SAMPLE_KOREAN_NAMES || [])
-                .map(
-                  (nm) => `
-                <div class="name-sample-chip">
-                  <div>
-                    <strong>${esc(nm.kr)}</strong>
-                    <small>${esc(nm.mean)} · (${esc(nm.pron)})</small>
-                  </div>
-                  ${renderCopyKrBtn(nm.kr, "انسخ")}
-                </div>
-              `
-                )
-                .join("")}
-            </div>
-          </div>
-
-          <div class="dup-check-mock">
-            <span style="font-weight:900;color:#7dd3fc;">🔍 شكل فحص الاسم جوه اللعبة:</span>
-            <span class="kr-tag">خانة الاسم ← Ctrl+V</span>
-            <span class="kr-tag" style="background:rgba(245,158,11,0.2);color:#fef08a;">اضغط زرار: 중복확인</span>
-            <span style="color:#6ee7b7;font-weight:800;">✅ 사용 가능한 이름입니다 = متاح!</span>
-            <span style="color:#fca5a5;font-weight:800;">🚫 이미 사용중인 이름 = مستخدم (جرّب غيره)</span>
-          </div>
-        </div>
-      `
+      ? `<div class="job-step-media-grid" style="margin-bottom:14px;">${visualsList.map((v) => renderFigure(v.src, v.caption || st.title, st.title, st.title)).join("")}</div>`
       : "";
 
     const npcsHtml =
@@ -2615,7 +2748,7 @@
               <img src="${esc(nc.img)}" alt="${esc(nc.name)}" class="pixel-art" />
               <div>
                 <strong>${esc(nc.name)}</strong>
-                <span style="display:block;font-size:0.78rem;color:var(--text-muted);">${esc(nc.note || "")}</span>
+                ${nc.note ? `<span style="display:block;font-size:0.78rem;color:var(--text-muted);">${esc(nc.note)}</span>` : ""}
               </div>
             </div>
           `
@@ -2625,78 +2758,98 @@
       `
         : "";
 
-    view.innerHTML = `
-      <div class="onboarding-shell">
-        <div class="ob-hero-strip">
-          <div>
-            <h2>🚀 رحلة البداية المصوّرة في MapleLand (메이플랜드): من فتح اللعبة وعمل الشخصية لحد كيرنينج سيتي</h2>
-            <p>كل خطوة قدامك بالصورة والتفصيل الممل — امشي خطوة واحدة في المرة ومستحيل تغلط!</p>
-          </div>
-          <button type="button" class="btn-lvl-adj" data-go-mylevel="1">🧭 عندي شخصية خلاص ← وديني للفلي</button>
-        </div>
-
-        <div class="ob-progress-bar" role="tablist" aria-label="خطوات البداية وعمل الشخصية">
-          ${steps
-            .map(
-              (s, i) => `
-            <button type="button" class="ob-step-pill ${i === idx ? "active" : i < idx ? "is-done" : ""}" data-ob-idx="${i}">
-              ${i < idx ? "✅ " : ""}${esc(s.shortTab)}
-            </button>
-          `
-            )
-            .join("")}
-        </div>
-
-        <article class="ob-focus-card">
-          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;">
-            <div>
-              <span class="ob-card-badge">${esc(st.badge)}</span>
-              <h3>${esc(st.title)}</h3>
-              <div class="ob-kr-headline">
-                <span class="map-giant-kr" style="font-size:1.02rem;">${esc(st.krHeadline)}</span>
-                ${st.copyKr ? renderCopyKrBtn(st.copyKr, "انسخ الكلمة الكوري") : ""}
-              </div>
+    const nameGenHtml = st.hasNameGenerator
+      ? `
+        <div class="ai-name-box">
+          <strong style="display:block;font-size:1.02rem;color:#e9d5ff;">🤖 صانع الأسماء الكورية (انسخ اسم جاهز أو ولّد بالـ AI)</strong>
+          <div class="ai-name-form">
+            <div class="calc-field" style="margin:0;">
+              <label for="obNameIdeaInput">اسمك أو فكرة بالعربي</label>
+              <input id="obNameIdeaInput" type="text" placeholder="مثلاً: كريم، شبح الليل، نجم..." value="${esc(state.nameIdea)}" />
             </div>
-            ${
-              PROMPTS
-                ? renderAiBtn(
-                    PROMPTS.forCustomQuestion(
-                      "0-10",
-                      "عمل الشخصية وجزيرة المبتدئين في MapleLand",
-                      `أنا حالياً في (${st.title} — ${st.krHeadline}): ${st.summaryAr}. اشرحلي الخطوة دي بالتفصيل الممل وبالكلمات الكورية.`
-                    ),
-                    "🤖 اشرحلي الخطوة دي بالـ AI",
-                    true
-                  )
-                : ""
-            }
+            <div class="calc-field" style="margin:0;">
+              <label for="obNameStyleSelect">الستايل</label>
+              <select id="obNameStyleSelect">
+                <option value="nightlord_cool" ${state.nameStyle === "nightlord_cool" ? "selected" : ""}>🔥 فخم لحرامي النجوم</option>
+                <option value="arabic_phonetic" ${state.nameStyle === "arabic_phonetic" ? "selected" : ""}>🗣️ نفس نطق اسمي بالعربي</option>
+                <option value="short_rare" ${state.nameStyle === "short_rare" ? "selected" : ""}>💎 قصير ونادر (حرفين أو 3)</option>
+              </select>
+            </div>
+            <button type="button" id="obGenerateAiNameBtn" class="btn-ai-copy-main" style="white-space:nowrap;">✨ ولّد 15 اسم كوري بالـ AI</button>
           </div>
-
-          ${visualsHtml}
-          ${st.minimapImg ? `<div style="margin:12px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title, "is-pixel-minimap")}</div>` : ""}
-          ${npcsHtml}
-          ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
-
-          <div class="callout callout-info" style="margin:14px 0 12px;">
-            <div>${esc(st.summaryAr)}</div>
+          <div class="ai-name-samples" style="margin-top:12px;">
+            ${(ONBOARDING.SAMPLE_KOREAN_NAMES || [])
+              .map(
+                (nm) => `
+              <div class="name-sample-chip">
+                <div>
+                  <strong>${esc(nm.kr)}</strong>
+                  <small>${esc(nm.mean)} · (${esc(nm.pron)})</small>
+                </div>
+                ${renderCopyKrBtn(nm.kr, "انسخ")}
+              </div>
+            `
+              )
+              .join("")}
           </div>
+        </div>
+      `
+      : "";
 
-          <ul class="ob-bullet-list">
-            ${(st.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}
-          </ul>
-
-          ${nameGenHtml}
-
-          <div class="my-next-step-bar">
-            <button type="button" class="btn-lvl-adj" id="obPrevBtn" ${idx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
-            ${
-              st.finishToLevel10Job
-                ? `<button type="button" class="btn-next-wizard" id="obFinishToLvl10Btn">🎉 وصلت كيرنينج لفل 10! افتح خطوة الترقية لحرامي (도적) بالصور ⬅️</button>`
-                : `<button type="button" class="btn-next-wizard" id="obNextBtn">✅ عملت الخطوة دي — هات الخطوة ${idx + 2} ⬅️</button>`
-            }
-          </div>
-        </article>
+    return `
+      <div class="ob-progress-bar" role="tablist" aria-label="خطوات البداية وعمل الشخصية">
+        ${steps
+          .map(
+            (s, i) => `
+          <button type="button" class="ob-step-pill ${i === idx ? "active" : i < idx ? "is-done" : ""}" data-ob-idx="${i}">
+            ${i < idx ? "✅ " : ""}${esc(s.shortTab)}
+          </button>
+        `
+          )
+          .join("")}
       </div>
+
+      <article class="ob-focus-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div>
+            <span class="ob-card-badge">${esc(st.badge)}</span>
+            <h3>${esc(st.title)}</h3>
+            <div class="ob-kr-headline" style="margin-bottom:0;">
+              <span class="map-giant-kr" style="font-size:1.02rem;">${esc(st.krHeadline)}</span>
+              ${st.copyKr ? renderCopyKrBtn(st.copyKr, "انسخ الكلمة الكوري") : ""}
+            </div>
+          </div>
+          ${
+            PROMPTS
+              ? renderAiBtn(
+                  PROMPTS.forCustomQuestion("0-10", "عمل الشخصية وجزيرة المبتدئين", `أنا في (${st.title}): اشرحلي بالممل.`),
+                  "🤖 اشرحلي بالـ AI",
+                  true
+                )
+              : ""
+          }
+        </div>
+
+        ${visualsHtml}
+        ${st.minimapImg ? `<div style="margin:12px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title, "is-pixel-minimap")}</div>` : ""}
+        ${npcsHtml}
+        ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
+
+        <ul class="ob-bullet-list">
+          ${(st.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}
+        </ul>
+
+        ${nameGenHtml}
+
+        <div class="my-next-step-bar">
+          <button type="button" class="btn-lvl-adj" id="obPrevBtn" ${idx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
+          ${
+            st.finishToLevel10Job
+              ? `<button type="button" class="btn-next-wizard" id="obFinishToLvl10Btn">🎉 وصلت كيرنينج لفل 10! ادخل الترقية لحرامي (${esc(nextCh?.shortLabel || "")}) ⬅️</button>`
+              : `<button type="button" class="btn-next-wizard" id="obNextBtn">✅ عملت الخطوة دي — هات الخطوة ${idx + 2} ⬅️</button>`
+          }
+        </div>
+      </article>
     `;
   }
 
@@ -2715,9 +2868,9 @@
     const visualMapsHtml = hasMinimaps
       ? `
         <div class="step-minimap-pair">
-          ${renderMiniMapThumb(vStep.fromMinimap, "مكانك دلوقتي", vStep.fromKr, vStep.fromEn, vStep.fromPortal)}
+          ${renderMiniMapThumb(vStep.fromMinimap, "مكانك دلوقتي", cleanKrLabel(vStep.fromKr) || vStep.fromKr, vStep.fromEn, vStep.fromPortal)}
           <span class="mini-arrow-mid">◀ ${esc(vStep.portalHint)} ◀</span>
-          ${renderMiniMapThumb(vStep.toMinimap, "البوابة بتوديك", vStep.toKr, vStep.toEn, vStep.toPortal)}
+          ${renderMiniMapThumb(vStep.toMinimap, "البوابة بتوديك", cleanKrLabel(vStep.toKr) || vStep.toKr, vStep.toEn, vStep.toPortal)}
         </div>
       `
       : br
@@ -2732,9 +2885,9 @@
     const transitionHtml = vStep
       ? `
         <div class="route-transition-bar" style="margin-bottom:10px;">
-          <span class="map-name-chip">${esc(vStep.fromKr)} (${esc(vStep.fromEn)})</span>
+          <span class="map-name-chip">${esc(cleanKrLabel(vStep.fromKr) || vStep.fromKr)}</span>
           <span class="portal-dir-pill">◀ ${esc(vStep.portalHint)} ◀</span>
-          <span class="map-name-chip target-chip">${esc(vStep.toKr)} (${esc(vStep.toEn)})</span>
+          <span class="map-name-chip target-chip">${esc(cleanKrLabel(vStep.toKr) || vStep.toKr)}</span>
         </div>
       `
       : "";
@@ -2768,12 +2921,22 @@
     `;
   }
 
-  function renderFocusedRouteStepper(routeId, foundRoute, stage, lvl, br) {
+  function renderFocusedRouteStepper(routeId, foundRoute, stage, lvl, br, inlineMode = false) {
     const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[routeId] || [];
     const route = foundRoute?.route || null;
     if (state.myRouteId !== routeId) {
       state.myRouteId = routeId;
       state.myStationIdx = 0;
+    }
+
+    if (state.routeShowAll && route) {
+      return `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <strong style="color:#6ee7b7;">📋 كل محطات الطريق معروضة تحت بعض:</strong>
+          <button type="button" class="btn-lvl-adj" id="toggleAllRouteStationsBtn">🎯 رجّع محطة واحدة في المرة</button>
+        </div>
+        ${renderDetailedRoutes([route])}
+      `;
     }
 
     if (!chain.length && route) {
@@ -2788,16 +2951,17 @@
     const visualStep = rSteps.length && mappedIdx >= 0 ? rSteps[mappedIdx] : null;
     const cleanKrForCopy = (sc.kr || "").split("→")[0].split("(")[0].replace("☆", "").trim();
     const isLastStation = sIdx >= chain.length - 1;
-    const worldMapsHtml = (stage?.travel?.annotatedMaps || []).slice(0, 1).map(renderAnnotatedWorldMap).join("");
 
     return `
       <div class="station-focus-shell">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
           <div>
-            <strong style="color:#6ee7b7;font-size:1.02rem;">🧭 إنت واقف في أني شاشة دلوقتي؟ (محطة ${sIdx + 1} من ${chain.length})</strong>
-            <div style="font-size:0.83rem;color:#cbd5e1;">بنعرضلك بس المحطة اللي إنت واقف فيها حالياً — كل ما تعدي بوابة دوس «عملتها واللي بعدها»!</div>
+            <strong style="color:#6ee7b7;font-size:1.02rem;">🧭 محطة ${sIdx + 1} من ${chain.length} — كل ما تعدي بوابة دوس «اللي بعدها»</strong>
           </div>
-          ${route && PROMPTS ? renderAiBtn(PROMPTS.forRoute(route), "🤖 برومبت AI للطريق", true) : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            ${route ? `<button type="button" class="btn-lvl-adj" id="toggleAllRouteStationsBtn" style="padding:6px 11px;font-size:0.8rem;">📄 عرض كل المحطات</button>` : ""}
+            ${route && PROMPTS ? renderAiBtn(PROMPTS.forRoute(route), "🤖 برومبت AI للطريق", true) : ""}
+          </div>
         </div>
 
         <div class="station-pills-bar" role="tablist" aria-label="محطات الطريق">
@@ -2824,39 +2988,26 @@
 
           ${renderFocusedVisualStep(visualStep, sc, br, sIdx)}
 
-          <div class="station-big-action" style="margin-top:12px;">
-            <strong>👣 تعمل إيه في الشاشة دي حالاً:</strong> ${esc(sc.ar)}
+          <div class="visual-action-strip" style="margin-top:12px;">
+            👣 ${esc(sc.ar)}
           </div>
 
           <div class="station-focus-nav">
             <button type="button" class="btn-lvl-adj" id="prevStationBtn" ${sIdx <= 0 ? "disabled" : ""}>➡️ المحطة اللي قبلها</button>
             ${
               isLastStation
-                ? `<button type="button" class="btn-next-wizard" data-my-step="build">🎯 وصلت الخريطة! أحط نقط لفل ${lvl} فين؟ ⬅️</button>`
-                : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ عملتها ودخلت الشاشة اللي بعدها (${sIdx + 2}/${chain.length}) ⬅️</button>`
+                ? `<span class="tier-pill-best">🎯 وصلت الخريطة! كمل المشتريات والمهارات تحت 👇</span>`
+                : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ عملتها — هات محطة ${sIdx + 2}/${chain.length} ⬅️</button>`
             }
           </div>
         </div>
       </div>
-
-      ${renderMovementPrimerAccordion()}
-
-      <details class="tier-details tier-alts" style="margin-top:10px;">
-        <summary>
-          <div>
-            <span>📋 عايز تشوف كل محطات الطريق تحت بعض أو خريطة القارة الكبيرة (زرار W)؟ اضغط هنا</span>
-            <span class="tier-summary-sub">مخفية هنا عشان الشاشة تفضل رايقة ومركزة على محطتك الحالية بس</span>
-          </div>
-        </summary>
-        <div class="tier-details-body">
-          ${worldMapsHtml}
-          ${route ? renderDetailedRoutes([route]) : renderScreenChainBox(routeId)}
-        </div>
-      </details>
+      ${inlineMode ? "" : renderMovementPrimerAccordion()}
     `;
   }
 
-  function renderFocusedJobStepper(job, lvl) {
+  function renderJourneyJob(ch, chIdx, chapters) {
+    const job = (ALL_JOBS.quests || []).find((q) => q.id === ch.jobId) || ALL_JOBS.quests?.[0];
     if (!job) return "";
     if (state.myJobId !== job.id) {
       state.myJobId = job.id;
@@ -2867,21 +3018,12 @@
     const jIdx = Math.max(0, Math.min(total - 1, state.myJobStepIdx || 0));
     state.myJobStepIdx = jIdx;
     const isLast = jIdx >= total - 1;
+    const prevCh = chIdx > 0 ? chapters[chIdx - 1] : null;
+    const nextCh = chapters[chIdx + 1];
 
     const currentBodyHtml = dSteps.length
       ? renderJobDetailedStepCard(dSteps[jIdx], jIdx, total, job)
-      : `
-        <div class="station-focus-card">
-          <div class="station-big-action" style="margin-bottom:0;">
-            <strong>الخطوة ${jIdx + 1}:</strong> ${esc((job.steps || [])[jIdx] || "")}
-          </div>
-          ${
-            job.id === "job-3"
-              ? `<div style="margin-top:10px;"><button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:9px 15px;">🧮 افتح حلال الـ 60 سؤال لامتحان الصخرة (بحث فوري بالكوري)</button></div>`
-              : ""
-          }
-        </div>
-      `;
+      : `<div class="station-focus-card"><div class="visual-action-strip">${esc((job.steps || [])[jIdx] || "")}</div></div>`;
 
     const post120Short =
       job.post120Quests && job.post120Quests.length
@@ -2889,8 +3031,8 @@
         <details class="tier-details tier-extras" style="margin-top:12px;">
           <summary>
             <div>
-              <span>📚 مهارات ما بعد الترقية الرابعة 120+ (إيه اللي مفتوح فوراً وإيه اللي بكتاب)</span>
-              <span class="tier-summary-sub">اضغط لعرض التفاصيل الكاملة لمهارات الـ 4th Job</span>
+              <span>📚 مهارات ما بعد لفل 120+ (إيه المفتوح فوراً وإيه بكتاب)</span>
+              <span class="tier-summary-sub">اضغط للمقارنة الكاملة</span>
             </div>
           </summary>
           <div class="tier-details-body">
@@ -2915,343 +3057,165 @@
         : "";
 
     return `
-      <div class="panel-box" style="margin-bottom:12px;">
+      <div class="panel-box" style="margin-bottom:0;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-            <div class="mob-sprite-box" style="width:58px;height:58px;">
+            <div class="mob-sprite-box" style="width:64px;height:64px;">
               <img src="${esc(job.npcImg)}" alt="${esc(job.npcName)}" class="pixel-art" />
             </div>
             <div>
               <span class="job-card-badge">${esc(job.badge || job.level)}</span>
               <h3 style="margin:0;">${esc(job.title)}</h3>
-              <div class="map-giant-kr" style="font-size:0.98rem;margin-top:2px;">${esc(job.mapKr)} · ${esc(job.npcName)}</div>
+              <div class="map-giant-kr" style="font-size:0.96rem;margin-top:2px;">${esc(job.mapKr)}</div>
             </div>
           </div>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), "🤖 برومبت AI للمهمة بالكوري", true) : ""}
-        </div>
-
-        <div class="station-focus-shell" style="margin-top:6px;">
-          <strong style="color:#6ee7b7;font-size:1rem;">👣 خطوة واحدة في المرة بالصور الكبيرة (الخطوة ${jIdx + 1} من ${total}):</strong>
-          <div class="station-pills-bar">
-            ${Array.from({ length: total })
-              .map(
-                (_, i) => `
-              <button type="button" class="station-pill ${i === jIdx ? "active" : i < jIdx ? "is-done" : ""}" data-job-step-idx="${i}">
-                ${i < jIdx ? "✅ " : ""}خطوة ${i + 1}
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-
-          ${currentBodyHtml}
-
-          <div class="station-focus-nav">
-            <button type="button" class="btn-lvl-adj" id="prevJobStepBtn" ${jIdx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
-            ${
-              isLast
-                ? `<button type="button" class="btn-next-wizard" data-jump-lvl-spot="${lvl}">🎉 خلصت الترقية! وريني أضرب فين في لفل ${lvl} ⬅️</button>`
-                : `<button type="button" class="btn-next-wizard" id="nextJobStepBtn">✅ عملت الخطوة دي — هات خطوة ${jIdx + 2} (${jIdx + 2}/${total}) ⬅️</button>`
-            }
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn-lvl-adj" id="toggleJobsAllStepsBtn" style="padding:7px 12px;font-size:0.82rem;">
+              ${state.jobsShowAllSteps ? "🎯 خطوة واحدة في المرة" : "📄 كل الخطوات تحت بعض"}
+            </button>
+            ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), "🤖 برومبت AI للمهمة", true) : ""}
           </div>
         </div>
 
-        <div class="callout callout-warn" style="margin-top:14px;margin-bottom:10px;">
-          <strong>✅ شروط الترقية قبل ما تبدأ:</strong>
-          <div>${esc(job.prereq)}</div>
-        </div>
-
-        ${renderJobChoicesBox(job.choicesMustPick)}
-
-        ${job.afterTip ? `<div class="callout callout-tip" style="margin-top:12px;margin-bottom:0;"><strong>⚡ أول ما تترقى فوراً:</strong><div>${esc(job.afterTip)}</div></div>` : ""}
-        ${post120Short}
-      </div>
-
-      <details class="tier-details tier-alts">
-        <summary>
-          <div>
-            <span>📄 عرض كل خطوات وصور الترقية دي تحت بعض مرة واحدة</span>
-            <span class="tier-summary-sub">اضغط لو حابب تقرأ الخطوات الـ ${total} المصورين كلهم في صفحة واحدة</span>
-          </div>
-        </summary>
-        <div class="tier-details-body">${renderSingleJobCard(job)}</div>
-      </details>
-    `;
-  }
-
-  function setMyLevel(rawLvl, preferredStep = null) {
-    const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
-    const prevPlan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(state.myLevel) : null;
-    const changed = lvl !== state.myLevel;
-    state.myLevel = lvl;
-    const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(lvl) : null;
-    if (plan) {
-      state.stageIdx = plan.bracket.stageIdx;
-      if (!prevPlan || prevPlan.bracket.townId !== plan.bracket.townId || !state.myTownId) {
-        state.myTownId = plan.bracket.townId;
-      }
-      if (!prevPlan || prevPlan.bracket.routeId !== plan.bracket.routeId) {
-        state.myRouteId = plan.bracket.routeId;
-        state.myStationIdx = 0;
-      }
-      if (preferredStep) {
-        state.myStep = preferredStep;
-      } else if (changed && plan.jobAlert?.urgent) {
-        state.myStep = "job";
-      } else if (changed && prevPlan && prevPlan.bracket !== plan.bracket) {
-        state.myStep = "spot";
-      } else if (state.myStep === "job" && !plan.jobAlert) {
-        state.myStep = "spot";
-      }
-    }
-    const hdrInput = document.getElementById("levelJumpInput");
-    if (hdrInput) hdrInput.value = String(lvl);
-    saveUiState();
-    if (state.view === "mylevel") {
-      renderMyLevelView();
-    }
-  }
-
-  function renderMyLevelView() {
-    const view = document.getElementById("view-mylevel");
-    if (!view || !LEVEL_GUIDE) return;
-    promptRegistry.clear();
-
-    const plan = LEVEL_GUIDE.getPlanForExactLevel(state.myLevel);
-    const lvl = plan.level;
-    const br = plan.bracket;
-    const stage = STAGES[br.stageIdx] || STAGES[0];
-    const hasJobTab = Boolean(plan.jobAlert);
-    const activeStep = !hasJobTab && state.myStep === "job" ? "spot" : state.myStep;
-    const allTowns = BEGINNER.townMerchants || [];
-    const activeTownId = allTowns.some((t) => t.id === state.myTownId) ? state.myTownId : br.townId;
-
-    const presets = [
-      { l: 1, label: "لفل 1 (جزيرة البداية)" },
-      { l: 10, label: "لفل 10 (تخصص 1)" },
-      { l: 30, label: "لفل 30 (تخصص 2)" },
-      { l: 70, label: "لفل 70 (تخصص 3)" },
-      { l: 120, label: "لفل 120 (تخصص 4)" }
-    ];
-
-    const onboardCalloutHtml =
-      lvl < 10
-        ? `
-      <div class="where-now-onboard-bar">
-        <div>
-          <strong style="color:#fde68a;font-size:0.98rem;">🚀 لسه هتحمّل MapleLand أو بتعمل شخصية جديدة أو في جزيرة المبتدئين؟</strong>
-          <div style="font-size:0.85rem;color:#cbd5e1;">شوف شكل اللعبة الرسمي + مسار المغامر + صانع الاسم الكوري بالـ AI + ترجمة أزرار الشكل + خطوات جزيرة البداية والتاكسي الأبيض بالصور!</div>
-        </div>
-        <button type="button" class="btn-gold-sm" data-go-onboarding="0" style="padding:9px 15px;font-size:0.88rem;">🚀 افتح دليل البداية وعمل الشخصية ◀</button>
-      </div>
-    `
-        : "";
-
-    const jobBannerHtml = plan.jobAlert
-      ? `
-      <div class="my-job-urgent-banner ${plan.jobAlert.urgent ? "" : "is-heads-up"}">
-        <div style="flex:1;min-width:250px;">
-          <strong style="display:block;font-size:1.05rem;color:#fef08a;margin-bottom:4px;">${esc(plan.jobAlert.title)}</strong>
-          <span style="font-size:0.9rem;color:#f8fafc;">${esc(plan.jobAlert.body)}</span>
-        </div>
         ${
-          activeStep !== "job"
-            ? `<button type="button" class="btn-gold-sm" data-my-step="job" style="padding:9px 15px;font-size:0.9rem;">👑 افتح خطوات التخصص خطوة بخطوة ◀</button>`
-            : ""
-        }
-      </div>
-    `
-      : "";
-
-    let stepBodyHtml = "";
-    if (activeStep === "job" && plan.jobAlert) {
-      const jobObj = (ALL_JOBS.quests || []).find((q) => q.id === plan.jobAlert.jobId) || ALL_JOBS.quests?.[0];
-      stepBodyHtml = renderFocusedJobStepper(jobObj, lvl);
-    } else if (activeStep === "spot") {
-      const nextBr = plan.nextBracket;
-      const span = Math.max(1, (br.max - br.min) + 1);
-      const doneLvls = Math.max(1, (lvl - br.min) + 1);
-      const pct = Math.min(100, Math.round((doneLvls / span) * 100));
-      const allBrackets = LEVEL_GUIDE.LEVEL_BRACKETS || [];
-
-      stepBodyHtml = `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-          <div>
-            <span class="map-badge badge-primary" style="margin-bottom:6px;display:inline-block;">🥇 المكان الوحيد الأفضل ليك في لفل ${lvl} (سولو 100%)</span>
-            <h3 style="margin:0;font-size:1.25rem;color:#ffffff;">${esc(br.spotTitleAr)}</h3>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <span class="map-giant-kr" style="font-size:1.1rem;">${esc(br.spotKr)}</span>
-              ${renderCopyKrBtn(br.spotKr.split("·")[0].replace("☆", "").trim(), "انسخ اسم الخريطة")}
-            </div>
-          </div>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forCustomQuestion(String(lvl), "شرح الفارمينج في لفلي الحالي", `أنا دلوقتي لفل ${lvl} وفي خريطة ${br.spotKr} (${br.spotTitleAr}) في لعبة MapleLand — اشرحلي أقف فين بالظبط وأضرب إزاي خطوة بخطوة.`), "🤖 اشرحلي الخريطة دي بالـ AI", true) : ""}
-        </div>
-
-        <div class="job-step-media-grid" style="margin:0 0 14px;">
-          ${renderFigure(br.renderImg, `🖼️ شكل الخريطة الكبيرة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
-          ${renderFigure(br.minimapImg, `🧭 شكل الخريطة الصغيرة (فوق شمال الشاشة): طابق الحروف ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <strong style="display:block;font-size:0.94rem;color:#c4b5fd;margin-bottom:8px;">👾 شكل الوحوش اللي هتضربها هنا (واسمها بالكوري):</strong>
-          <div class="mob-strip" style="padding:0;">
-            ${(br.mobs || [])
-              .map(
-                (m) => `
-              <div class="mob-chip">
-                <div class="mob-sprite-box"><img src="${esc(m.img)}" alt="${esc(m.ar)}" /></div>
-                <div class="mob-info">
-                  <strong>${esc(m.ar)}</strong>
-                  <span>${esc(m.kr)}</span>
-                </div>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-
-        <div class="callout callout-tip" style="margin-bottom:14px;">
-          <strong>🎯 تعمل إيه حالاً في المكان ده (لفل ${lvl})؟</strong>
-          <div style="font-size:0.96rem;">${esc(br.whatToDoNow)}</div>
-        </div>
-
-        <div class="when-to-leave-box">
-          <div class="wtl-top-row">
-            <div class="wtl-pills">
-              <span class="wtl-stay-pill">🟢 بتتمرن هنا: من لفل ${br.min} لحد لفل ${br.max}</span>
-              <span class="wtl-leave-pill">${nextBr ? `🚦 امشي من الخريطة دي عند: لفل ${br.leaveAtLevel}!` : "👑 وصلت نهاية الدليل في قمة التلفيل!"}</span>
-            </div>
-            <span style="font-size:0.82rem;font-weight:800;color:#fde68a;">إنت دلوقتي في ${lvl} (${pct}% من المرحلة)</span>
-          </div>
-          <div class="leave-progress-track" aria-label="تقدمك في الخريطة الحالية">
-            <div class="leave-progress-fill" style="width:${pct}%;"></div>
-          </div>
-          <div style="font-size:0.9rem;color:#f8fafc;margin-bottom:9px;">
-            <strong>📌 إمتى تمشي؟</strong> ${esc(br.leaveReasonAr || "")}
-          </div>
-          ${
-            br.milestoneInside
-              ? `<div class="wtl-milestone-alert">${esc(br.milestoneInside)}</div>`
-              : ""
-          }
-          ${
-            nextBr
-              ? `
-            <div class="next-spot-preview" style="margin-top:9px;">
-              <img src="${esc(nextBr.renderImg)}" alt="${esc(nextBr.spotTitleAr)}" />
-              <div style="flex:1;min-width:200px;">
-                <span style="font-size:0.78rem;font-weight:900;color:#7dd3fc;display:block;">➡️ محطتك الجاية أول ما توصل لفل ${nextBr.min}:</span>
-                <strong style="color:#fef08a;font-size:0.94rem;">${esc(nextBr.spotKr)}</strong>
-                <div style="font-size:0.82rem;color:#cbd5e1;">${esc(nextBr.spotTitleAr)}</div>
-              </div>
-              <button type="button" class="btn-gold-sm" data-lvl-preset="${nextBr.min}" style="padding:8px 13px;">👀 شوف خطوة لفل ${nextBr.min}</button>
-            </div>
-          `
-              : ""
-          }
-        </div>
-
-        <details class="tier-details tier-alts" style="margin-top:14px;">
-          <summary>
-            <div>
-              <span>🗺️ خريطة الطريق الكاملة بالصور: إمتى تمشي من كل خريطة من لفل 1 لحد 136؟</span>
-              <span class="tier-summary-sub">اضغط لو حابب تشوف كل الـ ${allBrackets.length} خرائط مرتبين باللفل وتنط لأي واحدة بضغطة زرار</span>
-            </div>
-          </summary>
-          <div class="tier-details-body">
-            <div class="level-roadmap-grid">
-              ${allBrackets
+          state.jobsShowAllSteps
+            ? renderSingleJobCard(job)
+            : `
+          <div class="station-focus-shell" style="margin-top:6px;">
+            <div class="station-pills-bar" style="margin-top:0;">
+              ${Array.from({ length: total })
                 .map(
-                  (b) => `
-                <button type="button" class="roadmap-mini-card ${b === br ? "active" : ""}" data-lvl-preset="${b.min}">
-                  <img src="${esc(b.renderImg)}" alt="${esc(b.spotTitleAr)}" loading="lazy" decoding="async" />
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-                    <span class="screen-num-pill">Lv.${b.min}–${b.max}</span>
-                    <span style="font-size:0.72rem;font-weight:900;color:#fde68a;">امشي عند ${b.leaveAtLevel} ⬅️</span>
-                  </div>
-                  <strong style="font-size:0.82rem;color:#fef08a;">${esc(b.spotKr)}</strong>
-                  <span style="font-size:0.75rem;color:#cbd5e1;">${esc(b.spotTitleAr)}</span>
+                  (_, i) => `
+                <button type="button" class="station-pill ${i === jIdx ? "active" : i < jIdx ? "is-done" : ""}" data-job-step-idx="${i}">
+                  ${i < jIdx ? "✅ " : ""}خطوة ${i + 1}
                 </button>
               `
                 )
                 .join("")}
             </div>
+
+            ${currentBodyHtml}
+
+            <div class="station-focus-nav">
+              <button type="button" class="btn-lvl-adj" id="prevJobStepBtn" ${jIdx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
+              ${
+                isLast && nextCh
+                  ? `<button type="button" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">🎉 خلصت الترقية! الخطوة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>`
+                  : `<button type="button" class="btn-next-wizard" id="nextJobStepBtn">✅ عملت الخطوة دي — هات خطوة ${jIdx + 2}/${total} ⬅️</button>`
+              }
+            </div>
+          </div>
+        `
+        }
+
+        <details class="tier-details tier-alts" style="margin-top:14px;margin-bottom:0;">
+          <summary>
+            <div>
+              <span>📌 شروط الترقية والاختيارات المهمة بالكوري (اضغط لو احتجت تتأكد)</span>
+              <span class="tier-summary-sub">${esc(job.prereq)}</span>
+            </div>
+          </summary>
+          <div class="tier-details-body">
+            ${renderJobChoicesBox(job.choicesMustPick)}
+            ${job.afterTip ? `<div class="callout callout-tip" style="margin-top:12px;margin-bottom:0;"><strong>⚡ أول ما تترقى:</strong><div>${esc(job.afterTip)}</div></div>` : ""}
           </div>
         </details>
 
+        ${post120Short}
+
         <div class="my-next-step-bar">
-          <span style="font-size:0.88rem;color:var(--text-muted);">لسه موصلتش الخريطة دي؟ امشي معانا محطة بمحطة!</span>
-          <button type="button" class="btn-next-wizard" data-my-step="route">2️⃣ وريني إزاي أروح هناك محطة بمحطة ⬅️</button>
+          ${prevCh ? `<button type="button" class="btn-lvl-adj" data-go-chapter="${esc(prevCh.id)}">➡️ ارجع: ${esc(prevCh.shortLabel)}</button>` : "<span></span>"}
+          ${nextCh ? `<button type="button" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">⏭️ الخطوة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>` : ""}
         </div>
-      `;
-    } else if (activeStep === "route") {
-      const found = findRouteById(br.routeId);
-      stepBodyHtml = `
-        ${renderFocusedRouteStepper(br.routeId, found, stage, lvl, br)}
-        <div class="my-next-step-bar">
-          <button type="button" class="btn-lvl-adj" data-my-step="spot">➡️ ارجع لصورة مكان الصيد</button>
-          <button type="button" class="btn-next-wizard" data-my-step="build">3️⃣ وصلت! أحط نقط لفل ${lvl} فين؟ ⬅️</button>
-        </div>
-      `;
-    } else if (activeStep === "build") {
-      const sk = plan.skill;
-      const st = plan.stats;
-      stepBodyHtml = `
-        <div class="my-build-stack">
-          <div class="panel-box" style="margin:0;">
-            <span class="map-badge badge-primary" style="display:inline-block;margin-bottom:10px;">أولاً: شاشة نقط القوة (دوس زرار S — 스탯)</span>
-            <div style="margin-bottom:12px;">
-              ${renderFigure("assets/ui/guide_stat_s_window.png", "شكل شاشة (S) جوه اللعبة: حط في DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S")}
+      </div>
+    `;
+  }
+
+  function renderJourneyHunt(ch, chIdx, chapters) {
+    const allBr = LEVEL_GUIDE?.LEVEL_BRACKETS || [];
+    const br = allBr.find((b) => b.min === ch.bracketMin) || allBr[0];
+    if (!br) return "";
+    const curLvlInBracket = state.myLevel >= br.min && state.myLevel <= br.max ? state.myLevel : ch.focusLvl || br.min;
+    const plan = LEVEL_GUIDE.getPlanForExactLevel(curLvlInBracket);
+    const stage = STAGES[br.stageIdx] || STAGES[0];
+    const foundRoute = findRouteById(br.routeId);
+    const allTowns = BEGINNER.townMerchants || [];
+    const activeTownId = allTowns.some((t) => t.id === state.myTownId) ? state.myTownId : br.townId;
+    const prevCh = chIdx > 0 ? chapters[chIdx - 1] : null;
+    const nextCh = chIdx < chapters.length - 1 ? chapters[chIdx + 1] : null;
+    const wp = br.weaponNow;
+    const sr = br.starNow;
+    const extraBuy = ch.extraBuyItem || null;
+
+    return `
+      <!-- 1. WHERE TO HUNT + WHEN TO LEAVE -->
+      <section id="block-spot" class="journey-section-block block-spot">
+        <div class="journey-sec-head">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px;">
+              <span class="wtl-stay-pill">🟢 اضرب هنا: من لفل ${br.min} لـ ${br.max}</span>
+              <span class="wtl-leave-pill">${nextCh ? `🚦 امشي عند لفل ${br.leaveAtLevel}!` : "👑 قمة التلفيل الفردي!"}</span>
             </div>
-            <h3 style="margin:0 0 8px;color:var(--gold);">${esc(st.headline)}</h3>
-            <p style="margin:0 0 10px;font-size:0.95rem;">${esc(st.detail)}</p>
-            <div class="callout callout-warn" style="margin:0;">
-              <strong>🎯 سقف الدقة المطلوب في لفل ${lvl}: ${esc(st.dexTarget)}</strong>
-              <div>🚫 إياك تحط ولا نقطة في <strong>STR (힘)</strong> أو <strong>INT (지능)</strong>! كل قوتك في <strong>LUK (운)</strong>.</div>
+            <h3>⚔️ 1. تضرب فين دلوقتي: ${esc(br.spotTitleAr)}</h3>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="map-giant-kr" style="font-size:1.1rem;">${esc(br.spotKr)}</span>
+              ${renderCopyKrBtn(br.spotKr.split("·")[0].replace("☆", "").trim(), "انسخ اسم الخريطة")}
             </div>
           </div>
+          ${PROMPTS ? renderAiBtn(PROMPTS.forCustomQuestion(String(curLvlInBracket), "شرح الفارمينج هنا", `أنا لفل ${curLvlInBracket} في ${br.spotKr}`), "🤖 اشرحلي بالـ AI", true) : ""}
+        </div>
 
-          <div class="panel-box" style="margin:0;">
-            <span class="map-badge badge-mini" style="display:inline-block;margin-bottom:10px;">ثانياً: شاشة المهارات (دوس زرار K ← ${esc(sk.tabKr)})</span>
-            <div style="margin-bottom:12px;">
-              ${renderFigure("assets/ui/guide_skill_k_keyboard.png", "شكل شاشة المهارات (K) وإزاي تسحب المهارة بالماوس على الكيبورد", "شاشة المهارات K", "شاشة المهارات K والكيبورد")}
-            </div>
-            <div class="my-skill-spotlight">
-              <img src="${esc(sk.icon)}" alt="${esc(sk.arName)}" />
-              <div>
-                <div style="font-size:1.12rem;font-weight:900;color:#fef08a;">${esc(sk.krName)}</div>
-                <div style="font-size:0.95rem;font-weight:700;color:#ffffff;">${esc(sk.arName)}</div>
+        <div class="job-step-media-grid" style="margin:0 0 14px;">
+          ${renderFigure(br.renderImg, `🖼️ شكل الخريطة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
+          ${renderFigure(br.minimapImg, `🧭 الخريطة الصغيرة فوق عالشمال — طابق الكلمة الكوري: ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}
+        </div>
+
+        <div class="mob-strip" style="padding:0;margin-bottom:12px;">
+          ${(br.mobs || [])
+            .map(
+              (m) => `
+            <div class="mob-chip">
+              <div class="mob-sprite-box"><img src="${esc(m.img)}" alt="${esc(m.ar)}" /></div>
+              <div class="mob-info">
+                <strong>${esc(m.ar)}</strong>
+                <span>${esc(m.kr)}</span>
               </div>
             </div>
-            <div class="callout callout-tip" style="margin:0 0 10px;">
-              <strong>✅ تعمل إيه بالنقط دلوقتي؟</strong>
-              <div>${esc(sk.actionNow)}</div>
-            </div>
-            <p style="margin:0;font-size:0.92rem;color:var(--text-muted);"><strong>⌨️ إزاي تستعملها:</strong> ${esc(sk.howToUse)}</p>
-          </div>
+          `
+            )
+            .join("")}
         </div>
 
-        <div class="my-next-step-bar">
-          <button type="button" class="btn-lvl-adj" data-my-step="route">➡️ ارجع لشرح الطريق</button>
-          <button type="button" class="btn-next-wizard" data-my-step="gear">4️⃣ سلاحي وخدمات المدينة اللي واقف فيها ⬅️</button>
+        <div class="visual-action-strip">
+          🎯 ${esc(br.shortActionAr || br.whatToDoNow)}
         </div>
-      `;
-    } else {
-      const wp = br.weaponNow;
-      const sr = br.starNow;
-      stepBodyHtml = `
-        <div class="my-build-two-col" style="margin-bottom:16px;">
+      </section>
+
+      <!-- 2. HOW TO GET THERE (VISUAL STEPPER) -->
+      <section id="block-route" class="journey-section-block block-route">
+        <div class="journey-sec-head" style="margin-bottom:10px;">
+          <h3>🧭 2. تروح الخريطة دي إزاي بالصور؟ (شاشة بشاشة)</h3>
+        </div>
+        ${renderFocusedRouteStepper(br.routeId, foundRoute, stage, curLvlInBracket, br, true)}
+      </section>
+
+      <!-- 3. WHAT TO BUY HERE & WHERE POTION/TAXI IS -->
+      <section id="block-buy" class="journey-section-block block-buy">
+        <div class="journey-sec-head">
+          <h3>🛒 3. لو محتاج تشتري سلاح أو نجوم أو بوشن هنا (بالصور)</h3>
+        </div>
+
+        <div class="gear-grid" style="margin-bottom:14px;">
           ${
             wp
               ? `
             <div class="gear-card">
               <div class="gear-icon-frame"><img src="${esc(wp.icon)}" alt="${esc(wp.ar)}" class="pixel-art" /></div>
               <div class="gear-info">
-                <span class="gear-slot-tag">🗡️ سلاح إيدك في لفل ${lvl} (아대)</span>
+                <span class="gear-slot-tag">🗡️ سلاح إيدك هنا</span>
                 <h4>${esc(wp.ar)} <span class="kr-tag">${esc(wp.kr)}</span></h4>
                 <p>${esc(wp.howAr)}</p>
-                ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق 거래소 / 메랜지지")}</div>` : ""}
+                ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق")}</div>` : ""}
               </div>
             </div>
           `
@@ -3263,164 +3227,173 @@
             <div class="gear-card">
               <div class="gear-icon-frame"><img src="${esc(sr.icon)}" alt="${esc(sr.ar)}" class="pixel-art" /></div>
               <div class="gear-info">
-                <span class="gear-slot-tag">⭐ نجوم الرمي في لفل ${lvl} (표창)</span>
+                <span class="gear-slot-tag">⭐ نجوم الرمي هنا</span>
                 <h4>${esc(sr.ar)} <span class="kr-tag">${esc(sr.kr)}</span></h4>
                 <p>${esc(sr.howAr)}</p>
-                ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق 거래소 / 메랜지지")}</div>` : ""}
+                ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق")}</div>` : ""}
               </div>
             </div>
-          `
-              : `<div class="callout callout-info" style="margin:0;"><strong>⭐ نجوم الرمي تبدأ من لفل 10!</strong><div>أول ما توصل لفل 10 وتتحول حرامي هتشتري أول علب نجوم (수비 표창) من صيدلية كيرنينج.</div></div>`
-          }
-        </div>
-
-        <div style="margin-bottom:14px;">
-          ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجمات الفاضية (충전) وشراء البوشنات جوه أي بياع في المدينة", "شحن النجمات في المتجر", "شحن النجمات 충전")}
-        </div>
-
-        <div class="panel-box" style="margin-bottom:0;">
-          <div class="town-picker-bar">
-            <div>
-              <strong style="color:var(--gold);font-size:0.96rem;">🏪 إنت واقف في أني مدينة حالياً؟</strong>
-              <div style="font-size:0.8rem;color:#cbd5e1;">بنعرضلك بس بيّاع البوشن وشحن النجمات (충전) والتاكسي بتاع المدينة اللي إنت فيها دلوقتي:</div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
-                ${allTowns
-                  .map(
-                    (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
-                  )
-                  .join("")}
-              </select>
-              ${
-                activeTownId !== br.townId
-                  ? `<button type="button" class="btn-lvl-adj" id="resetMyTownBtn" style="padding:7px 11px;font-size:0.78rem;">🔄 مدينة لفلي الأساسية</button>`
-                  : ""
-              }
-            </div>
-          </div>
-          <div class="single-city-wrap">
-            ${renderTownMerchantCards([activeTownId])}
-          </div>
-        </div>
-
-        ${
-          ["lith", "kerning", "henesys", "ellinia", "perion"].includes(activeTownId)
-            ? `<div style="margin-top:12px;">${renderWhiteTaxiInteractiveBox(activeTownId)}</div>`
-            : ""
-        }
-
-        <div class="my-next-step-bar">
-          <button type="button" class="btn-lvl-adj" data-open-full-stage="${br.stageIdx}">📚 افتح تفاصيل المرحلة كاملة (${esc(stage?.levelRange || "")})</button>
-          ${
-            lvl < 136
-              ? `<button type="button" class="btn-next-wizard" id="myLvlCelebrateBtn">🎉 طلعت لفل ${lvl + 1}؟ اضغط هنا للخطوة الجاية!</button>`
-              : `<span style="color:var(--emerald);font-weight:900;">👑 مبروك وصلت لفل 136 بالمسار الفردي الكامل!</span>`
-          }
-        </div>
-      `;
-    }
-
-    view.innerHTML = `
-      <div class="my-level-shell">
-        <div class="my-level-hero">
-          <div class="my-level-hero-top">
-            <div class="my-level-title">
-              <h2>🧭 أنا في لفل كام وفين دلوقتي؟ <span class="kr-tag">${esc(br.jobKr)} · ${esc(br.jobAr)}</span></h2>
-              <p>مفيش زحمة معلومات! اختار لفلك وتحت هتشوف بس الخطوة والمكان الوحيد اللي محتاجه حالياً في MapleLand.</p>
-            </div>
-            <div class="my-level-controls">
-              <button type="button" class="btn-lvl-adj" id="myLvlMinus" ${lvl <= 0 ? "disabled" : ""}>➖ لفل أقل</button>
-              <label class="my-lvl-number-wrap" for="myLvlInput">
-                <span>لفلي:</span>
-                <input id="myLvlInput" type="number" min="0" max="136" value="${lvl}" />
-              </label>
-              <button type="button" class="btn-lvl-adj btn-lvl-up" id="myLvlPlus" ${lvl >= 136 ? "disabled" : ""}>➕ طلعت لفل! 🎉</button>
-            </div>
-          </div>
-
-          <div class="my-level-slider-row">
-            <input id="myLvlSlider" class="my-level-slider" type="range" min="0" max="136" value="${lvl}" aria-label="شريط اختيار اللفل من 0 إلى 136" />
-            <div class="my-level-presets" style="justify-content:space-between;align-items:center;">
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                ${presets
-                  .map(
-                    (p) => `<button type="button" class="btn-lvl-preset ${p.l === lvl ? "active" : ""}" data-lvl-preset="${p.l}">${esc(p.label)}</button>`
-                  )
-                  .join("")}
-              </div>
-              <button type="button" class="btn-lvl-preset" data-go-onboarding="0" style="border-color:rgba(56,189,248,0.55);color:#7dd3fc;">🚀 عمل شخصية / اسم كوري بالـ AI</button>
-            </div>
-          </div>
-        </div>
-
-        ${onboardCalloutHtml}
-        ${jobBannerHtml}
-
-        <div class="my-step-tabs" role="tablist" aria-label="خطوات مكانك الحالي">
-          ${
-            hasJobTab
-              ? `
-            <button type="button" class="my-step-tab is-job-tab ${activeStep === "job" ? "active" : ""}" data-my-step="job">
-              <span>👑 0️⃣ مهمة التخصص!</span>
-              <small>خطوة واحدة في المرة بالكوري</small>
-            </button>
           `
               : ""
           }
-          <button type="button" class="my-step-tab ${activeStep === "spot" ? "active" : ""}" data-my-step="spot">
-            <span>1️⃣ أضرب فين دلوقتي؟</span>
-            <small>${esc(br.spotKr.slice(0, 26))}</small>
-          </button>
-          <button type="button" class="my-step-tab ${activeStep === "route" ? "active" : ""}" data-my-step="route">
-            <span>2️⃣ إزاي أروح هناك؟</span>
-            <small>محطة واحدة بس حسب مكانك</small>
-          </button>
-          <button type="button" class="my-step-tab ${activeStep === "build" ? "active" : ""}" data-my-step="build">
-            <span>3️⃣ أحط النقط فين؟</span>
-            <small>زرار (S) وزرار (K) للفل ${lvl}</small>
-          </button>
-          <button type="button" class="my-step-tab ${activeStep === "gear" ? "active" : ""}" data-my-step="gear">
-            <span>4️⃣ سلاحي ومدينتي</span>
-            <small>بيّاع وتاكسي مدينتك الحالية فقط</small>
-          </button>
+          ${
+            extraBuy
+              ? `
+            <div class="gear-card" style="border-color:rgba(168,85,247,0.55);">
+              <div class="gear-icon-frame"><img src="${esc(extraBuy.icon)}" alt="${esc(extraBuy.ar)}" class="pixel-art" /></div>
+              <div class="gear-info">
+                <span class="gear-slot-tag">🪨 مطلوب للتوأم الخفي</span>
+                <h4>${esc(extraBuy.ar)} <span class="kr-tag">${esc(extraBuy.kr)}</span></h4>
+                <p>${esc(extraBuy.howAr)}</p>
+                ${extraBuy.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(extraBuy.copyKr, "انسخ للسوق")}</div>` : ""}
+              </div>
+            </div>
+          `
+              : ""
+          }
         </div>
 
-        <div class="my-step-panel">
-          ${stepBodyHtml}
+        <details class="tier-details tier-alts" ${ch.showMarketGuide ? "open" : ""} style="margin-bottom:14px;">
+          <summary>
+            <div>
+              <span>🖼️ إزاي تشتري من السوق الكوري (거래소) أو تشحن النجوم الفاضية (충전) بالصور؟</span>
+              <span class="tier-summary-sub">اضغط لو أول مرة تشتري سلاح من السوق أو تشحن نجوم عند بيّاع البوشن</span>
+            </div>
+          </summary>
+          <div class="tier-details-body">
+            <div class="job-step-media-grid" style="margin:0;">
+              ${renderFigure("assets/ui/guide_market_search_buy.png", "طريقة الشراء من السوق الكوري بـ Ctrl + V بدون ما تكتب حرف كوري واحد!", "الشراء من السوق الكوري", "الشراء من السوق الكوري")}
+              ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجوم الفاضية بزرار (충전) جوه أي بياع بوشن!", "شحن النجمات 충전", "شحن النجمات في المحل")}
+            </div>
+          </div>
+        </details>
+
+        <div class="town-picker-bar">
+          <strong style="color:var(--gold);font-size:0.94rem;">🏪 بيّاع البوشن وشحن النجمات في مدينتك الحالية:</strong>
+          <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
+            ${allTowns
+              .map(
+                (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+              )
+              .join("")}
+          </select>
         </div>
+        <div class="single-city-wrap">
+          ${renderTownMerchantCards([activeTownId])}
+        </div>
+      </section>
+
+      <!-- 4. INLINE SKILLS [K] & STATS [S] FOR THESE LEVELS -->
+      <section id="block-skills" class="journey-section-block block-skills">
+        <div class="journey-sec-head">
+          <h3>📈 4. تعمل إيه في المهارات [K] والنقط [S] في اللفلات دي (${br.min} ← ${br.max})؟</h3>
+        </div>
+
+        <div class="job-step-media-grid" style="margin-top:0;">
+          ${renderFigure(ch.skillBoardImg || "assets/ui/guide_skills_job1.png", "ترتيب المهارات بالصور في شاشة [K] للمرحلة دي", "ترتيب المهارات بالصور", "مهارات المرحلة")}
+          ${renderFigure("assets/ui/guide_stat_s_window.png", "توزيع الـ 5 نقط في شاشة [S]: DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S")}
+        </div>
+
+        <div class="my-skill-spotlight">
+          <img src="${esc(plan.skill.icon)}" alt="${esc(plan.skill.arName)}" />
+          <div>
+            <div style="font-size:1.1rem;font-weight:900;color:#fef08a;">${esc(plan.skill.krName)} (${esc(plan.skill.tabKr)})</div>
+            <div style="font-size:0.95rem;font-weight:700;color:#ffffff;">${esc(plan.skill.arName)}</div>
+          </div>
+        </div>
+
+        <div class="visual-action-strip gold">
+          📊 ${esc(ch.statShortAr)}
+        </div>
+        <div class="visual-action-strip purple">
+          ⚡ ${esc(ch.skillShortAr)}
+        </div>
+      </section>
+
+      <!-- NEXT CHAPTER BAR -->
+      <div class="my-next-step-bar" style="padding:14px 18px;background:rgba(13,19,34,0.92);border-radius:14px;border:1.5px solid rgba(16,185,129,0.45);">
+        ${prevCh ? `<button type="button" class="btn-lvl-adj" data-go-chapter="${esc(prevCh.id)}">➡️ المرحلة اللي قبلها</button>` : "<span></span>"}
+        ${
+          nextCh
+            ? `<button type="button" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">🎉 وصلت لفل ${br.leaveAtLevel}؟ الخطوة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>`
+            : `<span style="color:var(--emerald);font-weight:900;font-size:1.05rem;">👑 مبروك وصلت نهاية الدليل في لفل 136 بالمسار الفردي 100%!</span>`
+        }
       </div>
     `;
   }
 
+  function renderJourneyView() {
+    const view = document.getElementById("view-journey");
+    if (!view || !LEVEL_GUIDE) return;
+    promptRegistry.clear();
+
+    const chapters = LEVEL_GUIDE.JOURNEY_CHAPTERS || [];
+    let chIdx = chapters.findIndex((c) => c.id === state.chapterId);
+    if (chIdx < 0) chIdx = 0;
+    const ch = chapters[chIdx];
+    if (!ch) return;
+    state.chapterId = ch.id;
+
+    let bodyHtml = "";
+    if (ch.type === "onboarding") {
+      bodyHtml = renderJourneyOnboarding(ch, chIdx, chapters);
+    } else if (ch.type === "job") {
+      bodyHtml = renderJourneyJob(ch, chIdx, chapters);
+    } else {
+      bodyHtml = renderJourneyHunt(ch, chIdx, chapters);
+    }
+
+    view.innerHTML = `
+      <div class="my-level-shell">
+        ${renderJourneyChapterBar(chapters, ch, chIdx)}
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function setMyLevel(rawLvl) {
+    const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
+    state.myLevel = lvl;
+    const chId = LEVEL_GUIDE?.getChapterIdForLevel ? LEVEL_GUIDE.getChapterIdForLevel(lvl) : "ch-start";
+    state.chapterId = chId;
+    const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(lvl) : null;
+    if (plan) {
+      state.myTownId = plan.bracket.townId;
+      state.myRouteId = plan.bracket.routeId;
+      state.myStationIdx = 0;
+      state.routeShowAll = false;
+      if (plan.jobAlert?.urgent) {
+        state.myJobId = plan.jobAlert.jobId;
+        state.myJobStepIdx = 0;
+      }
+    }
+    const hdrInput = document.getElementById("levelJumpInput");
+    if (hdrInput) hdrInput.value = String(lvl);
+    saveUiState();
+    if (state.view === "journey") {
+      renderJourneyView();
+    }
+  }
+
   function switchView(viewName) {
-    state.view = viewName;
+    state.view = ["journey", "gear", "travel", "tools"].includes(viewName) ? viewName : "journey";
     saveUiState();
     promptRegistry.clear();
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.view === viewName);
+      btn.classList.toggle("active", btn.dataset.view === state.view);
     });
     document.querySelectorAll(".view-section").forEach((sec) => {
-      sec.classList.toggle("active", sec.id === `view-${viewName}`);
+      sec.classList.toggle("active", sec.id === `view-${state.view}`);
     });
 
-    if (viewName === "mylevel") {
-      renderMyLevelView();
-    } else if (viewName === "onboarding") {
-      renderOnboardingView();
-    } else if (viewName === "jobs") {
-      renderJobsView();
-    } else if (viewName === "stages") {
-      renderStageStepper();
-      renderStageCard();
-    } else if (viewName === "beginner") {
-      renderBeginnerView();
-    } else if (viewName === "travel") {
-      renderTravelAtlasView();
-    } else if (viewName === "gear") {
+    if (state.view === "journey") {
+      renderJourneyView();
+    } else if (state.view === "gear") {
       renderGearView();
-    } else if (viewName === "tools") {
+    } else if (state.view === "travel") {
+      renderTravelAtlasView();
+    } else if (state.view === "tools") {
       renderToolsView();
     }
   }
@@ -3433,7 +3406,7 @@
     lvl = Math.max(0, Math.min(136, lvl));
     input.value = String(lvl);
     setMyLevel(lvl);
-    switchView("mylevel");
+    switchView("journey");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -3530,21 +3503,15 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    document.getElementById("openBeginnerQuickBtn")?.addEventListener("click", () => {
-      switchView("beginner");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
     document.getElementById("openOnboardingQuickBtn")?.addEventListener("click", () => {
-      switchView("onboarding");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      goToChapter("ch-start", true);
     });
 
     document.getElementById("openAiPromptHubBtn")?.addEventListener("click", () => {
-      const stage = STAGES[state.stageIdx] || STAGES[0];
+      const ch = LEVEL_GUIDE?.getChapterById ? LEVEL_GUIDE.getChapterById(state.chapterId) : null;
       const spec = PROMPTS
         ? PROMPTS.forCustomQuestion(
-            stage ? `${stage.minLevel}–${stage.maxLevel}` : "",
+            ch ? ch.shortLabel : "",
             "سؤال عام عن MapleLand 2.0 (Night Lord)",
             "أهلاً! أنا حالياً في المرحلة دي وعايزك تشرحلي أعمل إيه بالتفصيل الممل أو تترجملي حاجة في اللعبة..."
           )
@@ -3620,19 +3587,31 @@
         return;
       }
 
-      if (e.target.closest("#myLvlMinus")) {
-        setMyLevel(state.myLevel - 1);
+      const chBtn = e.target.closest("[data-chapter-id], [data-go-chapter]");
+      if (chBtn) {
+        const targetId = chBtn.dataset.chapterId || chBtn.dataset.goChapter || "ch-start";
+        goToChapter(targetId, true);
         return;
       }
 
-      if (e.target.closest("#myLvlCelebrateBtn")) {
-        setMyLevel(state.myLevel + 1, "spot");
-        document.getElementById("view-mylevel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (e.target.closest("[data-go-journey], [data-go-mylevel]")) {
+        switchView("journey");
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
-      if (e.target.closest("#myLvlPlus")) {
-        setMyLevel(state.myLevel + 1);
+      const refTabBtn = e.target.closest("[data-ref-tab]");
+      if (refTabBtn) {
+        state.refTab = refTabBtn.dataset.refTab || "weapons";
+        saveUiState();
+        renderGearView();
+        return;
+      }
+
+      if (e.target.closest("#toggleAllRouteStationsBtn")) {
+        state.routeShowAll = !state.routeShowAll;
+        saveUiState();
+        renderJourneyView();
         return;
       }
 
@@ -3642,35 +3621,11 @@
         return;
       }
 
-      const myStepBtn = e.target.closest("[data-my-step]");
-      if (myStepBtn) {
-        state.myStep = myStepBtn.dataset.myStep || "spot";
-        saveUiState();
-        renderMyLevelView();
-        document.querySelector(".my-step-tabs")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        return;
-      }
-
-      const openStageBtn = e.target.closest("[data-open-full-stage]");
-      if (openStageBtn) {
-        state.stageIdx = Number(openStageBtn.dataset.openFullStage) || 0;
-        switchView("stages");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-
-      if (e.target.closest("[data-go-mylevel]")) {
-        switchView("mylevel");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-
       const goObBtn = e.target.closest("[data-go-onboarding]");
       if (goObBtn) {
         const obIdx = parseInt(goObBtn.dataset.goOnboarding, 10);
         if (!Number.isNaN(obIdx)) state.onboardingIdx = obIdx;
-        switchView("onboarding");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        goToChapter("ch-start", false);
         return;
       }
 
@@ -3678,14 +3633,14 @@
       if (obPill) {
         state.onboardingIdx = Number(obPill.dataset.obIdx) || 0;
         saveUiState();
-        renderOnboardingView();
+        renderJourneyView();
         return;
       }
 
       if (e.target.closest("#obPrevBtn")) {
         state.onboardingIdx = Math.max(0, (state.onboardingIdx || 0) - 1);
         saveUiState();
-        renderOnboardingView();
+        renderJourneyView();
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -3694,15 +3649,13 @@
         const maxOb = (ONBOARDING.STEPS?.length || 1) - 1;
         state.onboardingIdx = Math.min(maxOb, (state.onboardingIdx || 0) + 1);
         saveUiState();
-        renderOnboardingView();
+        renderJourneyView();
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
       if (e.target.closest("#obFinishToLvl10Btn")) {
-        setMyLevel(10, "job");
-        switchView("mylevel");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        goToChapter("ch-job1", true);
         return;
       }
 
@@ -3712,13 +3665,14 @@
         state.myJobId = state.activeJobId;
         state.myJobStepIdx = 0;
         saveUiState();
-        renderJobsView();
+        renderJourneyView();
         return;
       }
 
       if (e.target.closest("#toggleJobsAllStepsBtn")) {
         state.jobsShowAllSteps = !state.jobsShowAllSteps;
-        renderJobsView();
+        saveUiState();
+        renderJourneyView();
         return;
       }
 
@@ -3726,16 +3680,15 @@
       if (taxiCityBtn) {
         state.taxiFromCity = taxiCityBtn.dataset.taxiCity || "lith";
         saveUiState();
-        if (state.view === "beginner") renderBeginnerView();
-        else if (state.view === "mylevel") renderMyLevelView();
+        if (state.view === "gear") renderGearView();
+        else renderJourneyView();
         return;
       }
 
       const jumpLvlSpotBtn = e.target.closest("[data-jump-lvl-spot]");
       if (jumpLvlSpotBtn) {
         const tl = parseInt(jumpLvlSpotBtn.dataset.jumpLvlSpot, 10) || 10;
-        setMyLevel(tl, "spot");
-        switchView("mylevel");
+        setMyLevel(tl);
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -3755,58 +3708,48 @@
       const stationPill = e.target.closest("[data-station-idx]");
       if (stationPill) {
         state.myStationIdx = Number(stationPill.dataset.stationIdx) || 0;
-        renderMyLevelView();
+        renderJourneyView();
         return;
       }
 
       if (e.target.closest("#prevStationBtn")) {
         state.myStationIdx = Math.max(0, (state.myStationIdx || 0) - 1);
-        renderMyLevelView();
+        renderJourneyView();
         return;
       }
 
       if (e.target.closest("#nextStationBtn")) {
         state.myStationIdx = (state.myStationIdx || 0) + 1;
-        renderMyLevelView();
-        document.querySelector(".station-focus-shell")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        renderJourneyView();
+        document.getElementById("block-route")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
       const jobStepPill = e.target.closest("[data-job-step-idx]");
       if (jobStepPill) {
         state.myJobStepIdx = Number(jobStepPill.dataset.jobStepIdx) || 0;
-        if (state.view === "jobs") renderJobsView();
-        else renderMyLevelView();
+        renderJourneyView();
         return;
       }
 
       if (e.target.closest("#prevJobStepBtn")) {
         state.myJobStepIdx = Math.max(0, (state.myJobStepIdx || 0) - 1);
-        if (state.view === "jobs") renderJobsView();
-        else renderMyLevelView();
+        renderJourneyView();
         return;
       }
 
       if (e.target.closest("#nextJobStepBtn")) {
         state.myJobStepIdx = (state.myJobStepIdx || 0) + 1;
-        if (state.view === "jobs") renderJobsView();
-        else renderMyLevelView();
+        renderJourneyView();
         document.querySelector(".station-focus-shell")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
       if (e.target.closest("#resetMyTownBtn")) {
-        const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(state.myLevel) : null;
+        const ch = LEVEL_GUIDE?.getChapterById ? LEVEL_GUIDE.getChapterById(state.chapterId) : null;
+        const plan = ch && ch.type === "hunt" ? LEVEL_GUIDE.getPlanForExactLevel(ch.minLevel) : null;
         state.myTownId = plan ? plan.bracket.townId : "";
-        renderMyLevelView();
-        return;
-      }
-
-      const begTabBtn = e.target.closest("[data-beginner-tab]");
-      if (begTabBtn) {
-        state.beginnerTab = begTabBtn.dataset.beginnerTab || "move";
-        saveUiState();
-        renderBeginnerView();
+        renderJourneyView();
         return;
       }
 
@@ -3824,41 +3767,6 @@
         return;
       }
 
-      const stageBtn = e.target.closest(".stage-step-btn");
-      if (stageBtn) {
-        state.stageIdx = Number(stageBtn.dataset.stageIdx) || 0;
-        saveUiState();
-        renderStageStepper();
-        renderStageCard();
-        return;
-      }
-
-      const subtabBtn = e.target.closest(".subtab-btn[data-subtab]");
-      if (subtabBtn) {
-        state.subtab = subtabBtn.dataset.subtab;
-        saveUiState();
-        renderStageCard();
-        return;
-      }
-
-      if (e.target.closest("#prevStageBtn") && state.stageIdx > 0) {
-        state.stageIdx -= 1;
-        saveUiState();
-        renderStageStepper();
-        renderStageCard();
-        document.getElementById("stageStepper")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        return;
-      }
-
-      if (e.target.closest("#nextStageBtn") && state.stageIdx < STAGES.length - 1) {
-        state.stageIdx += 1;
-        saveUiState();
-        renderStageStepper();
-        renderStageCard();
-        document.getElementById("stageStepper")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        return;
-      }
-
       if (e.target.closest("#jumpToQuizSolverBtn")) {
         switchView("tools");
         setTimeout(() => {
@@ -3868,7 +3776,9 @@
       }
 
       if (e.target.closest("#stage0ToBeginnerBtn")) {
-        switchView("beginner");
+        state.refTab = "cities";
+        saveUiState();
+        switchView("gear");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -3888,38 +3798,13 @@
       if (gotoRouteBtn) {
         gotoRouteBtn.blur();
         const routeId = gotoRouteBtn.dataset.gotoRoute || "";
-        if (state.view !== "stages") {
-          switchView("stages");
+        if (state.view !== "journey") {
+          switchView("journey");
         }
-        state.subtab = "travel";
-        saveUiState();
-        renderStageCard();
-
-        const jumpToTargetRoute = () => {
-          const targetEl = routeId ? document.getElementById(`route-${routeId}`) : null;
-          if (!targetEl) {
-            document.querySelector(".subtab-panel")?.scrollIntoView({ behavior: "instant", block: "start" });
-            return;
-          }
-          let d = targetEl.closest("details");
-          while (d) {
-            d.open = true;
-            d = d.parentElement ? d.parentElement.closest("details") : null;
-          }
-          targetEl.scrollIntoView({ behavior: "instant", block: "start" });
-          const rectAfter = targetEl.getBoundingClientRect();
-          if (Math.abs(rectAfter.top - 150) > 40) {
-            const scroller = document.scrollingElement || document.documentElement;
-            scroller.scrollTop = Math.max(0, scroller.scrollTop + rectAfter.top - 150);
-          }
-          targetEl.classList.remove("route-highlight-pulse");
-          void targetEl.offsetWidth;
-          targetEl.classList.add("route-highlight-pulse");
-        };
-
-        jumpToTargetRoute();
-        setTimeout(jumpToTargetRoute, 60);
-        setTimeout(jumpToTargetRoute, 220);
+        const targetEl = (routeId && document.getElementById(`route-${routeId}`)) || document.getElementById("block-route");
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         return;
       }
 
@@ -3957,18 +3842,17 @@
         const items = filterQuizItems();
         if (tbody) tbody.innerHTML = renderQuizRowsHtml(items);
         if (countEl) countEl.textContent = `عرض ${items.length} من أصل ${(TOOLS_DATA.quiz60 || []).length} سؤال`;
-      } else if (e.target.id === "myLvlInput") {
-        const v = parseInt(e.target.value, 10);
-        if (!Number.isNaN(v)) {
-          setMyLevel(v);
-        }
+      } else if (e.target.id === "journeyChapterSelect") {
+        goToChapter(e.target.value, true);
       } else if (e.target.id === "myCurrentTownSelect") {
         state.myTownId = e.target.value;
-        renderMyLevelView();
+        saveUiState();
+        renderJourneyView();
       } else if (e.target.id === "beginnerTownSelect") {
         state.beginnerTownId = e.target.value;
         state.townQuery = "";
-        renderBeginnerView();
+        saveUiState();
+        renderGearView();
       } else if (e.target.id === "obNameStyleSelect") {
         state.nameStyle = e.target.value;
       } else if (["calcTargetClaw", "calcMwToggle"].includes(e.target.id)) {
@@ -4005,6 +3889,10 @@
         state.gearDropQuery = e.target.value;
         const el = document.getElementById("gearDropTableBody");
         if (el) el.innerHTML = renderGearDropRowsHtml();
+      } else if (e.target.id === "inlineQuizSearchInput") {
+        state.inlineQuizQuery = e.target.value;
+        const box = document.getElementById("inlineQuizResults");
+        if (box) box.innerHTML = renderInlineQuizRowsHtml();
       } else if (e.target.id === "quizSearchInput") {
         state.quizQuery = e.target.value;
         const tbody = document.getElementById("quizTableBody");

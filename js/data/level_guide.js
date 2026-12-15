@@ -124,6 +124,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "فطر صغير وقوقع أحمر (لفل 5–9)", kr: "스포아 · 빨간달팽이", img: "assets/mobs/red_snail.png" }
       ],
       whatToDoNow: "افضل ماشي بالسهم اليمين (➡️) من شاشة للتانية واضرب القواقع بزرار (Ctrl) لحد ما توصل لفل 10 بالظبط ويكون رقم الـ DEX في شاشة (S) وصل 25!",
+      shortActionAr: "امشي يمين واضرب بـ Ctrl لحد لفل 10 و DEX = 25!",
       weaponNow: { ar: "السيف أو الخنجر البدائي اللي معاك", kr: "기본 무기", copyKr: "", icon: "assets/items/fruit_dagger.png", howAr: "متشتريش أي سلاح هنا! حوّش كل الفلوس اللي بتقع عالأرض بزرار (Z) عشان تشتري النجوم في لفل 10 (ومركب القبطان ببلاش بجواب لوكاس)." },
       starNow: null,
       townId: "amherst"
@@ -143,6 +144,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "مشروم برتقالي", kr: "주황버섯 (Lv.8)", img: "assets/mobs/orange_mushroom.png" }
       ],
       whatToDoNow: "بعد ما تتحول حرامي في كيرنينج وتشتري السلاح وعلبتين نجوم، اركب التاكسي الأبيض (중형택시 بـ 1,000 ميزو) لـ #1 (헤네시스) وامشي شمال خالص لبوابة (헤네시스 사냥터 1) واضرب المشروم والسلايم من بعيد بمهارة النجمتين!",
+      shortActionAr: "اضرب المشروم والسلايم بمهارة النجمتين (럭키 세븐) من بعيد لحد لفل 15!",
       weaponNow: { ar: "سلاح جيرنير (بـ 2,500 ميزو)", kr: "가르니아", copyKr: "가르니아", icon: "assets/items/claw_garnier.png", howAr: "بتشتريه من محل الأسلحة في مدينة كيرنينج أول ما تتحول لفل 10 (محتاج 25 DEX)." },
       starNow: { ar: "علبتين أو 3 نجوم سوبي", kr: "수비 표창", copyKr: "수비 표창", icon: "assets/items/star_subi.png", howAr: "من صيدلية الدكتور في كيرنينج (يمين البار) — ولما تفضى ارجع دوس (충전 = شحن)!" },
       townId: "kerning"
@@ -162,6 +164,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "خنزير بفيونكة حمرا", kr: "리본돼지 (Lv.10)", img: "assets/mobs/ribbon_pig.png" }
       ],
       whatToDoNow: "البس سلاح (메바) السريع عند لفل 15 وادخل بوابة النجمة الصفرا (☆) بتاعة مزرعة الخنازير — أوضة كاملة مقفولة ليك لوحدك من غير زحمة تلمّ فيها خبرة سريعة وفلوس لحد لفل 20!",
+      shortActionAr: "البس سلاح (메바) وادخل بوابة النجمة الصفرا (☆) واضرب الخنازير لحد لفل 20!",
       weaponNow: { ar: "سلاح ميبا السريع جداً!", kr: "메바", copyKr: "메바", icon: "assets/items/claw_meba.png", howAr: "اشتريه من محل أسلحة كيرنينج أو شاشة السوق (거래소) — محتاج 40 DEX وهيفضل معاك لحد لفل 35!" },
       starNow: { ar: "نجوم كومبي أو سوبي", kr: "금비 표창", copyKr: "금비 표창", icon: "assets/items/star_kumbi.png", howAr: "لو جمعت شوية فلوس اشتري (금비 표창) من السوق (거래소) بتزود ضربتك +6 هجوم!" },
       townId: "henesys"
@@ -181,6 +184,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "عقرب الصحراء", kr: "스콜피온 (Lv.29)", img: "assets/mobs/scorpion.png" }
       ],
       whatToDoNow: "أسرع خريطة سولو في اللعبة من لفل 20 لحد 30! أرض مستوية سهلة، ولو لقيت حد فيها ادخل بوابة النجمة الصفرا (☆) في نص الخريطة فوق — أوضة خاصة لوحدك وفيها رصيف عالي آمن تضرب منه!",
+      shortActionAr: "اضرب الخلد والعقارب في أرض ساهيل المستوية (أو أوضة ☆ الفاضية) لحد لفل 30!",
       weaponNow: { ar: "سلاح ميبا (أو جارديان عند 25)", kr: "메바", copyKr: "메바", icon: "assets/items/claw_meba.png", howAr: "كمّل بـ (메바) المطور 100%، ولو احتجت ضرر أعلى عند لفل 25 تقدر تجيب (다크 가디언 — 55 DEX)." },
       starNow: { ar: "3 علب نجوم كومبي", kr: "금비 표창", copyKr: "금비 표창", icon: "assets/items/star_kumbi.png", howAr: "شيل 3 علب عشان تقعد في الصحراء فترة طويلة، وبيّاع البوشن والشحن (ساجات) واقف بره يمين مدينة أريانت!" },
       townId: "ariant"
@@ -200,6 +204,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "الأرنب الطبال (في أوضة ☆ دور 90)", kr: "북치는 토끼 (Lv.30)", img: "assets/mobs/drumming_bunny.png" }
       ],
       whatToDoNow: "بعد ما تعمل امتحان لفل 30 في كيرنينج وتختار (어쌔신)، سافر مدينة الألعاب (루디브리엄) وانزل برج إياوس للدور 94 — اقف فوق المنصات واضرب الفيران بأمان تام وتوفير بوشنات لحد لفل 40!",
+      shortActionAr: "اقف عالمنصات في الدور 94 واضرب الفيران بأمان لحد لفل 40!",
       weaponNow: { ar: "سلاح ميبا مطور أو سلاح بونين/مايبل", kr: "다크 보닌", copyKr: "보닌", icon: "assets/items/claw_maple.png", howAr: "كمّل بميبا لحد 35–40 وبعدها هات (보닌) من السوق (거래소) أو (메이플 클로) لو لقيتها رخيصة." },
       starNow: { ar: "نجوم توبي (+23 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", howAr: "انسخ كلمة (토비 표창) واشتري 2–3 علب من السوق (거래소) — سعرها ممتاز وهتفضل معاك للفل 70!" },
       townId: "ludibrium"
@@ -218,6 +223,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "شبح الساعة الأزرق الصغير", kr: "플래툰 크로노스 (Lv.41)", img: "assets/mobs/platoon_chronos.png" }
       ],
       whatToDoNow: "انزل من نص مدينة الألعاب لـ (시간의 길 1) — الوحش ده خفيف وبيدي خبرة ممتازة وكمان بيوقع لفة تقوية الجوانتي 60% (장갑 공격력 주문서 60%) اللي بتتباع بملايين الميزو في السوق!",
+      shortActionAr: "اضرب شبح الساعة الأزرق لحد لفل 46 (وبيوقع لفة جوانتي غالية)!",
       weaponNow: { ar: "سلاح بونين (40) أو كاندايو (43)", kr: "다크 보닌", copyKr: "보닌", icon: "assets/items/claw_kandayo.png", howAr: "(보닌) مضمون ورخيص في السوق، ولو لقيت (메이플 칸다요) بسعر حنين عند لفل 43 هاتها!" },
       starNow: { ar: "نجوم توبي (+23 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", howAr: "اشحنها عند الصيدلية (ميسكي) يمين فوق في مدينة الألعاب." },
       townId: "ludibrium"
@@ -236,6 +242,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "شبح الساعة الكبير", kr: "마스터 크로노스 (Lv.46)", img: "assets/mobs/master_chronos.png" }
       ],
       whatToDoNow: "انتقل للبوابة اليمين تحت من المفترق لـ (시간의 길 4) — الوحش ده بيوقع مشروبات طاقة (엘릭서) تعوّضلك مصاريف البوشنات وتوصّلك لحد لفل 54 عشان تروح ماجاتيا!",
+      shortActionAr: "اضرب شبح الساعة الكبير هنا واجمع بوشنات طاقة لحد لفل 54!",
       weaponNow: { ar: "سلاح سلاين (لفل 50 — 90 DEX)", kr: "다크 슬레인", copyKr: "슬레인", icon: "assets/items/claw_dark_slain.png", howAr: "عند لفل 50 اشتري (슬레인) من شاشة السوق (거래소) وطوّره بـ 7 لفات 100% عند التاجر ميرجيل في الدور 44!" },
       starNow: { ar: "نجوم توبي (+23 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", howAr: "خلي معاك 3–4 علب مشحونة." },
       townId: "ludibrium"
@@ -255,16 +262,16 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "الروبوت نيو هيورويد (يوقع GFA 60%!)", kr: "네오 휴로이드 (Lv.58)", img: "assets/mobs/neo_huroid.png" }
       ],
       whatToDoNow: "أريح خريطة سولو في اللعبة كلها! سطر واحد مسطح تماماً تجري فيه يمين وشمال بسرعتك (헤이스트) وترمي نجوم من غير ما تتسلق أي حبل، والبياع جيري واقف قدامك بره في الشارع!",
+      shortActionAr: "اجري عالأرض المسطحة يمين وشمال واضرب الروبوتات لحد لفل 63!",
       weaponNow: { ar: "سلاح سلاين (50) ثم الخنفساء السودا (60)", kr: "블랙 스카라브", copyKr: "스카라브", icon: "assets/items/claw_scarab.png", howAr: "أول ما توصل لفل 60 اشتري (블랙 스카라브 — 100 DEX) من السوق، وكمان هات الطاقية البني الخوص (갈색 삿갓) لو لسه مجبتهاش!" },
       starNow: { ar: "نجوم توبي أو ستيلي", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", howAr: "اشحنهم في ثانية من عند البياع (제리) في شارع ماجاتيا." },
       townId: "magatia"
     },
     {
-      min: 63, max: 81, stageIdx: 4,
-      leaveAtLevel: 82,
-      milestoneInside: "👑 مهم جداً في النص — عند لفل 70 بالظبط: وقّف صيد، روح اعمل مهمة التخصص التالت (허밋) عشان تفتح التوأم الخفي والقفزة المزدوجة، وارجع كمّل هنا لحد لفل 82!",
-      leaveReasonAr: "أول ما توصل لفل 82 (والتوأم الخفي بتاعك وصل 21): سيب ماجاتيا وسافر مع المرشدة سبينيل (#3 말레이시아 بـ 3,000 ميزو) لملاهي ماليزيا 3!",
-      jobAr: "أواخر التخصص الثاني ← بداية التخصص الثالث (70)", jobKr: "어쌔신 → 3차 허밋",
+      min: 63, max: 69, stageIdx: 3,
+      leaveAtLevel: 70,
+      leaveReasonAr: "أول ما توصل لفل 70 بالظبط: وقّف صيد، روح مدينة الثلج واعمل مهمة التخصص التالت (허밋) عشان تفتح التوأم الخفي والقفزة الطائرة!",
+      jobAr: "أواخر التخصص الثاني (قبل ترقية 70)", jobKr: "2차 어쌔신",
       spotTitleAr: "معمل ماجاتيا أوضة 201 (سطر واحد آمن ومكسب عالي)",
       spotKr: "마가티아: 제뉴미스트 연구소 201호",
       routeId: "rt-4-magatia201",
@@ -274,9 +281,30 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "وحش المعمل هومونكولوس", kr: "호문쿨루 (Lv.65)", img: "assets/mobs/homunculus.png" },
         { ar: "كائن الطاقة سايتي", kr: "사이티 (Lv.68)", img: "assets/mobs/saitie.png" }
       ],
-      whatToDoNow: "من 63 لحد 70 تلفّل هنا، وعند لفل 70 تعمل امتحان التخصص التالت وترجع هنا تاني لحد لفل 82 عشان تقوّي مهارة التوأم الخفي (쉐도우 파트너) لحد لفل 21 على أرض مستوية هادية!",
-      weaponNow: { ar: "سلاح شينوبي (لفل 70 — 110 DEX)", kr: "시노비 브레이서", copyKr: "시노비 브레이서", icon: "assets/items/claw_shinobi.png", howAr: "في 63–69 خليك بـ (스카라브 أو 메이플 스칸다)، وعند 70 اشتري (시노비 브레이서) من السوق!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم!)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "انسخ (뇌전 수리검) واشتريها جاهزة من السوق (거래소) لما تحوّش 400–800 ألف ميزو — فرق رهيب في القوة!" },
+      whatToDoNow: "كمّل هنا عالأرض المسطحة بأمان لحد ما تدق لفل 70 بالظبط، وبعدها اطلع اعمل مهمة التخصص التالت!",
+      shortActionAr: "اضرب وحوش المعمل عالأرض المستوية لحد لفل 70 (وجّهز 1 كريستالة ظلام من السوق)!",
+      weaponNow: { ar: "سلاح الخنفساء السودا (60) أو مابل سكاندا (64)", kr: "블랙 스카라브", copyKr: "스카라브", icon: "assets/items/claw_scarab.png", howAr: "خليك بـ (스카라브) أو (메이플 스칸다) لحد 70 — وصفّر نقط المهارات لـ 0 عند لفل 70!" },
+      starNow: { ar: "نجوم توبي أو إلبي (+25 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", howAr: "اشحنها عند البياع (제리) في نص شارع ماجاتيا." },
+      townId: "magatia"
+    },
+    {
+      min: 70, max: 81, stageIdx: 4,
+      leaveAtLevel: 82,
+      leaveReasonAr: "أول ما توصل لفل 82 (والتوأم الخفي بتاعك وصل 21+): سيب ماجاتيا وسافر مع المرشدة سبينيل (#3 말레이시아 بـ 3,000 ميزو) لملاهي ماليزيا 3!",
+      jobAr: "الناسك الخفي (التخصص الثالث)", jobKr: "3차 허밋",
+      spotTitleAr: "الرجوع لأوضة 201 بعد الترقية (تطوير التوأم الخفي لـ 21)",
+      spotKr: "마가티아: 제뉴미스트 연구소 201호",
+      routeId: "rt-4-magatia201",
+      renderImg: "assets/maps/magatia_202_render.png",
+      minimapImg: "assets/maps/magatia_201_minimap.png",
+      mobs: [
+        { ar: "وحش المعمل هومونكولوس", kr: "호문쿨루 (Lv.65)", img: "assets/mobs/homunculus.png" },
+        { ar: "كائن الطاقة سايتي", kr: "사이티 (Lv.68)", img: "assets/mobs/saitie.png" }
+      ],
+      whatToDoNow: "بعد ما خدت التخصص التالت (허밋)، ارجع هنا لحد لفل 82 عشان تقوّي مهارة التوأم الخفي (쉐도우 파트너) وتستعمل القفزة الطائرة في الهوا!",
+      shortActionAr: "شغّل التوأم الخفي بحجر (소환의 돌) والقفزة الطائرة، وكمّل هنا لحد لفل 82!",
+      weaponNow: { ar: "سلاح شينوبي (لفل 70 — 110 DEX)", kr: "시노비 브레이서", copyKr: "시노비 브레이서", icon: "assets/items/claw_shinobi.png", howAr: "عند لفل 70 اشتري (시노비 브레이서) من شاشة السوق!" },
+      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم!)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "انسخ (뇌전 수리검) واشتريها جاهزة من السوق لما تحوّش تمنها!" },
       townId: "magatia"
     },
     {
@@ -293,6 +321,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "وحش الموتوسيكل بايكرولا", kr: "바이크롤라 (Lv.87)", img: "assets/mobs/vikerola.png" }
       ],
       whatToDoNow: "سافر بـ 3,000 ميزو بس عن طريق المرشدة (스피넬 → #3 말레이시아)! وحش (바이크롤라) بيدي 2,000 خبرة للواحد من غير ما يطلب دقة مستحيلة، وكمان بيوقع نجوم الرعد (뇌전 수리검) هدية!",
+      shortActionAr: "اضرب وحش الموتوسيكل بالتوأم الخفي والقفزة الطائرة لحد لفل 92!",
       weaponNow: { ar: "سلاح كاسترز (لفل 80 — 120 DEX) أو شينوبي", kr: "캐스터스", copyKr: "캐스터스", icon: "assets/items/claw_casters.png", howAr: "اشتريه من السوق (거래소) مع جوانتي الشغل البني المطور هجوم (노가다 목장갑)." },
       starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك من البياع (علي) في قرية ماليزيا (캄풍 마을)." },
       townId: "malaysia"
@@ -311,16 +340,16 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "حصان الملاهي جالوبيرا", kr: "갤러페라 (Lv.94)", img: "assets/mobs/gallopera.png" }
       ],
       whatToDoNow: "ادخل البوابة اليمين من ملاهي 3 لـ (스푸키 월드 입구)! في الدور الأول عاليمين وعالشمال فيه أماكن أمان تقف عليها تضرب (갤러페라) بـ 2,500 خبرة للواحد ومن غير ما يلمسك، وبيوقع لفات جوانتي 60% تحوّش بيها الـ 10 مليون للتخصص الرابع!",
+      shortActionAr: "اقف في الأماكن الآمنة واضرب أحصنة الملاهي وحوّش 10 مليون ميزو لحد لفل 105!",
       weaponNow: { ar: "عند لفل 100: سلاح ريد كريفن الشهير!", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", howAr: "لحد 99 خليك بكاسترز، وأول ما تدخل لفل 100 البس (레드 크리븐 — محتاج 140 DEX) من السوق!" },
       starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "إياك تصرف تحويشتك على نجوم أغلى قبل لفل 120 — شيل 10 مليون على جنب للتخصص الرابع!" },
       townId: "malaysia"
     },
     {
-      min: 105, max: 128, stageIdx: 5,
-      leaveAtLevel: 129,
-      milestoneInside: "👑 مهم جداً في النص — عند لفل 120 بالظبط: روح مدينة الثلج لـ (아레크) ← غابة الكهنة ← العمدة (타타모) + 10 مليون ميزو واعمل التخصص الرابع (나이트로드) سولو، وارجع كمّل هنا لحد لفل 129!",
-      leaveReasonAr: "أول ما توصل لفل 129: طير مع التنين العجوز (코르바) لمعبد الزمن (시간의 신전) واشتغل سولو في ممر الندم 4 وطريق النسيان 1 و 2!",
-      jobAr: "تأهيل 120 ← سيد الليل (التخصص الرابع سولو!)", jobKr: "허밋 → 4차 나이트로드",
+      min: 105, max: 119, stageIdx: 5,
+      leaveAtLevel: 120,
+      leaveReasonAr: "أول ما توصل لفل 120 (ومعاك 10 مليون ميزو و SP = 0): روح مدينة الثلج لـ (아레크) ← غابة الكهنة ← العمدة (타타모) واعمل التخصص الرابع (나이트로드) سولو!",
+      jobAr: "الناسك الخفي (تجهيز لفل 120)", jobKr: "3차 허밋",
       spotTitleAr: "عش التنانين المحمي الخاص (30 أوضة فاضية ليك لوحدك ☆)",
       spotKr: "리프레: 뉴트 보호구역 ☆",
       routeId: "rt-5-newts",
@@ -330,9 +359,30 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "تنين نيوت الصغير", kr: "주니어 뉴트 (Lv.105)", img: "assets/mobs/jr_newtie.png" },
         { ar: "تنين العش الكبير", kr: "네스트 골렘 (Lv.110)", img: "assets/mobs/nest_golem.png" }
       ],
-      whatToDoNow: "المكان رقم #1 للعب الفردي من 105 لحد 120، وكمان بعد ما تتحول نايت لورد عند 120 باللفة السحرية بتكمّل هنا بمهاراتك الجديدة (메이플 용사 + 베놈 + 페이크) لحد لفل 129 عشان تضمن قتل سريع بـ 2–3 ضربات!",
-      weaponNow: { ar: "سلاح ريد كريفن (100) ← ريفيرس لامبيون (120)", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", howAr: "(레드 크리븐) مكفيك بامتياز، ولو حوّشت بعد 120 تقدر تجيب (리버스 람피온 — 160 DEX)." },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك وحجر الاستدعاء (소환의 돌) من محل قرية الغابة (리프레) عند البياع سلاي." },
+      whatToDoNow: "المكان رقم #1 للعب الفردي من لفل 105 لحد 120! افتح الأوضة الخاصة (☆) وخلي معاك 10 مليون ميزو جاهزة للتخصص الرابع.",
+      shortActionAr: "ادخل أوضة النجمة (☆) واضرب التنانين سولو لحد لفل 120!",
+      weaponNow: { ar: "سلاح ريد كريفن (لفل 100 — 140 DEX)", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", howAr: "اشتريه بـ 140 DEX من السوق — هيفضل معاك للفل 120!" },
+      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحنها عند البياع سلاي في قرية الغابة (리프레) وخد معاك أحجار التوأم." },
+      townId: "leafre"
+    },
+    {
+      min: 120, max: 128, stageIdx: 6,
+      leaveAtLevel: 129,
+      leaveReasonAr: "أول ما توصل لفل 129: طير مع التنين العجوز (코르바) لمعبد الزمن (시간의 신전) واشتغل سولو في ممر الندم 4 وطريق النسيان 1 و 2!",
+      jobAr: "سيد الليل (التخصص الرابع سولو!)", jobKr: "4차 나이트로드",
+      spotTitleAr: "الرجوع لعش التنانين المحمي (☆) بمهارات التخصص الرابع الجديدة",
+      spotKr: "리프레: 뉴트 보호구역 ☆",
+      routeId: "rt-5-newts",
+      renderImg: "assets/maps/newt_zone_render.png",
+      minimapImg: "assets/maps/newt_zone_minimap.png",
+      mobs: [
+        { ar: "تنين نيوت الصغير", kr: "주니어 뉴트 (Lv.105)", img: "assets/mobs/jr_newtie.png" },
+        { ar: "تنين العش الكبير", kr: "네스트 골렘 (Lv.110)", img: "assets/mobs/nest_golem.png" }
+      ],
+      whatToDoNow: "بعد ما خدت التخصص الرابع (나이트로드) باللفة السحرية، كمّل هنا بمهاراتك الجديدة (메이플 용사 + 베놈 + 페이크) لحد لفل 129 عشان تقتل بسرعة البرق!",
+      shortActionAr: "شغّل بف القوة (메이플 용사) والسم (베놈) وكمّل التنانين لحد لفل 129!",
+      weaponNow: { ar: "سلاح ريد كريفن (100) ← ريفيرس لامبيون (120)", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", howAr: "(레드 크리븐) مكفيك، أو هات (리버스 람피온 — 160 DEX) بعد 120." },
+      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك وحجر الاستدعاء (소환의 돌) من محل قرية الغابة (리프레)!" },
       townId: "leafre"
     },
     {
@@ -350,6 +400,7 @@ window.NL_LEVEL_GUIDE = (() => {
         { ar: "كاهن النسيان", kr: "망각의 사제 (Lv.121)", img: "assets/mobs/oblivion_monk.png" }
       ],
       whatToDoNow: "اطير من عند التنين العجوز (코르바) لمعبد الزمن واشتغل سولو في (후회의 길 4) ثم الدور الأول في (망각의 길 1·2) واستخدم البوابات السرية اللي في نص الأدوار للتنقل السريع!",
+      shortActionAr: "اقعد في معبد الزمن (طريق النسيان 1·2) سولو للـ Lv.136+!",
       weaponNow: { ar: "ريفيرس لامبيون أو ريد كريفن قوي", kr: "리버스 람피온", copyKr: "리버스 람피온", icon: "assets/items/claw_reverse_lampion.png", howAr: "بمساعدة بف (메이플 용사) لفل 19 بتاخد +10% على كل نقطك فبتلبس السلاح بأقل دقة ممكنة!" },
       starNow: { ar: "نجوم إلبي أو هوابي (+27 هجوم)", kr: "화비 표창", copyKr: "화비 표창", icon: "assets/items/star_hwabi.png", howAr: "افتكر تشتري بوشناتك وتشحن كل علب النجوم في (리프레) قبل ما تطير للمعبد!" },
       townId: "leafre"
@@ -768,6 +819,116 @@ window.NL_LEVEL_GUIDE = (() => {
     return null;
   }
 
+  const JOURNEY_CHAPTERS = [
+    { id: "ch-start", type: "onboarding", focusLvl: 1, shortLabel: "🌱 1. البداية وعمل الشخصية (0→10)", badgeAr: "من فتح اللعبة لحد مدينة الحرامية" },
+    { id: "ch-job1", type: "job", jobId: "job-1", focusLvl: 10, shortLabel: "👑 2. لفل 10: ترقية الحرامي (도적)", badgeAr: "التحول الأول وشراء أول سلاح ونجوم" },
+    {
+      id: "ch-10-14", type: "hunt", bracketMin: 10, focusLvl: 11, shortLabel: "⚔️ 3. لفل 10 ← 15 (السلايم والمشروم)",
+      skillBoardImg: "assets/ui/guide_skills_job1.png",
+      statShortAr: "دوس [S]: ارفع DEX لـ 40 بس عشان سلاح لفل 15 (메바)، وكل الباقي في LUK (운)!",
+      skillShortAr: "دوس [K] (تاب 1차): قفّل تطويل المسافة (킨 아이즈 لـ 8) ← وبعدها كمّل رمية النجمتين (럭키 세븐)!"
+    },
+    {
+      id: "ch-15-19", type: "hunt", bracketMin: 15, focusLvl: 16, shortLabel: "⚔️ 4. لفل 15 ← 20 (مزرعة الخنازير ☆)",
+      skillBoardImg: "assets/ui/guide_skills_job1.png", showMarketGuide: true,
+      statShortAr: "دوس [S]: بعد ما DEX وصل 40 البس سلاح (메바)، وحط كل نقطك من هنا في LUK (운)!",
+      skillShortAr: "دوس [K] (تاب 1차): حط الـ 3 نقط كلهم في رمية النجمتين (럭키 세븐) لحد ما توصل 20 من 20!"
+    },
+    {
+      id: "ch-20-29", type: "hunt", bracketMin: 20, focusLvl: 22, shortLabel: "⚔️ 5. لفل 20 ← 30 (صحراء ساهيل ☆)",
+      skillBoardImg: "assets/ui/guide_skills_job1.png",
+      statShortAr: "دوس [S]: حط نقطك في LUK (운) — وإياك تلمس STR أو INT!",
+      skillShortAr: "دوس [K] (تاب 1차): 3 نقط بس في 디스오더 ← قفّل الاختفاء (다크 사이트 لـ 20) ← الباقي 님블 바디 (خلّي SP = 0 عند لفل 30)!"
+    },
+    { id: "ch-job2", type: "job", jobId: "job-2", focusLvl: 30, shortLabel: "👑 6. لفل 30: الترقية الثانية (어쌔신)", badgeAr: "امتحان الـ 30 كورة واختيار أسايسن (أهم خطوة!)" },
+    {
+      id: "ch-30-39", type: "hunt", bracketMin: 30, focusLvl: 35, shortLabel: "⚔️ 7. لفل 30 ← 40 (برج الألعاب 94)",
+      skillBoardImg: "assets/ui/guide_skills_job2.png", showMarketGuide: true,
+      statShortAr: "دوس [S]: حط أغلب نقطك في LUK، وزوّد DEX بس لو فاضلك شوية على سلاح لفل 40 (70–80 DEX)!",
+      skillShortAr: "دوس [K] (تاب 2차 التاني): 3 نقط في 자벨린 마스터리 ← وبعدها كله في الضربة الحرجة (크리티컬 스로우 للـ 30 ماكس)!"
+    },
+    {
+      id: "ch-40-45", type: "hunt", bracketMin: 40, focusLvl: 42, shortLabel: "⚔️ 8. لفل 40 ← 46 (ممر الزمن 1)",
+      skillBoardImg: "assets/ui/guide_skills_job2.png",
+      statShortAr: "دوس [S]: بعد سلاح بونين/كاندايو ارفع DEX تدريجياً لـ 90 استعداداً لسلاح لفل 50 (슬레인) والباقي LUK!",
+      skillShortAr: "دوس [K] (تاب 2차): قفّل الحرجة (30) ← وصّل 마스터리 لـ 5 ← سرعة الضرب (부스터 لـ 6 على زرار F) ← ابدأ سرعة الجري (헤이스트)!"
+    },
+    {
+      id: "ch-46-53", type: "hunt", bracketMin: 46, focusLvl: 48, shortLabel: "⚔️ 9. لفل 46 ← 54 (ممر الزمن 4)",
+      skillBoardImg: "assets/ui/guide_skills_job2.png",
+      statShortAr: "دوس [S]: ثبّت إجمالي DEX على 90 عند لفل 50 عشان تلبس سلاح (슬레인) والباقي كله LUK!",
+      skillShortAr: "دوس [K] (تاب 2차): قفّل سرعة الجري والنط (헤이스트 لـ 20) واسحبها على زرار (D)!"
+    },
+    {
+      id: "ch-54-62", type: "hunt", bracketMin: 54, focusLvl: 56, shortLabel: "⚔️ 10. لفل 54 ← 63 (ماجاتيا C-2)",
+      skillBoardImg: "assets/ui/guide_skills_job2.png",
+      statShortAr: "دوس [S]: جهّز إجمالي DEX يوصل 100 عند لفل 60 لسلاح الخنفساء (스카라브)، وكل الباقي LUK!",
+      skillShortAr: "دوس [K] (تاب 2차): حط نقطك في مهارة سحب الدم (드레인 لـ 30) واسحبها على زرار (S) توفر بوشنات!"
+    },
+    {
+      id: "ch-63-69", type: "hunt", bracketMin: 63, focusLvl: 65, shortLabel: "⚔️ 11. لفل 63 ← 70 (ماجاتيا 201)",
+      skillBoardImg: "assets/ui/guide_skills_job2.png",
+      statShortAr: "دوس [S]: جهّز إجمالي DEX يوصل 110 عند لفل 70 لسلاح (시노비 브레이서)، والباقي LUK!",
+      skillShortAr: "دوس [K] (تاب 2차): قفّل 자벨린 마스터리 (20) ← الباقي في 부스터 عشان عند لفل 70 يكون 남은 SP = 0 بالظبط!"
+    },
+    { id: "ch-job3", type: "job", jobId: "job-3", focusLvl: 70, shortLabel: "👑 12. لفل 70: الترقية الثالثة (허밋)", badgeAr: "امتحان الصخرة المقدسة وفتح التوأم الخفي (سولو!)" },
+    {
+      id: "ch-70-81", type: "hunt", bracketMin: 70, focusLvl: 74, shortLabel: "⚔️ 13. لفل 70 ← 82 (تطوير التوأم 201)",
+      skillBoardImg: "assets/ui/guide_skills_job3.png", showMarketGuide: true,
+      extraBuyItem: { ar: "50 حجر استدعاء للتوأم الخفي!", kr: "소환의 돌", copyKr: "소환의 돌", icon: "assets/items/summoning_rock.png", howAr: "اشتريه من السوق (거래소) وخليه في شنطتك عشان التوأم (쉐도우 파트너) يشتغل!" },
+      statShortAr: "دوس [S]: البس سلاح لفل 70 (110 DEX) وحط كل النقط في LUK — وجهّز 120 DEX لسلاح لفل 80!",
+      skillShortAr: "دوس [K] (تاب 3차 التالت): 70 التوأم (1) ← 71–72 (5 أ벤져 ثم 1 قفزة طائرة 플래시 점프 على A) ← 73–82 قفّل التوأم (30)!"
+    },
+    {
+      id: "ch-82-91", type: "hunt", bracketMin: 82, focusLvl: 85, shortLabel: "⚔️ 14. لفل 82 ← 92 (ملاهي ماليزيا 3)",
+      skillBoardImg: "assets/ui/guide_skills_job3.png",
+      statShortAr: "دوس [S]: حط نقطك في LUK، وابدأ جهّز إجمالي DEX لـ 140 استعداداً لسلاح لفل 100 (레드 크리븐)!",
+      skillShortAr: "دوس [K] (تاب 3차): قفّل زيادة الفلوس (메소 업 لـ 20) ← وبعدها ابدأ مضاعفة البوشن (알케미스트)!"
+    },
+    {
+      id: "ch-92-104", type: "hunt", bracketMin: 92, focusLvl: 95, shortLabel: "⚔️ 15. لفل 92 ← 105 (أحصنة ماليزيا)",
+      skillBoardImg: "assets/ui/guide_skills_job3.png",
+      statShortAr: "دوس [S]: عند لفل 100 اتأكد إن إجمالي DEX = 140 لسلاح (레드 크리븐)، وكل الباقي LUK!",
+      skillShortAr: "دوس [K] (تاب 3차): قفّل البوشنات (알케미스트 لـ 20) ← وبعدها قفّل القفزة الطائرة (플래시 점프 لـ 20)!"
+    },
+    {
+      id: "ch-105-119", type: "hunt", bracketMin: 105, focusLvl: 110, shortLabel: "⚔️ 16. لفل 105 ← 120 (التنانين ☆)",
+      skillBoardImg: "assets/ui/guide_skills_job3.png",
+      statShortAr: "دوس [S]: حط الـ 5 نقط كلهم في LUK (운) كل لفل!",
+      skillShortAr: "دوس [K] (تاب 3차): قفّل النجمة العملاقة (어벤져 لـ 30) ← الباقي 쉐도우 웹 (خلّي SP = 0 عند لفل 120)!"
+    },
+    { id: "ch-job4", type: "job", jobId: "job-4", focusLvl: 120, shortLabel: "👑 17. لفل 120: الترقية الرابعة (나이트로드)", badgeAr: "طريق الـ 10 مليون سولو 100% بدون زعماء!" },
+    {
+      id: "ch-120-128", type: "hunt", bracketMin: 120, focusLvl: 122, shortLabel: "⚔️ 18. لفل 120 ← 129 (التنانين 120+)",
+      skillBoardImg: "assets/ui/guide_skills_job4.png",
+      statShortAr: "دوس [S]: شغّل بف القوة (메이플 용사) وحط كل نقطك في LUK (운)!",
+      skillShortAr: "دوس [K] (تاب 4차 الرابع): حط نقطة في السم (베놈) وتوفير النجوم (스피릿 자벨린) وارفَع بف القوة (메이플 용사 لـ 10→19) و(트리플 스로우) لو فتحت كتابها!"
+    },
+    {
+      id: "ch-129-136", type: "hunt", bracketMin: 129, focusLvl: 132, shortLabel: "⚔️ 19. لفل 129 ← 136 (معبد الزمن)",
+      skillBoardImg: "assets/ui/guide_skills_job4.png",
+      statShortAr: "دوس [S]: كل نقطك في LUK (운) عشان توصل لأعلى ضرر!",
+      skillShortAr: "دوس [K] (تاب 4차): وقّف بف القوة (메이플 용사) عند 19 بالظبط ← وكمّل التفادي (페이크) والتجميع (쇼다운) والسم (베놈)!"
+    }
+  ];
+
+  function getChapterIdForLevel(rawLvl) {
+    const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
+    if (lvl < 10) return "ch-start";
+    if (lvl === 10) return "ch-job1";
+    if (lvl === 30) return "ch-job2";
+    if (lvl === 70) return "ch-job3";
+    if (lvl === 120) return "ch-job4";
+    const idx = LEVEL_BRACKETS.findIndex((b) => lvl >= b.min && lvl <= b.max);
+    const br = idx >= 0 ? LEVEL_BRACKETS[idx] : LEVEL_BRACKETS[0];
+    const ch = JOURNEY_CHAPTERS.find((c) => c.type === "hunt" && c.bracketMin === br.min);
+    return ch ? ch.id : "ch-start";
+  }
+
+  function getChapterById(id) {
+    return JOURNEY_CHAPTERS.find((c) => c.id === id) || JOURNEY_CHAPTERS[0];
+  }
+
   function getPlanForExactLevel(rawLevel) {
     const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLevel) || 0)));
     const bIdx = LEVEL_BRACKETS.findIndex((b) => lvl >= b.min && lvl <= b.max);
@@ -788,6 +949,9 @@ window.NL_LEVEL_GUIDE = (() => {
   return {
     ROUTE_SCREEN_CHAINS,
     LEVEL_BRACKETS,
+    JOURNEY_CHAPTERS,
+    getChapterIdForLevel,
+    getChapterById,
     getPlanForExactLevel
   };
 })();
