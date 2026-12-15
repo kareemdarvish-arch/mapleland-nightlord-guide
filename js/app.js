@@ -3165,7 +3165,7 @@
                 .map(
                   (b) => `
                 <button type="button" class="roadmap-mini-card ${b === br ? "active" : ""}" data-lvl-preset="${b.min}">
-                  <img src="${esc(b.renderImg)}" alt="${esc(b.spotTitleAr)}" />
+                  <img src="${esc(b.renderImg)}" alt="${esc(b.spotTitleAr)}" loading="lazy" decoding="async" />
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
                     <span class="screen-num-pill">Lv.${b.min}–${b.max}</span>
                     <span style="font-size:0.72rem;font-weight:900;color:#fde68a;">امشي عند ${b.leaveAtLevel} ⬅️</span>
