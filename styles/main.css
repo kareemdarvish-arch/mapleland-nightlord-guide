@@ -3873,3 +3873,309 @@ tr:hover td {
   gap: 9px;
   margin-bottom: 16px;
 }
+
+/* ============================================================
+   SMART PER-LEVEL BAR + ON-DEMAND DRAWERS + ROOMY ROUTE BOX + CITY ARRIVAL BANNER
+   ============================================================ */
+.smart-level-bar {
+  background: linear-gradient(155deg, rgba(30, 41, 59, 0.94), rgba(11, 16, 28, 0.98));
+  border: 2px solid rgba(245, 158, 11, 0.5);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+
+.exact-lvl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.exact-lvl-pill {
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.9);
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+
+.exact-lvl-pill:hover {
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.exact-lvl-pill.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #fef08a;
+  color: #171002;
+  font-weight: 900;
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35);
+}
+
+.smart-lvl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .smart-lvl-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smart-lvl-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.smart-lvl-card.is-buy-urgent {
+  border-color: rgba(245, 158, 11, 0.8);
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.95));
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.16);
+}
+
+.smart-lvl-card.is-buy-idle {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.92));
+}
+
+.smart-lvl-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #7dd3fc;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.smart-lvl-card.is-buy-urgent .smart-lvl-card-head {
+  color: #fde68a;
+}
+
+.smart-lvl-card.is-buy-idle .smart-lvl-card-head {
+  color: #6ee7b7;
+}
+
+.smart-lvl-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.smart-lvl-card-body img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 4px;
+}
+
+.smart-stat-badge {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 9px;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.smart-stat-badge span {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #7dd3fc;
+}
+
+.smart-lvl-card-body strong {
+  display: block;
+  font-size: 0.91rem;
+  color: #ffffff;
+  line-height: 1.45;
+  margin-bottom: 3px;
+}
+
+.smart-lvl-card-body p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.smart-mini-btn {
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.92);
+  color: #7dd3fc;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 7px;
+  transition: all 0.14s ease;
+}
+
+.smart-mini-btn:hover {
+  border-color: var(--gold);
+  color: #fef08a;
+}
+
+.smart-on-demand-drawer {
+  background: rgba(11, 16, 28, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.smart-on-demand-drawer:hover,
+.smart-on-demand-drawer[open] {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.smart-on-demand-drawer summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: #fef08a;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.smart-on-demand-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.smart-on-demand-drawer summary::after {
+  content: "▼ افتح";
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.smart-on-demand-drawer[open] summary {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.smart-on-demand-drawer[open] summary::after {
+  content: "▲ إغلاق";
+}
+
+.route-text-panel {
+  margin-top: 14px;
+  padding: 20px 24px;
+  min-height: 112px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1.5px solid rgba(16, 185, 129, 0.42);
+  border-right: 5px solid #10b981;
+}
+
+.route-text-label {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #6ee7b7;
+  margin-bottom: 8px;
+}
+
+.route-text-body {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.95;
+  color: #ffffff;
+}
+
+.route-text-extra {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: #dbeafe;
+}
+
+.city-arrival-banner,
+.spot-arrival-banner {
+  margin: 12px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(245, 158, 11, 0.16));
+  border: 2px solid #34d399;
+}
+
+.spot-arrival-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.city-arrival-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.city-arrival-kr {
+  padding: 3px 11px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fef08a;
+  font-size: 1.05rem;
+}
+
+.city-arrival-sub {
+  margin-top: 5px;
+  font-size: 0.9rem;
+  color: #d1fae5;
+}
+
+.mini-arrow-mid {
+  max-width: 190px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.45;
+  border-radius: 14px;
+  padding: 6px 12px;
+}

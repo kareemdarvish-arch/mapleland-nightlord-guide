@@ -212,6 +212,51 @@
       .trim();
   }
 
+  function detectCityArrival(krStr) {
+    if (!krStr) return null;
+    const s = String(krStr);
+    const rules = [
+      { key: "오르비스 정거장", ar: "مطار مدينة السحاب أورابيس" },
+      { key: "세 개의 문", ar: "معبد الزمن — بوابة الأبواب الثلاثة" },
+      { key: "트렌드 존 메트로폴리스", ar: "مدينة ماليزيا الحديثة" },
+      { key: "캄풍 마을", ar: "قرية ماليزيا الريفية كامبونج" },
+      { key: "커닝시티", ar: "مدينة الحرامية كيرنينج سيتي", avoid: ["공사장"] },
+      { key: "헤네시스", ar: "مدينة هينيسيس", avoid: ["사냥터", "동쪽"] },
+      { key: "엘리니아", ar: "مدينة السحرة إلينيا" },
+      { key: "페리온", ar: "مدينة المحاربين بيري온" },
+      { key: "리스항구", ar: "مدينة ميناء ليث هاربر" },
+      { key: "오르비스", ar: "مدينة السحاب أورابيس", avoid: ["오르비스 탑", "오르비스행"] },
+      { key: "아리안트", ar: "مدينة الصحراء أريانت", avoid: ["입구", "티켓", "북쪽"] },
+      { key: "루디브리엄", ar: "مدينة الألعاب لوديبريوم", avoid: ["시간의", "테라스", "티켓", "에오스"] },
+      { key: "마가티아", ar: "مدينة العلم ماجاتيا", avoid: ["연구소", "201", "C-2"] },
+      { key: "엘나스", ar: "مدينة الثلج إيل ناس", avoid: ["얼음골짜기"] },
+      { key: "백초마을", ar: "قرية الأعشاب بيكتشو" },
+      { key: "아쿠아리움", ar: "مدينة البحر أكواريوم" },
+      { key: "리프레", ar: "مدينة الغابة ليفري", avoid: ["서쪽", "정거장", "티켓"] },
+      { key: "암허스트", ar: "قرية أمهيرست على الجزيرة", avoid: ["동쪽"] },
+      { key: "사우스페리", ar: "ميناء ساوث بيري" }
+    ];
+    for (const r of rules) {
+      if (!s.includes(r.key)) continue;
+      if (r.avoid && r.avoid.some((bad) => s.includes(bad))) continue;
+      return { ar: r.ar, kr: r.key };
+    }
+    return null;
+  }
+
+  function renderCityArrivalBanner(cityObj) {
+    if (!cityObj) return "";
+    return `
+      <div class="city-arrival-banner">
+        <div class="city-arrival-head">
+          <span>🏙️🎉 إنت وصلت لـ ${esc(cityObj.ar)}!</span>
+          <span class="city-arrival-kr">${esc(cityObj.kr)}</span>
+        </div>
+        <div class="city-arrival-sub">بص فوق على الشمال في اللعبة — أول ما تشوف الكلمة الكوري «${esc(cityObj.kr)}» يبقى إنت وصلت المدينة الصح بسلام!</div>
+      </div>
+    `;
+  }
+
   function renderFigure(src, caption, alt = "", title = "", extraClass = "", lazy = false) {
     if (!src) return "";
     const cls = typeof extraClass === "string" && extraClass.trim() ? ` ${esc(extraClass.trim())}` : "";
@@ -604,7 +649,11 @@
                     : ""
                 }
                 ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
-                <div class="station-big-action" style="margin:10px 0 0;">${esc(st.text)}</div>
+                ${detectCityArrival(st.toKr) ? renderCityArrivalBanner(detectCityArrival(st.toKr)) : ""}
+                <div class="route-text-panel">
+                  <div class="route-text-label">👣 شرح التحرك في الخطوة دي:</div>
+                  <p class="route-text-body">${esc(st.text)}</p>
+                </div>
               </div>
             </div>
           `
@@ -1313,6 +1362,12 @@
         ${itemsHtml}
 
         ${stepObj.menuPick ? renderMenuPickBox(stepObj.menuPick) : ""}
+
+        ${(() => {
+          const destKr = stepObj.mapKr && stepObj.mapKr.includes("→") ? stepObj.mapKr.split("→").slice(-1)[0].trim() : stepObj.mapKr || "";
+          const cityHit = detectCityArrival(destKr);
+          return cityHit ? renderCityArrivalBanner(cityHit) : "";
+        })()}
 
         ${
           stepObj.bullets && stepObj.bullets.length
@@ -2663,7 +2718,14 @@
     const ch = chapters.find((c) => c.id === chapterId) || chapters[0];
     if (!ch) return;
     state.chapterId = ch.id;
-    state.myLevel = ch.focusLvl || 1;
+    if (ch.type === "hunt") {
+      const br = (LEVEL_GUIDE?.LEVEL_BRACKETS || []).find((b) => b.min === ch.bracketMin);
+      if (!br || state.myLevel < br.min || state.myLevel > br.max) {
+        state.myLevel = ch.focusLvl || (br ? br.min : 10);
+      }
+    } else {
+      state.myLevel = ch.focusLvl || 1;
+    }
     state.routeShowAll = false;
     state.myStationIdx = 0;
     if (resetStep) {
@@ -2834,6 +2896,7 @@
         ${st.minimapImg ? `<div style="margin:12px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title, "is-pixel-minimap")}</div>` : ""}
         ${npcsHtml}
         ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
+        ${st.arrivedCity ? renderCityArrivalBanner(st.arrivedCity) : ""}
 
         <ul class="ob-bullet-list">
           ${(st.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}
@@ -2951,6 +3014,7 @@
     const visualStep = rSteps.length && mappedIdx >= 0 ? rSteps[mappedIdx] : null;
     const cleanKrForCopy = (sc.kr || "").split("→")[0].split("(")[0].replace("☆", "").trim();
     const isLastStation = sIdx >= chain.length - 1;
+    const arrived = sc.arrivedCity || detectCityArrival(visualStep?.toKr || "");
 
     return `
       <div class="station-focus-shell">
@@ -2988,15 +3052,25 @@
 
           ${renderFocusedVisualStep(visualStep, sc, br, sIdx)}
 
-          <div class="visual-action-strip" style="margin-top:12px;">
-            👣 ${esc(sc.ar)}
+          ${
+            arrived
+              ? renderCityArrivalBanner(arrived)
+              : isLastStation && br
+              ? `<div class="spot-arrival-banner">🎯🎉 إنت وصلت لخريطة الصيد المطلوبة: <strong>${esc(br.spotTitleAr)}</strong> <span class="city-arrival-kr">${esc(br.spotKr)}</span></div>`
+              : ""
+          }
+
+          <div class="route-text-panel">
+            <div class="route-text-label">👣 تعمل إيه في الخطوة دي بالظبط؟</div>
+            <p class="route-text-body">${esc(sc.ar)}</p>
+            ${visualStep?.text && visualStep.text !== sc.ar ? `<p class="route-text-extra">📌 <strong>تفاصيل البوابة:</strong> ${esc(visualStep.text)}</p>` : ""}
           </div>
 
           <div class="station-focus-nav">
             <button type="button" class="btn-lvl-adj" id="prevStationBtn" ${sIdx <= 0 ? "disabled" : ""}>➡️ المحطة اللي قبلها</button>
             ${
               isLastStation
-                ? `<span class="tier-pill-best">🎯 وصلت الخريطة! كمل المشتريات والمهارات تحت 👇</span>`
+                ? `<span class="tier-pill-best">🎯 وصلت الخريطة! ابدأ الصيد دلوقتي ⚔️</span>`
                 : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ عملتها — هات محطة ${sIdx + 2}/${chain.length} ⬅️</button>`
             }
           </div>
@@ -3096,6 +3170,34 @@
 
             ${currentBodyHtml}
 
+            ${
+              isLast
+                ? (() => {
+                    const jobSkillImgs = {
+                      "job-1": "assets/ui/guide_skills_job1.png",
+                      "job-2": "assets/ui/guide_skills_job2.png",
+                      "job-3": "assets/ui/guide_skills_job3.png",
+                      "job-4": "assets/ui/guide_skills_job4.png"
+                    };
+                    const skillImg = jobSkillImgs[job.id] || "assets/ui/guide_skills_job1.png";
+                    const firstSkillPlan = LEVEL_GUIDE?.getPlanForExactLevel ? LEVEL_GUIDE.getPlanForExactLevel(ch.focusLvl || 10) : null;
+                    return `
+                      <div class="journey-section-block block-skills" style="margin-top:12px;">
+                        <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:8px;">
+                          <h3>⚡ أول ما تترقى: دي لوحة مهارات تخصصك الجديد [K]</h3>
+                        </div>
+                        ${renderFigure(skillImg, `ترتيب المهارات في شاشة [K] بعد التخصص (${job.title})`, "مهارات التخصص الجديد", "مهارات التخصص الجديد")}
+                        ${
+                          firstSkillPlan?.skill
+                            ? `<div class="visual-action-strip purple" style="margin-top:10px;">⚡ ${esc(firstSkillPlan.skill.actionNow)}</div>`
+                            : ""
+                        }
+                      </div>
+                    `;
+                  })()
+                : ""
+            }
+
             <div class="station-focus-nav">
               <button type="button" class="btn-lvl-adj" id="prevJobStepBtn" ${jIdx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
               ${
@@ -3146,8 +3248,115 @@
     const wp = br.weaponNow;
     const sr = br.starNow;
     const extraBuy = ch.extraBuyItem || null;
+    const buyM = plan.buyMilestone;
+
+    const exactLvlPills = Array.from({ length: br.max - br.min + 1 }, (_, i) => br.min + i)
+      .map(
+        (l) => `<button type="button" class="exact-lvl-pill ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}">Lv.${l}</button>`
+      )
+      .join("");
+
+    const smartBuyCardHtml = buyM
+      ? `
+        <div class="smart-lvl-card is-buy-urgent">
+          <div class="smart-lvl-card-head">
+            <span>${buyM.optional ? `💡 خيار في لفل ${curLvlInBracket}` : `🔔 شراء مهم في لفل ${curLvlInBracket}!`}</span>
+            <span class="kr-tag">${esc(buyM.kr)}</span>
+          </div>
+          <div class="smart-lvl-card-body">
+            <img src="${esc(buyM.icon)}" alt="${esc(buyM.titleAr)}" class="pixel-art" />
+            <div>
+              <strong>${esc(buyM.titleAr)}</strong>
+              <p>${esc(buyM.noteAr)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;">
+                ${buyM.copyKr ? renderCopyKrBtn(buyM.copyKr, "انسخ للسوق") : ""}
+                <button type="button" class="smart-mini-btn" data-open-drawer="drawer-buy">🏪 السوق وبيّاع المدينة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+      : plan.jobAlert
+      ? `
+        <div class="smart-lvl-card is-buy-urgent" style="border-color:rgba(168,85,247,0.75);background:rgba(168,85,247,0.14);">
+          <div class="smart-lvl-card-head" style="color:#e9d5ff;">
+            <span>🚨 تنبيه ترقية قريبة (لفل ${curLvlInBracket})</span>
+          </div>
+          <div class="smart-lvl-card-body">
+            <img src="assets/npcs/dark_lord.png" alt="ترقية قريبة" class="pixel-art" />
+            <div>
+              <strong>${esc(plan.jobAlert.title)}</strong>
+              <p>${esc(plan.jobAlert.body)}</p>
+              <button type="button" class="smart-mini-btn" data-open-drawer="drawer-buy" style="margin-top:6px;">🧪 محتاج بوشن أو شحن نجوم؟</button>
+            </div>
+          </div>
+        </div>
+      `
+      : `
+        <div class="smart-lvl-card is-buy-idle">
+          <div class="smart-lvl-card-head">
+            <span>🛒 تجهيز لفل ${curLvlInBracket}</span>
+          </div>
+          <div class="smart-lvl-card-body">
+            <img src="${esc((wp && wp.icon) || "assets/items/potion_white.png")}" alt="بدون شراء" class="pixel-art" />
+            <div>
+              <strong>✅ مفيش سلاح جديد تشتريه في لفل ${curLvlInBracket}</strong>
+              <p>كمّل ضرب عادي بسلاحك الحالي — موفّر فلوسك!</p>
+              <button type="button" class="smart-mini-btn" data-open-drawer="drawer-buy" style="margin-top:6px;">🧪 محتاج بوشن أو شحن نجوم؟</button>
+            </div>
+          </div>
+        </div>
+      `;
 
     return `
+      <!-- SMART PER-LEVEL ACTION BAR -->
+      <section id="smart-level-bar" class="smart-level-bar">
+        <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:10px;">
+          <div>
+            <strong style="color:#fef08a;font-size:1.06rem;">⚡ لفلك دلوقتي كام بالظبط؟ (اضغط رقم لفلك وتشوف المطلوب ليه بس!)</strong>
+          </div>
+          <button type="button" class="btn-next-wizard" id="smartLevelUpBtn" style="padding:7px 14px;font-size:0.86rem;">🎉 طلعت لفل! (+1)</button>
+        </div>
+
+        <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
+          ${exactLvlPills}
+        </div>
+
+        <div class="smart-lvl-grid">
+          <div class="smart-lvl-card">
+            <div class="smart-lvl-card-head">
+              <span>⚡ مهارة لفل ${curLvlInBracket} [K]</span>
+              <span class="kr-tag">${esc(plan.skill.tabKr)}</span>
+            </div>
+            <div class="smart-lvl-card-body">
+              <img src="${esc(plan.skill.icon)}" alt="${esc(plan.skill.arName)}" class="pixel-art" />
+              <div>
+                <strong>${esc(plan.skill.krName)} (${esc(plan.skill.arName)})</strong>
+                <p>${esc(plan.skill.actionNow)}</p>
+                <button type="button" class="smart-mini-btn" data-open-drawer="drawer-skills" style="margin-top:6px;">🖼️ صورة لوحة [K]</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="smart-lvl-card">
+            <div class="smart-lvl-card-head">
+              <span>📊 نقط لفل ${curLvlInBracket} [S]</span>
+              <span class="kr-tag">${esc(plan.stats.dexTarget)}</span>
+            </div>
+            <div class="smart-lvl-card-body">
+              <div class="smart-stat-badge">📊<span>[S]</span></div>
+              <div>
+                <strong>${esc(plan.stats.headline)}</strong>
+                <p>${esc(plan.stats.detail)}</p>
+                <button type="button" class="smart-mini-btn" data-open-drawer="drawer-skills" style="margin-top:6px;">🖼️ صورة شاشة [S]</button>
+              </div>
+            </div>
+          </div>
+
+          ${smartBuyCardHtml}
+        </div>
+      </section>
+
       <!-- 1. WHERE TO HUNT + WHEN TO LEAVE -->
       <section id="block-spot" class="journey-section-block block-spot">
         <div class="journey-sec-head">
@@ -3191,7 +3400,7 @@
         </div>
       </section>
 
-      <!-- 2. HOW TO GET THERE (VISUAL STEPPER) -->
+      <!-- 2. HOW TO GET THERE (SPACIOUS VISUAL STEPPER) -->
       <section id="block-route" class="journey-section-block block-route">
         <div class="journey-sec-head" style="margin-bottom:10px;">
           <h3>🧭 2. تروح الخريطة دي إزاي بالصور؟ (شاشة بشاشة)</h3>
@@ -3199,116 +3408,104 @@
         ${renderFocusedRouteStepper(br.routeId, foundRoute, stage, curLvlInBracket, br, true)}
       </section>
 
-      <!-- 3. WHAT TO BUY HERE & WHERE POTION/TAXI IS -->
-      <section id="block-buy" class="journey-section-block block-buy">
-        <div class="journey-sec-head">
-          <h3>🛒 3. لو محتاج تشتري سلاح أو نجوم أو بوشن هنا (بالصور)</h3>
-        </div>
-
-        <div class="gear-grid" style="margin-bottom:14px;">
-          ${
-            wp
-              ? `
-            <div class="gear-card">
-              <div class="gear-icon-frame"><img src="${esc(wp.icon)}" alt="${esc(wp.ar)}" class="pixel-art" /></div>
-              <div class="gear-info">
-                <span class="gear-slot-tag">🗡️ سلاح إيدك هنا</span>
-                <h4>${esc(wp.ar)} <span class="kr-tag">${esc(wp.kr)}</span></h4>
-                <p>${esc(wp.howAr)}</p>
-                ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق")}</div>` : ""}
-              </div>
-            </div>
-          `
-              : ""
-          }
-          ${
-            sr
-              ? `
-            <div class="gear-card">
-              <div class="gear-icon-frame"><img src="${esc(sr.icon)}" alt="${esc(sr.ar)}" class="pixel-art" /></div>
-              <div class="gear-info">
-                <span class="gear-slot-tag">⭐ نجوم الرمي هنا</span>
-                <h4>${esc(sr.ar)} <span class="kr-tag">${esc(sr.kr)}</span></h4>
-                <p>${esc(sr.howAr)}</p>
-                ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق")}</div>` : ""}
-              </div>
-            </div>
-          `
-              : ""
-          }
-          ${
-            extraBuy
-              ? `
-            <div class="gear-card" style="border-color:rgba(168,85,247,0.55);">
-              <div class="gear-icon-frame"><img src="${esc(extraBuy.icon)}" alt="${esc(extraBuy.ar)}" class="pixel-art" /></div>
-              <div class="gear-info">
-                <span class="gear-slot-tag">🪨 مطلوب للتوأم الخفي</span>
-                <h4>${esc(extraBuy.ar)} <span class="kr-tag">${esc(extraBuy.kr)}</span></h4>
-                <p>${esc(extraBuy.howAr)}</p>
-                ${extraBuy.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(extraBuy.copyKr, "انسخ للسوق")}</div>` : ""}
-              </div>
-            </div>
-          `
-              : ""
-          }
-        </div>
-
-        <details class="tier-details tier-alts" ${ch.showMarketGuide ? "open" : ""} style="margin-bottom:14px;">
-          <summary>
-            <div>
-              <span>🖼️ إزاي تشتري من السوق الكوري (거래소) أو تشحن النجوم الفاضية (충전) بالصور؟</span>
-              <span class="tier-summary-sub">اضغط لو أول مرة تشتري سلاح من السوق أو تشحن نجوم عند بيّاع البوشن</span>
-            </div>
-          </summary>
-          <div class="tier-details-body">
-            <div class="job-step-media-grid" style="margin:0;">
-              ${renderFigure("assets/ui/guide_market_search_buy.png", "طريقة الشراء من السوق الكوري بـ Ctrl + V بدون ما تكتب حرف كوري واحد!", "الشراء من السوق الكوري", "الشراء من السوق الكوري")}
-              ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجوم الفاضية بزرار (충전) جوه أي بياع بوشن!", "شحن النجمات 충전", "شحن النجمات في المحل")}
-            </div>
-          </div>
-        </details>
-
-        <div class="town-picker-bar">
-          <strong style="color:var(--gold);font-size:0.94rem;">🏪 بيّاع البوشن وشحن النجمات في مدينتك الحالية:</strong>
-          <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
-            ${allTowns
-              .map(
-                (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
-              )
-              .join("")}
-          </select>
-        </div>
-        <div class="single-city-wrap">
-          ${renderTownMerchantCards([activeTownId])}
-        </div>
-      </section>
-
-      <!-- 4. INLINE SKILLS [K] & STATS [S] FOR THESE LEVELS -->
-      <section id="block-skills" class="journey-section-block block-skills">
-        <div class="journey-sec-head">
-          <h3>📈 4. تعمل إيه في المهارات [K] والنقط [S] في اللفلات دي (${br.min} ← ${br.max})؟</h3>
-        </div>
-
-        <div class="job-step-media-grid" style="margin-top:0;">
-          ${renderFigure(ch.skillBoardImg || "assets/ui/guide_skills_job1.png", "ترتيب المهارات بالصور في شاشة [K] للمرحلة دي", "ترتيب المهارات بالصور", "مهارات المرحلة")}
-          ${renderFigure("assets/ui/guide_stat_s_window.png", "توزيع الـ 5 نقط في شاشة [S]: DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S")}
-        </div>
-
-        <div class="my-skill-spotlight">
-          <img src="${esc(plan.skill.icon)}" alt="${esc(plan.skill.arName)}" />
+      <!-- ON-DEMAND COLLAPSED DRAWERS (HIDDEN UNTIL NEEDED) -->
+      <details id="drawer-buy" class="smart-on-demand-drawer">
+        <summary>
           <div>
-            <div style="font-size:1.1rem;font-weight:900;color:#fef08a;">${esc(plan.skill.krName)} (${esc(plan.skill.tabKr)})</div>
-            <div style="font-size:0.95rem;font-weight:700;color:#ffffff;">${esc(plan.skill.arName)}</div>
+            <span>🛒 لو احتجت تشتري سلاح أو نجوم أو تروح لبيّاع البوشن في المدينة (اضغط للفتح بالصور)</span>
+            <span class="tier-summary-sub">${buyM ? `🔔 في شراء في لفل ${curLvlInBracket}: ${esc(buyM.kr)}` : "مخفي لحد ما تحتاجه — افتحه لو خلصت نجومك أو عايز بوشن"}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          <div class="gear-grid" style="margin-bottom:14px;">
+            ${
+              wp
+                ? `
+              <div class="gear-card">
+                <div class="gear-icon-frame"><img src="${esc(wp.icon)}" alt="${esc(wp.ar)}" class="pixel-art" /></div>
+                <div class="gear-info">
+                  <span class="gear-slot-tag">🗡️ سلاح إيدك هنا</span>
+                  <h4>${esc(wp.ar)} <span class="kr-tag">${esc(wp.kr)}</span></h4>
+                  <p>${esc(wp.howAr)}</p>
+                  ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق")}</div>` : ""}
+                </div>
+              </div>
+            `
+                : ""
+            }
+            ${
+              sr
+                ? `
+              <div class="gear-card">
+                <div class="gear-icon-frame"><img src="${esc(sr.icon)}" alt="${esc(sr.ar)}" class="pixel-art" /></div>
+                <div class="gear-info">
+                  <span class="gear-slot-tag">⭐ نجوم الرمي هنا</span>
+                  <h4>${esc(sr.ar)} <span class="kr-tag">${esc(sr.kr)}</span></h4>
+                  <p>${esc(sr.howAr)}</p>
+                  ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق")}</div>` : ""}
+                </div>
+              </div>
+            `
+                : ""
+            }
+            ${
+              extraBuy
+                ? `
+              <div class="gear-card" style="border-color:rgba(168,85,247,0.55);">
+                <div class="gear-icon-frame"><img src="${esc(extraBuy.icon)}" alt="${esc(extraBuy.ar)}" class="pixel-art" /></div>
+                <div class="gear-info">
+                  <span class="gear-slot-tag">🪨 مطلوب للتوأم الخفي</span>
+                  <h4>${esc(extraBuy.ar)} <span class="kr-tag">${esc(extraBuy.kr)}</span></h4>
+                  <p>${esc(extraBuy.howAr)}</p>
+                  ${extraBuy.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(extraBuy.copyKr, "انسخ للسوق")}</div>` : ""}
+                </div>
+              </div>
+            `
+                : ""
+            }
+          </div>
+
+          <div class="job-step-media-grid" style="margin:0 0 14px;">
+            ${renderFigure("assets/ui/guide_market_search_buy.png", "طريقة الشراء من السوق الكوري بـ Ctrl + V بدون ما تكتب حرف كوري واحد!", "الشراء من السوق الكوري", "الشراء من السوق الكوري", "", true)}
+            ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجوم الفاضية بزرار (충전) جوه أي بياع بوشن!", "شحن النجمات 충전", "شحن النجمات في المحل", "", true)}
+          </div>
+
+          <div class="town-picker-bar">
+            <strong style="color:var(--gold);font-size:0.94rem;">🏪 بيّاع البوشن وشحن النجمات في مدينتك الحالية:</strong>
+            <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
+              ${allTowns
+                .map(
+                  (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+          <div class="single-city-wrap">
+            ${renderTownMerchantCards([activeTownId])}
           </div>
         </div>
+      </details>
 
-        <div class="visual-action-strip gold">
-          📊 ${esc(ch.statShortAr)}
+      <details id="drawer-skills" class="smart-on-demand-drawer">
+        <summary>
+          <div>
+            <span>📈 لو احتجت تشوف لوحة مهارات [K] وشاشة توزيع النقط [S] الكاملة بالصور (اضغط للفتح)</span>
+            <span class="tier-summary-sub">لو نسيت شكل الشاشة الكوري أو الترتيب العام للتخصص من لفل ${br.min} لـ ${br.max}</span>
+          </div>
+        </summary>
+        <div class="tier-details-body">
+          <div class="job-step-media-grid" style="margin-top:0;">
+            ${renderFigure(ch.skillBoardImg || "assets/ui/guide_skills_job1.png", "ترتيب المهارات بالصور في شاشة [K] للمرحلة دي", "ترتيب المهارات بالصور", "مهارات المرحلة", "", true)}
+            ${renderFigure("assets/ui/guide_stat_s_window.png", "توزيع الـ 5 نقط في شاشة [S]: DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S", "", true)}
+          </div>
+          <div class="visual-action-strip gold">
+            📊 ${esc(ch.statShortAr)}
+          </div>
+          <div class="visual-action-strip purple">
+            ⚡ ${esc(ch.skillShortAr)}
+          </div>
         </div>
-        <div class="visual-action-strip purple">
-          ⚡ ${esc(ch.skillShortAr)}
-        </div>
-      </section>
+      </details>
 
       <!-- NEXT CHAPTER BAR -->
       <div class="my-next-step-bar" style="padding:14px 18px;background:rgba(13,19,34,0.92);border-radius:14px;border:1.5px solid rgba(16,185,129,0.45);">
@@ -3612,6 +3809,38 @@
         state.routeShowAll = !state.routeShowAll;
         saveUiState();
         renderJourneyView();
+        return;
+      }
+
+      const exactLvlBtn = e.target.closest("[data-exact-lvl]");
+      if (exactLvlBtn) {
+        state.myLevel = Number(exactLvlBtn.dataset.exactLvl) || 1;
+        const hdrInput = document.getElementById("levelJumpInput");
+        if (hdrInput) hdrInput.value = String(state.myLevel);
+        saveUiState();
+        renderJourneyView();
+        return;
+      }
+
+      if (e.target.closest("#smartLevelUpBtn")) {
+        const oldCh = state.chapterId;
+        const nextLvl = Math.min(136, (Number(state.myLevel) || 0) + 1);
+        setMyLevel(nextLvl);
+        if (state.chapterId !== oldCh) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          document.getElementById("smart-level-bar")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+
+      const openDrawerBtn = e.target.closest("[data-open-drawer]");
+      if (openDrawerBtn) {
+        const d = document.getElementById(openDrawerBtn.dataset.openDrawer || "");
+        if (d) {
+          d.open = true;
+          d.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         return;
       }
 
