@@ -13,6 +13,175 @@
   const TOOLS_DATA = window.NL_TOOLS_DATA || {};
   const LEVEL_GUIDE = window.NL_LEVEL_GUIDE || null;
   const ONBOARDING = window.NL_ONBOARDING || { STEPS: [], SAMPLE_KOREAN_NAMES: [] };
+  const ACTIVE_EVENT = window.NL_ACTIVE_EVENT || null;
+  let eventTimerHandle = null;
+
+  function getActiveEvent() {
+    const ev = window.NL_ACTIVE_EVENT || ACTIVE_EVENT;
+    if (!ev || !ev.endsAtIso) return null;
+    const endMs = Date.parse(ev.endsAtIso);
+    if (Number.isNaN(endMs) || Date.now() >= endMs) return null;
+    return ev;
+  }
+
+  function formatCountdownAr(msLeft) {
+    const totalSec = Math.max(0, Math.floor(msLeft / 1000));
+    const days = Math.floor(totalSec / 86400);
+    const hrs = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    if (days > 0) {
+      return `${days} يوم · ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+    return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+  }
+
+  function closeEventModal() {
+    const modal = document.getElementById("eventModal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function openEventModal() {
+    const ev = getActiveEvent();
+    if (!ev) return;
+    const modal = document.getElementById("eventModal");
+    const titleEl = document.getElementById("eventModalTitle");
+    const subEl = document.getElementById("eventModalSubtitle");
+    const bodyEl = document.getElementById("eventModalBody");
+    if (!modal || !bodyEl) return;
+
+    const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
+    const curLvl = Number(state.myLevel) || 1;
+    if (titleEl) titleEl.textContent = `❄️🎁 ${ev.titleAr}`;
+    if (subEl) subEl.textContent = `${ev.titleKr} — ${ev.endTextAr}`;
+
+    const perksHtml = (ev.dailyPerks || [])
+      .map(
+        (p) => `
+      <div class="event-perk-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <img src="${esc(p.img)}" alt="${esc(p.titleAr)}" class="pixel-art" style="width:42px;height:42px;object-fit:contain;" />
+          <div>
+            <strong style="display:block;color:#fef08a;font-size:0.9rem;">${esc(p.titleAr)}</strong>
+            <span class="kr-tag" style="font-size:0.74rem;">${esc(p.kr)}</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:0.82rem;color:#cbd5e1;line-height:1.55;">${esc(p.howAr)}</p>
+      </div>
+    `
+      )
+      .join("");
+
+    const questsHtml = (ev.couponQuests || [])
+      .map((q) => {
+        const unlocked = curLvl >= q.minLvl;
+        return `
+          <div class="event-quest-row ${unlocked ? "is-unlocked" : ""}">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="screen-num-pill">${unlocked ? `✅ متاح لـ Lv.${curLvl}` : `🔒 يفتح Lv.${q.minLvl}`}</span>
+              <strong style="color:#ffffff;font-size:0.9rem;">${esc(q.count)}× كوبون 2x</strong>
+              <span class="kr-tag">${esc(q.questKr)}</span>
+            </div>
+            <div style="font-size:0.83rem;color:${unlocked ? "#d1fae5" : "#cbd5e1"};margin-top:4px;">
+              <strong>NPC:</strong> ${esc(q.npcKr)} — ${esc(q.ar)}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    bodyEl.innerHTML = `
+      <div class="event-modal-box">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <span class="event-timer-pill">⏳ باقي على انتهاء الإيفنت: <strong id="eventModalCountdownText">${esc(formatCountdownAr(msLeft))}</strong></span>
+          <a href="${esc(ev.officialUrl)}" target="_blank" rel="noopener" class="smart-mini-btn" style="text-decoration:none;">🔗 صفحة الإعلان الرسمي (MapleLand)</a>
+        </div>
+
+        <div class="job-step-media-grid" style="margin:0 0 12px;">
+          ${renderFigure(ev.bannerImg, ev.titleAr, ev.titleAr, ev.titleAr)}
+          ${renderFigure(ev.happyvilleImg, "خريطة قرية الثلج والشتاء (행복한 마을) — روح لها من «루피» في أي مدينة!", ev.titleKr, ev.titleKr)}
+        </div>
+
+        <div class="callout callout-info" style="margin-bottom:10px;">
+          <strong>🚕 إزاي تروح قرية الإيفنت:</strong>
+          <div>${esc(ev.howToGoAr)}</div>
+        </div>
+        <div class="callout callout-warn" style="margin-bottom:14px;">
+          <strong>⏱️ إزاي تستعمل كوبون الـ 2x EXP صح:</strong>
+          <div>${esc(ev.howToUseCouponAr)}</div>
+        </div>
+
+        <h4 style="margin:0 0 8px;color:#7dd3fc;">🎁 مكافآت وبفات يومية متكررة:</h4>
+        <div class="event-perks-grid">${perksHtml}</div>
+
+        <h4 style="margin:14px 0 8px;color:#fde68a;">🎟️ كل مهمات كوبونات الخبرة الـ 2x (41 كوبون × 15 دقيقة حسب لفلك):</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">${questsHtml}</div>
+      </div>
+    `;
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function renderActiveEventBar() {
+    const host = document.getElementById("activeEventHost");
+    if (!host) return;
+    const ev = getActiveEvent();
+    if (!ev) {
+      host.innerHTML = "";
+      closeEventModal();
+      return;
+    }
+    const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
+    host.innerHTML = `
+      <div class="event-live-strip" role="region" aria-label="إيفنت MapleLand الحالي">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <span style="font-size:1.15rem;">❄️🎁</span>
+          <div>
+            <strong style="color:#ffffff;font-size:0.95rem;">${esc(ev.titleAr)}</strong>
+            <span style="display:block;font-size:0.78rem;color:#bae6fd;">${esc(ev.titleKr)} — تروح من الشخصية «루피» في أي مدينة</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <span class="event-timer-pill">⏳ باقي: <strong id="eventCountdownText">${esc(formatCountdownAr(msLeft))}</strong></span>
+          <button type="button" id="openEventModalBtn" class="event-open-btn" data-open-event="1">🎟️ تفاصيل الكوبونات</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function startEventCountdownTimer() {
+    if (eventTimerHandle) {
+      clearInterval(eventTimerHandle);
+      eventTimerHandle = null;
+    }
+    const ev = getActiveEvent();
+    if (!ev) return;
+    eventTimerHandle = setInterval(() => {
+      const active = getActiveEvent();
+      if (!active) {
+        clearInterval(eventTimerHandle);
+        eventTimerHandle = null;
+        renderActiveEventBar();
+        if (state.view === "journey") renderJourneyView();
+        return;
+      }
+      const txt = formatCountdownAr(Math.max(0, Date.parse(active.endsAtIso) - Date.now()));
+      const barEl = document.getElementById("eventCountdownText");
+      const modalEl = document.getElementById("eventModalCountdownText");
+      if (barEl) barEl.textContent = txt;
+      if (modalEl) modalEl.textContent = txt;
+    }, 1000);
+  }
+
+  window.NL_REFRESH_EVENT = () => {
+    renderActiveEventBar();
+    startEventCountdownTimer();
+    if (state.view === "journey") renderJourneyView();
+  };
 
   const SUBTABS = [
     { id: "build", label: "📊 النقط والمهارات" },
@@ -2748,6 +2917,7 @@
   }
 
   function renderJourneyChapterBar(chapters, ch, chIdx) {
+    const pct = Math.max(5, Math.min(100, Math.round(((chIdx + 1) / chapters.length) * 100)));
     return `
       <div class="journey-topbar">
         <div class="journey-topbar-row">
@@ -2764,6 +2934,15 @@
                 )
                 .join("")}
             </select>
+          </div>
+        </div>
+        <div class="journey-progress-wrap" aria-label="نسبة التقدم في الرحلة">
+          <div class="journey-progress-meta">
+            <span>📊 تقدمك في الرحلة: <strong>المرحلة ${chIdx + 1} من ${chapters.length}</strong> · <code>Lv.${state.myLevel || ch.focusLvl || 1} / 136</code></span>
+            <span class="journey-progress-pct">${pct}%</span>
+          </div>
+          <div class="journey-progress-track">
+            <div class="journey-progress-fill" style="width:${pct}%;"></div>
           </div>
         </div>
         <div class="journey-chapter-strip" role="tablist" aria-label="مراحل الرحلة الكاملة">
@@ -3315,7 +3494,10 @@
           <div>
             <strong style="color:#fef08a;font-size:1.06rem;">⚡ لفلك دلوقتي كام بالظبط؟ (اضغط رقم لفلك وتشوف المطلوب ليه بس!)</strong>
           </div>
-          <button type="button" class="btn-next-wizard" id="smartLevelUpBtn" style="padding:7px 14px;font-size:0.86rem;">🎉 طلعت لفل! (+1)</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            ${getActiveEvent() && curLvlInBracket >= 13 ? `<button type="button" class="event-inline-pill" data-open-event="1">🎁 كوبونات 2x متاحة لـ Lv.${curLvlInBracket}</button>` : ""}
+            <button type="button" class="btn-next-wizard" id="smartLevelUpBtn" style="padding:7px 14px;font-size:0.86rem;">🎉 طلعت لفل! (+1)</button>
+          </div>
         </div>
 
         <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
@@ -3725,10 +3907,13 @@
     document.getElementById("lightboxBackdrop")?.addEventListener("click", closeLightbox);
     document.getElementById("aiPromptClose")?.addEventListener("click", closeAiPromptModal);
     document.getElementById("aiPromptBackdrop")?.addEventListener("click", closeAiPromptModal);
+    document.getElementById("eventModalClose")?.addEventListener("click", closeEventModal);
+    document.getElementById("eventModalBackdrop")?.addEventListener("click", closeEventModal);
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeLightbox();
         closeAiPromptModal();
+        closeEventModal();
       }
     });
 
@@ -3781,6 +3966,11 @@
             copyKrBtn.innerHTML = orig;
           }, 2200);
         });
+        return;
+      }
+
+      if (e.target.closest("[data-open-event], #openEventModalBtn")) {
+        openEventModal();
         return;
       }
 
@@ -4142,6 +4332,8 @@
   function init() {
     loadStorage();
     renderPatch20Banner();
+    renderActiveEventBar();
+    startEventCountdownTimer();
     wireEvents();
     switchView(state.view);
   }
