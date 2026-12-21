@@ -88,6 +88,7 @@
             <div style="font-size:0.83rem;color:${unlocked ? "#d1fae5" : "#cbd5e1"};margin-top:4px;">
               <strong>NPC:</strong> ${esc(q.npcKr)} — ${esc(q.ar)}
             </div>
+            ${q.whereAr ? `<div style="font-size:0.79rem;color:#93c5fd;margin-top:3px;">📍 ${esc(q.whereAr)}</div>` : ""}
           </div>
         `;
       })
@@ -100,13 +101,17 @@
           <a href="${esc(ev.officialUrl)}" target="_blank" rel="noopener" class="smart-mini-btn" style="text-decoration:none;">🔗 صفحة الإعلان الرسمي (MapleLand)</a>
         </div>
 
+        <h4 style="margin:0 0 8px;color:#7dd3fc;">1️⃣ إزاي تروح القرية السعيدة (행복한 마을) وتفتح قائمة الإيفنت:</h4>
         <div class="job-step-media-grid" style="margin:0 0 12px;">
           ${renderFigure(ev.bannerImg, ev.titleAr, ev.titleAr, ev.titleAr)}
           ${renderFigure(ev.happyvilleImg, "خريطة قرية الثلج والشتاء (행복한 마을) — روح لها من «루피» في أي مدينة!", ev.titleKr, ev.titleKr)}
         </div>
 
         <div class="callout callout-info" style="margin-bottom:10px;">
-          <strong>🚕 إزاي تروح قرية الإيفنت:</strong>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <strong>🚕 خطوة الدخول:</strong>
+            ${renderCopyKrBtn("루피", "انسخ اسم 루피")}
+          </div>
           <div>${esc(ev.howToGoAr)}</div>
         </div>
         <div class="callout callout-warn" style="margin-bottom:14px;">
@@ -114,10 +119,10 @@
           <div>${esc(ev.howToUseCouponAr)}</div>
         </div>
 
-        <h4 style="margin:0 0 8px;color:#7dd3fc;">🎁 مكافآت وبفات يومية متكررة:</h4>
+        <h4 style="margin:0 0 8px;color:#7dd3fc;">2️⃣ مهام يومية ومتكررة تعملها وانت بتلفل:</h4>
         <div class="event-perks-grid">${perksHtml}</div>
 
-        <h4 style="margin:14px 0 8px;color:#fde68a;">🎟️ كل مهمات كوبونات الخبرة الـ 2x (41 كوبون × 15 دقيقة حسب لفلك):</h4>
+        <h4 style="margin:14px 0 8px;color:#fde68a;">3️⃣ جدول كل الـ 41 كوبون خبرة 2x مرتب حسب لفلك (× 15 دقيقة):</h4>
         <div style="display:flex;flex-direction:column;gap:8px;">${questsHtml}</div>
       </div>
     `;
@@ -208,6 +213,10 @@
     jobsShowAllSteps: false,
     taxiFromCity: "lith",
     onboardingIdx: 0,
+    maxObStep: 0,
+    completedRoutes: {},
+    maxRouteStation: {},
+    maxJobStep: {},
     nameIdea: "",
     nameStyle: "nightlord_cool",
     beginnerTab: "move",
@@ -344,6 +353,18 @@
         if (Number.isInteger(savedUi.myJobStepIdx) && savedUi.myJobStepIdx >= 0) {
           state.myJobStepIdx = savedUi.myJobStepIdx;
         }
+        if (Number.isInteger(savedUi.maxObStep) && savedUi.maxObStep >= 0) {
+          state.maxObStep = savedUi.maxObStep;
+        }
+        if (savedUi.completedRoutes && typeof savedUi.completedRoutes === "object") {
+          state.completedRoutes = savedUi.completedRoutes;
+        }
+        if (savedUi.maxRouteStation && typeof savedUi.maxRouteStation === "object") {
+          state.maxRouteStation = savedUi.maxRouteStation;
+        }
+        if (savedUi.maxJobStep && typeof savedUi.maxJobStep === "object") {
+          state.maxJobStep = savedUi.maxJobStep;
+        }
         if (["move", "ui", "taxis", "towns", "dict", "faq"].includes(savedUi.beginnerTab)) {
           state.beginnerTab = savedUi.beginnerTab;
         }
@@ -364,6 +385,10 @@
           refTab: state.refTab,
           myLevel: state.myLevel,
           onboardingIdx: state.onboardingIdx,
+          maxObStep: state.maxObStep,
+          completedRoutes: state.completedRoutes,
+          maxRouteStation: state.maxRouteStation,
+          maxJobStep: state.maxJobStep,
           myJobStepIdx: state.myJobStepIdx,
           taxiFromCity: state.taxiFromCity,
           beginnerTab: state.beginnerTab,
@@ -2919,7 +2944,7 @@
   function renderJourneyChapterBar(chapters, ch, chIdx) {
     const pct = Math.max(5, Math.min(100, Math.round(((chIdx + 1) / chapters.length) * 100)));
     return `
-      <div class="journey-topbar">
+      <div class="journey-topbar" data-active-chapter="${esc(ch.id)}">
         <div class="journey-topbar-row">
           <div>
             <span class="ob-card-badge" style="margin-bottom:4px;">المرحلة ${chIdx + 1} من ${chapters.length} · رحلة موحدة من الصفر لـ 136</span>
@@ -2944,17 +2969,6 @@
           <div class="journey-progress-track">
             <div class="journey-progress-fill" style="width:${pct}%;"></div>
           </div>
-        </div>
-        <div class="journey-chapter-strip" role="tablist" aria-label="مراحل الرحلة الكاملة">
-          ${chapters
-            .map(
-              (c, i) => `
-            <button type="button" class="journey-ch-pill ${c.type === "job" ? "is-job" : ""} ${c.id === ch.id ? "active" : i < chIdx ? "is-done" : ""}" data-chapter-id="${esc(c.id)}">
-              ${i < chIdx ? "✅ " : ""}${esc(c.shortLabel)}
-            </button>
-          `
-            )
-            .join("")}
         </div>
       </div>
     `;
@@ -3037,13 +3051,15 @@
       `
       : "";
 
+    const maxObReached = Math.max(idx, state.maxObStep || 0);
+    state.maxObStep = maxObReached;
     return `
       <div class="ob-progress-bar" role="tablist" aria-label="خطوات البداية وعمل الشخصية">
         ${steps
           .map(
             (s, i) => `
-          <button type="button" class="ob-step-pill ${i === idx ? "active" : i < idx ? "is-done" : ""}" data-ob-idx="${i}">
-            ${i < idx ? "✅ " : ""}${esc(s.shortTab)}
+          <button type="button" class="ob-step-pill ${i === idx ? "active" : i < idx ? "is-done" : ""}" data-ob-idx="${i}" ${i > maxObReached ? "disabled" : ""}>
+            ${i < idx ? "✅ " : i > maxObReached ? "🔒 " : ""}${esc(s.shortTab)}
           </button>
         `
           )
@@ -3051,24 +3067,13 @@
       </div>
 
       <article class="ob-focus-card">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
-          <div>
-            <span class="ob-card-badge">${esc(st.badge)}</span>
-            <h3>${esc(st.title)}</h3>
-            <div class="ob-kr-headline" style="margin-bottom:0;">
-              <span class="map-giant-kr" style="font-size:1.02rem;">${esc(st.krHeadline)}</span>
-              ${st.copyKr ? renderCopyKrBtn(st.copyKr, "انسخ الكلمة الكوري") : ""}
-            </div>
+        <div style="margin-bottom:10px;">
+          <span class="ob-card-badge">${esc(st.badge)}</span>
+          <h3>${esc(st.title)}</h3>
+          <div class="ob-kr-headline" style="margin-bottom:0;">
+            <span class="map-giant-kr" style="font-size:1.02rem;">${esc(st.krHeadline)}</span>
+            ${st.copyKr ? renderCopyKrBtn(st.copyKr, "انسخ الكلمة الكوري") : ""}
           </div>
-          ${
-            PROMPTS
-              ? renderAiBtn(
-                  PROMPTS.forCustomQuestion("0-10", "عمل الشخصية وجزيرة المبتدئين", `أنا في (${st.title}): اشرحلي بالممل.`),
-                  "🤖 اشرحلي بالـ AI",
-                  true
-                )
-              : ""
-          }
         </div>
 
         ${visualsHtml}
@@ -3084,11 +3089,11 @@
         ${nameGenHtml}
 
         <div class="my-next-step-bar">
-          <button type="button" class="btn-lvl-adj" id="obPrevBtn" ${idx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
+          ${idx > 0 ? `<button type="button" class="btn-lvl-adj" id="obPrevBtn">➡️ الخطوة السابقة</button>` : "<span></span>"}
           ${
             st.finishToLevel10Job
-              ? `<button type="button" class="btn-next-wizard" id="obFinishToLvl10Btn">🎉 وصلت كيرنينج لفل 10! ادخل الترقية لحرامي (${esc(nextCh?.shortLabel || "")}) ⬅️</button>`
-              : `<button type="button" class="btn-next-wizard" id="obNextBtn">✅ عملت الخطوة دي — هات الخطوة ${idx + 2} ⬅️</button>`
+              ? `<button type="button" class="btn-next-wizard" id="obFinishToLvl10Btn">🎉 خلصت البداية ووصلت كيرنينج! ادخل الترقية لحرامي ⬅️</button>`
+              : `<button type="button" class="btn-next-wizard" id="obNextBtn">✅ عملت خطوة ${idx + 1}/${steps.length} — هات خطوة ${idx + 2} ⬅️</button>`
           }
         </div>
       </article>
@@ -3163,30 +3168,29 @@
     `;
   }
 
-  function renderFocusedRouteStepper(routeId, foundRoute, stage, lvl, br, inlineMode = false) {
-    const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[routeId] || [];
+  function renderFocusedRouteStepper(chainKey, foundRoute, stage, lvl, br, inlineMode = false, chapterId = "") {
+    const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[chainKey] || [];
     const route = foundRoute?.route || null;
-    if (state.myRouteId !== routeId) {
-      state.myRouteId = routeId;
+    if (state.myRouteId !== chainKey) {
+      state.myRouteId = chainKey;
       state.myStationIdx = 0;
-    }
-
-    if (state.routeShowAll && route) {
-      return `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <strong style="color:#6ee7b7;">📋 كل محطات الطريق معروضة تحت بعض:</strong>
-          <button type="button" class="btn-lvl-adj" id="toggleAllRouteStationsBtn">🎯 رجّع محطة واحدة في المرة</button>
-        </div>
-        ${renderDetailedRoutes([route])}
-      `;
     }
 
     if (!chain.length && route) {
       return renderDetailedRoutes([route]);
     }
 
+    const activeChId = chapterId || state.chapterId || chainKey;
     const sIdx = Math.max(0, Math.min(chain.length - 1, state.myStationIdx || 0));
     state.myStationIdx = sIdx;
+    const maxVisited = Math.max(sIdx, (state.maxRouteStation && state.maxRouteStation[activeChId]) || 0);
+    if (!state.maxRouteStation) state.maxRouteStation = {};
+    state.maxRouteStation[activeChId] = maxVisited;
+    if (sIdx >= chain.length - 1) {
+      if (!state.completedRoutes) state.completedRoutes = {};
+      state.completedRoutes[activeChId] = true;
+    }
+
     const sc = chain[sIdx];
     const rSteps = route?.steps || [];
     const mappedIdx = Number.isInteger(sc.stepIdx) ? Math.min(rSteps.length - 1, sc.stepIdx) : Math.min(rSteps.length - 1, sIdx);
@@ -3197,22 +3201,16 @@
 
     return `
       <div class="station-focus-shell">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-          <div>
-            <strong style="color:#6ee7b7;font-size:1.02rem;">🧭 محطة ${sIdx + 1} من ${chain.length} — كل ما تعدي بوابة دوس «اللي بعدها»</strong>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            ${route ? `<button type="button" class="btn-lvl-adj" id="toggleAllRouteStationsBtn" style="padding:6px 11px;font-size:0.8rem;">📄 عرض كل المحطات</button>` : ""}
-            ${route && PROMPTS ? renderAiBtn(PROMPTS.forRoute(route), "🤖 برومبت AI للطريق", true) : ""}
-          </div>
+        <div>
+          <strong style="color:#6ee7b7;font-size:1.02rem;">🧭 محطة ${sIdx + 1} من ${chain.length} — خلّصهم بالترتيب عشان المرحلة الجاية تفتحلك</strong>
         </div>
 
         <div class="station-pills-bar" role="tablist" aria-label="محطات الطريق">
           ${chain
             .map(
               (item, i) => `
-            <button type="button" class="station-pill ${i === sIdx ? "active" : i < sIdx ? "is-done" : ""}" data-station-idx="${i}">
-              ${i < sIdx ? "✅ " : ""}${esc(item.num)}
+            <button type="button" class="station-pill ${i === sIdx ? "active" : i < sIdx ? "is-done" : ""}" data-station-idx="${i}" ${i > maxVisited ? "disabled" : ""}>
+              ${i < sIdx ? "✅ " : i > maxVisited ? "🔒 " : ""}${esc(item.num)}
             </button>
           `
             )
@@ -3246,11 +3244,11 @@
           </div>
 
           <div class="station-focus-nav">
-            <button type="button" class="btn-lvl-adj" id="prevStationBtn" ${sIdx <= 0 ? "disabled" : ""}>➡️ المحطة اللي قبلها</button>
+            ${sIdx > 0 ? `<button type="button" class="btn-lvl-adj" id="prevStationBtn">➡️ المحطة اللي قبلها</button>` : "<span></span>"}
             ${
               isLastStation
-                ? `<span class="tier-pill-best">🎯 وصلت الخريطة! ابدأ الصيد دلوقتي ⚔️</span>`
-                : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ عملتها — هات محطة ${sIdx + 2}/${chain.length} ⬅️</button>`
+                ? `<span class="tier-pill-best">🎯 وصلت الخريطة! انزل للخطوة 3 تحت (تضرب فين) 👇</span>`
+                : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ خلصت محطة ${sIdx + 1}/${chain.length} — هات محطة ${sIdx + 2} ⬅️</button>`
             }
           </div>
         </div>
@@ -3309,85 +3307,75 @@
       `
         : "";
 
+    const maxJobReached = Math.max(jIdx, (state.maxJobStep && state.maxJobStep[job.id]) || 0);
+    if (!state.maxJobStep) state.maxJobStep = {};
+    state.maxJobStep[job.id] = maxJobReached;
+    const jobDone = maxJobReached >= total - 1 || isLast;
     return `
       <div class="panel-box" style="margin-bottom:0;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-            <div class="mob-sprite-box" style="width:64px;height:64px;">
-              <img src="${esc(job.npcImg)}" alt="${esc(job.npcName)}" class="pixel-art" />
-            </div>
-            <div>
-              <span class="job-card-badge">${esc(job.badge || job.level)}</span>
-              <h3 style="margin:0;">${esc(job.title)}</h3>
-              <div class="map-giant-kr" style="font-size:0.96rem;margin-top:2px;">${esc(job.mapKr)}</div>
-            </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px;">
+          <div class="mob-sprite-box" style="width:64px;height:64px;">
+            <img src="${esc(job.npcImg)}" alt="${esc(job.npcName)}" class="pixel-art" />
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <button type="button" class="btn-lvl-adj" id="toggleJobsAllStepsBtn" style="padding:7px 12px;font-size:0.82rem;">
-              ${state.jobsShowAllSteps ? "🎯 خطوة واحدة في المرة" : "📄 كل الخطوات تحت بعض"}
-            </button>
-            ${PROMPTS ? renderAiBtn(PROMPTS.forJobQuest(job), "🤖 برومبت AI للمهمة", true) : ""}
+          <div>
+            <span class="job-card-badge">${esc(job.badge || job.level)}</span>
+            <h3 style="margin:0;">${esc(job.title)}</h3>
+            <div class="map-giant-kr" style="font-size:0.96rem;margin-top:2px;">${esc(job.mapKr)}</div>
           </div>
         </div>
 
-        ${
-          state.jobsShowAllSteps
-            ? renderSingleJobCard(job)
-            : `
-          <div class="station-focus-shell" style="margin-top:6px;">
-            <div class="station-pills-bar" style="margin-top:0;">
-              ${Array.from({ length: total })
-                .map(
-                  (_, i) => `
-                <button type="button" class="station-pill ${i === jIdx ? "active" : i < jIdx ? "is-done" : ""}" data-job-step-idx="${i}">
-                  ${i < jIdx ? "✅ " : ""}خطوة ${i + 1}
-                </button>
-              `
-                )
-                .join("")}
-            </div>
+        <div class="station-focus-shell" style="margin-top:6px;">
+          <div class="station-pills-bar" style="margin-top:0;">
+            ${Array.from({ length: total })
+              .map(
+                (_, i) => `
+              <button type="button" class="station-pill ${i === jIdx ? "active" : i < jIdx ? "is-done" : ""}" data-job-step-idx="${i}" ${i > maxJobReached ? "disabled" : ""}>
+                ${i < jIdx ? "✅ " : i > maxJobReached ? "🔒 " : ""}خطوة ${i + 1}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
 
-            ${currentBodyHtml}
+          ${currentBodyHtml}
 
+          ${
+            isLast
+              ? (() => {
+                  const jobSkillImgs = {
+                    "job-1": "assets/ui/guide_skills_job1.png",
+                    "job-2": "assets/ui/guide_skills_job2.png",
+                    "job-3": "assets/ui/guide_skills_job3.png",
+                    "job-4": "assets/ui/guide_skills_job4.png"
+                  };
+                  const skillImg = jobSkillImgs[job.id] || "assets/ui/guide_skills_job1.png";
+                  const firstSkillPlan = LEVEL_GUIDE?.getPlanForExactLevel ? LEVEL_GUIDE.getPlanForExactLevel(ch.focusLvl || 10) : null;
+                  return `
+                    <div class="journey-section-block block-skills" style="margin-top:12px;">
+                      <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:8px;">
+                        <h3>⚡ أول ما تترقى: دي لوحة مهارات تخصصك الجديد [K]</h3>
+                      </div>
+                      ${renderFigure(skillImg, `ترتيب المهارات في شاشة [K] بعد التخصص (${job.title})`, "مهارات التخصص الجديد", "مهارات التخصص الجديد")}
+                      ${
+                        firstSkillPlan?.skill
+                          ? `<div class="visual-action-strip purple" style="margin-top:10px;">⚡ ${esc(firstSkillPlan.skill.actionNow)}</div>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })()
+              : ""
+          }
+
+          <div class="station-focus-nav">
+            ${jIdx > 0 ? `<button type="button" class="btn-lvl-adj" id="prevJobStepBtn">➡️ الخطوة السابقة</button>` : prevCh ? `<button type="button" class="btn-lvl-adj" data-go-chapter="${esc(prevCh.id)}">➡️ المرحلة اللي قبلها</button>` : "<span></span>"}
             ${
               isLast
-                ? (() => {
-                    const jobSkillImgs = {
-                      "job-1": "assets/ui/guide_skills_job1.png",
-                      "job-2": "assets/ui/guide_skills_job2.png",
-                      "job-3": "assets/ui/guide_skills_job3.png",
-                      "job-4": "assets/ui/guide_skills_job4.png"
-                    };
-                    const skillImg = jobSkillImgs[job.id] || "assets/ui/guide_skills_job1.png";
-                    const firstSkillPlan = LEVEL_GUIDE?.getPlanForExactLevel ? LEVEL_GUIDE.getPlanForExactLevel(ch.focusLvl || 10) : null;
-                    return `
-                      <div class="journey-section-block block-skills" style="margin-top:12px;">
-                        <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:8px;">
-                          <h3>⚡ أول ما تترقى: دي لوحة مهارات تخصصك الجديد [K]</h3>
-                        </div>
-                        ${renderFigure(skillImg, `ترتيب المهارات في شاشة [K] بعد التخصص (${job.title})`, "مهارات التخصص الجديد", "مهارات التخصص الجديد")}
-                        ${
-                          firstSkillPlan?.skill
-                            ? `<div class="visual-action-strip purple" style="margin-top:10px;">⚡ ${esc(firstSkillPlan.skill.actionNow)}</div>`
-                            : ""
-                        }
-                      </div>
-                    `;
-                  })()
-                : ""
+                ? `<span class="tier-pill-best">🎯 خلصت كل خطوات الترقية!</span>`
+                : `<button type="button" class="btn-next-wizard" id="nextJobStepBtn">✅ عملت خطوة ${jIdx + 1}/${total} — هات خطوة ${jIdx + 2} ⬅️</button>`
             }
-
-            <div class="station-focus-nav">
-              <button type="button" class="btn-lvl-adj" id="prevJobStepBtn" ${jIdx <= 0 ? "disabled" : ""}>➡️ الخطوة السابقة</button>
-              ${
-                isLast && nextCh
-                  ? `<button type="button" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">🎉 خلصت الترقية! الخطوة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>`
-                  : `<button type="button" class="btn-next-wizard" id="nextJobStepBtn">✅ عملت الخطوة دي — هات خطوة ${jIdx + 2}/${total} ⬅️</button>`
-              }
-            </div>
           </div>
-        `
-        }
+        </div>
 
         <details class="tier-details tier-alts" style="margin-top:14px;margin-bottom:0;">
           <summary>
@@ -3404,10 +3392,19 @@
 
         ${post120Short}
 
-        <div class="my-next-step-bar">
-          ${prevCh ? `<button type="button" class="btn-lvl-adj" data-go-chapter="${esc(prevCh.id)}">➡️ ارجع: ${esc(prevCh.shortLabel)}</button>` : "<span></span>"}
-          ${nextCh ? `<button type="button" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">⏭️ الخطوة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>` : ""}
-        </div>
+        ${
+          nextCh
+            ? `
+          <div class="my-next-step-bar" style="margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,0.14);justify-content:flex-end;">
+            ${
+              jobDone
+                ? `<button type="button" id="chapterNextBtn" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">🎉 خلصت الترقية! ادخل المرحلة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>`
+                : `<button type="button" id="chapterNextBtn" class="btn-next-wizard is-locked" disabled>🔒 خلّص خطوات الترقية الأول (${jIdx + 1}/${total}) عشان يفتحلك «${esc(nextCh.shortLabel)}»</button>`
+            }
+          </div>
+        `
+            : ""
+        }
       </div>
     `;
   }
@@ -3435,6 +3432,19 @@
       )
       .join("");
 
+    const chainKey = br.chainKey || br.routeId;
+    const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[chainKey] || [];
+    const sIdx = Math.max(0, Math.min(Math.max(0, chain.length - 1), state.myStationIdx || 0));
+    if (chain.length <= 1 || sIdx >= chain.length - 1) {
+      if (!state.completedRoutes) state.completedRoutes = {};
+      state.completedRoutes[ch.id] = true;
+    }
+    const isRouteDone = Boolean(state.completedRoutes && state.completedRoutes[ch.id]) || chain.length <= 1 || sIdx >= chain.length - 1;
+    const activeEv = getActiveEvent();
+    const inlineEvPlan = activeEv && typeof activeEv.getInlinePlanForLevel === "function" ? activeEv.getInlinePlanForLevel(curLvlInBracket) : null;
+    const evMsLeft = activeEv ? Math.max(0, Date.parse(activeEv.endsAtIso) - Date.now()) : 0;
+    const evDaysLeft = activeEv ? Math.max(0, Math.floor(evMsLeft / 86400000)) : 0;
+
     const smartBuyCardHtml = buyM
       ? `
         <div class="smart-lvl-card is-buy-urgent">
@@ -3447,10 +3457,7 @@
             <div>
               <strong>${esc(buyM.titleAr)}</strong>
               <p>${esc(buyM.noteAr)}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;">
-                ${buyM.copyKr ? renderCopyKrBtn(buyM.copyKr, "انسخ للسوق") : ""}
-                <button type="button" class="smart-mini-btn" data-open-drawer="drawer-buy">🏪 السوق وبيّاع المدينة</button>
-              </div>
+              ${buyM.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(buyM.copyKr, "انسخ للسوق")}</div>` : ""}
             </div>
           </div>
         </div>
@@ -3466,7 +3473,6 @@
             <div>
               <strong>${esc(plan.jobAlert.title)}</strong>
               <p>${esc(plan.jobAlert.body)}</p>
-              <button type="button" class="smart-mini-btn" data-open-drawer="drawer-buy" style="margin-top:6px;">🧪 محتاج بوشن أو شحن نجوم؟</button>
             </div>
           </div>
         </div>
@@ -3474,30 +3480,87 @@
       : `
         <div class="smart-lvl-card is-buy-idle">
           <div class="smart-lvl-card-head">
-            <span>🛒 تجهيز لفل ${curLvlInBracket}</span>
+            <span>🛒 3. تجهيز لفل ${curLvlInBracket}</span>
           </div>
           <div class="smart-lvl-card-body">
             <img src="${esc((wp && wp.icon) || "assets/items/potion_white.png")}" alt="بدون شراء" class="pixel-art" />
             <div>
               <strong>✅ مفيش سلاح جديد تشتريه في لفل ${curLvlInBracket}</strong>
               <p>كمّل ضرب عادي بسلاحك الحالي — موفّر فلوسك!</p>
-              <button type="button" class="smart-mini-btn" data-open-drawer="drawer-buy" style="margin-top:6px;">🧪 محتاج بوشن أو شحن نجوم؟</button>
             </div>
           </div>
         </div>
       `;
 
-    return `
-      <!-- SMART PER-LEVEL ACTION BAR -->
-      <section id="smart-level-bar" class="smart-level-bar">
+    const inlineEventHtml = inlineEvPlan
+      ? `
+      <!-- 4. ORGANIZED ACTIVE SEASONAL EVENT (AUTO-EXPIRES) -->
+      <section id="block-event-inline" class="journey-section-block block-event">
         <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:10px;">
           <div>
-            <strong style="color:#fef08a;font-size:1.06rem;">⚡ لفلك دلوقتي كام بالظبط؟ (اضغط رقم لفلك وتشوف المطلوب ليه بس!)</strong>
+            <h3>❄️ 4. إيفنت القرية السعيدة (مؤقت — فاضله ${evDaysLeft} يوم!) — اعمله وانت بتلفل</h3>
+            <span style="display:block;font-size:0.84rem;color:#bae6fd;margin-top:3px;">${esc(activeEv.titleKr)} · مفتوح ليك حتى الآن <strong>${inlineEvPlan.unlockedTotal} كوبون خبرة 2x</strong></span>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            ${getActiveEvent() && curLvlInBracket >= 13 ? `<button type="button" class="event-inline-pill" data-open-event="1">🎁 كوبونات 2x متاحة لـ Lv.${curLvlInBracket}</button>` : ""}
-            <button type="button" class="btn-next-wizard" id="smartLevelUpBtn" style="padding:7px 14px;font-size:0.86rem;">🎉 طلعت لفل! (+1)</button>
+          <button type="button" class="event-inline-pill" data-open-event="1">🎟️ جدول الـ 41 كوبون والصور</button>
+        </div>
+
+        <div class="event-inline-steps">
+          <div class="event-inline-step-row">
+            <span class="event-inline-step-num">1</span>
+            <div class="event-inline-step-body">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <img src="assets/events/winter26_buff_slush.png" alt="بف الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                <img src="assets/events/winter26_shoulder.png" alt="كتّافة الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                <strong style="color:#fef08a;">قبل ما تبدأ ضرب (دقيقتين بس):</strong>
+              </div>
+              <p>${esc(inlineEvPlan.step1Daily)}</p>
+            </div>
           </div>
+
+          <div class="event-inline-step-row">
+            <span class="event-inline-step-num">2</span>
+            <div class="event-inline-step-body">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <img src="assets/events/winter26_exp_coupon.png" alt="كوبون 2x" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                <strong style="color:#6ee7b7;">${esc(inlineEvPlan.step2Label)}</strong>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${(inlineEvPlan.step2Quests || [])
+                  .map(
+                    (q) => `
+                  <div class="event-quest-row is-unlocked" style="margin:0;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+                      <strong style="color:#ffffff;">${esc(q.count)}× كوبون 2x</strong>
+                      <span class="kr-tag">${esc(q.questKr)}</span>
+                      ${renderCopyKrBtn(q.npcKr.split("(")[0].trim(), "انسخ اسم الـ NPC")}
+                    </div>
+                    <div style="font-size:0.83rem;color:#d1fae5;margin-top:3px;">${esc(q.whereAr)}</div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="event-inline-step-row">
+            <span class="event-inline-step-num">3</span>
+            <div class="event-inline-step-body">
+              <strong style="color:#fde68a;display:block;margin-bottom:3px;">إزاي تشغّل الكوبون صح (متضيعش وقته!):</strong>
+              <p>${esc(inlineEvPlan.step3HowToActivate)}</p>
+              <p style="margin-top:4px;font-size:0.82rem;color:#bae6fd;">📅 ${esc(inlineEvPlan.weekendNote)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      `
+      : "";
+
+    return `
+      <!-- 1. SMART PER-LEVEL ACTION BAR -->
+      <section id="smart-level-bar" class="smart-level-bar">
+        <div style="margin-bottom:10px;">
+          <strong style="color:#fef08a;font-size:1.06rem;">1️⃣ جهّز لفلك دلوقتي (اختار رقم لفلك وشوف المطلوب ليه بس):</strong>
         </div>
 
         <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
@@ -3507,7 +3570,7 @@
         <div class="smart-lvl-grid">
           <div class="smart-lvl-card">
             <div class="smart-lvl-card-head">
-              <span>⚡ مهارة لفل ${curLvlInBracket} [K]</span>
+              <span>⚡ 1. مهارة لفل ${curLvlInBracket} [K]</span>
               <span class="kr-tag">${esc(plan.skill.tabKr)}</span>
             </div>
             <div class="smart-lvl-card-body">
@@ -3515,14 +3578,13 @@
               <div>
                 <strong>${esc(plan.skill.krName)} (${esc(plan.skill.arName)})</strong>
                 <p>${esc(plan.skill.actionNow)}</p>
-                <button type="button" class="smart-mini-btn" data-open-drawer="drawer-skills" style="margin-top:6px;">🖼️ صورة لوحة [K]</button>
               </div>
             </div>
           </div>
 
           <div class="smart-lvl-card">
             <div class="smart-lvl-card-head">
-              <span>📊 نقط لفل ${curLvlInBracket} [S]</span>
+              <span>📊 2. نقط لفل ${curLvlInBracket} [S]</span>
               <span class="kr-tag">${esc(plan.stats.dexTarget)}</span>
             </div>
             <div class="smart-lvl-card-body">
@@ -3530,7 +3592,6 @@
               <div>
                 <strong>${esc(plan.stats.headline)}</strong>
                 <p>${esc(plan.stats.detail)}</p>
-                <button type="button" class="smart-mini-btn" data-open-drawer="drawer-skills" style="margin-top:6px;">🖼️ صورة شاشة [S]</button>
               </div>
             </div>
           </div>
@@ -3539,7 +3600,15 @@
         </div>
       </section>
 
-      <!-- 1. WHERE TO HUNT + WHEN TO LEAVE -->
+      <!-- 2. HOW TO GET THERE (SPACIOUS VISUAL STEPPER) -->
+      <section id="block-route" class="journey-section-block block-route">
+        <div class="journey-sec-head" style="margin-bottom:10px;">
+          <h3>2️⃣ الطريق بالصور — محطة بمحطة</h3>
+        </div>
+        ${renderFocusedRouteStepper(chainKey, foundRoute, stage, curLvlInBracket, br, true, ch.id)}
+      </section>
+
+      <!-- 3. WHERE TO HUNT + WHEN TO LEAVE -->
       <section id="block-spot" class="journey-section-block block-spot">
         <div class="journey-sec-head">
           <div>
@@ -3547,13 +3616,12 @@
               <span class="wtl-stay-pill">🟢 اضرب هنا: من لفل ${br.min} لـ ${br.max}</span>
               <span class="wtl-leave-pill">${nextCh ? `🚦 امشي عند لفل ${br.leaveAtLevel}!` : "👑 قمة التلفيل الفردي!"}</span>
             </div>
-            <h3>⚔️ 1. تضرب فين دلوقتي: ${esc(br.spotTitleAr)}</h3>
+            <h3>3️⃣ اضرب فين دلوقتي: ${esc(br.spotTitleAr)}</h3>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <span class="map-giant-kr" style="font-size:1.1rem;">${esc(br.spotKr)}</span>
               ${renderCopyKrBtn(br.spotKr.split("·")[0].replace("☆", "").trim(), "انسخ اسم الخريطة")}
             </div>
           </div>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forCustomQuestion(String(curLvlInBracket), "شرح الفارمينج هنا", `أنا لفل ${curLvlInBracket} في ${br.spotKr}`), "🤖 اشرحلي بالـ AI", true) : ""}
         </div>
 
         <div class="job-step-media-grid" style="margin:0 0 14px;">
@@ -3582,13 +3650,7 @@
         </div>
       </section>
 
-      <!-- 2. HOW TO GET THERE (SPACIOUS VISUAL STEPPER) -->
-      <section id="block-route" class="journey-section-block block-route">
-        <div class="journey-sec-head" style="margin-bottom:10px;">
-          <h3>🧭 2. تروح الخريطة دي إزاي بالصور؟ (شاشة بشاشة)</h3>
-        </div>
-        ${renderFocusedRouteStepper(br.routeId, foundRoute, stage, curLvlInBracket, br, true)}
-      </section>
+      ${inlineEventHtml}
 
       <!-- ON-DEMAND COLLAPSED DRAWERS (HIDDEN UNTIL NEEDED) -->
       <details id="drawer-buy" class="smart-on-demand-drawer">
@@ -3689,12 +3751,17 @@
         </div>
       </details>
 
-      <!-- NEXT CHAPTER BAR -->
+      <!-- NEXT CHAPTER BAR (GATED UNTIL ROUTE STATIONS FINISHED) -->
       <div class="my-next-step-bar" style="padding:14px 18px;background:rgba(13,19,34,0.92);border-radius:14px;border:1.5px solid rgba(16,185,129,0.45);">
         ${prevCh ? `<button type="button" class="btn-lvl-adj" data-go-chapter="${esc(prevCh.id)}">➡️ المرحلة اللي قبلها</button>` : "<span></span>"}
         ${
           nextCh
-            ? `<button type="button" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">🎉 وصلت لفل ${br.leaveAtLevel}؟ الخطوة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>`
+            ? isRouteDone
+              ? `<button type="button" id="chapterNextBtn" class="btn-next-wizard" data-go-chapter="${esc(nextCh.id)}">🎉 وصلت لفل ${br.leaveAtLevel}؟ ادخل المرحلة الجاية: ${esc(nextCh.shortLabel)} ⬅️</button>`
+              : `<div class="locked-next-wrap">
+                  <button type="button" id="chapterNextBtn" class="btn-next-wizard is-locked" disabled>🔒 وصلت لفل ${br.leaveAtLevel}؟ (مقفول لحد ما تخلّص محطات الطريق ${sIdx + 1}/${chain.length})</button>
+                  <button type="button" class="locked-scroll-hint" id="scrollToRouteBtn">👆 كمّل قراية محطة ${sIdx + 1}/${chain.length} الأول عشان الزرار يفتح</button>
+                </div>`
             : `<span style="color:var(--emerald);font-weight:900;font-size:1.05rem;">👑 مبروك وصلت نهاية الدليل في لفل 136 بالمسار الفردي 100%!</span>`
         }
       </div>
@@ -3738,7 +3805,7 @@
     const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(lvl) : null;
     if (plan) {
       state.myTownId = plan.bracket.townId;
-      state.myRouteId = plan.bracket.routeId;
+      state.myRouteId = plan.bracket.chainKey || plan.bracket.routeId;
       state.myStationIdx = 0;
       state.routeShowAll = false;
       if (plan.jobAlert?.urgent) {
@@ -3880,10 +3947,6 @@
   function wireEvents() {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
-    document.getElementById("openOnboardingQuickBtn")?.addEventListener("click", () => {
-      goToChapter("ch-start", true);
     });
 
     document.getElementById("openAiPromptHubBtn")?.addEventListener("click", () => {
@@ -4050,6 +4113,7 @@
 
       const obPill = e.target.closest("[data-ob-idx]");
       if (obPill) {
+        if (obPill.disabled) return;
         state.onboardingIdx = Number(obPill.dataset.obIdx) || 0;
         saveUiState();
         renderJourneyView();
@@ -4067,6 +4131,7 @@
       if (e.target.closest("#obNextBtn")) {
         const maxOb = (ONBOARDING.STEPS?.length || 1) - 1;
         state.onboardingIdx = Math.min(maxOb, (state.onboardingIdx || 0) + 1);
+        state.maxObStep = Math.max(state.maxObStep || 0, state.onboardingIdx);
         saveUiState();
         renderJourneyView();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4124,21 +4189,38 @@
         return;
       }
 
+      if (e.target.closest("#scrollToRouteBtn")) {
+        document.getElementById("block-route")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
       const stationPill = e.target.closest("[data-station-idx]");
       if (stationPill) {
+        if (stationPill.disabled) return;
         state.myStationIdx = Number(stationPill.dataset.stationIdx) || 0;
+        saveUiState();
         renderJourneyView();
         return;
       }
 
       if (e.target.closest("#prevStationBtn")) {
         state.myStationIdx = Math.max(0, (state.myStationIdx || 0) - 1);
+        saveUiState();
         renderJourneyView();
         return;
       }
 
       if (e.target.closest("#nextStationBtn")) {
-        state.myStationIdx = (state.myStationIdx || 0) + 1;
+        const chChain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[state.myRouteId] || [];
+        const maxIdx = Math.max(0, chChain.length - 1);
+        state.myStationIdx = Math.min(maxIdx, (state.myStationIdx || 0) + 1);
+        if (!state.maxRouteStation) state.maxRouteStation = {};
+        state.maxRouteStation[state.chapterId] = Math.max(state.maxRouteStation[state.chapterId] || 0, state.myStationIdx);
+        if (state.myStationIdx >= maxIdx) {
+          if (!state.completedRoutes) state.completedRoutes = {};
+          state.completedRoutes[state.chapterId] = true;
+        }
+        saveUiState();
         renderJourneyView();
         document.getElementById("block-route")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
@@ -4146,19 +4228,27 @@
 
       const jobStepPill = e.target.closest("[data-job-step-idx]");
       if (jobStepPill) {
+        if (jobStepPill.disabled) return;
         state.myJobStepIdx = Number(jobStepPill.dataset.jobStepIdx) || 0;
+        saveUiState();
         renderJourneyView();
         return;
       }
 
       if (e.target.closest("#prevJobStepBtn")) {
         state.myJobStepIdx = Math.max(0, (state.myJobStepIdx || 0) - 1);
+        saveUiState();
         renderJourneyView();
         return;
       }
 
       if (e.target.closest("#nextJobStepBtn")) {
-        state.myJobStepIdx = (state.myJobStepIdx || 0) + 1;
+        const activeJob = (ALL_JOBS.quests || []).find((q) => q.id === state.myJobId);
+        const maxJobIdx = Math.max(0, ((activeJob?.detailedSteps?.length || activeJob?.steps?.length || 1) - 1));
+        state.myJobStepIdx = Math.min(maxJobIdx, (state.myJobStepIdx || 0) + 1);
+        if (!state.maxJobStep) state.maxJobStep = {};
+        state.maxJobStep[state.myJobId] = Math.max(state.maxJobStep[state.myJobId] || 0, state.myJobStepIdx);
+        saveUiState();
         renderJourneyView();
         document.querySelector(".station-focus-shell")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;

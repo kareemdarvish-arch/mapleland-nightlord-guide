@@ -41,13 +41,91 @@ window.NL_ACTIVE_EVENT = {
     }
   ],
   couponQuests: [
-    { minLvl: 13, count: 5, npcKr: "토르 (جوه 행복한 마을)", questKr: "토르의 뿔", ar: "أسرع 5 كوبونات خبرة 2x (15 دقيقة) من أول لفل 13!" },
-    { minLvl: 27, count: 3, npcKr: "산타 피아", questKr: "산타 피아의 반짝이는 별", ar: "3 كوبونات 2x + خبرة عند لفل 27+" },
-    { minLvl: 33, count: 9, npcKr: "산타 피아 + 산타 카밀라", questKr: "하늘 구경 / 특제 소다 원액 / 시원한 특제 소다 (3 مهمات)", ar: "9 كوبونات 2x (3 لكل مهمة) بتتفتح عند لفل 33!" },
-    { minLvl: 67, count: 3, npcKr: "북극곰 푸치", questKr: "친구를 걱정하는 푸치", ar: "3 كوبونات 2x عند لفل 67+" },
-    { minLvl: 68, count: 6, npcKr: "산타 카밀라", questKr: "특제 소다 나눔 + 화해 선물 (مهمتين)", ar: "6 كوبونات 2x + حلق أزرق وحلق أحمر هدية!" },
-    { minLvl: 75, count: 9, npcKr: "산타 카밀라 + 산타 피아", questKr: "썰매 만들기 + 하늘로 가는 사다리 1·2 (3 مهمات)", ar: "9 كوبونات 2x ممتازة مع التوأم الخفي عند لفل 75!" },
-    { minLvl: 82, count: 3, npcKr: "북극곰 푸치 + 산타 카밀라", questKr: "푸치와 산타 카밀라의 겨울 쉼터", ar: "3 كوبونات 2x عند لفل 82+" },
-    { minLvl: 89, count: 3, npcKr: "산타 카밀라", questKr: "산타 카밀라의 작은 휴식", ar: "3 كوبونات 2x عند لفل 89+" }
-  ]
+    {
+      minLvl: 13, count: 5, npcKr: "토르 (جوه 행복한 마을)", questKr: "토르의 뿔",
+      ar: "أسرع 5 كوبونات خبرة 2x (15 دقيقة) من أول لفل 13!",
+      whereAr: "كلّم «루피» في أي مدينة عشان تدخل 행복한 마을 ← دوس على «토르» واقبل مهمته."
+    },
+    {
+      minLvl: 27, count: 3, npcKr: "산타 피아", questKr: "산타 피아의 반짝이는 별",
+      ar: "3 كوبونات 2x + خبرة عند لفل 27+",
+      whereAr: "جوه القرية السعيدة (행복한 마을) كلّم «산타 피아» وجيب الطلب البسيط بتاعها."
+    },
+    {
+      minLvl: 33, count: 9, npcKr: "산타 피아 + 산타 카밀라", questKr: "하늘 구경 / 특제 소다 원액 / 시원한 특제 소다",
+      ar: "9 كوبونات 2x (3 لكل مهمة — 3 مهمات بتتفتح عند لفل 33!)",
+      whereAr: "جوه القرية السعيدة (행복한 마을) خلّص الـ 3 مهمات عند «산타 피아» و«산타 카밀라»."
+    },
+    {
+      minLvl: 67, count: 3, npcKr: "북극곰 푸치", questKr: "친구를 걱정하는 푸치",
+      ar: "3 كوبونات 2x عند لفل 67+",
+      whereAr: "جوه القرية السعيدة (행복한 마을) كلّم الدب الأبيض «북극곰 푸치» واقتل الوحوش المطلوبة."
+    },
+    {
+      minLvl: 68, count: 6, npcKr: "산타 카밀라", questKr: "특제 소다 나눔 + 화해 선물",
+      ar: "6 كوبونات 2x + حلق أزرق وحلق أحمر هدية!",
+      whereAr: "جوه القرية السعيدة (행복한 마을) كلّم «산타 카밀라» وسلّم المهمتين."
+    },
+    {
+      minLvl: 75, count: 9, npcKr: "산타 카밀라 + 산타 피아", questKr: "썰매 만들기 + 하늘로 가는 사다리 1·2",
+      ar: "9 كوبونات 2x ممتازة مع التوأم الخفي عند لفل 75!",
+      whereAr: "جوه القرية السعيدة (행복한 마을) خلّص الـ 3 مهمات عند «산타 카밀라» و«산타 피아»."
+    },
+    {
+      minLvl: 82, count: 3, npcKr: "북극곰 푸치 + 산타 카밀라", questKr: "푸치와 산타 카밀라의 겨울 쉼터",
+      ar: "3 كوبونات 2x عند لفل 82+",
+      whereAr: "جوه القرية السعيدة (행복한 마을) كلّم «북극곰 푸치» و«산타 카밀라»."
+    },
+    {
+      minLvl: 89, count: 3, npcKr: "산타 카밀라", questKr: "산타 카밀라의 작은 휴식",
+      ar: "3 كوبونات 2x عند لفل 89+",
+      whereAr: "جوه القرية السعيدة (행복한 마을) كلّم «산타 카밀라» واستلم آخر 3 كوبونات."
+    }
+  ],
+  getInlinePlanForLevel(rawLvl) {
+    const lvl = Number(rawLvl) || 0;
+    if (lvl < 13) return null;
+
+    const allQuests = this.couponQuests || [];
+    const unlockedTotal = allQuests
+      .filter((q) => lvl >= q.minLvl)
+      .reduce((sum, q) => sum + (q.count || 0), 0);
+
+    let targetQuests = [];
+    let stageLabel = "";
+    if (lvl <= 26) {
+      targetQuests = allQuests.filter((q) => q.minLvl === 13);
+      stageLabel = "مهمة الكوبونات المتاحة في لفلك دلوقتي (لفل 13+):";
+    } else if (lvl <= 29) {
+      targetQuests = allQuests.filter((q) => q.minLvl === 27);
+      stageLabel = "مهمة جديدة اتفتحت في لفل 27+:";
+    } else if (lvl <= 32) {
+      targetQuests = allQuests.filter((q) => q.minLvl <= 27);
+      stageLabel = "مهمات الكوبونات اللي مفتوحة ليك (+ مهمة الصودا اليومية لفل 30+ عند 산타 카밀라):";
+    } else if (lvl <= 66) {
+      targetQuests = allQuests.filter((q) => q.minLvl === 33);
+      stageLabel = "أقوى دفعة كوبونات لفل 33+ (9 كوبونات 2x!):";
+    } else if (lvl <= 74) {
+      targetQuests = allQuests.filter((q) => q.minLvl === 67 || q.minLvl === 68);
+      stageLabel = "مهمات لفل 67–68 (9 كوبونات 2x + حلقين هدية!):";
+    } else if (lvl <= 81) {
+      targetQuests = allQuests.filter((q) => q.minLvl === 75);
+      stageLabel = "مهمات لفل 75+ (9 كوبونات 2x ممتازة مع التوأم الخفي!):";
+    } else if (lvl <= 88) {
+      targetQuests = allQuests.filter((q) => q.minLvl === 82);
+      stageLabel = "مهمة لفل 82+ (3 كوبونات 2x!):";
+    } else {
+      targetQuests = allQuests.filter((q) => q.minLvl === 89);
+      stageLabel = "مهمة لفل 89+ (3 كوبونات 2x!):";
+    }
+
+    return {
+      step1Daily: "افتح أيقونة النجمة الصفرا عالشمال «이벤트 알리미» قبل ما تضرب: اقبل «카산드라의 슬러쉬» (بف ساعة تلقائي بعد 60 دقيقة) + «클리프의 부탁» (200 وحش في نطاق لفلك ← كتّافة 크리스마스 견장؛ اختار 공격력 أو LUK/DEX!) + كل نص ساعة خد لفة التقوية «토르는 어디에?».",
+      step2Label: stageLabel,
+      step2Quests: targetQuests,
+      unlockedTotal,
+      step3HowToActivate: "افتح شنطتك (زرار I ← تاب 소비) ودبل كليك على «경험치 2배 쿠폰(15분)» أول ما توصل خريطة الصيد بس (مش جوه المدينة) — وصلاحيته 7 أيام من الاستلام!",
+      weekendNote: "السبت والأحد الساعة 2:00 ظهراً بتوقيت مصر (21:00 بتوقيت كوريا) بتجيلك دعوة أوتوماتيك للعبة مجانية بتدي كتّافة ولفات!"
+    };
+  }
 };
