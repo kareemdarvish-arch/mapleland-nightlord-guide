@@ -94,14 +94,59 @@
       })
       .join("");
 
+    const deadlinesHtml = (ev.deadlines || [])
+      .map(
+        (d) => `
+      <div class="event-deadline-card">
+        <strong>${esc(d.badge)}</strong>
+        <span class="event-deadline-date">${esc(d.dateAr)}</span>
+        <p>${esc(d.itemsAr)}</p>
+      </div>
+    `
+      )
+      .join("");
+
+    const routineHtml = (ev.routine2h || [])
+      .map(
+        (r) => `
+      <div class="event-inline-step-row">
+        <span class="event-inline-step-num">${esc(r.step)}</span>
+        <div class="event-inline-step-body">
+          <strong style="color:#fef08a;display:block;margin-bottom:3px;">${esc(r.titleAr)}</strong>
+          <p>${esc(r.bodyAr)}</p>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
+    const oddsRowsHtml = (ev.shoulderOdds || [])
+      .map(
+        (o) => `
+      <tr>
+        <td><strong>${esc(o.hits)}</strong></td>
+        <td style="font-family:'JetBrains Mono',monospace;color:#fde68a;">${esc(o.chance)}</td>
+        <td style="color:#a7f3d0;">${esc(o.dexRange)}</td>
+      </tr>
+    `
+      )
+      .join("");
+
+    const mistakesHtml = (ev.commonMistakes || [])
+      .map((m) => `<li>🚫 ${esc(m)}</li>`)
+      .join("");
+
     bodyEl.innerHTML = `
       <div class="event-modal-box">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
           <span class="event-timer-pill">⏳ باقي على انتهاء الإيفنت: <strong id="eventModalCountdownText">${esc(formatCountdownAr(msLeft))}</strong></span>
-          <a href="${esc(ev.officialUrl)}" target="_blank" rel="noopener" class="smart-mini-btn" style="text-decoration:none;">🔗 صفحة الإعلان الرسمي (MapleLand)</a>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a href="${esc(ev.officialUrl)}" target="_blank" rel="noopener" class="smart-mini-btn" style="text-decoration:none;">🔗 إعلان MapleLand الرسمي</a>
+            ${ev.strategyUrl ? `<a href="${esc(ev.strategyUrl)}" target="_blank" rel="noopener" class="smart-mini-btn" style="text-decoration:none;">📖 مقال الاستراتيجية (1144)</a>` : ""}
+          </div>
         </div>
 
-        <h4 style="margin:0 0 8px;color:#7dd3fc;">1️⃣ إزاي تروح القرية السعيدة (행복한 마을) وتفتح قائمة الإيفنت:</h4>
+        <h4 style="margin:0 0 8px;color:#7dd3fc;">1️⃣ الدخول لـ 행복한 마을 ومواعيد الانتهاء الـ 3 المهمة:</h4>
         <div class="job-step-media-grid" style="margin:0 0 12px;">
           ${renderFigure(ev.bannerImg, ev.titleAr, ev.titleAr, ev.titleAr)}
           ${renderFigure(ev.happyvilleImg, "خريطة قرية الثلج والشتاء (행복한 마을) — روح لها من «루피» في أي مدينة!", ev.titleKr, ev.titleKr)}
@@ -109,21 +154,46 @@
 
         <div class="callout callout-info" style="margin-bottom:10px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-            <strong>🚕 خطوة الدخول:</strong>
+            <strong>🚕 خطوة الدخول (لكل شخصية لوحدها!):</strong>
             ${renderCopyKrBtn("루피", "انسخ اسم 루피")}
           </div>
           <div>${esc(ev.howToGoAr)}</div>
         </div>
-        <div class="callout callout-warn" style="margin-bottom:14px;">
+
+        ${deadlinesHtml ? `<div class="event-deadlines-grid" style="margin-bottom:14px;">${deadlinesHtml}</div>` : ""}
+
+        <h4 style="margin:0 0 8px;color:#7dd3fc;">2️⃣ الروتين اليومي الذهبي (دورة الساعتين: ساعة 2x + كتّافة + 4 لفات 60%):</h4>
+        ${routineHtml ? `<div class="event-inline-steps" style="margin-bottom:12px;">${routineHtml}</div>` : ""}
+        <div class="event-perks-grid" style="margin-bottom:14px;">${perksHtml}</div>
+
+        ${
+          oddsRowsHtml
+            ? `
+          <h4 style="margin:0 0 8px;color:#fde68a;">3️⃣ استراتيجية تطوير الكتّافة 4 مرات (+5 ← +13 DEX بدون نقصان!):</h4>
+          <p style="margin:0 0 8px;font-size:0.84rem;color:#cbd5e1;">كل لفة ناجحة بترفع الكتّافة <strong>+0~2</strong> ومستحيل تنقص لو فشلت — ودي احتمالات النجاح من الـ 4 لفات:</p>
+          <table class="event-odds-table" style="margin-bottom:14px;">
+            <thead><tr><th>النجاح من 4</th><th>الاحتمال</th><th>مدى DEX للكتّافة</th></tr></thead>
+            <tbody>${oddsRowsHtml}</tbody>
+          </table>
+        `
+            : ""
+        }
+
+        <h4 style="margin:0 0 8px;color:#fde68a;">4️⃣ جدول الـ 41 كوبون خبرة 2x (10 ساعات و15 دقيقة — استلمهم على مراحل!):</h4>
+        <div class="callout callout-warn" style="margin-bottom:10px;">
           <strong>⏱️ إزاي تستعمل كوبون الـ 2x EXP صح:</strong>
           <div>${esc(ev.howToUseCouponAr)}</div>
         </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">${questsHtml}</div>
 
-        <h4 style="margin:0 0 8px;color:#7dd3fc;">2️⃣ مهام يومية ومتكررة تعملها وانت بتلفل:</h4>
-        <div class="event-perks-grid">${perksHtml}</div>
-
-        <h4 style="margin:14px 0 8px;color:#fde68a;">3️⃣ جدول كل الـ 41 كوبون خبرة 2x مرتب حسب لفلك (× 15 دقيقة):</h4>
-        <div style="display:flex;flex-direction:column;gap:8px;">${questsHtml}</div>
+        ${
+          mistakesHtml
+            ? `
+          <h4 style="margin:0 0 8px;color:#fca5a5;">5️⃣ أشهر 6 غلطات إياك تعملها في الإيفنت:</h4>
+          <ul class="event-mistakes-list">${mistakesHtml}</ul>
+        `
+            : ""
+        }
       </div>
     `;
 
@@ -147,7 +217,7 @@
           <span style="font-size:1.15rem;">❄️🎁</span>
           <div>
             <strong style="color:#ffffff;font-size:0.95rem;">${esc(ev.titleAr)}</strong>
-            <span style="display:block;font-size:0.78rem;color:#bae6fd;">${esc(ev.titleKr)} — تروح من الشخصية «루피» في أي مدينة</span>
+            <span style="display:block;font-size:0.78rem;color:#bae6fd;">${esc(ev.titleKr)} · دورة الساعتين (كتّافة + 4 لفات 60% + ساعة 2x) + 41 كوبون</span>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
@@ -3511,7 +3581,8 @@
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
                 <img src="assets/events/winter26_buff_slush.png" alt="بف الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
                 <img src="assets/events/winter26_shoulder.png" alt="كتّافة الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
-                <strong style="color:#fef08a;">قبل ما تبدأ ضرب (دقيقتين بس):</strong>
+                <img src="assets/events/winter26_chaos_scroll.png" alt="لفة التطوير 60%" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                <strong style="color:#fef08a;">دورة الساعتين (قبل وأثناء الصيد):</strong>
               </div>
               <p>${esc(inlineEvPlan.step1Daily)}</p>
             </div>
@@ -3519,6 +3590,14 @@
 
           <div class="event-inline-step-row">
             <span class="event-inline-step-num">2</span>
+            <div class="event-inline-step-body">
+              <strong style="color:#7dd3fc;display:block;margin-bottom:3px;">ربط الإيفنت بخريطة لفلك (Lv.${curLvlInBracket}):</strong>
+              <p>${esc(inlineEvPlan.huntingTipAr)}</p>
+            </div>
+          </div>
+
+          <div class="event-inline-step-row">
+            <span class="event-inline-step-num">3</span>
             <div class="event-inline-step-body">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
                 <img src="assets/events/winter26_exp_coupon.png" alt="كوبون 2x" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
@@ -3544,11 +3623,16 @@
           </div>
 
           <div class="event-inline-step-row">
-            <span class="event-inline-step-num">3</span>
+            <span class="event-inline-step-num">4</span>
             <div class="event-inline-step-body">
-              <strong style="color:#fde68a;display:block;margin-bottom:3px;">إزاي تشغّل الكوبون صح (متضيعش وقته!):</strong>
+              <strong style="color:#fde68a;display:block;margin-bottom:3px;">قاعدة التوقيت (إياك تضيعهم!):</strong>
               <p>${esc(inlineEvPlan.step3HowToActivate)}</p>
               <p style="margin-top:4px;font-size:0.82rem;color:#bae6fd;">📅 ${esc(inlineEvPlan.weekendNote)}</p>
+              <div class="event-deadline-chips">
+                <span class="event-deadline-chip is-red">🔴 لفات 60%: حتى 7 يناير</span>
+                <span class="event-deadline-chip is-gold">🟡 الكتّافة والصودا: حتى 1 فبراير</span>
+                <span class="event-deadline-chip is-green">🟢 الكوبون: 7 أيام من الاستلام</span>
+              </div>
             </div>
           </div>
         </div>
@@ -3592,6 +3676,7 @@
               <div>
                 <strong>${esc(plan.stats.headline)}</strong>
                 <p>${esc(plan.stats.detail)}</p>
+                ${inlineEvPlan && inlineEvPlan.statSynergyAr ? `<p class="event-stat-synergy">${esc(inlineEvPlan.statSynergyAr)}</p>` : ""}
               </div>
             </div>
           </div>
