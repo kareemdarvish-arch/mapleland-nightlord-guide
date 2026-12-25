@@ -210,11 +210,12 @@ window.NL_STAGES = [
           desc: "ترتيب واحد واضح يمشي معاك طول المرحلة بدون تشتيت:",
           sequence: [
             { skill: "Lucky Seven (럭키 세븐)", krSkill: "럭키 세븐", icon: "assets/skills/lucky_seven.png", sp: "1 نقطة أولاً", whatItDoes: "ضربتك الرئيسية: بترمي نجمتين في ضربة واحدة بناءً على قوة الـ LUK! اسحبها على زرار سهل زي Ctrl أو A." },
+            { skill: "Nimble Body (님블 바디)", krSkill: "님블 바디", icon: "assets/skills/nimble_body.png", sp: "3 نقط أولاً (شرط!)", whatItDoes: "⚠️ شرط إجباري في MapleLand: لازم تحط 3 نقط هنا الأول عشان مهارة تطويل المسافة (킨 아이즈) تفتح معاك!" },
             { skill: "Keen Eyes (킨 아이즈)", krSkill: "킨 아이즈", icon: "assets/skills/keen_eyes.png", sp: "8 (MAX!)", whatItDoes: "بتطوّل مسافة رمي النجمات! لازم تمكسها الأول قبل ما تزود Lucky Seven عشان تضرب الوحش من بعيد بأمان." },
-            { skill: "Lucky Seven (럭키 세븐)", krSkill: "럭키 세븐", icon: "assets/skills/lucky_seven.png", sp: "20 (MAX!)", whatItDoes: "كملها لـ 20 عشان ضررك يتضاعف وتموت الوحوش في ضربة أو اتنين." },
+            { skill: "Lucky Seven (럭키 세븐)", krSkill: "럭키 세븐", icon: "assets/skills/lucky_seven.png", sp: "20 (MAX!)", whatItDoes: "كملها لـ 20 عشان ضررك يتضاعف وتموت الوحوش في 1–3 ضربات." },
             { skill: "Disorder (디스오더)", krSkill: "디스오더", icon: "assets/skills/disorder.png", sp: "3 فقط", whatItDoes: "مطلوبة بس بـ 3 نقط عشان تفتح مهارة الاختفاء (Dark Sight)!" },
             { skill: "Dark Sight (다크 사이트)", krSkill: "다크 사이트", icon: "assets/skills/dark_sight.png", sp: "20 (MAX!)", whatItDoes: "في 2.0 عند Lv.20 مش بتبطّئ مشيك خالص وتقدر تشرب بوشن وانت مختفي! بتعديك في أي طريق خطر بأمان." },
-            { skill: "Nimble Body (님블 바디)", krSkill: "님블 바디", icon: "assets/skills/nimble_body.png", sp: "10 (باقي النقط)", whatItDoes: "بتزود الدقة (Accuracy) وتفادي الضربات (Avoid) تلقائياً بباقي النقط لحد 0 SP." }
+            { skill: "Nimble Body (님블 바디)", krSkill: "님블 바디", icon: "assets/skills/nimble_body.png", sp: "10 (باقي النقط)", whatItDoes: "كمّلها بباقي الـ 7 نقط لحد ما توصل 10 ويكون 남은 SP = 0 عند لفل 30." }
           ]
         }
       ],
@@ -613,8 +614,9 @@ window.NL_STAGES = [
             { skill: "Claw Mastery (자벨린 마스터리)", krSkill: "자벨린 마스터리", icon: "assets/skills/claw_mastery.png", sp: "5", whatItDoes: "تفتح ليك Claw Booster و Drain." },
             { skill: "Claw Booster (자벨린 부스터)", krSkill: "자벨린 부스터", icon: "assets/skills/claw_booster.png", sp: "6 الأول", whatItDoes: "بتضاعف سرعة رميك للنجمات! (اسحبها على زرار وجددها كل ما تخلص)." },
             { skill: "Haste (헤이스트)", krSkill: "헤이스트", icon: "assets/skills/haste.png", sp: "20 (MAX!)", whatItDoes: "بتخليك تجري وتنط بسرعة صاروخية (+40 Speed / +20 Jump) في الخريطة." },
-            { skill: "Drain (드레인)", krSkill: "드레인", icon: "assets/skills/drain.png", sp: "15–30", whatItDoes: "بتسرق HP من كل ضربة فمبتصرفش فلوس كتير على بوشنات الدم!" },
-            { skill: "Claw Mastery (자벨린 마스터리)", krSkill: "자벨린 마스터리", icon: "assets/skills/claw_mastery.png", sp: "20 (MAX!)", whatItDoes: "كمّلها لـ 20 في الآخر عشان النجمات تشيل طلقات أكتر." }
+            { skill: "Claw Mastery (자벨린 마스터리)", krSkill: "자벨린 마스터리", icon: "assets/skills/claw_mastery.png", sp: "20 (MAX!)", whatItDoes: "كمّلها لـ 20 الأول عشان تثبّت أقل ضرر وتخلي علب النجوم تشيل 200 طلقة زيادة!" },
+            { skill: "Claw Booster (자벨린 부스터)", krSkill: "자벨린 부스터", icon: "assets/skills/claw_booster.png", sp: "20 (MAX!)", whatItDoes: "تطويل مدة سرعة الضرب لـ 200 ثانية عشان تريّح إيدك في الفارم الطويل." },
+            { skill: "Drain (드레인)", krSkill: "드레인", icon: "assets/skills/drain.png", sp: "28 (بعد 인듀어 3)", whatItDoes: "حط 3 نقط في 인듀어 عشان تفتحها، وبعدها بتسرق دم من الوحوش فتوفّر بوشنات! (الإجمالي 121 SP)" }
           ]
         }
       ],
@@ -1207,9 +1209,10 @@ window.NL_STAGES = [
             { skill: "Avenger (어벤져)", krSkill: "어벤져", icon: "assets/skills/avenger.png", sp: "5 نقط أولاً", whatItDoes: "شوريكن عملاقة بتخبط كذا وحش سوا — ولازم 5 نقط فيها عشان يفتحلك Flash Jump!" },
             { skill: "Flash Jump (플래시 점프)", krSkill: "플래시 점프", icon: "assets/skills/flash_jump.png", sp: "1 فوراً (ثم 20 لاحقاً)", whatItDoes: "قفزة مزدوجة في الهواء! نقطة واحدة بس بتفتحلك الطيران وسط الخريطة في ثانية." },
             { skill: "Shadow Partner (쉐도우 파트너)", krSkill: "쉐도우 파트너", icon: "assets/skills/shadow_partner.png", sp: "21 ثم 30 (MAX)", whatItDoes: "وقّفها عند 21 الأول عشان توصل مدتها لـ 180 ثانية ودمجها يعلى جداً، وبعدين مكسها 30!" },
-            { skill: "Meso Up (메소 업)", krSkill: "메소 업", icon: "assets/skills/meso_up.png", sp: "20 (MAX)", whatItDoes: "بيدبّل الميزو اللي بيقعلك + بيخلي كل بارتي يطلبك معاه!" },
+            { skill: "Avenger (어벤져)", krSkill: "어벤져", icon: "assets/skills/avenger.png", sp: "30 (MAX)", whatItDoes: "تمكسه لتجميع الوحوش وضرب المجموعات بقوة في ملاهي ماليزيا بجانب Lucky Seven." },
             { skill: "Alchemist (알케미스트)", krSkill: "알케미스트", icon: "assets/skills/alchemist.png", sp: "20 (MAX)", whatItDoes: "بيزود فعالية البوشنات لـ 150% ويمدد وقت البفات (توفير فلوس رهيب!)." },
-            { skill: "Avenger (어벤져)", krSkill: "어벤져", icon: "assets/skills/avenger.png", sp: "30 (MAX)", whatItDoes: "تمكسه لتجميع الوحوش أو ضرب المجموعات بجانب Lucky Seven." }
+            { skill: "Meso Up (메소 업)", krSkill: "메소 업", icon: "assets/skills/meso_up.png", sp: "20 (MAX)", whatItDoes: "بيدبّل الميزو اللي بيقعلك +50% + بيخلي كل بارتي يطلبك معاه!" },
+            { skill: "Flash Jump (플래시 점프)", krSkill: "플래시 점프", icon: "assets/skills/flash_jump.png", sp: "20 (MAX)", whatItDoes: "تمكسها لتطويل مسافة الطيران في الهواء لأقصى حد." }
           ]
         }
       ],

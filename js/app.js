@@ -13,15 +13,37 @@
   const TOOLS_DATA = window.NL_TOOLS_DATA || {};
   const LEVEL_GUIDE = window.NL_LEVEL_GUIDE || null;
   const ONBOARDING = window.NL_ONBOARDING || { STEPS: [], SAMPLE_KOREAN_NAMES: [] };
-  const ACTIVE_EVENT = window.NL_ACTIVE_EVENT || null;
+  const ACTIVE_EVENTS_FALLBACK = window.NL_ACTIVE_EVENTS || (window.NL_ACTIVE_EVENT ? [window.NL_ACTIVE_EVENT] : []);
   let eventTimerHandle = null;
+  let activeModalEventId = "";
+  let lastActiveEventSig = "";
+
+  function getActiveEvents() {
+    const rawList = Array.isArray(window.NL_ACTIVE_EVENTS)
+      ? window.NL_ACTIVE_EVENTS
+      : window.NL_ACTIVE_EVENT
+      ? [window.NL_ACTIVE_EVENT]
+      : ACTIVE_EVENTS_FALLBACK;
+    const now = Date.now();
+    return rawList.filter((ev) => {
+      if (!ev || !ev.endsAtIso) return false;
+      const endMs = Date.parse(ev.endsAtIso);
+      return !Number.isNaN(endMs) && now < endMs;
+    });
+  }
+
+  function getActiveEventById(id) {
+    const list = getActiveEvents();
+    if (!list.length) return null;
+    if (id) {
+      const found = list.find((ev) => ev.id === id);
+      if (found) return found;
+    }
+    return list[0];
+  }
 
   function getActiveEvent() {
-    const ev = window.NL_ACTIVE_EVENT || ACTIVE_EVENT;
-    if (!ev || !ev.endsAtIso) return null;
-    const endMs = Date.parse(ev.endsAtIso);
-    if (Number.isNaN(endMs) || Date.now() >= endMs) return null;
-    return ev;
+    return getActiveEventById(activeModalEventId);
   }
 
   function formatCountdownAr(msLeft) {
@@ -41,23 +63,28 @@
     const modal = document.getElementById("eventModal");
     if (!modal) return;
     modal.hidden = true;
+    activeModalEventId = "";
     document.body.style.overflow = "";
   }
 
-  function openEventModal() {
-    const ev = getActiveEvent();
-    if (!ev) return;
-    const modal = document.getElementById("eventModal");
-    const titleEl = document.getElementById("eventModalTitle");
-    const subEl = document.getElementById("eventModalSubtitle");
-    const bodyEl = document.getElementById("eventModalBody");
-    if (!modal || !bodyEl) return;
+  function renderEventModalSwitcher(activeList, currentId) {
+    if (!activeList || activeList.length <= 1) return "";
+    return `
+      <div class="event-modal-switcher" role="tablist" aria-label="التبديل بين الإيفنتات الحالية">
+        ${activeList
+          .map(
+            (item) => `
+          <button type="button" class="event-switch-pill ${item.theme === "golden" ? "is-golden" : ""} ${item.id === currentId ? "active" : ""}" data-switch-event-id="${esc(item.id)}">
+            ${esc(item.icon || "🎁")} ${esc(item.shortBadgeAr || item.titleKr)}
+          </button>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
 
-    const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
-    const curLvl = Number(state.myLevel) || 1;
-    if (titleEl) titleEl.textContent = `❄️🎁 ${ev.titleAr}`;
-    if (subEl) subEl.textContent = `${ev.titleKr} — ${ev.endTextAr}`;
-
+  function buildWinterEventModalHtml(ev, curLvl, msLeft, switcherHtml) {
     const perksHtml = (ev.dailyPerks || [])
       .map(
         (p) => `
@@ -132,12 +159,11 @@
       )
       .join("");
 
-    const mistakesHtml = (ev.commonMistakes || [])
-      .map((m) => `<li>🚫 ${esc(m)}</li>`)
-      .join("");
+    const mistakesHtml = (ev.commonMistakes || []).map((m) => `<li>🚫 ${esc(m)}</li>`).join("");
 
-    bodyEl.innerHTML = `
+    return `
       <div class="event-modal-box">
+        ${switcherHtml}
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
           <span class="event-timer-pill">⏳ باقي على انتهاء الإيفنت: <strong id="eventModalCountdownText">${esc(formatCountdownAr(msLeft))}</strong></span>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -196,6 +222,124 @@
         }
       </div>
     `;
+  }
+
+  function buildGoldenTempleModalHtml(ev, curLvl, msLeft, switcherHtml) {
+    const plan = typeof ev.getInlinePlanForLevel === "function" ? ev.getInlinePlanForLevel(curLvl) : null;
+    const ticketsHtml = (ev.dailyTickets || [])
+      .map(
+        (t) => `
+      <div class="event-perk-card" style="border-color:rgba(245,158,11,0.42);">
+        <strong style="display:block;color:#fef08a;font-size:0.9rem;margin-bottom:4px;">${esc(t.badge)}</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;">
+          <span class="kr-tag">${esc(t.questKr)}</span>
+          <span class="screen-num-pill">${esc(t.npcKr)}</span>
+        </div>
+        <div style="font-size:0.82rem;color:#6ee7b7;font-weight:800;margin-bottom:4px;">🎁 ${esc(t.rewardAr)}</div>
+        <p style="margin:0;font-size:0.82rem;color:#cbd5e1;line-height:1.55;">${esc(t.howAr)}</p>
+      </div>
+    `
+      )
+      .join("");
+
+    const dungeonsRowsHtml = (ev.dungeons || [])
+      .map((d) => {
+        const isMatch = plan && plan.roomKr === d.kr;
+        return `
+      <tr class="${isMatch ? "is-match" : ""}">
+        <td><strong>${esc(d.npc)}</strong> <span class="kr-tag" style="font-size:0.72rem;">${esc(d.opt)}</span></td>
+        <td><strong style="color:${isMatch ? "#6ee7b7" : "#fef08a"};">${esc(d.kr)}</strong> ${isMatch ? "✅ لفلك!" : ""}</td>
+        <td><span class="kr-tag" style="font-size:0.74rem;">${esc(d.mobKr)}</span></td>
+        <td>${esc(d.ar)}</td>
+      </tr>
+    `;
+      })
+      .join("");
+
+    const galleryHtml = (ev.dialogGallery || [])
+      .map((g) => renderFigure(g.src, g.caption, g.caption, g.caption))
+      .join("");
+
+    const mistakesHtml = (ev.commonMistakes || []).map((m) => `<li>🚫 ${esc(m)}</li>`).join("");
+
+    return `
+      <div class="event-modal-box">
+        ${switcherHtml}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <span class="event-timer-pill">⏳ باقي على انتهاء المعبد الذهبي: <strong id="eventModalCountdownText">${esc(formatCountdownAr(msLeft))}</strong></span>
+          <a href="${esc(ev.officialUrl)}" target="_blank" rel="noopener" class="smart-mini-btn" style="text-decoration:none;">🔗 إعلان MapleLand الرسمي</a>
+        </div>
+
+        <h4 style="margin:0 0 8px;color:#fde68a;">1️⃣ شكل إيفنت المعبد الذهبي (황금사원) وطريقة الدخول:</h4>
+        <div class="job-step-media-grid" style="margin:0 0 12px;">
+          ${renderFigure(ev.bannerImg, ev.titleAr, ev.titleAr, ev.titleAr)}
+          ${renderFigure(ev.viewImg, "قرية المعبد الذهبي (황금사원) — الحارس «찬» واقف يمين جنب البوابة، واللمبة والمهام فوق شمال!", ev.titleKr, ev.titleKr)}
+        </div>
+
+        <div class="callout callout-info" style="margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="assets/events/golden26_ticket_icon.png" alt="골든 티켓" class="pixel-art" style="width:30px;height:30px;object-fit:contain;" />
+              <img src="assets/events/golden26_shard_icon.png" alt="골든 티켓의 조각" class="pixel-art" style="width:26px;height:26px;object-fit:contain;" />
+              <img src="${esc(ev.alertIconImg)}" alt="퀘스트 알림이" class="pixel-art" style="width:24px;height:24px;object-fit:contain;" />
+              <strong>الدخول سولو 100% من لفل 15+:</strong>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${renderCopyKrBtn("황금사원", "المعبد")}
+              ${renderCopyKrBtn("카산드라", "카산드라")}
+              ${renderCopyKrBtn("유스", "유스")}
+            </div>
+          </div>
+          <div>${esc(ev.howToGoAr)}</div>
+        </div>
+
+        <div class="callout callout-tip" style="margin-bottom:14px;">
+          <strong>${esc(ev.synergyComboAr)}</strong>
+        </div>
+
+        <h4 style="margin:0 0 8px;color:#fde68a;">2️⃣ إزاي تاخد تذكرتين ذهبيتين (골든 티켓) كل يوم:</h4>
+        <div class="event-perks-grid" style="margin-bottom:14px;">${ticketsHtml}</div>
+
+        <h4 style="margin:0 0 8px;color:#6ee7b7;">3️⃣ جدول الأوض السولو (اختار حسب لفلك الحالي Lv.${curLvl}):</h4>
+        <div style="overflow-x:auto;margin-bottom:14px;">
+          <table class="event-dungeon-table">
+            <thead><tr><th>الـ NPC</th><th>اسم الأوضة الكوري</th><th>الوحش الرسمي</th><th>الاستخدام لحرامي النجوم</th></tr></thead>
+            <tbody>${dungeonsRowsHtml}</tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:0 0 8px;color:#7dd3fc;">4️⃣ صور الحوارات الرسمية من اللعبة (طابق الشكل والكوري!):</h4>
+        <div class="job-step-media-grid" style="margin:0 0 14px;">${galleryHtml}</div>
+
+        <h4 style="margin:0 0 8px;color:#fca5a5;">5️⃣ أخطاء مهمة إياك تعملها في المعبد الذهبي:</h4>
+        <ul class="event-mistakes-list">${mistakesHtml}</ul>
+      </div>
+    `;
+  }
+
+  function openEventModal(eventId) {
+    const activeList = getActiveEvents();
+    if (!activeList.length) return;
+    const ev = getActiveEventById(eventId);
+    if (!ev) return;
+
+    const modal = document.getElementById("eventModal");
+    const titleEl = document.getElementById("eventModalTitle");
+    const subEl = document.getElementById("eventModalSubtitle");
+    const bodyEl = document.getElementById("eventModalBody");
+    if (!modal || !bodyEl) return;
+
+    activeModalEventId = ev.id;
+    const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
+    const curLvl = Number(state.myLevel) || 1;
+    if (titleEl) titleEl.textContent = `${ev.icon || "🎁"} ${ev.titleAr}`;
+    if (subEl) subEl.textContent = `${ev.titleKr} — ${ev.endTextAr}`;
+
+    const switcherHtml = renderEventModalSwitcher(activeList, ev.id);
+    bodyEl.innerHTML =
+      ev.theme === "golden"
+        ? buildGoldenTempleModalHtml(ev, curLvl, msLeft, switcherHtml)
+        : buildWinterEventModalHtml(ev, curLvl, msLeft, switcherHtml);
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -204,26 +348,36 @@
   function renderActiveEventBar() {
     const host = document.getElementById("activeEventHost");
     if (!host) return;
-    const ev = getActiveEvent();
-    if (!ev) {
+    const activeList = getActiveEvents();
+    lastActiveEventSig = activeList.map((e) => e.id).join("|");
+    if (!activeList.length) {
       host.innerHTML = "";
       closeEventModal();
       return;
     }
-    const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
     host.innerHTML = `
-      <div class="event-live-strip" role="region" aria-label="إيفنت MapleLand الحالي">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-          <span style="font-size:1.15rem;">❄️🎁</span>
-          <div>
-            <strong style="color:#ffffff;font-size:0.95rem;">${esc(ev.titleAr)}</strong>
-            <span style="display:block;font-size:0.78rem;color:#bae6fd;">${esc(ev.titleKr)} · دورة الساعتين (كتّافة + 4 لفات 60% + ساعة 2x) + 41 كوبون</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-          <span class="event-timer-pill">⏳ باقي: <strong id="eventCountdownText">${esc(formatCountdownAr(msLeft))}</strong></span>
-          <button type="button" id="openEventModalBtn" class="event-open-btn" data-open-event="1">🎟️ تفاصيل الكوبونات</button>
-        </div>
+      <div class="event-live-strip-stack">
+        ${activeList
+          .map((ev) => {
+            const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
+            const isGolden = ev.theme === "golden";
+            return `
+              <div class="event-live-strip ${isGolden ? "is-golden" : ""}" role="region" aria-label="${esc(ev.titleAr)}" data-event-strip="${esc(ev.id)}">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                  <span style="font-size:1.15rem;">${esc(ev.icon || "🎁")}</span>
+                  <div>
+                    <strong style="color:#ffffff;font-size:0.95rem;">${esc(ev.titleAr)}</strong>
+                    <span style="display:block;font-size:0.78rem;color:${isGolden ? "#fde68a" : "#bae6fd"};">${esc(ev.titleKr)} · ${esc(ev.stripSubAr || "")}</span>
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                  <span class="event-timer-pill">⏳ باقي: <strong ${ev.id === "winter-2026-happyville" ? 'id="eventCountdownText"' : ""} data-event-countdown="${esc(ev.id)}">${esc(formatCountdownAr(msLeft))}</strong></span>
+                  <button type="button" ${ev.id === activeList[0].id ? 'id="openEventModalBtn"' : ""} class="event-open-btn ${isGolden ? "is-golden" : ""}" data-open-event-id="${esc(ev.id)}">${esc(ev.openBtnAr || "🎁 التفاصيل")}</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("")}
       </div>
     `;
   }
@@ -233,22 +387,33 @@
       clearInterval(eventTimerHandle);
       eventTimerHandle = null;
     }
-    const ev = getActiveEvent();
-    if (!ev) return;
+    const activeList = getActiveEvents();
+    if (!activeList.length) return;
     eventTimerHandle = setInterval(() => {
-      const active = getActiveEvent();
-      if (!active) {
-        clearInterval(eventTimerHandle);
-        eventTimerHandle = null;
+      const nowActive = getActiveEvents();
+      const sig = nowActive.map((e) => e.id).join("|");
+      if (sig !== lastActiveEventSig) {
         renderActiveEventBar();
+        if (activeModalEventId && !nowActive.some((e) => e.id === activeModalEventId)) {
+          if (nowActive.length) openEventModal(nowActive[0].id);
+          else closeEventModal();
+        }
         if (state.view === "journey") renderJourneyView();
+        if (!nowActive.length) {
+          clearInterval(eventTimerHandle);
+          eventTimerHandle = null;
+        }
         return;
       }
-      const txt = formatCountdownAr(Math.max(0, Date.parse(active.endsAtIso) - Date.now()));
-      const barEl = document.getElementById("eventCountdownText");
-      const modalEl = document.getElementById("eventModalCountdownText");
-      if (barEl) barEl.textContent = txt;
-      if (modalEl) modalEl.textContent = txt;
+      nowActive.forEach((ev) => {
+        const txt = formatCountdownAr(Math.max(0, Date.parse(ev.endsAtIso) - Date.now()));
+        const barEl = document.querySelector(`[data-event-countdown="${ev.id}"]`);
+        if (barEl) barEl.textContent = txt;
+        if (activeModalEventId === ev.id) {
+          const modalEl = document.getElementById("eventModalCountdownText");
+          if (modalEl) modalEl.textContent = txt;
+        }
+      });
     }, 1000);
   }
 
@@ -3510,10 +3675,13 @@
       state.completedRoutes[ch.id] = true;
     }
     const isRouteDone = Boolean(state.completedRoutes && state.completedRoutes[ch.id]) || chain.length <= 1 || sIdx >= chain.length - 1;
-    const activeEv = getActiveEvent();
-    const inlineEvPlan = activeEv && typeof activeEv.getInlinePlanForLevel === "function" ? activeEv.getInlinePlanForLevel(curLvlInBracket) : null;
-    const evMsLeft = activeEv ? Math.max(0, Date.parse(activeEv.endsAtIso) - Date.now()) : 0;
-    const evDaysLeft = activeEv ? Math.max(0, Math.floor(evMsLeft / 86400000)) : 0;
+    const activeList = getActiveEvents();
+    const activeWinter = activeList.find((e) => e.id === "winter-2026-happyville") || null;
+    const activeGolden = activeList.find((e) => e.id === "golden-temple-2026") || null;
+    const inlineEvPlan = activeWinter && typeof activeWinter.getInlinePlanForLevel === "function" ? activeWinter.getInlinePlanForLevel(curLvlInBracket) : null;
+    const inlineGoldenPlan = activeGolden && typeof activeGolden.getInlinePlanForLevel === "function" ? activeGolden.getInlinePlanForLevel(curLvlInBracket) : null;
+    const evDaysLeft = activeWinter ? Math.max(0, Math.floor(Math.max(0, Date.parse(activeWinter.endsAtIso) - Date.now()) / 86400000)) : 0;
+    const goldenDaysLeft = activeGolden ? Math.max(0, Math.floor(Math.max(0, Date.parse(activeGolden.endsAtIso) - Date.now()) / 86400000)) : 0;
 
     const smartBuyCardHtml = buyM
       ? `
@@ -3562,18 +3730,71 @@
         </div>
       `;
 
-    const inlineEventHtml = inlineEvPlan
+    const goldenInlineCardHtml = inlineGoldenPlan
       ? `
-      <!-- 4. ORGANIZED ACTIVE SEASONAL EVENT (AUTO-EXPIRES) -->
+        <div class="event-golden-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <img src="assets/events/golden26_ticket_icon.png" alt="골든 티켓" class="pixel-art" style="width:30px;height:30px;object-fit:contain;" />
+              <img src="assets/events/golden26_shard_icon.png" alt="골든 티켓의 조각" class="pixel-art" style="width:26px;height:26px;object-fit:contain;" />
+              <strong style="color:#fde68a;font-size:0.98rem;">🏛️ إيفنت المعبد الذهبي (황금사원 · فاضله ${goldenDaysLeft} يوم!)</strong>
+            </div>
+            <button type="button" class="event-inline-pill" style="border-color:rgba(251,191,36,0.75);color:#fde68a;background:rgba(180,83,9,0.28);" data-open-event-id="golden-temple-2026">🏛️ شرح المعبد بالصور</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:0.86rem;color:#f1f5f9;line-height:1.6;">
+            <div>
+              <strong>🎯 أوضتك السولو في لفل ${curLvlInBracket}:</strong>
+              كلّم <span class="kr-tag">${esc(inlineGoldenPlan.roomNpc)}</span> ← اختار <span class="screen-num-pill">${esc(inlineGoldenPlan.roomOpt)}</span> <strong style="color:#6ee7b7;">${esc(inlineGoldenPlan.roomKr)}</strong> (<span class="kr-tag" style="font-size:0.75rem;">${esc(inlineGoldenPlan.mobKr)}</span>) — ${esc(inlineGoldenPlan.verdictAr)}
+            </div>
+            <div>🎟️ ${esc(inlineGoldenPlan.ticketTipAr)}</div>
+            ${activeWinter ? `<div style="color:#fde68a;">🔥 ${esc(inlineGoldenPlan.comboTipAr)}</div>` : ""}
+          </div>
+        </div>
+      `
+      : "";
+
+    const goldenTeaserHtml =
+      !inlineGoldenPlan && activeGolden && curLvlInBracket >= 13 && curLvlInBracket < 15
+        ? `
+        <div class="event-golden-teaser">
+          <span>🏛️ قريباً في لفل 15: إيفنت المعبد الذهبي (황금사원) هيفتحلك أوضة تلفيل سولو خاصة تذكرتين يومياً!</span>
+          <button type="button" class="event-inline-pill" style="border-color:rgba(251,191,36,0.7);color:#fde68a;" data-open-event-id="golden-temple-2026">شوف المعبد الذهبي</button>
+        </div>
+      `
+        : "";
+
+    const inlineEventHtml =
+      inlineEvPlan || inlineGoldenPlan
+        ? `
+      <!-- 4. ORGANIZED ACTIVE SEASONAL EVENTS (EACH AUTO-EXPIRES INDEPENDENTLY) -->
       <section id="block-event-inline" class="journey-section-block block-event">
         <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:10px;">
           <div>
-            <h3>❄️ 4. إيفنت القرية السعيدة (مؤقت — فاضله ${evDaysLeft} يوم!) — اعمله وانت بتلفل</h3>
-            <span style="display:block;font-size:0.84rem;color:#bae6fd;margin-top:3px;">${esc(activeEv.titleKr)} · مفتوح ليك حتى الآن <strong>${inlineEvPlan.unlockedTotal} كوبون خبرة 2x</strong></span>
+            <h3>${
+              inlineEvPlan && inlineGoldenPlan
+                ? `🎁 4. إيفنتات حالية تساعدك تلفّل أسرع (القرية السعيدة + المعبد الذهبي!)`
+                : inlineGoldenPlan
+                ? `🏛️ 4. إيفنت المعبد الذهبي (مؤقت — فاضله ${goldenDaysLeft} يوم!) — أوضة سولو خاصة`
+                : `❄️ 4. إيفنت القرية السعيدة (مؤقت — فاضله ${evDaysLeft} يوم!) — اعمله وانت بتلفل`
+            }</h3>
+            <span style="display:block;font-size:0.84rem;color:#bae6fd;margin-top:3px;">${
+              inlineEvPlan
+                ? `${esc(activeWinter.titleKr)} · مفتوح ليك حتى الآن <strong>${inlineEvPlan.unlockedTotal} كوبون خبرة 2x</strong>`
+                : `${esc(activeGolden.titleKr)} · تذكرتين يومياً (골든 티켓) لحد 1 فبراير 2027`
+            }</span>
           </div>
-          <button type="button" class="event-inline-pill" data-open-event="1">🎟️ جدول الـ 41 كوبون والصور</button>
+          ${
+            inlineEvPlan
+              ? `<button type="button" class="event-inline-pill" data-open-event-id="winter-2026-happyville">🎟️ جدول الـ 41 كوبون والصور</button>`
+              : ""
+          }
         </div>
 
+        ${goldenInlineCardHtml}
+
+        ${
+          inlineEvPlan
+            ? `
         <div class="event-inline-steps">
           <div class="event-inline-step-row">
             <span class="event-inline-step-num">1</span>
@@ -3636,9 +3857,13 @@
             </div>
           </div>
         </div>
+        ${goldenTeaserHtml}
+        `
+            : ""
+        }
       </section>
       `
-      : "";
+        : "";
 
     return `
       <!-- 1. SMART PER-LEVEL ACTION BAR -->
@@ -4117,8 +4342,10 @@
         return;
       }
 
-      if (e.target.closest("[data-open-event], #openEventModalBtn")) {
-        openEventModal();
+      const openEvBtn = e.target.closest("[data-open-event-id], [data-switch-event-id], [data-open-event], #openEventModalBtn");
+      if (openEvBtn) {
+        const evId = openEvBtn.dataset.switchEventId || openEvBtn.dataset.openEventId || "";
+        openEventModal(evId);
         return;
       }
 
