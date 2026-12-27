@@ -159,6 +159,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 10 و DEX = 25 بالظبط: اركب مركب القبطان (샹크스 #1) ← ثم التاكسي الأبيض رقم #3 (커닝시티) عشان تتحول حرامي نجوم! (مفيش رجوع للجزيرة تاني).",
       expPerHrAr: "10,000 – 25,000 خبرة/ساعة",
       expHrLow: 12000, expHrHigh: 25000,
+      avgMobExp: 8, killsPerMin: 38,
       killTargetAr: "1–2 ضربة بالقوقع — خلّص الجزيرة في 15 دقيقة!",
       nlPlayTipAr: "افضل ماشي يمين على طول، واضرب القواقع بـ [Ctrl] (وبعد لفل 2 بصدفة القوقع على [A]) لحد ما توصل لفل 10 و DEX = 25 بالظبط!",
       whyFastAr: "أسرع 15 دقيقة توصل بيهم لفل 10 من غير ما تقف عند أي مهمة جانبية.",
@@ -184,6 +185,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 15: البس سلاح (메바) السريع، وادخل مزرعة الخنازير الخاصة (돼지 농장 ☆) في أقصى يمين هينيسيس!",
       expPerHrAr: "40,000 – 65,000 خبرة/ساعة (سولو فعلي)",
       expHrLow: 40000, expHrHigh: 65000,
+      avgMobExp: 13, killsPerMin: 68,
       killTargetAr: "ضربة واحدة (원킬!) بمهارة النجمتين (럭키 세븐).",
       nlPlayTipAr: "اطلع فوق المنصات الخشب واضرب السلايم والمشروم لتحت بمهارة النجمتين [Ctrl] — هتقتلهم من بعيد بأمان من غير ما يلمسوك!",
       whyFastAr: "السلايم (HP 50) والمشروم (HP 80) بيموتوا في رمية واحدة، فبتجيب خبرة أسرع بكتير من وحوش أعلى لفل!",
@@ -210,6 +212,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 22: اركب التاكسي الأبيض من هينيسيس (#3 페리온) لأرض الخنازير البرية 2 (와일드보어의 땅 2) من غير أي مركب!",
       expPerHrAr: "65,000 – 100,000 خبرة/ساعة (سولو فعلي)",
       expHrLow: 65000, expHrHigh: 100000,
+      avgMobExp: 18, killsPerMin: 76,
       killTargetAr: "ضربة واحدة (원킬!) بسلاح ميبا (메바).",
       nlPlayTipAr: "ادخل بوابة النجمة الصفرا (☆) لأوضتك الخاصة، اجري يمين وشمال واضرب الخنازير من بعيد بـ (럭키 세븐) لحد لفل 22!",
       whyFastAr: "ون شوت للخنازير (HP 75–120) في 30 أوضة خاصة بدون زحمة أسرع فعلياً من الخريطة اللي بعدها لحد لفل 22! (ومتنساش تذكرتين المعبد الذهبي!).",
@@ -236,6 +239,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 30 بالظبط: ارجع بالتاكسي الأبيض لـ (커닝시티) اعمل التخصص الثاني (어쌔신) — وبعدها هتسافر مرة واحدة بس لصحراء ساهيل 2 (وتفضل في القارة لحد لفل 82!).",
       expPerHrAr: "100,000 – 160,000 خبرة/ساعة (سولو فعلي)",
       expHrLow: 100000, expHrHigh: 160000,
+      avgMobExp: 42, killsPerMin: 52,
       killTargetAr: "1–2 ضربة (دقة 38 بس — سلاح ميبا مكفيك!).",
       nlPlayTipAr: "سر Night Lord هنا: اقف فوق المنصات العالية واضرب الخنازير البرية لتحت — عشان ميجوش جنبك وتضربهم بـ (럭키 세븐) بأمان ومن غير ما تهدر بوشن دم!",
       whyFastAr: "أسرع خريطة سولو في فيكتوريا (ضعف سرعة أي خريطة تانية هنا!) بدون مراكب قبل لفل 30، وبتلمّ 100 ناب خنزير لمهمة جوانتي الهجوم 60%.",
@@ -260,6 +264,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 40: خليك في مكانك! إنت هتفضل في ساهيل 2 لحد لفل 47 لأنك بتضرب ون شوت بسرعة البرق (من غير سفر برج الألعاب!).",
       expPerHrAr: "180,000 – 250,000 خبرة/ساعة (سولو فعلي)",
       expHrLow: 180000, expHrHigh: 250000,
+      avgMobExp: 58, killsPerMin: 62,
       killTargetAr: "1–2 ضربة (خلد الرمال HP 600 فقط!).",
       nlPlayTipAr: "أرض سطر واحد مسطحة مثالية لـ Night Lord! امشي يمين وشمال واضرب من بعيد، ولو الخريطة مليانة ناس نط لفوق في النص وادخل بوابة النجمة (☆) لأوضتك الخاصة!",
       whyFastAr: "رحلة مركب واحدة وتفضل في القارة لحد لفل 82! كفاءة خلد الرمال (체경비 10.9!) وأرض مسطحة سطر واحد + 35 أوضة ☆ بتسحق برج الألعاب.",
@@ -285,6 +290,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 48 (ومعاك دقة 86+): امشي شاشة واحدة يمين واركب الجمل (낙타 택시 #1 — 5 ثواني!) لمعمل ماجاتيا C-1!",
       expPerHrAr: "220,000 – 300,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 220000, expHrHigh: 300000,
+      avgMobExp: 58, killsPerMin: 75,
       killTargetAr: "ضربة واحدة مضمونة (원킬!) مع الحرجة 30.",
       nlPlayTipAr: "شغّل سرعة الضرب [F] وسرعة الجري [D]، واجري عالأرض المسطحة امسح كل وحش في رمية واحدة من غير ما تتحرك من القارة!",
       whyFastAr: "قاعدة الون شوت في أبهى صورها: هنا بتقتل أضعاف عدد الوحوش اللي في لوديبريوم وبتوفر +45 دقيقة سفر من غير ما تدخل ولا مركب!",
@@ -311,6 +317,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 58 (وتضرب رويد في 1–2 ضربة): ادخل البوابة اللي جنبك في نفس المبنى لمعمل C-2 (연구소 C-2 구역) — صفر سفر!",
       expPerHrAr: "300,000 – 430,000 خبرة/ساعة (سولو فعلي)",
       expHrLow: 300000, expHrHigh: 430000,
+      avgMobExp: 168, killsPerMin: 36,
       killTargetAr: "1–2 ضربة (اتأكد إن الدقة 86+ عشان مفيش Miss!).",
       nlPlayTipAr: "خط واحد مستوي بدون أي نط! شغّل [D] و[F]، اجري يمين وشمال واضرب الروبوتات من أقصى مسافة رمي لحد لفل 58!",
       whyFastAr: "توصيلة جمل 5 ثواني من ساهيل بدون أي مراكب! أرض مستوية سطر واحد بدون سلالم، والبياع جيري بره في الشارع مباشرة!",
@@ -336,6 +343,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 70 بالظبط: وقّف صيد، روح مدينة الثلج واعمل التخصص التالت (허밋) عشان تفتح التوأم الخفي والقفزة الطائرة!",
       expPerHrAr: "400,000 – 650,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 400000, expHrHigh: 650000,
+      avgMobExp: 190, killsPerMin: 46,
       killTargetAr: "1–2 ضربة (دقة 88 فقط — أسرع مكان قبل التوأم الخفي!).",
       nlPlayTipAr: "نفس أسلوب C-1 على خط واحد مستوي — ولما تفتح سحب الدم [S] عند لفل 61 استعملها كل ما دمك ينقص هتوفر بوشنات وتجمع لفات جوانتي 60%!",
       whyFastAr: "البقاء في C-2 (روبوتات HP 5,600 / كفاءة 27.3 + لفة جوانتي 60%) لحد لفل 70 أسرع فعلياً من ضرب هومونكولوس (HP 15,500) قبل التوأم الخفي!",
@@ -362,6 +370,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 82 (والتوأم الخفي بتاعك وصل 21+): سافر في ثانية مع المرشدة سبينيل (#3 말레이시아 بـ 3,000 ميزو) لملاهي ماليزيا 3!",
       expPerHrAr: "700,000 – 1,200,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 700000, expHrHigh: 1200000,
+      avgMobExp: 450, killsPerMin: 35,
       killTargetAr: "2 ضربة مع التوأم الخفي (쉐도우 파트너).",
       nlPlayTipAr: "أول ما تدخل شغّل التوأم الخفي (لازم حجر 소환의 돌 في شنطتك!)، واضرب وانت بتتنقل بالقفزة الطائرة (플래시 점프) على الأرض المسطحة لحد لفل 82!",
       whyFastAr: "بعد باتش رفع خبرة ماجاتيا، هومونكولوس (488 خبرة) وسايتي (409 خبرة) على أرض مسطحة بقوا أسرع جسر لتطوير التوأم الخفي لـ 21!",
@@ -387,6 +396,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 94 (وقربت من سلاح لفل 100 ريد كريفن): سافر مرة واحدة لقارة الغابة ليفري (리프레) وادخل الطاولة المستديرة ☆ (تفضل في ليفري لحد لفل 136!).",
       expPerHrAr: "1,500,000 – 2,500,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 1500000, expHrHigh: 2500000,
+      avgMobExp: 780, killsPerMin: 42,
       killTargetAr: "2–3 ضربات (مع التوأم الخفي 30 والنجمة العملاقة!).",
       nlPlayTipAr: "لف الخريطة في دايرة حرف U بالقفزة الطائرة، اضرب الوحوش المتجمعة بالنجمة العملاقة (어벤져) والفردي بـ (럭키 세븐) لحد لفل 94!",
       whyFastAr: "توصيلة فورية بـ 3,000 ميزو مع سبينيل! خريطة U مضغوطة من 3 أدوار بـ بايكرولا (HP 36k) وأمل دروب نجوم إلبي!",
@@ -412,6 +422,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 105 (وتكون البست سلاح ريد كريفن لفل 100): في نفس قارة ليفري ادخل عش التنانين المحمي الخاص (뉴트 보호구역 ☆)!",
       expPerHrAr: "2,200,000 – 3,500,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 2200000, expHrHigh: 3500000,
+      avgMobExp: 1330, killsPerMin: 36,
       killTargetAr: "2–3 ضربات (ومع ريد كريفن في لفل 100 هتطير!).",
       nlPlayTipAr: "ادخل بوابة النجمة الصفرا (☆) لـ 30 أوضة فاضية، لف الأدوار بالقفزة الطائرة واضرب التجمعات بالنجمة العملاقة (어벤져) — وحوّش 10 مليون ميزو للتخصص الرابع!",
       whyFastAr: "30 أوضة خاصة بدون زحمة وبتتخطى حصان ماليزيا التقيل (49k HP)! آخر رحلة مركب ليك في الدليل كله وتفضل في ليفري لحد 136!",
@@ -438,6 +449,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 120 (ومعاك 10 مليون ميزو و SP = 0): روح مدينة الثلج لـ (아레크) ← غابة الكهنة ← العمدة (타타모) واعمل التخصص الرابع (나이트로드) سولو!",
       expPerHrAr: "3,500,000 – 5,500,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 3500000, expHrHigh: 5500000,
+      avgMobExp: 3850, killsPerMin: 19,
       killTargetAr: "2–3 ضربات بسلاح ريد كريفن والتوأم 30.",
       nlPlayTipAr: "ادخل بوابة النجمة (☆) لأوضتك الخاصة، حافظ على مسافة رمي النجوم واضرب التنانين من بعيد بالتوأم الخفي لحد لفل 120!",
       whyFastAr: "في نفس قارة ليفري بدون سفر! 30 أوضة خاصة ليك لوحدك بوحوش خبرتها عالية جداً.",
@@ -463,6 +475,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "أول ما توصل لفل 129: طير مع التنين العجوز (코르바) لمعبد الزمن (시간의 신전) واشتغل سولو في ممر الندم 4 وطريق النسيان 2!",
       expPerHrAr: "5,000,000 – 7,500,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 5000000, expHrHigh: 7500000,
+      avgMobExp: 3850, killsPerMin: 27,
       killTargetAr: "1–2 ضربة بمهارات التخصص الرابع الجديدة!",
       nlPlayTipAr: "شغّل بف القوة (메이플 용사) + التوأم الخفي، وامسح نفس الأوضة الخاصة بسرعة مضاعفة بالسم (베놈) والـ 3 نجوم لحد لفل 129!",
       whyFastAr: "في نفس الأوضة الخاصة في ليفري من غير أي سفر — بمهارات التخصص الرابع الجديدة بتمسح التنانين أسرع مرة ونص!",
@@ -488,6 +501,7 @@ window.NL_LEVEL_GUIDE = (() => {
       leaveReasonAr: "👑 مبروك! وصلت قمة التلفيل السولو لـ Night Lord في MapleLand — كمّل هنا لحد ما تقفّل مهارات التخصص الرابع!",
       expPerHrAr: "6,500,000 – 10,000,000+ خبرة/ساعة (سولو فعلي)",
       expHrLow: 6500000, expHrHigh: 10000000,
+      avgMobExp: 4800, killsPerMin: 28,
       killTargetAr: "2–3 ضربات مع (트리플 스로우 20) وبف القوة 19.",
       nlPlayTipAr: "استعمل البوابات السرية في نص الأدوار (قف عندها ودوس ↑) عشان تتنقل بين الأدوار في ثانية وتفضل في أسرع مسار سولو!",
       whyFastAr: "طيران تنين فوري من ليفري! أعلى خبرة سولو مستدامة مع بوابات خفية جوه الخريطة ودروب ريد كريفن في الندم 4!",
@@ -1188,6 +1202,7 @@ window.NL_LEVEL_GUIDE = (() => {
   };
 
   function formatDurationAr(totalMins) {
+    if (totalMins < 0.75) return "أقل من دقيقة";
     const m = Math.max(1, Math.round(totalMins));
     if (m < 60) return `${m} دقيقة`;
     const h = Math.floor(m / 60);
@@ -1196,38 +1211,36 @@ window.NL_LEVEL_GUIDE = (() => {
     return `${h}س ${rem}د`;
   }
 
-  function formatRangeAr(minFast, minSlow) {
-    const f = Math.max(1, Math.round(minFast));
-    const s = Math.max(f, Math.round(minSlow));
-    if (f === s) return f < 60 ? `${f} دقيقة` : formatDurationAr(f);
-    if (f < 60 && s < 60) return `من ${f} لـ ${s} دقيقة`;
-    const fmtShort = (mins) => {
-      if (mins < 60) return `${mins}د`;
-      const h = Math.floor(mins / 60);
-      const rem = mins % 60;
-      return rem > 0 ? `${h}س ${rem}د` : `${h}س`;
-    };
-    return `من ${fmtShort(f)} لـ ${fmtShort(s)}`;
+  function formatShortDurAr(totalMins) {
+    if (totalMins < 0.75) return "<1د";
+    const m = Math.max(1, Math.round(totalMins));
+    if (m < 60) return `${m}د`;
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    return rem > 0 ? `${h}س ${rem}د` : `${h}س`;
   }
 
   function getEstimatedTimeForLevelAndBracket(rawLvl, br) {
     const expTable = (window.NL_TOOLS_DATA && window.NL_TOOLS_DATA.expTable1to136) || {};
-    const expLow = Number(br && br.expHrLow) || 0;
-    const expHigh = Number(br && br.expHrHigh) || 0;
-    if (!expLow || !expHigh) return null;
+    const avgMobExp = Number(br && br.avgMobExp) || 0;
+    const killsPerMin = Number(br && br.killsPerMin) || 0;
+    if (!avgMobExp || !killsPerMin) return null;
 
     const lvl = Math.max(1, Math.min(136, Math.floor(Number(rawLvl) || 1)));
     const expNeeded = Number(expTable[lvl]) || 0;
-    let levelRangeAr = "أقل من دقيقة!";
-    let level2xRangeAr = "أقل من دقيقة!";
-    if (expNeeded > 0) {
-      const minFast = Math.max(1, Math.round((expNeeded / expHigh) * 60));
-      const minSlow = Math.max(minFast + 1, Math.round((expNeeded / expLow) * 60));
-      const min2xFast = Math.max(1, Math.round(minFast / 2));
-      const min2xSlow = Math.max(min2xFast, Math.round(minSlow / 2));
-      levelRangeAr = expNeeded < 500 ? "أقل من دقيقة!" : formatRangeAr(minFast, minSlow);
-      level2xRangeAr = expNeeded < 500 ? "أقل من دقيقة!" : formatRangeAr(min2xFast, min2xSlow);
-    }
+    const expPerMin = avgMobExp * killsPerMin;
+    const expPerHrCalc = expPerMin * 60;
+    const killsNeeded = Math.max(1, Math.ceil(expNeeded / avgMobExp));
+    const kills2xNeeded = Math.max(1, Math.ceil(killsNeeded / 2));
+
+    const avgMinsRaw = expNeeded / expPerMin;
+    const avgMins = avgMinsRaw < 0.75 ? 0 : Math.max(1, Math.round(avgMinsRaw));
+    const avg2xMins = avgMinsRaw / 2 < 0.75 ? 0 : Math.max(1, Math.round(avgMinsRaw / 2));
+
+    const avgAr = avgMins === 0 ? "أقل من دقيقة" : formatDurationAr(avgMins);
+    const avg2xAr = avg2xMins === 0 ? "أقل من دقيقة" : formatDurationAr(avg2xMins);
+    const avgShortAr = avgMins === 0 ? "<1د" : formatShortDurAr(avgMins);
+    const avg2xShortAr = avg2xMins === 0 ? "<1د" : formatShortDurAr(avg2xMins);
 
     let brExpSum = 0;
     const startL = Math.max(1, br.min);
@@ -1235,17 +1248,41 @@ window.NL_LEVEL_GUIDE = (() => {
     for (let l = startL; l <= endL; l += 1) {
       brExpSum += Number(expTable[l]) || 0;
     }
-    const brFast = Math.max(1, Math.round((brExpSum / expHigh) * 60));
-    const brSlow = Math.max(brFast + 1, Math.round((brExpSum / expLow) * 60));
-    const bracketTotalAr = `حوالي ${formatRangeAr(brFast, brSlow)}`;
+    const brAvgMins = Math.max(1, Math.round(brExpSum / expPerMin));
+    const brAvg2xMins = Math.max(1, Math.round(brAvgMins / 2));
+    const bracketAvgAr = formatDurationAr(brAvgMins);
+    const bracketAvg2xAr = formatDurationAr(brAvg2xMins);
 
     return {
+      lvl,
       expNeeded,
       expNeededFmt: expNeeded.toLocaleString("en-US"),
-      levelRangeAr,
-      level2xRangeAr,
-      bracketTotalAr
+      avgMobExp,
+      avgMobExpFmt: avgMobExp.toLocaleString("en-US"),
+      killsPerMin,
+      expPerMin,
+      expPerMinFmt: expPerMin.toLocaleString("en-US"),
+      expPerHrCalcFmt: expPerHrCalc.toLocaleString("en-US"),
+      killsNeeded,
+      killsNeededFmt: killsNeeded.toLocaleString("en-US"),
+      kills2xNeeded,
+      kills2xNeededFmt: kills2xNeeded.toLocaleString("en-US"),
+      avgAr,
+      avg2xAr,
+      avgShortAr,
+      avg2xShortAr,
+      bracketAvgAr,
+      bracketAvg2xAr,
+      levelRangeAr: avgAr,
+      level2xRangeAr: avg2xAr,
+      bracketTotalAr: bracketAvgAr
     };
+  }
+
+  function getTimeForLevel(rawLvl) {
+    const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
+    const br = LEVEL_BRACKETS.find((b) => lvl >= b.min && lvl <= b.max) || LEVEL_BRACKETS[0];
+    return getEstimatedTimeForLevelAndBracket(lvl, br);
   }
 
   function getBuyMilestoneAtLevel(lvl) {
@@ -1279,6 +1316,7 @@ window.NL_LEVEL_GUIDE = (() => {
     getBuyMilestoneAtLevel,
     getChapterIdForLevel,
     getChapterById,
+    getTimeForLevel,
     getPlanForExactLevel
   };
 })();

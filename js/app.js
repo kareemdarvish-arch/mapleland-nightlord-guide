@@ -3685,9 +3685,17 @@
     const buyM = plan.buyMilestone;
 
     const exactLvlPills = Array.from({ length: br.max - br.min + 1 }, (_, i) => br.min + i)
-      .map(
-        (l) => `<button type="button" class="exact-lvl-pill ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}">Lv.${l}</button>`
-      )
+      .map((l) => {
+        const lt = typeof LEVEL_GUIDE.getTimeForLevel === "function" ? LEVEL_GUIDE.getTimeForLevel(l) : null;
+        if (!lt) {
+          return `<button type="button" class="exact-lvl-pill ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}"><span class="pill-lvl-main">Lv.${l}</span></button>`;
+        }
+        return `<button type="button" class="exact-lvl-pill ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}" title="لفل ${l} ← ${l + 1}: ${esc(lt.avgAr)} (بكوبون 2x: ${esc(lt.avg2xAr)})">
+          <span class="pill-time-top">⏱ ${esc(lt.avgShortAr)}</span>
+          <span class="pill-lvl-main">Lv.${l}</span>
+          <span class="pill-time-2x">⚡2x: ${esc(lt.avg2xShortAr)}</span>
+        </button>`;
+      })
       .join("");
 
     const chainKey = br.chainKey || br.routeId;
@@ -3892,17 +3900,29 @@
       <!-- 1. SMART PER-LEVEL ACTION BAR -->
       <section id="smart-level-bar" class="smart-level-bar">
         <div class="smart-bar-head-row">
-          <strong style="color:#fef08a;font-size:1.06rem;">1️⃣ جهّز لفلك دلوقتي (اختار رقم لفلك وشوف المطلوب ليه بس):</strong>
-          ${
-            plan.timeEst
-              ? `<span class="lvl-time-live-pill">⏱️ وقت لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: <strong>${esc(plan.timeEst.levelRangeAr)}</strong> · بـ 2x: ${esc(plan.timeEst.level2xRangeAr)}</span>`
-              : ""
-          }
+          <strong style="color:#fef08a;font-size:1.06rem;">1️⃣ جهّز لفلك دلوقتي (الوقت محسوب فوق كل لفل — دوس على لفلك):</strong>
         </div>
 
         <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
           ${exactLvlPills}
         </div>
+
+        ${
+          plan.timeEst
+            ? `
+          <div class="lvl-time-formula-box">
+            <div class="lvl-tf-metrics">
+              <span class="lvl-tf-chip is-normal">⏱️ متوسط وقت لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: <strong>${esc(plan.timeEst.avgAr)}</strong></span>
+              <span class="lvl-tf-chip is-coupon">⚡ مع كوبون 2x: <strong>${esc(plan.timeEst.avg2xAr)}</strong></span>
+              <span class="lvl-tf-chip is-bracket">📦 المرحلة كلها (${br.min} ← ${br.leaveAtLevel}): <strong>${esc(plan.timeEst.bracketAvgAr)}</strong> · بـ 2x: <strong>${esc(plan.timeEst.bracketAvg2xAr)}</strong></span>
+            </div>
+            <div class="lvl-tf-formula">
+              🧮 <strong>الحسبة:</strong> إجمالي خبرة لفل ${curLvlInBracket} (<bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi>) على متوسط (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)} EXP/min</bdi>) ← حوالي <strong>${esc(plan.timeEst.killsNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avgAr)}</strong> · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.kills2xNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avg2xAr)}</strong>!
+            </div>
+          </div>
+        `
+            : ""
+        }
 
         <div class="smart-lvl-grid">
           <div class="smart-lvl-card">
@@ -3975,9 +3995,9 @@
               plan.timeEst
                 ? `
             <div class="spot-metric-card is-time">
-              <span class="spot-metric-label">⏱️ الوقت التقريبي للفل (فعلي سولو!)</span>
-              <strong>لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: ${esc(plan.timeEst.levelRangeAr)}</strong>
-              <span class="spot-metric-sub">⚡ بكوبون 2x: ${esc(plan.timeEst.level2xRangeAr)} · المرحلة كلها (${br.min}→${br.leaveAtLevel}): ${esc(plan.timeEst.bracketTotalAr)}</span>
+              <span class="spot-metric-label">⏱️ متوسط الوقت والحسبة (لفل ${curLvlInBracket} ← ${curLvlInBracket + 1})</span>
+              <strong>${esc(plan.timeEst.avgAr)} · مع كوبون <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.avg2xAr)}</strong>
+              <span class="spot-metric-sub">🧮 <bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi> ÷ (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)}/min</bdi>) ≈ ${esc(plan.timeEst.killsNeededFmt)} قتلة · المرحلة كلها: ${esc(plan.timeEst.bracketAvgAr)} (بـ <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.bracketAvg2xAr)})</span>
             </div>
             `
                 : ""
