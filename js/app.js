@@ -3934,6 +3934,27 @@
           </div>
         </div>
 
+        ${
+          br.expPerHrAr
+            ? `
+          <div class="spot-exp-metrics">
+            <div class="spot-metric-card is-exp">
+              <span class="spot-metric-label">⚡ الخبرة المتوقعة / الساعة</span>
+              <strong>${esc(br.expPerHrAr)}</strong>
+            </div>
+            <div class="spot-metric-card is-kill">
+              <span class="spot-metric-label">🎯 سرعة القتل (قاعدة الون شوت)</span>
+              <strong>${esc(br.killTargetAr || "1–2 ضربة")}</strong>
+            </div>
+            <div class="spot-metric-card is-why">
+              <span class="spot-metric-label">🧠 ليه ده أسرع طريق هنا؟</span>
+              <strong>${esc(br.whyFastAr || "")}</strong>
+            </div>
+          </div>
+        `
+            : ""
+        }
+
         <div class="job-step-media-grid" style="margin:0 0 14px;">
           ${renderFigure(br.renderImg, `🖼️ شكل الخريطة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
           ${renderFigure(br.minimapImg, `🧭 الخريطة الصغيرة فوق عالشمال — طابق الكلمة الكوري: ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}

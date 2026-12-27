@@ -194,11 +194,11 @@ window.NL_STAGES = [
     krJob: "1차 전직 도적",
     icon: "assets/skills/lucky_seven.png",
     quickStart: {
-      goal: "تتعود على رمي النجمات بالـ Lucky Seven وتلفّل من 10 لـ 30 في أسرع مسار سولو 2.0.",
+      goal: "تتعود على رمي النجمات وتلفّل من 10 لـ 30 في جزيرة فيكتوريا بس (بدون أي مراكب مضيعة للوقت!) بأعلى خبرة/ساعة.",
       weapon: "Garnier (Lv.10) ← Meba (Lv.15 — 40 DEX!) + 2–3 علب Subi/Kumbi.",
-      bestMap: "사헬지대 2 · 모래바람 부는 언덕 ☆",
-      bestMapWarmup: "البداية (10–20): 헤네시스 사냥터 1 ← 돼지 농장 ☆",
-      bestRouteId: "rt-1-sahel",
+      bestMap: "돼지 농장 ☆ (15→22) → 와일드보어의 땅 2 (22→30)",
+      bestMapWarmup: "البداية (10–14): 헤네시스 사냥터 1 (ون شوت!)",
+      bestRouteId: "rt-1-wildboar",
       statFocus: "وصّل DEX لـ 40 (لسلاح Meba)، والباقي كله LUK! ولو لفل 25 معاك 55 DEX."
     },
     build: {
@@ -236,48 +236,66 @@ window.NL_STAGES = [
       ]
     },
     maps: {
-      verifiedNote: "متأكد من بيانات MapleLand 2.0 (مجتمعات كوريا و Tamagotch): من Lv.10–20 خليك في HHG1 ← Pig Farm ☆، ومن Lv.20–30 مفيش أحسن سولو من Sahel 2 (أرض مسطحة ومكسبها الفعلي مساوي أو أسرع من Kaede Castle وأأمن بكتير من Ant Tunnel!).",
-      moveRuleSummary: "خطوة 1 (Lv.10→20): ابدأ في ساحات Henesys ← مزرعة الخنازير Pig Farm ☆ (30 أوضة خاصة). خطوة 2 (Lv.20→30): سافر على طول إلى Sahel 2 / Hill of Sandstorms ☆ (أقوى فارمينج سولو لحد 30!).",
+      verifiedNote: "مبني على قاعدة الون شوت (원킬!) وتوفير وقت السفر: من 10→14 HHG1، من 15→21 Pig Farm ☆ (ون شوت 30 أوضة)، ومن 22→29 أرض الخنازير البرية 2 في بيري온 (صفر مراكب قبل لفل 30 + تجميع 100 ناب لمهمة جوانتي الهجوم 60%!).",
+      moveRuleSummary: "خطوة 1 (Lv.10→14): 헤네시스 사냥터 1. خطوة 2 (Lv.15→21): 돼지 농장 ☆ (ون شوت!). خطوة 3 (Lv.22→29): 와일드보어의 땅 2 (تاكسي أبيض لبيري온 بدون أي مراكب!).",
       huntingSpots: [
         {
           tier: "solo",
-          stepLabel: "الخطوة 1: من لفل 10 إلى 20",
+          stepLabel: "الخطوة 1: من لفل 10 إلى 21 (ون شوت!)",
           routeId: "rt-1-hen-pig",
-          name: "ساحات Henesys HHG1 ← مزرعة الخنازير الخاصة (Pig Farm ☆)",
+          name: "ساحات Henesys HHG1 (10–14) ← مزرعة الخنازير الخاصة Pig Farm ☆ (15–21)",
           krName: "헤네시스 사냥터 1 → 돼지 농장 (☆ 30 غرفة خاصة)",
           enName: "Henesys Hunting Ground 1 → Pig Farm ☆",
-          levelRec: "Lv.10 – Lv.20",
-          badge: "🥇 السولو #1 (10→20)",
+          levelRec: "Lv.10 – Lv.21",
+          badge: "🥇 السولو #1 (10→21)",
           badgeType: "primary",
           render: "assets/maps/hhg1_render.png",
           minimap: "assets/maps/pig_beach_minimap.png",
           mobSprites: [
-            { name: "Slime", krName: "슬라임 (Lv.6)", img: "assets/mobs/slime.png", dropNote: "سريع وخفيف جداً" },
-            { name: "Orange Mushroom", krName: "주황버섯 (Lv.8)", img: "assets/mobs/orange_mushroom.png", dropNote: "EXP ممتاز لبداية 10" },
+            { name: "Slime", krName: "슬라임 (Lv.6)", img: "assets/mobs/slime.png", dropNote: "ون شوت من لفل 10" },
+            { name: "Orange Mushroom", krName: "주황버섯 (Lv.8)", img: "assets/mobs/orange_mushroom.png", dropNote: "40k–65k EXP/ساعة" },
             { name: "Pig", krName: "돼지 (Lv.7)", img: "assets/mobs/pig.png", dropNote: "بوفرة في Pig Farm ☆" },
-            { name: "Ribbon Pig", krName: "리본돼지 (Lv.10)", img: "assets/mobs/ribbon_pig.png", dropNote: "بيوقع معدن وميزو حلو" }
+            { name: "Ribbon Pig", krName: "리본돼지 (Lv.10)", img: "assets/mobs/ribbon_pig.png", dropNote: "65k–100k EXP/ساعة!" }
           ],
-          why: "أأمن وأسرع مكان لبداية رمي النجمات: 1–2 نجمة بأقل بوشنات! ولو HHG1 زحمة ادخل بوابة ☆ بتاعة Pig Farm (في East Grass) تديك 30 غرفة خاصة ليك لوحدك من غير ما حد يشاركك الوحوش.",
-          moveSignal: "أول ما تبقى Lv.20 سافر فوراً على صحراء Sahel 2!"
+          why: "أعلى خبرة/ساعة في البداية لأن الوحوش بتموت في ضربة واحدة (원킬!) في 30 أوضة خاصة بدون أي زحمة أو تضييع وقت!",
+          moveSignal: "أول ما تبقى Lv.22 اركب التاكسي الأبيض لبيري온 (와일드보어의 땅 2)!"
         },
         {
           tier: "solo",
-          stepLabel: "الخطوة 2 (المقر الأقوى): من لفل 20 إلى 30",
+          stepLabel: "الخطوة 2 (بدون أي مراكب!): من لفل 22 إلى 29",
+          routeId: "rt-1-wildboar",
+          name: "أرض الخنازير البرية 2 (Wild Boar Land 2 — في جزيرة فيكتوريا!)",
+          krName: "페리온: 와일드보어의 땅 2",
+          enName: "The Land of Wild Boar II (Perion)",
+          levelRec: "Lv.22 – Lv.29",
+          badge: "🥇 السولو #1 (22→29)",
+          badgeType: "primary",
+          render: "assets/maps/wild_boar_2_render.png",
+          minimap: "assets/maps/wild_boar_2_minimap.png",
+          mobSprites: [
+            { name: "Wild Boar", krName: "와일드보어 (Lv.25)", img: "assets/mobs/wild_boar.png", dropNote: "100k–160k EXP/ساعة + أنياب الجوانتي!" }
+          ],
+          why: "بتوصلك لفل 30 من غير ما تضيع ساعة في مركب أورابيس ذهاب وعودة! وكمان بتجمّع 100 ناب خنزير لمهمة Jane (جوانتي هجوم 60%). ولو ضربتك لسه ضعيفة مؤقتاً، انزل خريطة المنصات (추락주의) شمال كيرنينج!",
+          moveSignal: "عند لفل 30 بالظبط ارجع كيرنينج اعمل التخصص التاني (어쌔신) وبعدها سافر مرة واحدة لساهيل 2!"
+        },
+        {
+          tier: "alt",
+          stepLabel: "خريطة ساهيل 2 (الموعد الصح ليها لفل 30–47!)",
           routeId: "rt-1-sahel",
-          name: "صحراء Sahel 2 و Minidungeon تل العواصف (الأسرع سولو في 2.0!)",
+          name: "صحراء Sahel 2 و Minidungeon تل العواصف (رحلة واحدة بعد لفل 30!)",
           krName: "사헬지대 2 / 모래바람 부는 언덕 (☆ 35 غرفة خاصة)",
           enName: "Sahel 2 & Minidungeon: Hill of Sandstorms ☆",
-          levelRec: "Lv.20 – Lv.30",
-          badge: "🥇 السولو #1 (20→30)",
-          badgeType: "primary",
+          levelRec: "Lv.30 – Lv.47",
+          badge: "🚀 الأفضل بعد لفل 30!",
+          badgeType: "mini",
           render: "assets/maps/sahel_2_render.png",
           minimap: "assets/maps/sand_hills_minimap.png",
           mobSprites: [
-            { name: "Sand Rat", krName: "모래두지 (Lv.24)", img: "assets/mobs/sand_rat.png", dropNote: "HP 600 / 55 EXP — أسرع سولو!" },
-            { name: "Scorpion", krName: "스콜피온 (Lv.29)", img: "assets/mobs/scorpion.png", dropNote: "HP 780 / 58 EXP لحد 30+" }
+            { name: "Sand Rat", krName: "모래두지 (Lv.24)", img: "assets/mobs/sand_rat.png", dropNote: "HP 600 / 55 EXP — 체경비 10.9!" },
+            { name: "Scorpion", krName: "스콜피온 (Lv.29)", img: "assets/mobs/scorpion.png", dropNote: "180k–300k+ EXP/ساعة!" }
           ],
-          why: "مقارنات اللاعبين في كوريا أثبتت إن Sahel 2 هي #1 سولو في الليفل ده (حتى أريح وأسرع فعلياً من Kaede Castle بسبب الأرض المسطحة بدون حفر ولا تضييع دروب!). ولو المكان زحمة ادخل بوابة ☆ جواها تديك 35 غرفة خاصة وفيها مكان آمن في الدور التاني تضرب منه من غير خسارة HP خالص!",
-          moveSignal: "هتفضل هنا لحد لفل 30 (وتقدر تكمل كمان لـ 32–33 بسهولة لو حابب!)."
+          why: "بنؤجل السفر لصحراء ساهيل لحد بعد التخصص التاني (لفل 30) عشان متسافرش رايح جاي مرتين! ساعتها هتقعد فيها من 30 لـ 47 ون شوت!",
+          moveSignal: "تستحق السفر من لفل 30 لحد 47!"
         },
         {
           tier: "party",
@@ -407,6 +425,40 @@ window.NL_STAGES = [
               portalHint: "من Henesys أقصى اليمين تحت ← كمل خريطتين يمين ← اطلع في النص فوق لبوابة ☆",
               toKr: "돼지 농장 (☆)", toEn: "Henesys Pig Farm ☆",
               text: "📍 مكانك الحالي: جوه مدينة Henesys (وعايز تروح مزرعة الخنازير ☆ لو HHG1 زحمة). ◀ 1) امشي في Henesys على الأرض تحت لأقصى اليمين خالص (عند البوابة X=436 المحددة بالأحمر) واضغط (↑) ← تخرج على East Hill. 2) كمل كمان لأقصى اليمين تحت واضغط (↑) ← توصل خريطة The Rain-Forest East of Henesys (헤네시스 동쪽 풀숲). 3) نط على المنصات لفوق في النص بالظبط تلاقي البوابة المضيئة عليها ☆ (عند وسط الـ Minimap فوق) — اضغط (↑) تدخل Pig Farm (30 غرفة خاصة ليك لوحدك)!"
+            }
+          ]
+        },
+        {
+          id: "rt-1-wildboar",
+          tier: "solo",
+          title: "2. الطريق السولو بدون مراكب (Lv.22–29): أرض الخنازير البرية 2 (Wild Boar Land 2)",
+          summaryTime: "🚩 تبدأ منين؟ مدينة Henesys (أو Kerning) | 🎯 رايح فين؟ التاكسي الأبيض لبيري온 ← بوابة اليمين تحت ← 와일드보어의 땅 2",
+          steps: [
+            {
+              fromKr: "헤네시스 → 페리온", fromEn: "Henesys → Perion (White Taxi)",
+              fromMinimap: "assets/maps/henesys_minimap.png",
+              toMinimap: "assets/maps/east_rocky_6_minimap.png",
+              portalHint: "اركب التاكسي الأبيض (중형택시 — 1,000 ميزو) ← اختار #3 페리온!",
+              toKr: "페리온 → 동쪽바위산", toEn: "Perion & East Rocky Mountain",
+              npcImg: "assets/npcs/regular_cab.png", npcName: "التاكسي الأبيض (중형택시 — بـ 1,000 ميزو)",
+              menuPick: {
+                npc: "قائمة التاكسي الأبيض وانت في 헤네시스",
+                items: [
+                  { opt: "#1", kr: "엘리니아", ar: "Ellinia" },
+                  { opt: "#2", kr: "커닝시티", ar: "Kerning City" },
+                  { opt: "#3", kr: "페리온", ar: "✅ Perion (هدفك دلوقتي!)", pick: true },
+                  { opt: "#4", kr: "리스항구", ar: "Lith Harbor" }
+                ]
+              },
+              text: "📍 مكانك الحالي: مدينة Henesys. ◀ اركب التاكسي الأبيض (بـ 1,000 ميزو فقط — من غير أي مركب!) واختار #3 «페리온». أول ما توصل بيري온، امشي أقصى اليمين تحت واخرج على الجبل الصخري (동쪽바위산 1~2)!"
+            },
+            {
+              fromKr: "동쪽바위산 → 와일드보어의 땅 2", fromEn: "East Rocky Mountain → Wild Boar Land 2",
+              fromMinimap: "assets/maps/east_rocky_6_minimap.png",
+              toMinimap: "assets/maps/wild_boar_2_minimap.png",
+              portalHint: "كمّل يمين لبوابة 와일드보어의 땅 1 ← ثم 2!",
+              toKr: "와일드보어의 땅 2", toEn: "The Land of Wild Boar II",
+              text: "📍 مكانك الحالي: يمين بيري온 الصخري. ◀ ادخل بوابة أرض الخنازير البرية 1 ثم كمّل إلى «와일드보어의 땅 2» — أرض سريعة تجمّع فيها خبرة 100k–160k/ساعة + 100 ناب خنزير لمهمة جوانتي الهجوم 60% لحد لفل 30!"
             }
           ]
         },
@@ -593,12 +645,12 @@ window.NL_STAGES = [
     krJob: "2차 전직 어쌔신",
     icon: "assets/skills/haste.png",
     quickStart: {
-      goal: "تتحول Assassin عند لفل 30، وتاخد سرعة الجري والقفز (Haste) والضربات الحرجة (Critical)، وتلفّل في برج Ludibrium.",
-      weapon: "Meba (أو Maple Claw Lv.35 لو 0 DEX) ← Maple Kandayo (Lv.43) + نجمات Kumbi / Tobi.",
-      bestMap: "시간의 길 1 · 시간의 길 4 (ممرات الزمن 1 و 4)",
-      bestMapWarmup: "البداية (30–40): 에오스탑 94층 (Eos Tower 94F)",
-      bestRouteId: "rt-2-pathtime",
-      statFocus: "ارفع DEX بس على قد الـ Claw الجاية (لو لابس Maple Claw / Kandayo 0 DEX كل النقط تروح LUK مع التخطيط للفل 50+)."
+      goal: "بعد التحول Assassin عند 30، سافر مرة واحدة بس لصحراء ساهيل 2 واقعد ون شوت لحد لفل 47 ← ثم توصيلة جمل 5 ثواني لماجاتيا C-1!",
+      weapon: "Meba (أو Maple Claw Lv.35 لو 0 DEX) ← Maple Kandayo (Lv.43) + 3 علب Tobi.",
+      bestMap: "사헬지대 2 · 모래바람 부는 언덕 ☆ (Lv.30–47)",
+      bestMapWarmup: "من لفل 48: توصيلة جمل 5 ثواني لمعمل ماجاتيا C-1!",
+      bestRouteId: "rt-1-sahel",
+      statFocus: "ارفع DEX بس على قد الـ Claw الجاية (والباقي كله LUK!)."
     },
     build: {
       statRule: "كمّل بـ Normal DEX: إذا لبست Maple Claw (Lv.35) أو Maple Kandayo (Lv.43) اللي شرطهم 0 DEX هترتاح شوية وتقدر تحط أكتر في LUK، بس افتكر تخلي عندك DEX كافي لو ناوي تلبس Slain في Lv.50 (90 DEX) أو تجهّز Sauna/جير DEX!",
@@ -628,45 +680,64 @@ window.NL_STAGES = [
       ]
     },
     maps: {
-      verifiedNote: "متأكد من بيانات MapleLand 2.0 (Tamagotch): في 94F بتثبّت التريكسترز في النص وبتضرب Black Ratz بأقل استهلاك بوشنات؛ ومن Lv.40–52 جدول 2.0 الرسمي حط 시간의 길 1·4 كأولوية #1 (دروب GFA 60% و Elixirs) و Cloud Park 4·6 كاحتياطي عند الزحمة.",
-      moveRuleSummary: "خطوة 1 (Lv.30→40): اطلع على برج Ludibrium الدور 94 (에오스탑 94층). خطوة 2 (Lv.40→52): انزل جوه Ludibrium لـ ممرات الزمن Path of Time 1 ثم 4 (시간의 길 1 · 4) عشان أعلى EXP + دروب GFA 60%!",
+      verifiedNote: "متأكد من بيانات الخبرة/الساعة وقاعدة الون شوت: ساهيل 2 (30–47 بـ 180k–300k+/ساعة، خلد الرمال 체경비 10.9!) ثم الجمل 5 ثواني لـ C-1 (48+) أسرع بكتير من برج لوديبريوم وبتوفّر أكتر من 45 دقيقة سفر!",
+      moveRuleSummary: "السولو #1 (Lv.30→47): خليك في صحراء ساهيل 2 ☆ (1-Shot!). وعند Lv.48: توصيلة الجمل 5 ثواني لمعمل ماجاتيا C-1! (برج الألعاب وممرات الزمن تحت كبديل اختياري).",
       huntingSpots: [
         {
           tier: "solo",
-          stepLabel: "الخطوة 1: من لفل 30 إلى 40",
+          stepLabel: "المقر السولو #1: من لفل 30 إلى 47 (ون شوت + صفر سفر!)",
+          routeId: "rt-1-sahel",
+          name: "صحراء ساهيل 2 وتل العواصف الخاص ☆ (180k–300k+ خبرة/ساعة!)",
+          krName: "사헬지대 2 · 모래바람 부는 언덕 ☆ (35 غرفة خاصة)",
+          enName: "Sahel 2 & Hill of Sandstorms ☆",
+          levelRec: "Lv.30 – Lv.47",
+          badge: "🥇 السولو #1 (30→47)",
+          badgeType: "primary",
+          render: "assets/maps/sahel_2_render.png",
+          minimap: "assets/maps/sand_hills_minimap.png",
+          mobSprites: [
+            { name: "Sand Rat", krName: "모래두더지 (Lv.24)", img: "assets/mobs/sand_rat.png", dropNote: "HP 600 / 55 EXP — ون شوت!" },
+            { name: "Scorpion", krName: "스콜피온 (Lv.29)", img: "assets/mobs/scorpion.png", dropNote: "220k–300k+ EXP/ساعة!" }
+          ],
+          why: "أسرع طريق سولو على الإطلاق بعد الترقية التانية: بتسافر مركب واحد وتفضل في قارة نيهال لحد لفل 82! مع Critical 30 و Booster 6 و Haste 20 بتمسح الخريطة بضربة واحدة وتوفر 45+ دقيقة سفر!",
+          moveSignal: "عند Lv.48 امشي شاشة يمين واركب الجمل (#1 마가티아) لمعمل C-1!"
+        },
+        {
+          tier: "alt",
+          stepLabel: "بديل اختياري 1 (30–40): برج Eos الدور 94",
           routeId: "rt-2-eos94",
-          name: "برج Eos الدور 94 (Eos Tower 94F)",
+          name: "بديل: برج Eos الدور 94 (Eos Tower 94F)",
           krName: "에오스탑 94층 (루디브리엄)",
           enName: "Eos Tower 94F",
           levelRec: "Lv.30 – Lv.40",
-          badge: "🥇 السولو #1 (30→40)",
-          badgeType: "primary",
+          badge: "🔀 بديل في لوديبريوم",
+          badgeType: "mini",
           render: "assets/maps/eos_94_render.png",
           minimap: "assets/maps/eos_94_minimap.png",
           mobSprites: [
-            { name: "Black Ratz", krName: "블랙 라츠 (Lv.34)", img: "assets/mobs/black_ratz.png", dropNote: "بتقف فوق وتضرب بأمان وتوفّر بوشنات" }
+            { name: "Black Ratz", krName: "블랙 라츠 (Lv.34)", img: "assets/mobs/black_ratz.png", dropNote: "120k–200k EXP/ساعة" }
           ],
-          why: "أريح ماب سولو من 30 لـ 40: بتثبّت الوحوش الصغيرة في النص وتضرب Black Ratz من فوق المنصات بأمان وتوفّر فلوس بوشنات، وكمان انت جوه Ludibrium جاهز تنزل للخطوة اللي بعدها علطول! (ولو لسه في Sahel 2 عند 30 تقدر تكمل لـ 32 قبل ما تركب لـ Ludi).",
-          moveSignal: "أول ما توصل Lv.38–40 انزل مباشرةً تحت في Ludibrium إلى Path of Time 1!"
+          why: "بديل فقط لو بتحب لوديبريوم أو هتلعب بارتي Ludi PQ — أبطأ من ساهيل 2 لأن تنقّل الأدوار كتير.",
+          moveSignal: "الأفضل ساهيل 2 سولو!"
         },
         {
-          tier: "solo",
-          stepLabel: "الخطوة 2 (الأقوى): من لفل 40 إلى 52",
+          tier: "alt",
+          stepLabel: "بديل اختياري 2 (40–52): ممرات الزمن 1 و 4",
           routeId: "rt-2-pathtime",
-          name: "ممرات الزمن Path of Time 1 ثم 4 (أعلى EXP + GFA 60%!)",
+          name: "بديل: ممرات الزمن Path of Time 1 ثم 4 (دروب GFA 60%!)",
           krName: "시간의 길 1 → 시간의 길 4 (루디브리엄)",
           enName: "Path of Time 1 & 4 (Ludibrium Clocktower)",
           levelRec: "Lv.40 – Lv.52",
-          badge: "🥇 السولو #1 (40→52)",
-          badgeType: "primary",
+          badge: "🔀 بديل لدروب GFA 60%",
+          badgeType: "mini",
           render: "assets/maps/time_path_1_render.png",
           minimap: "assets/maps/time_path_4_minimap.png",
           mobSprites: [
-            { name: "Platoon Chronos", krName: "플래툰 크로노스 (Lv.41)", img: "assets/mobs/platoon_chronos.png", dropNote: "في Path 1 — دروب Gloves ATT 60%!" },
-            { name: "Master Chronos", krName: "마스터 크로노스 (Lv.46)", img: "assets/mobs/master_chronos.png", dropNote: "في Path 4 — دروب Elixirs كتير!" }
+            { name: "Platoon Chronos", krName: "플래툰 크로노스 (Lv.41)", img: "assets/mobs/platoon_chronos.png", dropNote: "دروب Gloves ATT 60%" },
+            { name: "Master Chronos", krName: "마스터 크로노스 (Lv.46)", img: "assets/mobs/master_chronos.png", dropNote: "دروب Elixirs" }
           ],
-          why: "ممر الزمن 1 في الأول (40–45) لـ Platoon Chronos اللي بيوقع سكرول Gloves for ATT 60% الغالي، وبعدها تنقل خطوة لممر الزمن 4 (45–52) لـ Master Chronos اللي بيوقع Elixirs تعوّض بيها تمن البوشنات وأعلى EXP سولو في الفئة دي (300k–350k/ساعة)!",
-          moveSignal: "عند لفل 52–54 سافر فوراً على معامل Magatia C-2!"
+          why: "ممتاز لو عايز تصطاد لفات GFA 60% في لوديبريوم — لكنه أبطأ في الخبرة الصافية والسفر من ون شوت ساهيل 2!",
+          moveSignal: "عند 48 سافر C-1 في ماجاتيا!"
         },
         {
           tier: "party",
@@ -869,10 +940,10 @@ window.NL_STAGES = [
     krJob: "어쌔신 후반 · 순수 사냥",
     icon: "assets/mobs/roid.png",
     quickStart: {
-      goal: "تلفّل سولو بسرعة وثبات في معامل Magatia C-2 ثم 201/202 وتجهّز نفسك للتحول التالت عند Lv.70.",
-      weapon: "Maple Kandayo (43) ← Black Scarab (60) أو Maple Skanda (64 — 0 DEX!) + Tobi.",
-      bestMap: "마가티아: 알카드노 연구소 C-2 → 201호 · 202호",
-      bestMapWarmup: "لو لسه 50–53: كمل 3 لفلات في Path of Time 4 أو Magatia C-1",
+      goal: "تلفّل سولو بسرعة وثبات في معامل Magatia C-1 (48–57) ← C-2 (58–69) من غير أي مراكب وتجهّز نفسك للتحول التالت عند Lv.70.",
+      weapon: "Slain (50) ← Black Scarab (60) أو Maple Skanda (64 — 0 DEX!) + Tobi.",
+      bestMap: "마가티아: 알카드노 연구소 C-1 → C-2",
+      bestMapWarmup: "الانتقال من ساهيل 2: توصيلة جمل 5 ثواني فقط!",
       bestRouteId: "rt-3-magatia",
       statFocus: "اجمع LUK على قد ما تقدر وحط DEX بس لو بتجهّز لـ Slain (90) / Scarab (100) / Shinobi (110)."
     },
@@ -900,29 +971,27 @@ window.NL_STAGES = [
       ]
     },
     maps: {
-      verifiedNote: "متأكد من بيانات MapleLand 2.0: معامل Magatia C-2 (من 54 لـ 63) ثم Lab 201/202 (من 63 لـ 70) هي #1 سولو للـ Assassin — أرض مسطحة تماماً بدون تسلق، Spawn سريع جداً، دروب GFA 60% و Helm INT 60% و Chaos Scroll 60% في 201، وبياع المانا Jerry في الشارع بره مباشرة!",
-      moveRuleSummary: "خطوة واحدة واضحة (Lv.54→70): اقعد سولو في معامل Magatia — تبدأ في C-2 (من 54 لـ 63) ← ثم تدخل 201/202 (من 63 لـ 70)! لو لسه 50–53 كمل 3 لفلات في Path of Time 4 أو Magatia C-1.",
+      verifiedNote: "متأكد من قاعدة 1–2 ضربة: C-1 (48–57 بـ 280k–400k/ساعة) ثم C-2 (58–69 بـ 400k–650k+/ساعة ودروب GFA 60%) أسرع بكتير من 201/202 قبل فتح التوأم الخفي عند لفل 70!",
+      moveRuleSummary: "خطوة واحدة بدون سفر: معمل C-1 (48→57) ← بوابة واحدة يمين لمعمل C-2 (58→69) — ونأجل 202/201 لما بعد التوأم الخفي في لفل 70!",
       huntingSpots: [
         {
           tier: "solo",
-          stepLabel: "المسار السولو الأساسي #1 (Lv.54 → Lv.70)",
+          stepLabel: "المسار السولو الأساسي #1 (Lv.48 → Lv.69)",
           routeId: "rt-3-magatia",
-          name: "معامل Magatia المسطحة: C-2 ثم غرف 201 و 202 (السولو #1 في 2.0!)",
-          krName: "마가티아: 알카드노 C-2 (54~63) → 제뉴미스트 201호 · 202호 (63~70)",
-          enName: "Magatia: Lab Area C-2 → Lab Unit 201 / 202",
-          levelRec: "Lv.54 – Lv.70",
-          badge: "🥇 السولو #1 (54→70)",
+          name: "معامل Magatia المسطحة: C-1 (48–57) ثم C-2 (58–69 — السولو #1!)",
+          krName: "마가티아: 알카드노 C-1 (48~57) → C-2 (58~69)",
+          enName: "Magatia: Lab Area C-1 → Lab Area C-2",
+          levelRec: "Lv.48 – Lv.69",
+          badge: "🥇 السولو #1 (48→69)",
           badgeType: "primary",
           render: "assets/maps/magatia_c2_render.png",
-          minimap: "assets/maps/magatia_202_minimap.png",
+          minimap: "assets/maps/magatia_c2_minimap.png",
           mobSprites: [
-            { name: "Roid", krName: "로이드 (Lv.54)", img: "assets/mobs/roid.png", dropNote: "في C-1 و C-2 (Lv.54–60)" },
-            { name: "Neo Huroid", krName: "네오 휴로이드 (Lv.58)", img: "assets/mobs/neo_huroid.png", dropNote: "في C-2 — بيوقع GFA 60%!" },
-            { name: "Homunculus", krName: "호문쿨루 (Lv.65)", img: "assets/mobs/homunculus.png", dropNote: "في 201/202 — Helm INT 60%!" },
-            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "في 201 لحد Lv.70+ (Chaos 60%!)" }
+            { name: "Roid", krName: "로이드 (Lv.54)", img: "assets/mobs/roid.png", dropNote: "HP 4,400 / دقة 86 — في C-1 و C-2" },
+            { name: "Neo Huroid", krName: "네오 휴로이드 (Lv.58)", img: "assets/mobs/neo_huroid.png", dropNote: "HP 5,600 / GFA 60% — 400k–650k+/ساعة!" }
           ],
-          why: "C-2 أرض مستوية تماماً (سطر واحد طويل) بـ Spawn نار ودروب GFA 60%! ومن Lv.63 اطلع المبنى التاني 201 أو 202 لـ Homunculus و Saitie، وبائع المانا وشحن النجمات Jerry واقف قدامك في الشارع بره مباشرة!",
-          moveSignal: "عند Lv.70 روح فوراً El Nath للتحول التالت Hermit — وهترجع تكمّل في 201 بعدها لحد 82!"
+          why: "أسرع وأريح مسار سولو قبل التوأم الخفي: 1–2 ضربة بسطر واحد مسطح وبدون سفر! البقاء في C-2 لحد 70 أسرع فعلياً من ضرب هومونكولوس (HP 15,500)!",
+          moveSignal: "عند Lv.70 روح فوراً El Nath للتحول التالت Hermit — وبعدها ادخل 202/201 بالتوأم الخفي!"
         },
         {
           tier: "party",
@@ -1225,46 +1294,65 @@ window.NL_STAGES = [
       ]
     },
     maps: {
-      verifiedNote: "متأكد من بيانات MapleLand 2.0 (Tamagotch نوفمبر 2026): من Lv.70–82 كمل في 201호 لحد ما تقوي Shadow Partner لـ 21، ومن 82–100 ماليزيا (Baichrola HP 36k/EXP 2,000 بنسبة 18 + Gallopera نقاط آمنة الدور الأول!) كسرت هيمنة Dual Pirates (اللي بتحتاج 160 دقة و775 دفاع) وبدون انتظار بارتي!",
-      moveRuleSummary: "خطوة 1 (Lv.70→82): خليك سولو في معمل Magatia 201 لحد ما توصّل Shadow Partner لـ 21. خطوة 2 (Lv.82→100 — الأقوى في 2026!): سافر بـ Spinel لماليزيا (Theme Park 3 ثم Spooky World Ent.) عشان أعلى EXP + دروب Ilbi و GFA 60%!",
+      verifiedNote: "متأكد من بيانات ديسمبر 2026: من Lv.70–81 في 202·201호 (بعد رفع خبرة هومونكولوس لـ 488 وسايتي لـ 409!)، ومن 82–93 ملاهي ماليزيا 3 (바이크롤라 36k HP + دروب إلبي)، ومن 94–104 الطاولة المستديرة ☆ (30 أوضة خاصة — تتخطى جالوبيرا 49k HP ودروبه المنخفض 10 ديسمبر!).",
+      moveRuleSummary: "خطوة 1 (Lv.70→81): ماجاتيا 202·201호. خطوة 2 (Lv.82→93): توصيلة سبينيل الفورية لماليزيا Theme Park 3! خطوة 3 (Lv.94→104): آخر مركب في حياتك لليفري (الطاولة المستديرة ☆).",
       huntingSpots: [
         {
           tier: "solo",
-          stepLabel: "الخطوة 1: من لفل 70 إلى 82",
+          stepLabel: "الخطوة 1: من لفل 70 إلى 81",
           routeId: "rt-4-magatia201",
-          name: "معمل Magatia 201 (تجهيز Shadow Partner لـ Lv.21)",
-          krName: "마가티아: 제뉴미스트 연구소 201호",
-          enName: "Magatia: Lab Unit 201 (Solo Bridge)",
-          levelRec: "Lv.70 – Lv.82",
-          badge: "🥇 السولو #1 (70→82)",
+          name: "معمل Magatia 202 و 201 (700k–1.2M+ خبرة/ساعة!)",
+          krName: "마가티아: 제뉴미스트 연구소 202호 · 201호",
+          enName: "Magatia: Lab Unit 202 / 201 (Solo Bridge)",
+          levelRec: "Lv.70 – Lv.81",
+          badge: "🥇 السولو #1 (70→81)",
           badgeType: "primary",
           render: "assets/maps/magatia_202_render.png",
           minimap: "assets/maps/magatia_201_minimap.png",
           mobSprites: [
-            { name: "Homunculus", krName: "호문쿨루 (Lv.65)", img: "assets/mobs/homunculus.png", dropNote: "Helm INT 60% + أرضية مسطحة" },
-            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "في 201 بدون وحوش ماكرو + Chaos 60%" }
+            { name: "Homunculus", krName: "호문쿨루 (Lv.73)", img: "assets/mobs/homunculus.png", dropNote: "488 خبرة بعد الباتش!" },
+            { name: "Saitie", krName: "사이티 (Lv.68)", img: "assets/mobs/saitie.png", dropNote: "409 خبرة + Chaos 60%" }
           ],
-          why: "أول ما تتحول Hermit عند 70، Shadow Partner بيبقى ضعيف ومدته 60 ثانية بس؛ فبدال ما تتمرمط وتدور على بارتي، اقعد في 201 (أرضية سطر واحد مسطحة، بدون وحوش ضد الماكرو، ودروب Chaos Scroll 60% و Helm INT 60%) لحد ما تقفّل Shadow Partner 21 + Flash Jump!",
-          moveSignal: "أول ما توصل Lv.82–85 وتفتح Shadow Partner 21، سافر علطول مع Spinel إلى ماليزيا!"
+          why: "أول ما تتحول Hermit عند 70، طوّر Shadow Partner لـ 21 في 202·201호 (لو بتاخد 4+ ضربات قبل Shadow Partner 15، ارجع C-2 لفلين!).",
+          moveSignal: "أول ما توصل Lv.82 وتفتح Shadow Partner 21، سافر علطول مع Spinel إلى ماليزيا!"
         },
         {
           tier: "solo",
-          stepLabel: "الخطوة 2 (المقر الأقوى في 2026): من لفل 82 إلى 100",
+          stepLabel: "الخطوة 2: من لفل 82 إلى 93 (توصيلة فورية 3,000 ميزو!)",
           routeId: "rt-4-malaysia",
-          name: "ماليزيا: Fantasy Theme Park 3 → Spooky World Ent. (أفضل سولو 82–100 + Ilbi & GFA 60%!)",
-          krName: "말레이시아: 판타지 테마파크 3 (바이크롤라) → 스푸키 월드 입구 (갤러페라)",
-          enName: "Malaysia: Fantasy Theme Park 3 → Spooky World Ent.",
-          levelRec: "Lv.82 – Lv.105",
-          badge: "🥇 السولو #1 (82→100)",
+          name: "ماليزيا: Fantasy Theme Park 3 (1.5M–2.5M+ خبرة/ساعة + Ilbi!)",
+          krName: "말레이시아: 판타지 테마파크 3 (바이크롤라)",
+          enName: "Malaysia: Fantasy Theme Park 3",
+          levelRec: "Lv.82 – Lv.93",
+          badge: "🥇 السولو #1 (82→93)",
           badgeType: "primary",
           render: "assets/maps/malaysia_fantasy_3_render.png",
-          minimap: "assets/maps/malaysia_spooky_ent_minimap.png",
+          minimap: "assets/maps/malaysia_fantasy_3_minimap.png",
           mobSprites: [
-            { name: "Baichrola", krName: "바이크롤라 (Lv.87)", img: "assets/mobs/vikerola.png", dropNote: "HP 36k / EXP 2,000 — يوقع نجمات Ilbi!" },
-            { name: "Gallopera", krName: "갤러페라 (Lv.94)", img: "assets/mobs/gallopera.png", dropNote: "HP 43k / EXP 2,500 — يوقع GFA 60%!" }
+            { name: "Baichrola", krName: "바이크롤라 (Lv.87)", img: "assets/mobs/vikerola.png", dropNote: "HP 36k / خريطة U مضغوطة + Ilbi!" }
           ],
-          why: "متأكد من بيانات 2026: في Theme Park 3 وحش Baichrola بيدي EXP أحسن من Dual Pirates بكتير ومن غير شرط 160 دقة + بيوقع نجمات Ilbi! ومن Lv.90–94 ادخل خطوة يمين إلى Spooky World Ent. (Gallopera) وفيه نقطتين وقوف آمنة (Safe Spots) في الدور الأول يمين وشمال + دروب GFA 60%!",
-          moveSignal: "كمّل مع Gallopera لحد Lv.100–105 (وبتاخد Red Craven عند Lv.100)."
+          why: "توصيلة فورية مع Spinel بـ 3,000 ميزو! خريطة U من 3 أدوار بـ Baichrola (HP 36k) وأمل دروب نجوم Ilbi — وبنتخطى Gallopera (49k HP ودروبه اتقلل في 10 ديسمبر!).",
+          moveSignal: "عند Lv.94 سافر آخر مركب في الدليل لليفري (الطاولة المستديرة ☆)."
+        },
+        {
+          tier: "solo",
+          stepLabel: "الخطوة 3: من لفل 94 إلى 104 (30 غرفة خاصة ☆!)",
+          routeId: "rt-4-leafre-mid",
+          name: "قارة Leafre — الطاولة المستديرة للـ Kentaurus ☆ (2.2M–3.5M+/ساعة!)",
+          krName: "리프레: 켄타우로스의 원탁 (☆ 30 غرفة خاصة!)",
+          enName: "Leafre: Round Table of Kentaurus ☆",
+          levelRec: "Lv.94 – Lv.104",
+          badge: "🥇 السولو #1 (94→104)",
+          badgeType: "primary",
+          render: "assets/maps/round_table_render.png",
+          minimap: "assets/maps/round_table_minimap.png",
+          mobSprites: [
+            { name: "Red Kentaurus", krName: "붉은 켄타우로스 (Lv.88)", img: "assets/mobs/red_kentaurus.png", dropNote: "30 أوضة خاصة بدون زحمة" },
+            { name: "Blue Kentaurus", krName: "푸른 켄타우로스 (Lv.88)", img: "assets/mobs/blue_kentaurus.png", dropNote: "أ벤져 30 مثالي!" },
+            { name: "Black Kentaurus", krName: "검은 켄타우로스 (Lv.88)", img: "assets/mobs/black_kentaurus.png", dropNote: "آخر قارة لحد لفل 136!" }
+          ],
+          why: "آخر رحلة مركب ليك في الدليل كله وتفضل في ليفري لحد 136! 30 أوضة خاصة ليك لوحدك من غير ما تستنى أي بارتي.",
+          moveSignal: "عند Lv.105 ادخل عش التنانين المحمي (Newt Zone ☆)!"
         },
         {
           tier: "party",

@@ -4632,3 +4632,54 @@ tr:hover td {
   color: #fecaca;
   line-height: 1.5;
 }
+
+.spot-exp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 780px) {
+  .spot-exp-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spot-metric-card {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 4px solid #38bdf8;
+}
+
+.spot-metric-card.is-exp {
+  border-right-color: #fbbf24;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+}
+
+.spot-metric-card.is-kill {
+  border-right-color: #34d399;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.92));
+}
+
+.spot-metric-card.is-why {
+  border-right-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.92));
+}
+
+.spot-metric-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin-bottom: 3px;
+}
+
+.spot-metric-card strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #f8fafc;
+  line-height: 1.5;
+}
