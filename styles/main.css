@@ -4633,9 +4633,37 @@ tr:hover td {
   line-height: 1.5;
 }
 
+.smart-bar-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lvl-time-live-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1.5px solid rgba(167, 139, 250, 0.6);
+  color: #ede9fe;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lvl-time-live-pill strong {
+  color: #ffffff;
+  font-weight: 900;
+}
+
 .spot-exp-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -4657,6 +4685,11 @@ tr:hover td {
 .spot-metric-card.is-exp {
   border-right-color: #fbbf24;
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+}
+
+.spot-metric-card.is-time {
+  border-right-color: #a78bfa;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(15, 23, 42, 0.92));
 }
 
 .spot-metric-card.is-kill {
@@ -4682,4 +4715,13 @@ tr:hover td {
   font-size: 0.88rem;
   color: #f8fafc;
   line-height: 1.5;
+}
+
+.spot-metric-sub {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 4px;
+  line-height: 1.45;
 }

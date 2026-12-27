@@ -2593,7 +2593,8 @@
       { key: "gloves", label: "🧤 القفازات" },
       { key: "shoes", label: "🥾 الأحذية" },
       { key: "overallsAndSets", label: "👘 الأفرولات والطقم" },
-      { key: "capesAndEarrings", label: "🧣 الكيب والحلقان" }
+      { key: "capesAndEarrings", label: "🧣 الكيب والحلقان" },
+      { key: "belts", label: "🥋 الأحزمة (الحزام!)" }
     ];
 
     let tabBody = "";
@@ -2610,8 +2611,30 @@
         </div>
       </div>
 
+      <div id="budget-gear-panel" class="panel-box">
+        <h3 style="margin:0 0 6px;">💰 1. أرخص جير يرفع ضررك ودقتك بسرعة (الحزام + اللبس الاقتصادي!)</h3>
+        <p style="margin:0 0 12px;color:var(--text-muted);font-size:0.88rem;">دي القطع الرخيصة أو المجانية اللي ناس كتير بتنساها — بتوفّر ملايين ميزو وبترفع ضررك وسرعتك فوراً!</p>
+        <div class="gear-grid">
+          ${(GEAR_DATA.budgetEssentials || [])
+            .map(
+              (b) => `
+            <div class="gear-card">
+              <div class="gear-icon-frame"><img src="${esc(b.icon)}" alt="${esc(b.name)}" class="pixel-art" /></div>
+              <div class="gear-info">
+                <span class="gear-slot-tag">لفل ${esc(b.level)} · ${esc(b.slotAr)}</span>
+                <h4>${esc(cleanKrLabel(b.name) || b.name)}</h4>
+                <p><strong>السعر / المصدر:</strong> ${esc(b.priceAr)}<br/><strong>الفايدة:</strong> ${esc(b.statsAr)}<br/>${esc(b.tipAr)}</p>
+                ${b.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(b.copyKr, "انسخ للبحث في السوق")}</div>` : ""}
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
       <div class="panel-box">
-        <h3 style="margin:0 0 12px;">🗡️ 1. أسلحة الحرامي (아대) من لفل 10 لـ 120 + زرار نسخ الاسم الكوري</h3>
+        <h3 style="margin:0 0 12px;">🗡️ 2. أسلحة الحرامي (아대) من لفل 10 لـ 120 + زرار نسخ الاسم الكوري</h3>
         <div class="gear-grid">
           ${(GEAR_DATA.claws || [])
             .map(
@@ -2632,7 +2655,7 @@
       </div>
 
       <div class="panel-box">
-        <h3 style="margin:0 0 12px;">⭐ 2. نجوم الرمي (표창) بالترتيب + زرار نسخ الاسم الكوري للسوق</h3>
+        <h3 style="margin:0 0 12px;">⭐ 3. نجوم الرمي (표창) بالترتيب + زرار نسخ الاسم الكوري للسوق</h3>
         <div class="gear-grid">
           ${(GEAR_DATA.stars || [])
             .map(
@@ -2655,7 +2678,7 @@
       <details class="tier-details tier-alts" style="margin-bottom:14px;">
         <summary>
           <div>
-            <span>📜 3. أماكن تجار لفات التقوية 100% (روب الحمام والجزمة — اضغط للفتح)</span>
+            <span>📜 4. أماكن تجار لفات التقوية 100% (روب الحمام والجزمة — اضغط للفتح)</span>
             <span class="tier-summary-sub">تاجر أريانت تولكاس (트루카스) وتاجر إياوس 44 (미르겔)</span>
           </div>
         </summary>
@@ -2693,8 +2716,8 @@
       <details class="tier-details tier-extras">
         <summary>
           <div>
-            <span>🦊 4. جداول الطواقي واللبس والجوانتيات (اضغط للفتح)</span>
-            <span class="tier-summary-sub">الطاقية الخوص (갈색 삿갓) والجوانتي البني (노가다 목장갑) هما الأهم</span>
+            <span>🦊 5. جداول الأحزمة والطواقي واللبس والجوانتيات (اضغط للفتح)</span>
+            <span class="tier-summary-sub">الحزام (허리띠) والطاقية الخوص (갈색 삿갓) والجوانتي البني (노가다 목장갑) هما الأهم</span>
           </div>
         </summary>
         <div class="tier-details-body">
@@ -3868,8 +3891,13 @@
     return `
       <!-- 1. SMART PER-LEVEL ACTION BAR -->
       <section id="smart-level-bar" class="smart-level-bar">
-        <div style="margin-bottom:10px;">
+        <div class="smart-bar-head-row">
           <strong style="color:#fef08a;font-size:1.06rem;">1️⃣ جهّز لفلك دلوقتي (اختار رقم لفلك وشوف المطلوب ليه بس):</strong>
+          ${
+            plan.timeEst
+              ? `<span class="lvl-time-live-pill">⏱️ وقت لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: <strong>${esc(plan.timeEst.levelRangeAr)}</strong> · بـ 2x: ${esc(plan.timeEst.level2xRangeAr)}</span>`
+              : ""
+          }
         </div>
 
         <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
@@ -3941,14 +3969,27 @@
             <div class="spot-metric-card is-exp">
               <span class="spot-metric-label">⚡ الخبرة المتوقعة / الساعة</span>
               <strong>${esc(br.expPerHrAr)}</strong>
+              ${br.whyFastAr ? `<span class="spot-metric-sub">${esc(br.whyFastAr)}</span>` : ""}
             </div>
+            ${
+              plan.timeEst
+                ? `
+            <div class="spot-metric-card is-time">
+              <span class="spot-metric-label">⏱️ الوقت التقريبي للفل (فعلي سولو!)</span>
+              <strong>لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: ${esc(plan.timeEst.levelRangeAr)}</strong>
+              <span class="spot-metric-sub">⚡ بكوبون 2x: ${esc(plan.timeEst.level2xRangeAr)} · المرحلة كلها (${br.min}→${br.leaveAtLevel}): ${esc(plan.timeEst.bracketTotalAr)}</span>
+            </div>
+            `
+                : ""
+            }
             <div class="spot-metric-card is-kill">
-              <span class="spot-metric-label">🎯 سرعة القتل (قاعدة الون شوت)</span>
-              <strong>${esc(br.killTargetAr || "1–2 ضربة")}</strong>
+              <span class="spot-metric-label">🎯 سهولة الماب لـ Night Lord وسرعة القتل</span>
+              <strong>${esc(br.easyRatingAr || "🟢 سهل ومناسب لـ Night Lord")}</strong>
+              <span class="spot-metric-sub">${esc(br.killTargetAr || "1–2 ضربة")}</span>
             </div>
             <div class="spot-metric-card is-why">
-              <span class="spot-metric-label">🧠 ليه ده أسرع طريق هنا؟</span>
-              <strong>${esc(br.whyFastAr || "")}</strong>
+              <span class="spot-metric-label">🛡️ بدائل سهلة وحلوة لـ Night Lord (لو زحمة أو صعب)</span>
+              <strong>${esc(br.easyAltAr || br.whyFastAr || "")}</strong>
             </div>
           </div>
         `
@@ -4038,6 +4079,11 @@
             `
                 : ""
             }
+          </div>
+
+          <div style="margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);">
+            <span style="font-size:0.86rem;color:#d1fae5;font-weight:700;">💡 متنساش الحزام (허리띠) والطاقية الخوص (갈색 삿갓) وروب الحمام (가운) وجوانتي الهجوم الرخيص!</span>
+            <button type="button" class="btn-secondary" data-open-budget-gear="1" style="padding:7px 12px;font-size:0.82rem;">💰 شوف قائمة الحزام واللبس الرخيص كاملة</button>
           </div>
 
           <div class="job-step-media-grid" style="margin:0 0 14px;">
@@ -4622,6 +4668,16 @@
         saveUiState();
         switchView("gear");
         window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (e.target.closest("[data-open-budget-gear]")) {
+        state.refTab = "weapons";
+        saveUiState();
+        switchView("gear");
+        setTimeout(() => {
+          document.getElementById("budget-gear-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
         return;
       }
 
