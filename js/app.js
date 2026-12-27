@@ -3710,7 +3710,7 @@
       ? `
         <div class="smart-lvl-card is-buy-urgent">
           <div class="smart-lvl-card-head">
-            <span>${buyM.optional ? `💡 خيار في لفل ${curLvlInBracket}` : `🔔 شراء مهم في لفل ${curLvlInBracket}!`}</span>
+            <span>${`🔔 شراء مطلوب في لفل ${curLvlInBracket}!`}</span>
             <span class="kr-tag">${esc(buyM.kr)}</span>
           </div>
           <div class="smart-lvl-card-body">
@@ -3983,13 +3983,12 @@
                 : ""
             }
             <div class="spot-metric-card is-kill">
-              <span class="spot-metric-label">🎯 سهولة الماب لـ Night Lord وسرعة القتل</span>
-              <strong>${esc(br.easyRatingAr || "🟢 سهل ومناسب لـ Night Lord")}</strong>
-              <span class="spot-metric-sub">${esc(br.killTargetAr || "1–2 ضربة")}</span>
+              <span class="spot-metric-label">🎯 سرعة القتل المطلوبة</span>
+              <strong>${esc(br.killTargetAr || "1–2 ضربة")}</strong>
             </div>
             <div class="spot-metric-card is-why">
-              <span class="spot-metric-label">🛡️ بدائل سهلة وحلوة لـ Night Lord (لو زحمة أو صعب)</span>
-              <strong>${esc(br.easyAltAr || br.whyFastAr || "")}</strong>
+              <span class="spot-metric-label">🕹️ إزاي تضرب هنا بـ Night Lord</span>
+              <strong>${esc(br.nlPlayTipAr || br.whyFastAr || "")}</strong>
             </div>
           </div>
         `
