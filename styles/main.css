@@ -4855,22 +4855,27 @@ tr:hover td {
 
 .goal-cd-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 960px) {
   .goal-cd-grid {
     grid-template-columns: 1fr;
   }
 }
 
 .goal-cd-card {
-  padding: 9px 12px;
+  padding: 9px 11px;
   border-radius: 11px;
   background: rgba(9, 13, 24, 0.86);
   border: 1px solid rgba(167, 139, 250, 0.38);
   border-right: 4px solid #a78bfa;
+}
+
+.goal-cd-card.is-mid {
+  border-color: rgba(56, 189, 248, 0.42);
+  border-right-color: #38bdf8;
 }
 
 .goal-cd-card.is-max {
@@ -4949,6 +4954,10 @@ tr:hover td {
   border-radius: 999px;
   background: linear-gradient(90deg, #8b5cf6, #f59e0b);
   transition: width 0.25s ease;
+}
+
+.goal-cd-card.is-mid .goal-cd-fill {
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6);
 }
 
 .goal-cd-card.is-max .goal-cd-fill {

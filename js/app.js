@@ -4184,11 +4184,12 @@
     const host = document.getElementById("goalCountdownHost");
     if (!host || !LEVEL_GUIDE || typeof LEVEL_GUIDE.getRemainingTimeToTarget !== "function") return;
     const lvl = getEffectiveCurrentLevel();
+    const to128 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 128);
     const to130 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 130);
     const to136 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 136);
 
-    const renderGoalCard = (info, icon, isMax) => `
-      <div class="goal-cd-card ${isMax ? "is-max" : ""} ${info.reached ? "is-done" : ""}" data-goal-target="${info.targetLvl}">
+    const renderGoalCard = (info, icon, toneClass) => `
+      <div class="goal-cd-card ${toneClass} ${info.reached ? "is-done" : ""}" data-goal-target="${info.targetLvl}">
         <div class="goal-cd-top">
           <span class="goal-cd-label">${icon} المتبقي للوصول لفل <strong>${info.targetLvl}</strong></span>
           ${
@@ -4220,8 +4221,9 @@
           <span class="goal-cd-hint">محسوب تلقائياً من خبرة كل مستوى ÷ سرعة القتل في كل خريطة</span>
         </div>
         <div class="goal-cd-grid">
-          ${renderGoalCard(to130, "🎯", false)}
-          ${renderGoalCard(to136, "👑", true)}
+          ${renderGoalCard(to128, "🔥", "is-mid")}
+          ${renderGoalCard(to130, "🎯", "")}
+          ${renderGoalCard(to136, "👑", "is-max")}
         </div>
       </div>
     `;
