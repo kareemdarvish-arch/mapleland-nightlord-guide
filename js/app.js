@@ -4164,6 +4164,69 @@
     `;
   }
 
+  function getEffectiveCurrentLevel() {
+    if (!LEVEL_GUIDE) return state.myLevel || 0;
+    const chapters = LEVEL_GUIDE.JOURNEY_CHAPTERS || [];
+    const ch = chapters.find((c) => c.id === state.chapterId) || chapters[0];
+    if (!ch) return state.myLevel || 0;
+    if (ch.type === "hunt") {
+      const br = (LEVEL_GUIDE.LEVEL_BRACKETS || []).find((b) => b.min === ch.bracketMin);
+      if (br) {
+        return state.myLevel >= br.min && state.myLevel <= br.max ? state.myLevel : ch.focusLvl || br.min;
+      }
+    }
+    if (ch.type === "job" && typeof ch.focusLvl === "number") return ch.focusLvl;
+    if (ch.type === "onboarding") return state.myLevel < 10 ? state.myLevel : 0;
+    return state.myLevel || 0;
+  }
+
+  function renderGoalCountdownBar() {
+    const host = document.getElementById("goalCountdownHost");
+    if (!host || !LEVEL_GUIDE || typeof LEVEL_GUIDE.getRemainingTimeToTarget !== "function") return;
+    const lvl = getEffectiveCurrentLevel();
+    const to130 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 130);
+    const to136 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 136);
+
+    const renderGoalCard = (info, icon, isMax) => `
+      <div class="goal-cd-card ${isMax ? "is-max" : ""} ${info.reached ? "is-done" : ""}" data-goal-target="${info.targetLvl}">
+        <div class="goal-cd-top">
+          <span class="goal-cd-label">${icon} المتبقي للوصول لفل <strong>${info.targetLvl}</strong></span>
+          ${
+            info.reached
+              ? `<span class="goal-cd-done-badge">✅ وصلت لفل ${info.targetLvl}!</span>`
+              : `<div class="goal-cd-times">
+                  <strong class="goal-cd-main">⏱ ${esc(info.normalAr)}</strong>
+                  <span class="goal-cd-2x-pill">⚡ بـ <bdi dir="ltr">2x</bdi>: ${esc(info.coupon2xAr)}</span>
+                </div>`
+          }
+        </div>
+        <div class="goal-cd-sub">
+          ${
+            info.reached
+              ? `مبروك! حققت الهدف بالفعل وأنت الآن عند Lv.${lvl}`
+              : `باقي <strong>${info.levelsLeft} لفل</strong> · ~<bdi dir="ltr">${esc(info.remKillsFmt)}</bdi> قتلة · إنجاز <strong>${info.pct}%</strong>`
+          }
+        </div>
+        <div class="goal-cd-track" aria-hidden="true">
+          <div class="goal-cd-fill" style="width:${info.pct}%"></div>
+        </div>
+      </div>
+    `;
+
+    host.innerHTML = `
+      <div class="goal-countdown-bar" data-goal-from-lvl="${lvl}">
+        <div class="goal-cd-head">
+          <span>⏳ عدّاد الوقت التقريبي المتبقي من لفلك الحالي <span class="kr-tag">Lv.${lvl}</span></span>
+          <span class="goal-cd-hint">محسوب تلقائياً من خبرة كل مستوى ÷ سرعة القتل في كل خريطة</span>
+        </div>
+        <div class="goal-cd-grid">
+          ${renderGoalCard(to130, "🎯", false)}
+          ${renderGoalCard(to136, "👑", true)}
+        </div>
+      </div>
+    `;
+  }
+
   function renderJourneyView() {
     const view = document.getElementById("view-journey");
     if (!view || !LEVEL_GUIDE) return;
@@ -4191,6 +4254,7 @@
         ${bodyHtml}
       </div>
     `;
+    renderGoalCountdownBar();
   }
 
   function setMyLevel(rawLvl) {
@@ -4214,6 +4278,8 @@
     saveUiState();
     if (state.view === "journey") {
       renderJourneyView();
+    } else {
+      renderGoalCountdownBar();
     }
   }
 
@@ -4229,6 +4295,7 @@
       sec.classList.toggle("active", sec.id === `view-${state.view}`);
     });
 
+    renderGoalCountdownBar();
     if (state.view === "journey") {
       renderJourneyView();
     } else if (state.view === "gear") {

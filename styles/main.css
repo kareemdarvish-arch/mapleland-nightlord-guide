@@ -4824,3 +4824,137 @@ tr:hover td {
   margin-top: 4px;
   line-height: 1.45;
 }
+
+/* Top Live Goal Countdown Bar (to Lv.130 & Lv.136) */
+.goal-countdown-bar {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.88));
+  border: 1.5px solid rgba(167, 139, 250, 0.38);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.goal-cd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #fef08a;
+}
+
+.goal-cd-hint {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.goal-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 780px) {
+  .goal-cd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.goal-cd-card {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(9, 13, 24, 0.86);
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  border-right: 4px solid #a78bfa;
+}
+
+.goal-cd-card.is-max {
+  border-color: rgba(251, 191, 36, 0.42);
+  border-right-color: #fbbf24;
+}
+
+.goal-cd-card.is-done {
+  border-color: rgba(52, 211, 153, 0.55);
+  border-right-color: #10b981;
+  background: rgba(6, 78, 59, 0.22);
+}
+
+.goal-cd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.goal-cd-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.goal-cd-times {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.goal-cd-main {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.goal-cd-2x-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #6ee7b7;
+  background: rgba(6, 78, 59, 0.42);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+.goal-cd-done-badge {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #6ee7b7;
+}
+
+.goal-cd-sub {
+  font-size: 0.73rem;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+
+.goal-cd-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.goal-cd-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #f59e0b);
+  transition: width 0.25s ease;
+}
+
+.goal-cd-card.is-max .goal-cd-fill {
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+}
+
+.goal-cd-card.is-done .goal-cd-fill {
+  background: #10b981;
+}

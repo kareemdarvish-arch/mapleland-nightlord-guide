@@ -1285,6 +1285,66 @@ window.NL_LEVEL_GUIDE = (() => {
     return getEstimatedTimeForLevelAndBracket(lvl, br);
   }
 
+  function getRemainingTimeToTarget(rawFromLvl, rawTargetLvl) {
+    const expTable = (window.NL_TOOLS_DATA && window.NL_TOOLS_DATA.expTable1to136) || {};
+    const targetLvl = Math.max(2, Math.min(136, Math.floor(Number(rawTargetLvl) || 130)));
+    const fromLvl = Math.max(0, Math.min(136, Math.floor(Number(rawFromLvl) || 0)));
+
+    if (fromLvl >= targetLvl) {
+      return {
+        targetLvl,
+        fromLvl,
+        reached: true,
+        levelsLeft: 0,
+        pct: 100,
+        mins1x: 0,
+        mins2x: 0,
+        normalAr: "تم الوصول!",
+        coupon2xAr: "تم الوصول!",
+        remExpFmt: "0",
+        remKillsFmt: "0"
+      };
+    }
+
+    let totalFrom1Mins = 0;
+    let remMins = 0;
+    let remExp = 0;
+    let remKills = 0;
+    const startRem = Math.max(1, fromLvl);
+
+    for (let l = 1; l < targetLvl; l += 1) {
+      const br = LEVEL_BRACKETS.find((b) => l >= b.min && l <= b.max) || LEVEL_BRACKETS[0];
+      const avgMobExp = Number(br.avgMobExp) || 1;
+      const killsPerMin = Number(br.killsPerMin) || 1;
+      const expNeeded = Number(expTable[l]) || 0;
+      const lvlMins = expNeeded / (avgMobExp * killsPerMin);
+      totalFrom1Mins += lvlMins;
+      if (l >= startRem) {
+        remMins += lvlMins;
+        remExp += expNeeded;
+        remKills += expNeeded / avgMobExp;
+      }
+    }
+
+    const mins1x = Math.max(1, Math.round(remMins));
+    const mins2x = Math.max(1, Math.round(remMins / 2));
+    const pct = totalFrom1Mins > 0 ? Math.min(99, Math.max(0, Math.round(((totalFrom1Mins - remMins) / totalFrom1Mins) * 100))) : 0;
+
+    return {
+      targetLvl,
+      fromLvl,
+      reached: false,
+      levelsLeft: targetLvl - fromLvl,
+      pct,
+      mins1x,
+      mins2x,
+      normalAr: formatDurationAr(mins1x),
+      coupon2xAr: formatDurationAr(mins2x),
+      remExpFmt: remExp.toLocaleString("en-US"),
+      remKillsFmt: Math.ceil(remKills).toLocaleString("en-US")
+    };
+  }
+
   function getBuyMilestoneAtLevel(lvl) {
     return LEVEL_BUY_TRIGGERS[lvl] || null;
   }
@@ -1317,6 +1377,7 @@ window.NL_LEVEL_GUIDE = (() => {
     getChapterIdForLevel,
     getChapterById,
     getTimeForLevel,
+    getRemainingTimeToTarget,
     getPlanForExactLevel
   };
 })();
