@@ -4967,3 +4967,52 @@ tr:hover td {
 .goal-cd-card.is-done .goal-cd-fill {
   background: #10b981;
 }
+
+.goal-cd-golden-bonus {
+  margin-bottom: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde68a;
+  line-height: 1.4;
+}
+
+.goal-cd-golden-bonus strong {
+  color: #fef9c3;
+  font-weight: 900;
+}
+
+.goal-cd-golden-strip {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.24), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.goal-cd-golden-strip-txt {
+  font-size: 0.78rem;
+  color: #fef3c7;
+  line-height: 1.5;
+}
+
+.goal-cd-golden-strip-txt strong {
+  color: #fde68a;
+}
+
+.lvl-tf-golden {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(251, 191, 36, 0.35);
+  font-size: 0.8rem;
+  color: #fde68a;
+  line-height: 1.55;
+}
+
+.lvl-tf-golden strong {
+  color: #fef9c3;
+}

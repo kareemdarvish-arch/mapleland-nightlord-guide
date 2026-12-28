@@ -250,6 +250,7 @@
         <td><strong>${esc(d.npc)}</strong> <span class="kr-tag" style="font-size:0.72rem;">${esc(d.opt)}</span></td>
         <td><strong style="color:${isMatch ? "#6ee7b7" : "#fef08a"};">${esc(d.kr)}</strong> ${isMatch ? "✅ لفلك!" : ""}</td>
         <td><span class="kr-tag" style="font-size:0.74rem;">${esc(d.mobKr)}</span></td>
+        <td><strong style="color:#fde68a;"><bdi dir="ltr">${esc((d.expPer30Min || 0).toLocaleString("en-US"))}</bdi></strong> / 30د<br/><span style="font-size:0.76rem;color:#cbd5e1;"><bdi dir="ltr">${esc((d.expPerHr || 0).toLocaleString("en-US"))} / hr</bdi> · بـ <bdi dir="ltr">2x: ${(d.expPerHr2x || 0).toLocaleString("en-US")}</bdi></span></td>
         <td>${esc(d.ar)}</td>
       </tr>
     `;
@@ -303,7 +304,7 @@
         <h4 style="margin:0 0 8px;color:#6ee7b7;">3️⃣ جدول الأوض السولو (اختار حسب لفلك الحالي Lv.${curLvl}):</h4>
         <div style="overflow-x:auto;margin-bottom:14px;">
           <table class="event-dungeon-table">
-            <thead><tr><th>الـ NPC</th><th>اسم الأوضة الكوري</th><th>الوحش الرسمي</th><th>الاستخدام لحرامي النجوم</th></tr></thead>
+            <thead><tr><th>الـ NPC</th><th>اسم الأوضة الكوري</th><th>الوحش الرسمي</th><th>⚡ الخبرة / تذكرة (30د)</th><th>الاستخدام لحرامي النجوم</th></tr></thead>
             <tbody>${dungeonsRowsHtml}</tbody>
           </table>
         </div>
@@ -394,6 +395,7 @@
       const sig = nowActive.map((e) => e.id).join("|");
       if (sig !== lastActiveEventSig) {
         renderActiveEventBar();
+        renderGoalCountdownBar();
         if (activeModalEventId && !nowActive.some((e) => e.id === activeModalEventId)) {
           if (nowActive.length) openEventModal(nowActive[0].id);
           else closeEventModal();
@@ -419,6 +421,7 @@
 
   window.NL_REFRESH_EVENT = () => {
     renderActiveEventBar();
+    renderGoalCountdownBar();
     startEventCountdownTimer();
     if (state.view === "journey") renderJourneyView();
   };
@@ -3777,6 +3780,7 @@
               <strong>🎯 أوضتك السولو في لفل ${curLvlInBracket}:</strong>
               كلّم <span class="kr-tag">${esc(inlineGoldenPlan.roomNpc)}</span> ← اختار <span class="screen-num-pill">${esc(inlineGoldenPlan.roomOpt)}</span> <strong style="color:#6ee7b7;">${esc(inlineGoldenPlan.roomKr)}</strong> (<span class="kr-tag" style="font-size:0.75rem;">${esc(inlineGoldenPlan.mobKr)}</span>) — ${esc(inlineGoldenPlan.verdictAr)}
             </div>
+            <div style="color:#fde68a;font-weight:800;">⚡ الخبرة المتوقعة هناك: <bdi dir="ltr">${esc(inlineGoldenPlan.expPer30MinFmt)} EXP</bdi> / تذكرة (30د) · <bdi dir="ltr">${esc(inlineGoldenPlan.expPerHrFmt)} EXP/hr</bdi> · مع كوبون <bdi dir="ltr">2x: ${esc(inlineGoldenPlan.expPerHr2xFmt)}/hr</bdi>!</div>
             <div>🎟️ ${esc(inlineGoldenPlan.ticketTipAr)}</div>
             ${activeWinter ? `<div style="color:#fde68a;">🔥 ${esc(inlineGoldenPlan.comboTipAr)}</div>` : ""}
           </div>
@@ -3919,6 +3923,11 @@
             <div class="lvl-tf-formula">
               🧮 <strong>الحسبة:</strong> إجمالي خبرة لفل ${curLvlInBracket} (<bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi>) على متوسط (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)} EXP/min</bdi>) ← حوالي <strong>${esc(plan.timeEst.killsNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avgAr)}</strong> · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.kills2xNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avg2xAr)}</strong>!
             </div>
+            ${
+              plan.timeEst.golden
+                ? `<div class="lvl-tf-golden">🏛️ <strong>بالمعبد الذهبي (${esc(plan.timeEst.golden.roomKr)} · أسرع +${plan.timeEst.golden.fasterPct}%!):</strong> <bdi dir="ltr">${esc(plan.timeEst.golden.expPer30MinFmt)} EXP</bdi> / تذكرة (30د) · <bdi dir="ltr">${esc(plan.timeEst.golden.expPerHrFmt)}/hr</bdi> ← لفل ${curLvlInBracket} ياخد <strong>${esc(plan.timeEst.golden.avgAr)}</strong> (~${plan.timeEst.golden.tickets} تذكرة) · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.golden.avg2xAr)}</strong>!</div>`
+                : ""
+            }
           </div>
         `
             : ""
@@ -3998,6 +4007,11 @@
               <span class="spot-metric-label">⏱️ متوسط الوقت والحسبة (لفل ${curLvlInBracket} ← ${curLvlInBracket + 1})</span>
               <strong>${esc(plan.timeEst.avgAr)} · مع كوبون <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.avg2xAr)}</strong>
               <span class="spot-metric-sub">🧮 <bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi> ÷ (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)}/min</bdi>) ≈ ${esc(plan.timeEst.killsNeededFmt)} قتلة · المرحلة كلها: ${esc(plan.timeEst.bracketAvgAr)} (بـ <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.bracketAvg2xAr)})</span>
+              ${
+                plan.timeEst.golden
+                  ? `<span class="spot-metric-sub" style="color:#fde68a;font-weight:700;">🏛️ بالمعبد الذهبي (${esc(plan.timeEst.golden.roomKr)} · أسرع +${plan.timeEst.golden.fasterPct}%): ${esc(plan.timeEst.golden.avgAr)} · بـ <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.golden.avg2xAr)}</span>`
+                  : ""
+              }
             </div>
             `
                 : ""
@@ -4187,6 +4201,9 @@
     const to128 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 128);
     const to130 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 130);
     const to136 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 136);
+    const activeGolden = getActiveEvents().find((e) => e.id === "golden-temple-2026") || null;
+    const gtDays = activeGolden ? Math.max(1, Math.floor((Date.parse(activeGolden.endsAtIso) - Date.now()) / 86400000)) : 0;
+    const gtNow = activeGolden && typeof activeGolden.getGoldenStatsForLevel === "function" ? activeGolden.getGoldenStatsForLevel(lvl) : null;
 
     const renderGoalCard = (info, icon, toneClass) => `
       <div class="goal-cd-card ${toneClass} ${info.reached ? "is-done" : ""}" data-goal-target="${info.targetLvl}">
@@ -4208,11 +4225,33 @@
               : `باقي <strong>${info.levelsLeft} لفل</strong> · ~<bdi dir="ltr">${esc(info.remKillsFmt)}</bdi> قتلة · إنجاز <strong>${info.pct}%</strong>`
           }
         </div>
+        ${
+          !info.reached && info.goldenActive && info.goldenSaved1xMins >= 5
+            ? `<div class="goal-cd-golden-bonus">🏛️ بالمعبد (${info.goldenDaysLeft} يوم): <strong>${esc(info.withGolden1xAr)}</strong> (يوفر ${esc(info.goldenSaved1xAr)}) · بـ <bdi dir="ltr">2x</bdi>: <strong>${esc(info.withGolden2xAr)}</strong></div>`
+            : ""
+        }
         <div class="goal-cd-track" aria-hidden="true">
           <div class="goal-cd-fill" style="width:${info.pct}%"></div>
         </div>
       </div>
     `;
+
+    const goldenStripHtml = activeGolden
+      ? `
+        <div class="goal-cd-golden-strip">
+          <div class="goal-cd-golden-strip-txt">
+            ${
+              gtNow
+                ? `🏛️ <strong>خبرة المعبد الذهبي في لفلك (<bdi dir="ltr">Lv.${lvl}</bdi> · <span class="kr-tag" style="font-size:0.72rem;">${esc(gtNow.roomKr)}</span>):</strong> <bdi dir="ltr">${esc(gtNow.expPer30MinFmt)} EXP</bdi> / تذكرة (30د) · <bdi dir="ltr">${esc(gtNow.expPerHrFmt)}/hr</bdi> · بـ <bdi dir="ltr">2x: ${esc(gtNow.expPerHr2xFmt)}/hr</bdi> (تذكرتين يومياً × ${gtNow.daysLeft} يوم متبقية!)`
+                : lvl >= 82
+                ? `🏛️ <strong>المعبد الذهبي (${gtDays} يوم متبقية):</strong> أقصى أوضة (<span class="kr-tag" style="font-size:0.72rem;">도깨비 동굴3</span> = <bdi dir="ltr">1,310,000 EXP/hr</bdi>) — خريطتك الحالية أعلى منها، كمّل في مسارك الأساسي!`
+                : `🏛️ <strong>المعبد الذهبي (${gtDays} يوم متبقية):</strong> هيفتحلك عند لفل 15 (<bdi dir="ltr">120,000 → 1,310,000 EXP/hr</bdi> سولو) ويختصر من عدّادات 128 و130 و136 تلقائياً!`
+            }
+          </div>
+          <button type="button" class="event-inline-pill" style="border-color:rgba(251,191,36,0.75);color:#fde68a;background:rgba(180,83,9,0.28);padding:4px 10px;font-size:0.75rem;" data-open-event-id="golden-temple-2026">🏛️ تفاصيل المعبد</button>
+        </div>
+      `
+      : "";
 
     host.innerHTML = `
       <div class="goal-countdown-bar" data-goal-from-lvl="${lvl}">
@@ -4225,6 +4264,7 @@
           ${renderGoalCard(to130, "🎯", "")}
           ${renderGoalCard(to136, "👑", "is-max")}
         </div>
+        ${goldenStripHtml}
       </div>
     `;
   }

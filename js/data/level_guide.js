@@ -1106,7 +1106,14 @@ window.NL_LEVEL_GUIDE = (() => {
       kr: "메바 · 금비 표창",
       copyKr: "메바",
       icon: "assets/items/claw_meba.png",
-      noteAr: "اشتري سلاح ميبا من محل أسلحة كيرنينج أو السوق (거래소) — هيفضل معاك للفل 35!"
+      noteAr: "اشتري سلاح ميبا من محل أسلحة كيرنينج أو السوق (거래소) — هيفضل معاك للفل 39!"
+    },
+    20: {
+      titleAr: "حلق أليكس المجاني (أو أرخص حلق DEX/LUK من السوق)",
+      kr: "귀고리",
+      copyKr: "귀고리",
+      icon: "assets/items/ear_gold.png",
+      noteAr: "في لفل 20: خلّص مهمة أليكس في كيرنينج تاخد حلق مجاني، أو اشتري أرخص حلق (귀고리) عليه DEX/LUK من السوق!"
     },
     25: {
       titleAr: "الطاقية الخوص + الحزام الأبيض + كيب الدقة الرخيص",
@@ -1134,14 +1141,28 @@ window.NL_LEVEL_GUIDE = (() => {
       kr: "다크 보닌 · 다크 클리브",
       copyKr: "다크 클리브",
       icon: "assets/items/gloves_dark_cleave.png",
-      noteAr: "في لفل 40: اشتري سلاح (다크 보닌) من السوق + جوانتي الحرامي (다크 클리브) عليه +5~6 هجوم (أرخص وبيديك LUK زيادة!). وعند لفل 42 خلّص كويست كيب السرعة (이카루스의 망토)!"
+      noteAr: "في لفل 40: اشتري سلاح (다크 보닌) من السوق + جوانتي الحرامي (다크 클리브) عليه +5~6 هجوم (أرخص وبيديك LUK زيادة!)."
+    },
+    42: {
+      titleAr: "كيب إيكاروس (+10 سرعة مجاناً من كويست كيرنينج!)",
+      kr: "이카루스의 망토",
+      copyKr: "이카루스의 망토",
+      icon: "assets/items/cape_icarus.png",
+      noteAr: "في لفل 42: خلّص كويست (이카루스) في كيرنينج عشان تاخد كيب السرعة (+10 سرعة مشي!) بيفضل معاك عشرات اللفلات!"
+    },
+    45: {
+      titleAr: "الحزام الأزرق من دوجو مورينج (+3 كل الستات ودفاع +30!)",
+      kr: "파란색 허리띠",
+      copyKr: "허리띠",
+      icon: "assets/items/belt_dojo_white.png",
+      noteAr: "في لفل 45: رقّي حزامك للأزرق (파란색 허리띠 — 4,000 نقطة دوجو) يديك +3 كل الستات فتوفر نقط DEX وتزود ضررك!"
     },
     50: {
-      titleAr: "سلاح دارك سلاين (90 DEX) + الحزام الأزرق (+3) + جوانتي هوانجوول",
-      kr: "다크 슬레인 · 파란색 허리띠 · 황월 장갑",
+      titleAr: "سلاح دارك سلاين (90 DEX) + جوانتي هوانجوول (+5~6 هجوم)",
+      kr: "다크 슬레인 · 황월 장갑",
       copyKr: "슬레인",
       icon: "assets/items/claw_dark_slain.png",
-      noteAr: "في لفل 50: اشتري (다크 슬레인) وطوّره 100% عند ميرجيل! رقّي الحزام للأزرق (파란색 허리띠 — +3 كل الستات)، وهات جوانتي (황월 장갑) عليه +5~6 هجوم!"
+      noteAr: "في لفل 50: اشتري (다크 슬레인) وطوّره 100% عند ميرجيل! وهات جوانتي (황월 장갑) عليه +5~6 هجوم!"
     },
     60: {
       titleAr: "سلاح الخنفساء السودا (100 DEX) + الحزام الأحمر (+4 كل الستات!)",
@@ -1158,11 +1179,11 @@ window.NL_LEVEL_GUIDE = (() => {
       noteAr: "اشتري حبة جاهزة (مش خام!) من «어둠의 크리스탈» و10 «만병통치약» قبل ما توصل لفل 70 عشان امتحان التخصص التالت!"
     },
     70: {
-      titleAr: "سلاح شينوبي (110 DEX) + 50 حجر للتوأم الخفي + نجوم إلبي",
-      kr: "시노비 브레이서 · 소환의 돌 · 뇌전 수리검",
+      titleAr: "سلاح شينوبي (110 DEX) + 50 حجر للتوأم + نجوم إلبي + لبس براون ستاد",
+      kr: "시노비 브레이서 · 소환의 돌 · 뇌전 수리검 · 브라운 스타드",
       copyKr: "소환의 돌",
       icon: "assets/items/summoning_rock.png",
-      noteAr: "لازم حجر (소환의 돌) في شنطتك عشان التوأم الخفي (쉐도우 파트너) يشتغل! ومعاه سلاح شينوبي ونجوم إلبي من السوق."
+      noteAr: "لازم حجر (소환의 돌) في شنطتك عشان التوأم الخفي (쉐도우 파트너) يشتغل! ومعاه سلاح شينوبي ونجوم إلبي، وطقم الحرامي الرخيص (브라운 스타드) من السوق."
     },
     75: {
       titleAr: "الحزام الأسود النهائي (+1 هجوم +3 كل الستات!) + حلق LUK رخيص",
@@ -1172,18 +1193,25 @@ window.NL_LEVEL_GUIDE = (() => {
       noteAr: "في لفل 75: خد الحزام الأسود (검은색 허리띠) من دوجو مورينج (+1 هجوم و+3 كل الستات ببلاش لنهاية اللعبة!) واشتري حلق (귀고리) عليه LUK من السوق!"
     },
     80: {
-      titleAr: "سلاح كاسترز (120 DEX) + جوانتي الشغل المطور هجوم +8",
-      kr: "캐스터스 · 노가다 목장갑",
+      titleAr: "سلاح كاسترز (120 DEX) + جوانتي هجوم +8 + طاقية القراصنة",
+      kr: "캐스터스 · 노가다 목장갑 · 브라운 피레타햇",
       copyKr: "캐스터스",
       icon: "assets/items/claw_casters.png",
-      noteAr: "في لفل 80: اشتري سلاح (캐스터스) مع جوانتي هجوم +8 من السوق قبل ما تدخل ملاهي ماليزيا!"
+      noteAr: "في لفل 80: اشتري سلاح (캐스터스) مع جوانتي هجوم +8 وطاقية القراصنة (브라운 피레타햇) من السوق قبل ملاهي ماليزيا!"
+    },
+    90: {
+      titleAr: "طاقية كانال هود (다크 카날후드) + حلق الورد (로즈 귀고리)",
+      kr: "다크 카날후드 · 로즈 귀고리",
+      copyKr: "다크 카날후드",
+      icon: "assets/items/hat_dark_canal.png",
+      noteAr: "في لفل 90: اشتري طاقية (다크 카날후드) وحلق (로즈 귀고리) عليه LUK/DEX من السوق تجهيزاً لقارة ليفري!"
     },
     100: {
-      titleAr: "سلاح ريد كريفن (140 DEX — أهم قفزة ضرر!)",
-      kr: "레드 크리븐",
+      titleAr: "سلاح ريد كريفن (140 DEX) + جزمة جاتينا (가티나 부츠)",
+      kr: "레드 크리븐 · 가티나 부츠",
       copyKr: "레드 크리븐",
       icon: "assets/items/claw_red_craven.png",
-      noteAr: "أشهر وأقوى سلاح سولو عند لفل 100 في MapleLand — اتأكد إن إجمالي الـ DEX بتاعك وصل 140!"
+      noteAr: "أشهر وأقوى سلاح سولو عند لفل 100 في MapleLand — اتأكد إن إجمالي الـ DEX وصل 140، وهات جزمة (가티나 부츠) معاه!"
     },
     119: {
       titleAr: "تجهيز 10,000,000 ميزو لشراء لفة التخصص الرابع السولو",
@@ -1220,6 +1248,14 @@ window.NL_LEVEL_GUIDE = (() => {
     return rem > 0 ? `${h}س ${rem}د` : `${h}س`;
   }
 
+  function getActiveGoldenEvent() {
+    const list = window.NL_ACTIVE_EVENTS || [];
+    const ev = list.find((e) => e.id === "golden-temple-2026");
+    if (!ev || typeof ev.getGoldenStatsForLevel !== "function") return null;
+    if (Date.now() >= Date.parse(ev.endsAtIso)) return null;
+    return ev;
+  }
+
   function getEstimatedTimeForLevelAndBracket(rawLvl, br) {
     const expTable = (window.NL_TOOLS_DATA && window.NL_TOOLS_DATA.expTable1to136) || {};
     const avgMobExp = Number(br && br.avgMobExp) || 0;
@@ -1253,6 +1289,34 @@ window.NL_LEVEL_GUIDE = (() => {
     const bracketAvgAr = formatDurationAr(brAvgMins);
     const bracketAvg2xAr = formatDurationAr(brAvg2xMins);
 
+    let golden = null;
+    const activeGolden = getActiveGoldenEvent();
+    const gt = activeGolden ? activeGolden.getGoldenStatsForLevel(lvl) : null;
+    if (gt && gt.expPerMin > expPerMin && expNeeded > 0) {
+      const gtMinsRaw = expNeeded / gt.expPerMin;
+      const gtMins = Math.max(1, Math.round(gtMinsRaw));
+      const gt2xMins = Math.max(1, Math.round(gtMinsRaw / 2));
+      const gtKills = Math.max(1, Math.ceil(expNeeded / gt.mobExp));
+      const fasterPct = Math.round(((gt.expPerMin - expPerMin) / expPerMin) * 100);
+      golden = {
+        roomKr: gt.roomKr,
+        mobKr: gt.mobKr,
+        mobExp: gt.mobExp,
+        killsPerMin: gt.killsPerMin,
+        expPerMinFmt: gt.expPerMin.toLocaleString("en-US"),
+        expPer30MinFmt: gt.expPer30MinFmt,
+        expPerHrFmt: gt.expPerHrFmt,
+        expPerHr2xFmt: gt.expPerHr2xFmt,
+        avgAr: formatDurationAr(gtMins),
+        avg2xAr: formatDurationAr(gt2xMins),
+        killsFmt: gtKills.toLocaleString("en-US"),
+        tickets: Math.max(1, Math.ceil(gtMins / 30)),
+        tickets2x: Math.max(1, Math.ceil(gt2xMins / 30)),
+        fasterPct,
+        daysLeft: gt.daysLeft
+      };
+    }
+
     return {
       lvl,
       expNeeded,
@@ -1273,6 +1337,7 @@ window.NL_LEVEL_GUIDE = (() => {
       avg2xShortAr,
       bracketAvgAr,
       bracketAvg2xAr,
+      golden,
       levelRangeAr: avgAr,
       level2xRangeAr: avg2xAr,
       bracketTotalAr: bracketAvgAr
@@ -1290,6 +1355,9 @@ window.NL_LEVEL_GUIDE = (() => {
     const targetLvl = Math.max(2, Math.min(136, Math.floor(Number(rawTargetLvl) || 130)));
     const fromLvl = Math.max(0, Math.min(136, Math.floor(Number(rawFromLvl) || 0)));
 
+    const activeGolden = getActiveGoldenEvent();
+    const goldenDaysLeft = activeGolden ? Math.max(1, Math.floor((Date.parse(activeGolden.endsAtIso) - Date.now()) / 86400000)) : 0;
+
     if (fromLvl >= targetLvl) {
       return {
         targetLvl,
@@ -1302,12 +1370,23 @@ window.NL_LEVEL_GUIDE = (() => {
         normalAr: "تم الوصول!",
         coupon2xAr: "تم الوصول!",
         remExpFmt: "0",
-        remKillsFmt: "0"
+        remKillsFmt: "0",
+        goldenActive: Boolean(activeGolden),
+        goldenDaysLeft,
+        goldenSaved1xMins: 0,
+        withGolden1xAr: "تم الوصول!",
+        withGolden2xAr: "تم الوصول!",
+        goldenSaved1xAr: "",
+        goldenSaved2xAr: ""
       };
     }
 
     let totalFrom1Mins = 0;
     let remMins = 0;
+    let remWithGolden1x = 0;
+    let remWithGolden2x = 0;
+    let goldenBudget1x = activeGolden ? goldenDaysLeft * 60 : 0; // 2 tickets × 30 min/day
+    let goldenBudget2x = goldenBudget1x;
     let remExp = 0;
     let remKills = 0;
     const startRem = Math.max(1, fromLvl);
@@ -1316,18 +1395,44 @@ window.NL_LEVEL_GUIDE = (() => {
       const br = LEVEL_BRACKETS.find((b) => l >= b.min && l <= b.max) || LEVEL_BRACKETS[0];
       const avgMobExp = Number(br.avgMobExp) || 1;
       const killsPerMin = Number(br.killsPerMin) || 1;
+      const normalExpPerMin = avgMobExp * killsPerMin;
       const expNeeded = Number(expTable[l]) || 0;
-      const lvlMins = expNeeded / (avgMobExp * killsPerMin);
+      const lvlMins = expNeeded / normalExpPerMin;
       totalFrom1Mins += lvlMins;
       if (l >= startRem) {
         remMins += lvlMins;
         remExp += expNeeded;
         remKills += expNeeded / avgMobExp;
+
+        const gt = activeGolden ? activeGolden.getGoldenStatsForLevel(l) : null;
+        if (gt && gt.expPerMin > normalExpPerMin && goldenBudget1x > 0) {
+          const used = Math.min(goldenBudget1x, expNeeded / gt.expPerMin);
+          const remE = Math.max(0, expNeeded - used * gt.expPerMin);
+          remWithGolden1x += used + remE / normalExpPerMin;
+          goldenBudget1x -= used;
+        } else {
+          remWithGolden1x += lvlMins;
+        }
+
+        if (gt && gt.expPerMin > normalExpPerMin && goldenBudget2x > 0) {
+          const gt2xRate = gt.expPerMin * 2;
+          const norm2xRate = normalExpPerMin * 2;
+          const used2x = Math.min(goldenBudget2x, expNeeded / gt2xRate);
+          const remE2x = Math.max(0, expNeeded - used2x * gt2xRate);
+          remWithGolden2x += used2x + remE2x / norm2xRate;
+          goldenBudget2x -= used2x;
+        } else {
+          remWithGolden2x += lvlMins / 2;
+        }
       }
     }
 
     const mins1x = Math.max(1, Math.round(remMins));
     const mins2x = Math.max(1, Math.round(remMins / 2));
+    const withGolden1xMins = Math.max(1, Math.round(remWithGolden1x));
+    const withGolden2xMins = Math.max(1, Math.round(remWithGolden2x));
+    const goldenSaved1xMins = Math.max(0, mins1x - withGolden1xMins);
+    const goldenSaved2xMins = Math.max(0, mins2x - withGolden2xMins);
     const pct = totalFrom1Mins > 0 ? Math.min(99, Math.max(0, Math.round(((totalFrom1Mins - remMins) / totalFrom1Mins) * 100))) : 0;
 
     return {
@@ -1341,7 +1446,14 @@ window.NL_LEVEL_GUIDE = (() => {
       normalAr: formatDurationAr(mins1x),
       coupon2xAr: formatDurationAr(mins2x),
       remExpFmt: remExp.toLocaleString("en-US"),
-      remKillsFmt: Math.ceil(remKills).toLocaleString("en-US")
+      remKillsFmt: Math.ceil(remKills).toLocaleString("en-US"),
+      goldenActive: Boolean(activeGolden),
+      goldenDaysLeft,
+      goldenSaved1xMins,
+      withGolden1xAr: formatDurationAr(withGolden1xMins),
+      withGolden2xAr: formatDurationAr(withGolden2xMins),
+      goldenSaved1xAr: formatDurationAr(goldenSaved1xMins),
+      goldenSaved2xAr: formatDurationAr(goldenSaved2xMins)
     };
   }
 

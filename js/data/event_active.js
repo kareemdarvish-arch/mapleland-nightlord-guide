@@ -243,13 +243,13 @@
       }
     ],
     dungeons: [
-      { npc: "다오", opt: "#1", kr: "원숭이 사원1", mobKr: "Lv.15 사나운 원숭이", ar: "معبد القرود 1 — الأفضل لـ Lv.15–20 (سولو فقط!)" },
-      { npc: "다오", opt: "#2", kr: "원숭이 사원2", mobKr: "Lv.21 어미 원숭이", ar: "معبد القرود 2 — ممتاز لـ Lv.20–26 (سولو فقط!)" },
-      { npc: "다오", opt: "#3", kr: "원숭이 사원3", mobKr: "Lv.27 흰털 아기 원숭이", ar: "معبد القرود 3 — ممتاز لـ Lv.26–33 (سولو فقط!)" },
-      { npc: "다오", opt: "#4", kr: "원숭이 사원4", mobKr: "Lv.34 흰털 어미 원숭이", ar: "معبد القرود 4 — ممتاز لـ Lv.33–42 (سولو فقط!)" },
-      { npc: "찬", opt: "#1", kr: "도깨비 동굴1", mobKr: "Lv.43 파란 도깨비", ar: "كهف العفاريت 1 — ممتاز لـ Lv.42–53 (سولو فقط!)" },
-      { npc: "찬", opt: "#2", kr: "도깨비 동굴2", mobKr: "Lv.54 빨간 도깨비", ar: "كهف العفاريت 2 — ممتاز لـ Lv.53–65 (سولو فقط!)" },
-      { npc: "찬", opt: "#3", kr: "도깨비 동굴3", mobKr: "Lv.66 돌 도깨비", ar: "كهف العفاريت 3 — ممتاز لـ Lv.65–75+ (سولو فقط!)" }
+      { npc: "다오", opt: "#1", kr: "원숭이 사원1", mobKr: "Lv.15 사나운 원숭이", minLvl: 15, maxLvl: 20, mobExp: 32, killsPerMin: 62, expPer30Min: 60000, expPerHr: 120000, expPerHr2x: 240000, ar: "معبد القرود 1 — الأفضل لـ Lv.15–20 (سولو فقط!)" },
+      { npc: "다오", opt: "#2", kr: "원숭이 사원2", mobKr: "Lv.21 어미 원숭이", minLvl: 21, maxLvl: 26, mobExp: 46, killsPerMin: 58, expPer30Min: 80000, expPerHr: 160000, expPerHr2x: 320000, ar: "معبد القرود 2 — ممتاز لـ Lv.21–26 (سولو فقط!)" },
+      { npc: "다오", opt: "#3", kr: "원숭이 사원3", mobKr: "Lv.27 흰털 아기 원숭이", minLvl: 27, maxLvl: 33, mobExp: 68, killsPerMin: 56, expPer30Min: 114000, expPerHr: 228000, expPerHr2x: 456000, ar: "معبد القرود 3 — ممتاز لـ Lv.27–33 (سولو فقط!)" },
+      { npc: "다오", opt: "#4", kr: "원숭이 사원4", mobKr: "Lv.34 흰털 어미 원숭이", minLvl: 34, maxLvl: 42, mobExp: 95, killsPerMin: 55, expPer30Min: 157000, expPerHr: 314000, expPerHr2x: 628000, ar: "معبد القرود 4 — ممتاز لـ Lv.34–42 (سولو فقط!)" },
+      { npc: "찬", opt: "#1", kr: "도깨비 동굴1", mobKr: "Lv.43 파란 도깨비", minLvl: 43, maxLvl: 53, mobExp: 185, killsPerMin: 44, expPer30Min: 244000, expPerHr: 488000, expPerHr2x: 976000, ar: "كهف العفاريت 1 — ممتاز لـ Lv.43–53 (سولو فقط!)" },
+      { npc: "찬", opt: "#2", kr: "도깨비 동굴2", mobKr: "Lv.54 빨간 도깨비", minLvl: 54, maxLvl: 65, mobExp: 260, killsPerMin: 42, expPer30Min: 328000, expPerHr: 655000, expPerHr2x: 1310000, ar: "كهف العفاريت 2 — ممتاز لـ Lv.54–65 (سولو فقط!)" },
+      { npc: "찬", opt: "#3", kr: "도깨비 동굴3", mobKr: "Lv.66 돌 도깨비", minLvl: 66, maxLvl: 81, mobExp: 420, killsPerMin: 52, expPer30Min: 655000, expPerHr: 1310000, expPerHr2x: 2620000, ar: "كهف العفاريت 3 — ممتاز لـ Lv.66–81 (سولو فقط!)" }
     ],
     dialogGallery: [
       {
@@ -288,33 +288,44 @@
       "رمي التذكرة أو القطع من الشنطة ← أي عنصر إيفنت بيترمي مش بيرجع تاني ومفيش استرجاع!",
       "نسيان تسليم الـ 10 قطع «골든 티켓의 조각» لـ «유스» قبل منتصف الليل كوريا (يضيع عليك تذكرة يومية إضافية!)."
     ],
+    getGoldenStatsForLevel(rawLvl) {
+      if (Date.now() >= Date.parse(this.endsAtIso)) return null;
+      const lvl = Number(rawLvl) || 0;
+      if (lvl < 15 || lvl > 81) return null;
+      const list = this.dungeons || [];
+      const d = list.find((r) => lvl >= r.minLvl && lvl <= r.maxLvl) || list[list.length - 1];
+      if (!d) return null;
+      const daysLeft = Math.max(1, Math.floor((Date.parse(this.endsAtIso) - Date.now()) / 86400000));
+      return {
+        roomKr: d.kr,
+        mobKr: d.mobKr,
+        npc: d.npc,
+        opt: d.opt,
+        mobExp: d.mobExp,
+        killsPerMin: d.killsPerMin,
+        expPerMin: d.mobExp * d.killsPerMin,
+        expPer30Min: d.expPer30Min,
+        expPerHr: d.expPerHr,
+        expPerHr2x: d.expPerHr2x,
+        expPer30MinFmt: d.expPer30Min.toLocaleString("en-US"),
+        expPerHrFmt: d.expPerHr.toLocaleString("en-US"),
+        expPerHr2xFmt: d.expPerHr2x.toLocaleString("en-US"),
+        daysLeft
+      };
+    },
     getInlinePlanForLevel(rawLvl) {
       const lvl = Number(rawLvl) || 0;
       if (lvl < 15) return null;
 
-      let roomNpc = "다오";
-      let roomOpt = "#1";
-      let roomKr = "원숭이 사원1";
-      let mobKr = "Lv.15 사나운 원숭이";
+      const list = this.dungeons || [];
+      const matched = list.find((r) => lvl >= r.minLvl && lvl <= r.maxLvl) || list[list.length - 1];
+      const roomNpc = matched ? matched.npc : "다오";
+      const roomOpt = matched ? matched.opt : "#1";
+      const roomKr = matched ? matched.kr : "원숭이 사원1";
+      const mobKr = matched ? matched.mobKr : "Lv.15 사나운 원숭이";
       let verdictAr = "ممتاز جداً لتفجير التلفيل السولو يومياً بدون زحمة!";
-
-      if (lvl <= 20) {
-        roomNpc = "다오"; roomOpt = "#1"; roomKr = "원숭이 사원1"; mobKr = "Lv.15 사나운 원숭이";
-      } else if (lvl <= 26) {
-        roomNpc = "다오"; roomOpt = "#2"; roomKr = "원숭이 사원2"; mobKr = "Lv.21 어미 원숭이";
-      } else if (lvl <= 33) {
-        roomNpc = "다오"; roomOpt = "#3"; roomKr = "원숭이 사원3"; mobKr = "Lv.27 흰털 아기 원숭이";
-      } else if (lvl <= 42) {
-        roomNpc = "다오"; roomOpt = "#4"; roomKr = "원숭이 사원4"; mobKr = "Lv.34 흰털 어미 원숭이";
-      } else if (lvl <= 53) {
-        roomNpc = "찬"; roomOpt = "#1"; roomKr = "도깨비 동굴1"; mobKr = "Lv.43 파란 도깨비";
-      } else if (lvl <= 65) {
-        roomNpc = "찬"; roomOpt = "#2"; roomKr = "도깨비 동굴2"; mobKr = "Lv.54 빨간 도깨비";
-      } else if (lvl <= 74) {
-        roomNpc = "찬"; roomOpt = "#3"; roomKr = "도깨비 동굴3"; mobKr = "Lv.66 돌 도깨비";
-      } else {
-        roomNpc = "찬"; roomOpt = "#3"; roomKr = "도깨비 동굴3"; mobKr = "Lv.66 돌 도깨비";
-        verdictAr = "اختياري في لفلك: وحوش الخريطة العادية بتدي خبرة أعلى — ادخله بس لو عايز فارم سريع مضمون لوحدك أو تجميع قطع التذكرة.";
+      if (lvl >= 82) {
+        verdictAr = "خريطتك الحالية في ماليزيا/ليفري أعلى من أقصى أوضة هنا (도깨비 동굴3 = 1,310,000 EXP/ساعة) — ادخله بس لتجميع قطع التذكرة.";
       }
 
       return {
@@ -323,6 +334,9 @@
         roomKr,
         mobKr,
         verdictAr,
+        expPer30MinFmt: matched ? matched.expPer30Min.toLocaleString("en-US") : "0",
+        expPerHrFmt: matched ? matched.expPerHr.toLocaleString("en-US") : "0",
+        expPerHr2xFmt: matched ? matched.expPerHr2x.toLocaleString("en-US") : "0",
         comboTipAr: "استعمل كوبون خبرة 2x (أو ساعة السلاش) جوه أوضة المعبد الذهبي لوحدك عشان أسرع تلفيل يومي بدون أي زحمة!",
         ticketTipAr: "خد تذكرتين يومياً: #1 مجاناً من «카산드라 / 유스» (صالحة 12 ساعة) + #2 سلّم 10 قطع «골든 티켓의 조각» من أي وحش لـ «유스»."
       };
