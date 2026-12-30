@@ -63,12 +63,12 @@ window.NL_GEAR_DATA = {
     {
       level: "30+",
       slotAr: "جزمة السرعة ومنع الزحلقة",
-      name: "أيزن + 5~7 لفات سرعة 100% (아이젠 + 신이속 100%)",
-      copyKr: "아이젠",
-      icon: "assets/items/shoes_red_eisen.png",
+      name: "بلاك أيزن للحرامي + 5~7 لفات سرعة 100% (블랙 아이젠 + 신이속 100%)",
+      copyKr: "블랙 아이젠",
+      icon: "assets/items/shoes_black_eisen.png",
       priceAr: "اللفات بـ 34 ألف للفة عند التاجر ميرجيل (미르겔 — الدور 44)!",
       statsAr: "+5~7 سرعة مشي مضمونة + منع الزحلقة في ثلج إلناث!",
-      tipAr: "السرعة بتزوّد عدد الوحوش اللي بتقتلها في الساعة، يعني خبرة أكتر ببلاش!"
+      tipAr: "انتبه: الحرامي (도적) لازم يلبس «블랙 아이젠» الأسود فقط (레드 للمحارب و블루 للساحر)! والسرعة بتزود الخبرة في الساعة."
     },
     {
       level: "15–30+",
@@ -84,9 +84,9 @@ window.NL_GEAR_DATA = {
       level: "10+",
       slotAr: "كتّافة الإيفنت المجانية",
       name: "كتّافة الكريسماس المجانية (크리스마스 견장)",
-      copyKr: "크리스마스 견장",
+      copyKr: "",
       icon: "assets/events/winter26_shoulder.png",
-      priceAr: "مجانية تماماً من حدث الكريسماس (حتى 1 فبراير 2027)!",
+      priceAr: "🚫 مش في السوق (교환 불가) — مجانية تماماً من حدث الكريسماس (حتى 1 فبراير 2027)!",
       statsAr: "+5 لـ +13 DEX مجانية في خانة الكتف!",
       tipAr: "بتوفّر عليك أكتر من 10 نقط DEX تحطهم كلهم في LUK — استغلها فوراً لو لسه الحدث شغال!"
     }
@@ -190,17 +190,17 @@ window.NL_GEAR_DATA = {
     ],
     gloves: [
       { level: "10–20", item: "Work Gloves (노가다 목장갑) / Bronze Steal Line", monsters: "Crow (0.006%)", source: "Work Gloves (+5 ATT+) من السوق، أو Bronze Steal Line من كويست Nella Lv.20!" },
-      { level: "30–35", item: "Steel Sylvia / Steel Arbion", monsters: "Ligator (0.008%), Jr. Wraith (0.008%), Jr. Cellion", source: "تصنيع JM (Kerning) / Jiroken (Ludi)" },
+      { level: "30–35", item: "스틸 실비아 (Lv.30) / 스틸 아르비욘 (Lv.35)", monsters: "Ligator (0.008%), Jr. Wraith (0.008%), Jr. Cellion", source: "تصنيع JM (Kerning) / Jiroken (Ludi)" },
       { level: "40", item: "Dark / Gold / Red Cleave (클리브)", monsters: "Stumpy (0.07% Dark!), Rolonay, Stone Golem, Hector", source: "Dark Cleave خيار ممتاز بـ LUK في Lv.40" },
       { level: "50", item: "Yellow / Red / Blue Moonlight (황월 장갑)", monsters: "Mix Golem (0.01% Yellow!), Red Drake, Skeleton Officer", source: "Yellow Moonlight (황월) مشهور جداً" },
-      { level: "60", item: "Dark / Gold / Steel Manut (다크 마누트 / 골드 마누트 / 스틸 마누트)", monsters: "Malady, Croco, King Clang, Buffy", source: "الاسم الكوري الصحيح لـ Lv.60 في السوق: «마누트»" },
-      { level: "70", item: "Gold Wyvern (골드 와이어스) / Dark Lorin (다크 로린 / 브라운 로린)", monsters: "Nine-Tailed Fox, Ice Drake, Firedog", source: "اسمان حقيقيان متوفران في السوق لفل 70" },
+      { level: "60", item: "골드 파우 / 스틸 파우 / 브론즈 파우 (Gold / Steel / Bronze Pow)", monsters: "دروب الوحوش / السوق (도적 전용)", source: "جوانتي الحرامي الحقيقي لفل 60 هو «파우» (أما 마누트 فده للساحر فقط!) — أو كمّل بجوانتي هجوم +ATT." },
+      { level: "70", item: "골드 와이어스 / 실버 와이어스 / 브론즈 와이어스 (Gold / Silver Rover)", monsters: "Nine-Tailed Fox, Ice Drake, Firedog", source: "جوانتي الحرامي الحقيقي لفل 70 هو «와이어스» (أما 로린 فده للساحر فقط!)." },
       { level: "80", item: "Green / Purple Rover (그린 로버 / 퍼플 로버)", monsters: "Tauromacis (0.006%), Birk (0.01%)", source: "أو استمر بـ ATT Work Gloves (أهم بكتير من الدفاع!)" },
       { level: "90–100", item: "다크 미스트라 (Lv.90) / 다크 아날린 (Lv.100)", monsters: "Shark/Death Teddy (90) | Dark Cornian / Skelegon (100)", source: "الاسم الكوري الصحيح لـ Lv.100 هو «아날린»!" }
     ],
     shoes: [
-      { level: "10–30", item: "متجر Kerning / 폰라의 슬리퍼 (Lv.30) / Iron Chain Shoes", monsters: "كويست تايلاند (폰라의 슬리퍼 Lv.30) أو Wild Boar", source: "شبشب فونلا بيتلبس من لفل 30 (مش 25!)" },
-      { level: "30–40", item: "레드 아이젠 / 블루 아이젠 (아이젠) + 5–7x Speed 100%", monsters: "تُشترى من El Nath / السوق", source: "سعر التسكيرل عند Mirgel (44F): 170k (5x) أو 238k (7x) — يمنع الزحلقة في El Nath!" },
+      { level: "10–30", item: "متجر Kerning / 폰라의 슬리퍼 (Lv.30) / Iron Chain Shoes", monsters: "كويست تايلاند (폰라의 슬리퍼 Lv.30) أو Wild Boar", source: "شبشب فونلا (폰라의 슬리퍼) بيتلبس من لفل 30 لكن 🚫 مش في السوق (교환 불가 — من كويست تايلاند بس)!" },
+      { level: "30–40", item: "블랙 아이젠 (حرامي 도적 فقط!) + 5–7x Speed 100%", monsters: "تُشترى من El Nath / السوق", source: "لازم الأسود «블랙 아이젠» لأن الأحمر للمحارب والأزرق للساحر! سعر التسكيرل عند Mirgel (44F): 170k (5x) أو 238k (7x)." },
       { level: "50", item: "레드 고니슈즈 / 블루 고니슈즈 / 퍼플 고니슈즈 (Lv.50)", monsters: "Coolie Zombie, Lioner, Luster Pixie", source: "الاسم الكوري الصح: «고니슈즈»" },
       { level: "60", item: "다크 모스부츠 / 골드 모스부츠 / 블러드 모스부츠 (Lv.60)", monsters: "Lucinel, Dark Jr. Yeti, King Clang", source: "تصنيع Gordon في El Nath أو السوق" },
       { level: "80", item: "그린 피레타부츠 / 레드 피레타부츠 (Lv.80)", monsters: "Lycanthrope, Firedog", source: "الاسم الكوري الصح: «피레타부츠»" },

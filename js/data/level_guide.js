@@ -1205,7 +1205,7 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     30: {
       titleAr: "روب الحمام +10 DEX + عقد شبيجلمان + نجوم توبي + جزمة لفل 30",
-      kr: "파란색 가운 · 슈피겔만의 목걸이 · 토비 표창 · 폰라의 슬리퍼",
+      kr: "파란색 가운 · 슈피겔만의 목걸이 · 토비 표창 · 블랙 아이젠",
       copyKr: "토비 표창",
       icon: "assets/items/robe_blue_sauna.png",
       noteAr: "في لفل 30: البس روب الحمام (파란색 가운 للولد / 빨간색 가운 للبنت) وركّب 10 لفات دقة 100% من تولكاس، وهات العقد والنجوم!",
@@ -1213,18 +1213,18 @@ window.NL_LEVEL_GUIDE = (() => {
         { slotAr: "👘 درع / أفرول", nameAr: "روب الحمام (Lv.30) + 10 لفات DEX 100%", kr: "파란색 가운", copyKr: "파란색 가운", icon: "assets/items/robe_blue_sauna.png", noteAr: "تولكاس (툴카스) بـ 350 ألف = +10 DEX مضمونة للفل 70+! (البنت: 빨간색 가운)" },
         { slotAr: "📿 عقد", nameAr: "عقد شبيجلمان (+1~2 كل الستات)", kr: "슈피겔만의 목걸이", copyKr: "슈피겔만의 목걸이", icon: "assets/items/necklace_spiegelmann.png", noteAr: "رخيص جداً في السوق وبيقوّي خانة الرقبة الفاضية." },
         { slotAr: "⭐ نجوم", nameAr: "3 علب نجوم توبي (+23 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", noteAr: "أفضل نجمة اقتصادية من لفل 30 لـ 55." },
-        { slotAr: "🥾 جزمة Lv.30", nameAr: "شبشب فونلا أو ريد أيزن (اختياري)", kr: "폰라의 슬리퍼", copyKr: "폰라의 슬리퍼", icon: "assets/items/shoes_fonla.png", noteAr: "من كويست تايلاند (폰라의 슬리퍼) أو اشترِ (레드 아이젠) لـ Lv.30." }
+        { slotAr: "🥾 جزمة Lv.30", nameAr: "بلاك أيزن للحرامي (블랙 아이젠) أو شبشب فونلا (كويست)", kr: "블랙 아이젠", copyKr: "블랙 아이젠", icon: "assets/items/shoes_black_eisen.png", noteAr: "انتبه: الحرامي بيلبس «블랙 아이젠» الأسود بس (الأحمر للمحارب والأزرق للساحر)! وشبشب «폰라의 슬리퍼» 🚫 مش في السوق (교환 불가) — بيتجاب من كويست تايلاند بس." }
       ]
     },
     35: {
       titleAr: "الحزام الأصفر (دوجو) + جزمة أيزن (+سرعة) + جوانتي هجوم +5~6",
-      kr: "노란색 허리띠 · 레드 아이젠 · 노가다 목장갑",
+      kr: "노란색 허리띠 · 블랙 아이젠 · 노가다 목장갑",
       copyKr: "아이젠",
       icon: "assets/items/belt_dojo_yellow.png",
       noteAr: "في لفل 35: رقّي حزامك للأصفر من دوجو مورينج وزوّد سرعتك وهجوم الجوانتي لقتل أسرع في ساهيل!",
       items: [
         { slotAr: "🥋 حزام #2", nameAr: "الحزام الأصفر (+2 كل الستات)", kr: "노란색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_yellow.png", noteAr: "🚫 مش في السوق — يُستلم من NPC 소공 في 무릉도장 بـ 1,800 نقطة." },
-        { slotAr: "🥾 جزمة", nameAr: "أيزن (Lv.30) + 5 لفات سرعة 100%", kr: "레드 아이젠", copyKr: "아이젠", icon: "assets/items/shoes_red_eisen.png", noteAr: "لفات ميرجيل (44F) بـ 170 ألف — تمنع الزحلقة كمان." },
+        { slotAr: "🥾 جزمة", nameAr: "بلاك أيزن للحرامي (Lv.30) + 5 لفات سرعة 100%", kr: "블랙 아이젠", copyKr: "블랙 아이젠", icon: "assets/items/shoes_black_eisen.png", noteAr: "لازم «블랙 아이젠» (مخصص للحرامي — الأحمر والأزرق مش هيتلبسوا!) + لفات سرعة ميرجيل (44F) بـ 170 ألف وتمنع الزحلقة." },
         { slotAr: "🧤 جوانتي", nameAr: "جوانتي الشغل (+5~6 هجوم)", kr: "노가다 목장갑", copyKr: "노가다 목장갑", icon: "assets/items/gloves_work.png", noteAr: "يرفع ضرر كل رمية فوراً." }
       ]
     },
@@ -1294,7 +1294,7 @@ window.NL_LEVEL_GUIDE = (() => {
       items: [
         { slotAr: "🥋 حزام #4", nameAr: "الحزام الأحمر (+4 كل الستات)", kr: "빨간색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_red.png", noteAr: "🚫 مش في السوق — يُستلم من NPC 소공 في 무릉도장 بـ 9,200 نقطة!" },
         { slotAr: "🗡️ سلاح Lv.60", nameAr: "دارك جيجانتيك (100 DEX · هجوم 30)", kr: "다크 기간틱", copyKr: "기간틱", icon: "assets/items/claw_gigantic.png", noteAr: "سلاح لفل 60 الصحيح في MapleLand قبل الخنفساء (갑충) في لفل 70!" },
-        { slotAr: "👕 درع Lv.60", nameAr: "طقم دارك سكوربيو (أو روب +10 DEX)", kr: "다크 스콜피오", copyKr: "다크 스콜피오", icon: "assets/items/top_dark_scorpio.png", noteAr: "بديل لو مش لابس روب +10 — ومعاه جوانتي Lv.60 «다크 마누트»." },
+        { slotAr: "👕 درع Lv.60", nameAr: "طقم دارك سكوربيو (أو روب +10 DEX)", kr: "다크 스콜피오", copyKr: "다크 스콜피오", icon: "assets/items/top_dark_scorpio.png", noteAr: "بديل لو مش لابس روب +10 (للبنت: 라이트 맨티스) — وجوانتي الحرامي Lv.60 هو «골드 파우 / 스틸 파우» (أو كمّل بجوانتي هجوم)." },
         { slotAr: "🥾 جزمة Lv.60", nameAr: "دارك موس بوتس (أو 골드/블러드 모스부츠)", kr: "다크 모스부츠", copyKr: "모스부츠", icon: "assets/items/shoes_dark_moss.png", noteAr: "ترقية دفاع وسرعة فوق أيزن." }
       ]
     },
