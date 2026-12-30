@@ -3,6 +3,7 @@ window.NL_QUICK_HELP = (() => {
 
   const TABS = [
     { id: "messages", label: "🇰🇷 ترجمة الرسايل" },
+    { id: "cities", label: "🏙️ المدن والمحلات" },
     { id: "recharge", label: "⚡ شحن النجوم" },
     { id: "channel", label: "🔄 تغيير القناة" },
     { id: "keyboard", label: "⌨️ الكيبورد" },

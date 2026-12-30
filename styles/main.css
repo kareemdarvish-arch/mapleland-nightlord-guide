@@ -7306,3 +7306,47 @@ img {
     height: 42px;
   }
 }
+
+/* ============================================================
+   V30 TOWN MULTI-PIN LEGEND & WEAPON NPC ROW
+   ============================================================ */
+.city-pins-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(7, 11, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.city-pins-legend .pin-leg {
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.city-pins-legend .pin-leg.is-potion { color: #6ee7b7; }
+.city-pins-legend .pin-leg.is-weapon { color: #fde68a; }
+.city-pins-legend .pin-leg.is-taxi { color: #7dd3fc; }
+
+.city-npc-row.weapon-row {
+  background: rgba(180, 83, 9, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.city-npc-row.weapon-row strong {
+  color: #fde68a;
+}
+
+@media (max-width: 680px) {
+  .city-pins-legend {
+    gap: 4px 8px;
+  }
+
+  .city-pins-legend .pin-leg {
+    font-size: 0.72rem;
+  }
+}

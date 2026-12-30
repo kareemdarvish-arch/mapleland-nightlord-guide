@@ -308,50 +308,95 @@ window.NL_BEGINNER_GUIDE = {
   townMerchants: [
     {
       id: "amherst",
+      shortNameAr: "أمهيرست (جزيرة البداية) — 암허스트",
       city: "Amherst & Southperry (جزيرة البداية · Lv.0–10)",
       krCity: "암허스트 · 사우스페리",
       minimap: "assets/maps/maple_amherst_minimap.png",
-      portal: { w: 175, h: 66, x: 94, y: 42, label: "باب المتجر في النص وسط ↑" },
+      portal: {
+        w: 175, h: 66, x: 94, y: 42,
+        label: "البوشن (94,42) · الأسلحة (55,29) · مخرج الميناء (152,49)",
+        pins: [
+          { type: "potion", x: 94, y: 42, shortLabel: "🧪 بوشن", pos: "bottom" },
+          { type: "weapon", x: 55, y: 29, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 152, y: 49, shortLabel: "🚢 الميناء", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Lucy (루시)",
         img: "assets/npcs/npc_amherst_potion.png",
-        where: "جوه باب Amherst Department Store (في النص وسط X=94)",
+        where: "جوه باب Amherst Department Store (في النص وسط X=94, Y=42)",
         tip: "بتبيع بوشنات البداية البسيطة (Red/Orange Potion) — متصرفش كتير هنا لأنك في Lv.10 هتطلع Victoria!"
       },
-      taxiNpc: { name: "Shanks (قبطان السفينة)", img: "assets/npcs/shanks.png", where: "ميناء Southperry يمين فوق (توصله لما تمشي دايماً يمين)" },
+      weaponNpc: {
+        name: "محل أسلحة أمهيرست (Amherst Weapon Store)",
+        img: "assets/npcs/npc_biggs.png",
+        where: "البوابة فوق شمال شوية عند (X=55, Y=29)",
+        tip: "متشتريش سلاح هنا! وفّر ميزوك كله لحد كيرنينج لفل 10 عشان تجيب «가니어»."
+      },
+      taxiNpc: { name: "Shanks (قبطان السفينة)", img: "assets/npcs/shanks.png", where: "اخرج يمين تحت (X=152, Y=49) ← ميناء Southperry يمين عند المركب" },
       extraNpcs: [
         { name: "Heena (히나)", img: "assets/npcs/heena.png", role: "بداية اللعبة", where: "أول ما تفتح الشخصية" }
       ]
     },
     {
       id: "lith",
+      shortNameAr: "ليث هاربر (الميناء) — 리스항구",
       city: "Lith Harbor (ميناء ليث هاربر · Lv.10)",
       krCity: "리스항구 (أول مدينة في Victoria)",
       minimap: "assets/maps/lith_harbor_minimap.png",
-      portal: { w: 398, h: 128, x: 321, y: 93, label: "باب البوشن يمين تحت (والـ Cab 228,52)" },
+      portal: {
+        w: 398, h: 128, x: 321, y: 93,
+        label: "البوشن (321,93) · الأسلحة (244,51) · التاكسي (228,52)",
+        pins: [
+          { type: "potion", x: 321, y: 93, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 244, y: 51, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 228, y: 52, shortLabel: "🚕 تاكسي", pos: "bottom" }
+        ]
+      },
       potionNpc: {
         name: "Mina (미나 — بياعة المانا والبوشن)",
         img: "assets/npcs/npc_mina.png",
         where: "ادخل باب Lith Harbor Department Store (يمين تحت X=321, Y=93)",
-        tip: "تشتري منها بوشن HP & MP وتشحن علب النجمات (충전) أول ما تنزل من السفينة."
+        tip: "تشتري منها بوشن HP & MP ولفات الرجوع وتشحن علب النجمات (충전) أول ما تنزل من السفينة."
+      },
+      weaponNpc: {
+        name: "Silver (실버 — بيّاع الأسلحة)",
+        img: "assets/npcs/npc_silver.png",
+        where: "ادخل باب Lith Harbor Weapon Shop في النص فوق (X=244, Y=51)",
+        tip: "جنب التاكسي الأبيض مباشرة! لو محتاج أول مخلب أساسي أو درع بداية."
       },
       taxiNpc: { name: "التاكسي الأبيض للمدن (وسط X=228) & التاكسي الأسود للكهف (X=178)", img: "assets/npcs/regular_cab.png", where: "في نص الميناء: اركب العربية البيضا (중형택시 بـ 1,000 ميزو) لـ 커닝시티 — وإوعى تركب العربية السودا (모범택시)!" },
       extraNpcs: [
-        { name: "التاكسي الأسود (모범택시 — احذر فخ المبتدئ!)", img: "assets/npcs/vip_cab.png", role: "فخ كهف النمل 1,000 ميزو", where: "جنب التاكسي الأبيض في النص (X=178) — إوعى تركبه وانت لفل 10!" },
+        { name: "التاكسي الأسود (모범택시 — احذر فخ المبتدئ!)", img: "assets/npcs/vip_cab.png", role: "فخ كهف النمل", where: "جنب التاكسي الأبيض في النص (X=178) — إوعى تركبه وانت لفل 10!" },
         { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر عالمي", where: "في نص الميناء تحت (X=181)" }
       ]
     },
     {
       id: "kerning",
+      shortNameAr: "كيرنينج سيتي (مدينة الحرامية) — 커닝시티",
       city: "Kerning City (مدينة الحرامية · التحول 1 & 2 · Lv.10–25)",
       krCity: "커닝시티 (أهم مدينة للـ Night Lord!)",
       minimap: "assets/maps/kerning_city_minimap.png",
-      portal: { w: 344, h: 125, x: 224, y: 77, label: "الصيدلية في النص يمين (والتاكسي 273,87)" },
+      portal: {
+        w: 344, h: 125, x: 224, y: 77,
+        label: "البوشن (224,77) · الأسلحة (53,78) · التاكسي (273,87)",
+        pins: [
+          { type: "potion", x: 224, y: 77, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 53, y: 78, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 273, y: 87, shortLabel: "🚕 تاكسي", pos: "bottom" }
+        ]
+      },
       potionNpc: {
         name: "Dr. Faymus (소문난 — الصيدلي بتاع المانا والبوشن)",
         img: "assets/npcs/npc_dr_faymus.png",
         where: "ادخل باب الصيدلية Kerning Pharmacy فوق يمين مقر الحرامية بشوية (X=224, Y=77)",
-        tip: "بتجيب منه بوشنات HP و Blue/Mana Potions وتشحن النجمات (충전) وانت في مرحلة Lv.10–25!"
+        tip: "بتجيب منه بوشنات HP و Blue/Mana Potions ولفات الرجوع (마을 귀환 주문서) وتشحن النجمات (충전)!"
+      },
+      weaponNpc: {
+        name: "Cutthroat Manny (만슈타인 — بيّاع أسلحة الحرامية!)",
+        img: "assets/npcs/npc_manny.png",
+        where: "ادخل باب Self-Defence Item Store شمال تحت في الشارع (X=53, Y=78)",
+        tip: "هنا تشتري أول سلاح «가니어» (Lv.10 بـ 2,500 ميزو) و«스틸 티탄즈» (Lv.15) ولبس الحرامي!"
       },
       taxiNpc: { name: "التاكسي الأبيض العادي (중형택시 — تاكسي Kerning)", img: "assets/npcs/regular_cab.png", where: "واقف في الشارع يمين تحت (X=273, Y=87 — يمين مقر البار)" },
       extraNpcs: [
@@ -362,15 +407,29 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "henesys",
-      city: "Henesys (مدينة البداية التانية · HHG1 & Pig Farm · Lv.10–18)",
+      shortNameAr: "هينيسيس — 헤네시스",
+      city: "Henesys (مدينة البداية التانية · HHG1 & Pig Farm · Lv.10–21)",
       krCity: "헤네시스",
       minimap: "assets/maps/henesys_minimap.png",
-      portal: { w: 465, h: 86, x: 256, y: 62, label: "باب السوق في النص تحت (والتاكسي أقصى الشمال 76,58)" },
+      portal: {
+        w: 465, h: 86, x: 256, y: 62,
+        label: "السوق بوشن+أسلحة (256,62) · التاكسي الأبيض (76,58)",
+        pins: [
+          { type: "market", x: 256, y: 62, shortLabel: "🧪🗡️ بوشن+أسلحة", pos: "top" },
+          { type: "taxi", x: 76, y: 58, shortLabel: "🚕 تاكسي", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Luna (루나 — بياعة المانا والبوشن)",
         img: "assets/npcs/npc_luna.png",
-        where: "ادخل باب Henesys Market في النص تحت (X=256) ← ثم جواه ادخل باب Department Store أقصى اليمين!",
-        tip: "بتبيع White/Orange Potions و Blue Potions و Mana Elixir وتشحن النجمات (충전)."
+        where: "ادخل باب Henesys Market في النص تحت (X=256, Y=62) ← ثم جواه ادخل باب Department Store أقصى اليمين!",
+        tip: "بتبيع White/Orange Potions و Blue Potions و Mana Elixir ولفات الرجوع وتشحن النجمات (충전)."
+      },
+      weaponNpc: {
+        name: "Vicious (비셔스 — بيّاع الأسلحة جوه السوق)",
+        img: "assets/npcs/npc_vicious.png",
+        where: "جوه نفس باب Henesys Market في النص تحت (X=256, Y=62) — على الشمال!",
+        tip: "هنا تلاقي أسلحة البداية و«스틸 티탄즈 / 이고르 / 메바» وقطع الدروع الأساسية."
       },
       taxiNpc: { name: "التاكسي الأبيض العادي (중형택시 — تاكسي Henesys)", img: "assets/npcs/regular_cab.png", where: "واقف أقصى الشمال شوية (يدك الشمال وسط الخريطة X=76, Y=58)" },
       extraNpcs: [
@@ -378,16 +437,64 @@ window.NL_BEGINNER_GUIDE = {
       ]
     },
     {
+      id: "perion",
+      shortNameAr: "بيريون (المحاربين) — 페리온",
+      city: "Perion (أرض الخنازير البرية 2 · Lv.22–29)",
+      krCity: "페리온",
+      minimap: "assets/maps/perion_town_minimap.png",
+      portal: {
+        w: 211, h: 184, x: 81, y: 107,
+        label: "البوشن (81,107) · الأسلحة (159,87) · التاكسي (66,164)",
+        pins: [
+          { type: "potion", x: 81, y: 107, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 159, y: 87, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 66, y: 164, shortLabel: "🚕 تاكسي", pos: "top" }
+        ]
+      },
+      potionNpc: {
+        name: "Sophia (소피아 — بياعة البوشن وشحن النجمات)",
+        img: "assets/npcs/npc_sophia.png",
+        where: "ادخل باب Perion Department Store في النص شمال (X=81, Y=107)",
+        tip: "بتبيع بوشنات HP/MP ولفات الرجوع وتشحن علب النجمات (충전) قبل ما تطلع أرض الخنازير البرية 2!"
+      },
+      weaponNpc: {
+        name: "River (리버 — بيّاع الأسلحة)",
+        img: "assets/npcs/npc_river.png",
+        where: "ادخل باب Perion Weapon Store فوق يمين (X=159, Y=87)",
+        tip: "ممكن تشتري منه «메바» (لفل 25) وأسلحة ودروع البداية لو احتجتها وانت هنا."
+      },
+      taxiNpc: { name: "التاكسي الأبيض العادي (페리온 중형택시)", img: "assets/npcs/regular_cab.png", where: "واقف على الأرض تحت شمال (X=66, Y=164) — يوديك Ellinia / Henesys / Kerning" },
+      extraNpcs: [
+        { name: "Mr. Wang (왕서방)", img: "assets/npcs/npc_mr_hong.png", role: "المخزن (Storage)", where: "أقصى اليمين تحت في الشارع (X=133, Y=168)" },
+        { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر ماليزيا 3k", where: "يمين تحت (X=154, Y=147)" }
+      ]
+    },
+    {
       id: "ellinia",
+      shortNameAr: "إلينيا (السفينة لأورابيس) — 엘리니아",
       city: "Ellinia (محطة السفينة لـ Orbis و تاكسي الكهف)",
       krCity: "엘리니아",
       minimap: "assets/maps/ellinia_minimap.png",
-      portal: { w: 179, h: 321, x: 73, y: 170, label: "باب المتجر في النص وسط (والتاكسي تحت 88,289)" },
+      portal: {
+        w: 179, h: 321, x: 72, y: 170,
+        label: "البوشن (72,170) · الأسلحة (129,148) · التاكسي (88,289)",
+        pins: [
+          { type: "potion", x: 72, y: 170, shortLabel: "🧪 بوشن", pos: "bottom" },
+          { type: "weapon", x: 129, y: 148, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 88, y: 289, shortLabel: "🚕 تاكسي", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Len the Fairy (요정 렌 — بياعة المانا والبوشن)",
         img: "assets/npcs/npc_len.png",
-        where: "ادخل باب Ellinia Department Store في نص الشجرة وسط الارتفاع (X=73, Y=170)",
-        tip: "مهمة تشتري منها Mana Elixirs و MP قبل ما تركب سفينة Orbis أو تطلع فوق."
+        where: "ادخل باب Ellinia Department Store في نص الشجرة وسط الارتفاع (X=72, Y=170)",
+        tip: "مهمة تشتري منها Mana Elixirs و MP ولفات الرجوع قبل ما تركب سفينة Orbis أو تطلع فوق."
+      },
+      weaponNpc: {
+        name: "Flora the Fairy (요정 플로라 — بياعة الأسلحة)",
+        img: "assets/npcs/npc_flora.png",
+        where: "ادخل باب Ellinia Weapon Store فوق يمين (X=129, Y=148)",
+        tip: "تحت بوابة محطة السفينة (SIXTOPIA X=131, Y=99) مباشرة! تبيع أسلحة البداية ولبس."
       },
       taxiNpc: { name: "التاكسي الأبيض (في النص تحت X=88) & التاكسي الأسود (يمين فوق X=126)", img: "assets/npcs/regular_cab.png", where: "العربية البيضا (중형택시) في الأرض تحت خالص للمدن، والعربية السودا (모범택시) فوق يمين جنب محطة SIXTOPIA!" },
       extraNpcs: [
@@ -396,34 +503,63 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "sleepywood",
+      shortNameAr: "سليبي وود (كهف النمل) — 슬리피우드",
       city: "Sleepywood & Ant Tunnel Park (كهف النمل والجولم ☆ · Lv.21–65)",
       krCity: "슬리피우드 · 개미굴 광장",
       minimap: "assets/maps/sleepywood_minimap.png",
-      portal: { w: 196, h: 102, x: 59, y: 77, label: "المخزن Mr. Oh (والمحل المتنقل جوه Ant Park)" },
+      portal: {
+        w: 196, h: 102, x: 142, y: 85,
+        label: "مخرج البوشن/الكهف (142,85) · المخزن (59,77)",
+        pins: [
+          { type: "potion", x: 142, y: 85, shortLabel: "🧪 بوشن الكهف", pos: "top" },
+          { type: "taxi", x: 59, y: 77, shortLabel: "📦 المخزن", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "24 Hr Mobile Store (24시간 포장마차 — محل جوه الكهف!)",
         img: "assets/npcs/npc_mobile_store.png",
-        where: "جوه خريطة Ant Tunnel Park (توصّلها بالتاكسي الأسود VIP بـ 10k أو من يمين Sleepywood)",
+        where: "ادخل مخرج الكهف يمين تحت (X=142, Y=85) ← Ant Tunnel Park (أو بالتاكسي الأسود VIP)",
         tip: "عربة الشارع الشهيرة جوه الكهف بتبيع بوشنات HP/MP وتريحك من العودة للمدينة لشحن النجمات (충전)!"
       },
-      taxiNpc: { name: "تخرج من Ant Tunnel Park عن طريق Return Scroll أو VIP Cab من المدن", img: "assets/npcs/vip_cab.png", where: "استخدم Nearest Town Return Scroll ترجع Sleepywood (أو في Sleepywood المخزن بره)" },
+      weaponNpc: {
+        name: "مفيش محل أسلحة داخل سليبي وود",
+        img: "assets/npcs/npc_manny.png",
+        where: "ارجع كيرنينج أو هينيسيس بلفة الرجوع / التاكسي",
+        tip: "سليبي وود فيها بوشن ومخزن فقط — للأسلحة روح كيرنينج (만슈타인) أو السوق الحر (거래소)."
+      },
+      taxiNpc: { name: "تخرج من Ant Tunnel Park عن طريق Return Scroll أو VIP Cab من المدن", img: "assets/npcs/vip_cab.png", where: "استخدم لفة الرجوع (마을 귀환 주문서) ترجع Sleepywood — والمخزن شمال تحت (X=59, Y=77)" },
       extraNpcs: [
         { name: "Mr. Oh (오서방)", img: "assets/npcs/npc_mr_oh.png", role: "المخزن في وسط Sleepywood", where: "واقف بره شمال تحت في Sleepywood (X=59, Y=77)" }
       ]
     },
     {
       id: "ariant",
-      city: "Ariant (صحراء Lv.20–30 · Sahel 2 & Hill of Sandstorms ☆)",
+      shortNameAr: "أريانت (الصحراء) — 아리안트",
+      city: "Ariant (صحراء Lv.30–47 · Sahel 2 & Hill of Sandstorms ☆)",
       krCity: "아리안트",
       minimap: "assets/maps/ariant_minimap.png",
-      portal: { w: 367, h: 57, x: 290, y: 40, label: "بياع البوشن SagaT بره يمين تحت (290,40)" },
+      portal: {
+        w: 367, h: 57, x: 290, y: 40,
+        label: "البوشن (290,40) · الأسلحة (244,40) · المحطة (123,39)",
+        pins: [
+          { type: "potion", x: 290, y: 40, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 244, y: 40, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 123, y: 39, shortLabel: "✈️ محطة", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "SagaT (사가티 — بياع المانا والدم بره في الشارع!)",
         img: "assets/npcs/npc_sagat.png",
-        where: "واقف بره في الشارع يمين تحت (X=290, Y=40) مباشرة قبل مخرج الصحراء X=302!",
+        where: "واقف بره في الشارع مباشرة يمين تحت (X=290, Y=40) قبل مخرج الصحراء X=302!",
         tip: "مريح جداً لأنك بتعدّي عليه وانت خارج يمين لـ Sahel 2: تقدر تشتري بوشنات وتشحن النجمات (충전) في 5 ثواني!"
       },
-      taxiNpc: { name: "Camel Cab (الجمل في Sahel 1)", img: "assets/npcs/camel_cab.png", where: "في Sahel 1 يمين فوق (X=79) ينقلك لـ Magatia بـ 1,500 ميزو" },
+      weaponNpc: {
+        name: "Zaid (자이드 — بيّاع الأسلحة بره في الشارع)",
+        img: "assets/npcs/npc_zaid.png",
+        where: "واقف بره في الشارع وسط يمين (X=244, Y=40) على شمال بيّاع البوشن SagaT مباشرة!",
+        tip: "مش محتاج تدخل أي باب! كلمه بره في الشارع لو عايز تبيع لبس قديم أو تشوف أسلحة."
+      },
+      taxiNpc: { name: "محطة السفن (شمال X=123) & الجمل Camel Cab (في Sahel 1)", img: "assets/npcs/camel_cab.png", where: "المحطة شمال تحت (X=123) للرجوع لأورابيس — والجمل في Sahel 1 (X=79) ينقلك لـ Magatia بـ 1,500 ميزو" },
       extraNpcs: [
         { name: "Ahmad (아흐마드)", img: "assets/npcs/npc_ahmad.png", role: "المخزن (Storage)", where: "واقف بره أقصى الشمال تحت في Ariant (X=42)" },
         { name: "Spinel (스피넬)", img: "assets/npcs/spinel.png", role: "سفر ماليزيا 3k", where: "شمال تحت في Ariant (X=104)" }
@@ -431,15 +567,30 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "orbis",
+      shortNameAr: "أورابيس (مركز السفن) — 오르비스",
       city: "Orbis (المركز العالمي للسفن + Orbis Tower)",
       krCity: "오르비스",
       minimap: "assets/maps/orbis_minimap.png",
-      portal: { w: 331, h: 146, x: 208, y: 120, label: "باب المتجر يمين تحت (والمحطة فوق يمين 322,49)" },
+      portal: {
+        w: 331, h: 146, x: 208, y: 120,
+        label: "البوشن (208,120) · الأسلحة (67,119) · المحطة (322,49)",
+        pins: [
+          { type: "potion", x: 208, y: 120, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 67, y: 119, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 322, y: 49, shortLabel: "✈️ محطة", pos: "bottom" }
+        ]
+      },
       potionNpc: {
         name: "Kriel / Edel the Fairy (요정 크리엘 & 에델)",
         img: "assets/npcs/npc_kriel.png",
         where: "ادخل باب Orbis Department Store يمين تحت (X=208, Y=120)",
         tip: "بيبيعوا Mana Elixirs و White Potions و Return Scrolls وتشحن النجمات قبل السفر لأي قارة."
+      },
+      weaponNpc: {
+        name: "Neri the Fairy (요정 네리 — بياعة الأسلحة)",
+        img: "assets/npcs/npc_neri.png",
+        where: "ادخل باب Orbis Weapon Store أقصى الشمال تحت (X=67, Y=119)",
+        tip: "جنب مدخل السوق الحر — تقدر تبيع فيها الدروبز القديمة وتشتري أسلحة متوسطة."
       },
       taxiNpc: { name: "بوابة المحطة Orbis Station (أقصى اليمين فوق X=322)", img: "assets/npcs/spinel.png", where: "Spinel تحت يمين (X=202) لماليزيا، ومحطة السفن والقطارات أقصى اليمين فوق!" },
       extraNpcs: [
@@ -449,15 +600,30 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "ludibrium",
+      shortNameAr: "لوديبريوم (مدينة الألعاب) — 루디브리엄",
       city: "Ludibrium (مدينة الألعاب · Lv.30–50 & 70–82)",
       krCity: "루디브리엄",
       minimap: "assets/maps/ludibrium_minimap.png",
-      portal: { w: 403, h: 101, x: 287, y: 40, label: "الصيدلية يمين فوق (والتاكسي شمال تحت 108,85)" },
+      portal: {
+        w: 403, h: 101, x: 287, y: 40,
+        label: "البوشن (287,40) · الأسلحة (320,36) · التاكسي (108,85)",
+        pins: [
+          { type: "potion", x: 287, y: 40, shortLabel: "🧪 بوشن", pos: "bottom" },
+          { type: "weapon", x: 320, y: 36, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 108, y: 85, shortLabel: "🚕 تاكسي", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Misky (미스키 — صيدلية Ludibrium للدم والمانا)",
         img: "assets/npcs/npc_misky.png",
         where: "اطلع للمنصات اللي يمين فوق وادخل باب Ludibrium Pharmacy (X=287, Y=40)",
-        tip: "ممتاز تجيب منه بوشنات و Mana Elixirs وشحن نجمات (충전) بين جولات Eos 94F و Path of Time!"
+        tip: "ممتاز تجيب منه بوشنات و Mana Elixirs وشحن نجمات (충전) بين جولات Eos Tower و Path of Time!"
+      },
+      weaponNpc: {
+        name: "Miru (미루 — محل أسلحة لوديبريوم)",
+        img: "assets/npcs/npc_miru.png",
+        where: "جنب الصيدلية فوق يمين مباشرة عند باب Weapon Store (X=320, Y=36)",
+        tip: "بوابة المحل على يمين الصيدلية علطول — تقدر تبيع دروبزك وتشتري أسلحة متوسطة."
       },
       taxiNpc: { name: "Danger Zone Taxi (شمال تحت X=108) & Spinel (يمين تحت X=275)", img: "assets/npcs/danger_taxi.png", where: "تاكسي الخطر واقف شمال تحت عند مدخل برج Eos بالظبط!" },
       extraNpcs: [
@@ -467,15 +633,29 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "el-nath",
+      shortNameAr: "إل ناث (مدينة التلج) — 엘나스",
       city: "El Nath (مدينة التلج · التحول التالت 70 والرابع 120)",
       krCity: "엘나스",
       minimap: "assets/maps/el_nath_minimap.png",
-      portal: { w: 377, h: 113, x: 187, y: 96, label: "باب السوق في النص تحت (والتاكسي أقصى اليمين 346,94)" },
+      portal: {
+        w: 377, h: 113, x: 187, y: 96,
+        label: "السوق بوشن+أسلحة (187,96) · التاكسي (346,96)",
+        pins: [
+          { type: "market", x: 187, y: 96, shortLabel: "🧪🗡️ بوشن+أسلحة", pos: "top" },
+          { type: "taxi", x: 346, y: 96, shortLabel: "🚕 تاكسي", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Hana (하나 — متجر البوشن) + Alcaster (أحجار Summoning Rocks!)",
         img: "assets/npcs/npc_el_nath_potion.png",
-        where: "ادخل باب El Nath Market في النص تحت (X=187, Y=96) ← ثم ادخل Department Store! و Alcaster واقف جوه Market نفسه!",
-        tip: "من Hana تشتري البوشن والمانا وتشحن النجمات، و Alcaster مهم للـ All Cure و Summoning Rocks (مطلوبة للـ Shadow Partner)!"
+        where: "ادخل باب El Nath Market في النص تحت (X=187, Y=96) ← ثم Department Store! و Alcaster واقف جوه Market!",
+        tip: "من Hana تشتري البوشن والمانا وتشحن النجمات، و Alcaster مهم للـ All Cure و Summoning Rocks (للـ Shadow Partner)!"
+      },
+      weaponNpc: {
+        name: "Vogen (보겐 — بيّاع الأسلحة جوه السوق)",
+        img: "assets/npcs/npc_vogen.png",
+        where: "جوه نفس باب El Nath Market في النص تحت (X=187, Y=96)",
+        tip: "موجود جنب Gordon بتاع الجزم (아이젠) و Alcaster!"
       },
       taxiNpc: { name: "Danger Zone Bullet Taxi (45,000 ميزو)", img: "assets/npcs/danger_taxi.png", where: "واقف أقصى اليمين تحت (X=346, Y=96) ينزلك عند Ice Valley 2 في ثانية" },
       extraNpcs: [
@@ -486,34 +666,64 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "magatia",
-      city: "Magatia (معامل C-2 و 201 و 202 · Lv.55–75)",
+      shortNameAr: "ماجاتيا (معامل C-1/C-2/201) — 마가티아",
+      city: "Magatia (معامل C-1 و C-2 و 201 · Lv.48–81)",
       krCity: "마가티아",
       minimap: "assets/maps/magatia_town_minimap.png",
-      portal: { w: 456, h: 88, x: 286, y: 61, label: "بياع المانا Jerry بره يمين تحت (286,61)" },
+      portal: {
+        w: 456, h: 88, x: 286, y: 61,
+        label: "البوشن (286,61) · الأسلحة (101,61) · المخزن/الجمل (186,59)",
+        pins: [
+          { type: "potion", x: 286, y: 61, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 101, y: 61, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 186, y: 59, shortLabel: "📦 مخزن/جمل", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Jerry (제리 — واقف بره في الشارع يمين تحت!)",
         img: "assets/npcs/npc_jerry.png",
-        where: "واقف بره في الشارع مباشرة يمين تحت (X=286, Y=61) بين نص المدينة ومبنى Alcadno (C-2)!",
-        tip: "أسهل بياع في اللعبة لأنه في طريقك وانت داخل C-2 بالظبط — اشتري مانا ودم واشحن النجمات (충전) وانت ماشي!"
+        where: "واقف بره في الشارع مباشرة يمين تحت (X=286, Y=61) بين نص المدينة ومبنى Alcadno (C-1/C-2)!",
+        tip: "أسهل بياع في اللعبة لأنه في طريقك وانت داخل C-1/C-2 بالظبط — اشتري مانا ودم واشحن النجمات (충전) وانت ماشي!"
       },
-      taxiNpc: { name: "Camel Cab (الجمل للرجوع لـ Ariant / Sahel)", img: "assets/npcs/camel_cab.png", where: "تخرج من أقصى شمال Magatia لـ Sahel 1 تلاقي الجمل فوق يمين" },
+      weaponNpc: {
+        name: "Keol (루이 — Weapon & Armor Shop)",
+        img: "assets/npcs/npc_keol.png",
+        where: "ادخل باب Weapon & Armor Shop شمال تحت في المدينة (X=101, Y=61) ناحية معمل Zenumist!",
+        tip: "تلاقي جواه محل الأسلحة والدروع كامل لو عايز تبيع دروبز أو تشتري سلاح/لبس."
+      },
+      taxiNpc: { name: "Camel Cab (الجمل للرجوع لـ Ariant / Sahel)", img: "assets/npcs/camel_cab.png", where: "اخرج من أقصى شمال Magatia لـ Sahel 1 تلاقي الجمل فوق يمين (X=79) — والمخزن في نص المدينة (X=186)" },
       extraNpcs: [
         { name: "Rosen (로슨)", img: "assets/npcs/npc_rosen.png", role: "المخزن (Storage)", where: "واقف بره في نص المدينة بالظبط (X=186, Y=59)" }
       ]
     },
     {
       id: "herb-town",
-      city: "Herb Town & Mu Lung (كهوف القراصنة Red-Nose 2·3 · Lv.60–75)",
+      shortNameAr: "هيرب تاون (قرية الأعشاب) — 백초마을",
+      city: "Herb Town & Mu Lung (كهوف القراصنة Red-Nose 2·3)",
       krCity: "백초마을 · 무릉",
       minimap: "assets/maps/herb_town_minimap.png",
-      portal: { w: 274, h: 72, x: 135, y: 57, label: "بياع البوشن Lan Ming في النص تحت (135,57)" },
+      portal: {
+        w: 274, h: 72, x: 135, y: 57,
+        label: "البوشن (135,57) · الأسلحة (77,42) · الطائر (116,20)",
+        pins: [
+          { type: "potion", x: 135, y: 57, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 77, y: 42, shortLabel: "🗡️ أسلحة", pos: "bottom" },
+          { type: "taxi", x: 116, y: 20, shortLabel: "🦅 طائر", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Lan Ming (란밍 — Herb Town) و Dalsuk (달숙 — Mu Lung)",
         img: "assets/npcs/npc_lan_ming.png",
         where: "في Herb Town واقف بره في النص تحت (X=135, Y=57)! ولو في Mu Lung ادخل باب Dept Store في النص تحت (X=241)",
         tip: "Lan Ming بيبيع مانا ودم ويشحن النجمات (충전) في ثواني وانت رايح أقصى اليمين لـ Red-Nose Pirates!"
       },
-      taxiNpc: { name: "Crane (في النص فوق X=116 لـ Mu Lung) & Dolphin (أقصى الشمال تحت in00 لـ Aquarium)", img: "assets/npcs/npc_crane.png", where: "الدولفين في الرصيف أقصى الشمال تحت بـ 10k، والطائر Crane فوق في النص الخشب!" },
+      weaponNpc: {
+        name: "Mu Tan (무탄 — بيّاع أسلحة Herb Town)",
+        img: "assets/npcs/npc_mu_tan.png",
+        where: "واقف بره فوق شمال وسط القرية عند (X=77, Y=42)",
+        tip: "لو عايز تبيع دروبز أو تجيب حاجة سريعة قبل ما تطلع بالطائر لـ Mu Lung (الدوجو)."
+      },
+      taxiNpc: { name: "Crane (في النص فوق X=116 لـ Mu Lung) & Dolphin (أقصى الشمال تحت لـ Aquarium)", img: "assets/npcs/npc_crane.png", where: "الدولفين في الرصيف أقصى الشمال تحت بـ 10k، والطائر Crane فوق في النص الخشب!" },
       extraNpcs: [
         { name: "Mr. Gong (공서방)", img: "assets/npcs/npc_mr_gong.png", role: "المخزن في Herb Town", where: "واقف بره يمين تحت (X=188, Y=57)" },
         { name: "Dolphin (돌고래)", img: "assets/npcs/npc_dolphin.png", role: "سريع لـ Aquarium بـ 10k", where: "ادخل الرصيف أقصى الشمال تحت (X=9)" }
@@ -521,15 +731,29 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "aquarium",
+      shortNameAr: "أكواريوم (أعماق البحر) — 아쿠아리움",
       city: "Aquarium (أعماق البحر · Squids Lv.100–122)",
       krCity: "아쿠아리움",
       minimap: "assets/maps/aquarium_minimap.png",
-      portal: { w: 197, h: 94, x: 80, y: 44, label: "المتجر في النص وسط (والدولفين 75,49)" },
+      portal: {
+        w: 197, h: 94, x: 80, y: 44,
+        label: "المتجر بوشن+أسلحة (80,44) · الدولفين (75,49)",
+        pins: [
+          { type: "market", x: 80, y: 44, shortLabel: "🧪🗡️ المتجر", pos: "top" },
+          { type: "taxi", x: 75, y: 49, shortLabel: "🐬 دولفين", pos: "bottom" }
+        ]
+      },
       potionNpc: {
         name: "Oannes (오안네스 — بياع المانا والبوشن)",
         img: "assets/npcs/npc_oannes.png",
         where: "ادخل باب Department Store في النص وسط القرية (X=80, Y=44)",
         tip: "السمك والدولفين والـ Squids قريبين جداً — اشحن نجماتك وهات Mana Elixir من Oannes واخرج أقصى اليمين تحت!"
+      },
+      weaponNpc: {
+        name: "جوه نفس متجر أكواريوم (Department Store)",
+        img: "assets/npcs/npc_oannes.png",
+        where: "ادخل نفس الباب في النص وسط القرية (X=80, Y=44)",
+        tip: "مفيش محل أسلحة منفصل في البحر — لأسلحة لفل 100 استخدم السوق الحر (거래소) أو ليفري."
       },
       taxiNpc: { name: "Dolphin (الدولفين شمال وسط X=75)", img: "assets/npcs/npc_dolphin.png", where: "عايم بره شمال نص القرية (X=75, Y=49) ينقلك بـ 10k لـ Herb Town أو Sharp Unknown!" },
       extraNpcs: [
@@ -538,17 +762,32 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "leafre",
-      city: "Leafre (غابة التنانين والـ Temple of Time و 4th Job · Lv.82–136)",
+      shortNameAr: "ليفري (غابة التنانين) — 리프레",
+      city: "Leafre (غابة التنانين والـ Temple of Time و 4th Job · Lv.94–136)",
       krCity: "리프레",
       minimap: "assets/maps/leafre_minimap.png",
-      portal: { w: 336, h: 102, x: 110, y: 79, label: "باب المتجر شمال تحت (والتاكسي 266,56)" },
+      portal: {
+        w: 336, h: 102, x: 110, y: 79,
+        label: "البوشن (110,79) · الأسلحة (199,32) · التاكسي (266,56)",
+        pins: [
+          { type: "potion", x: 110, y: 79, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "weapon", x: 199, y: 32, shortLabel: "🗡️ أسلحة", pos: "top" },
+          { type: "taxi", x: 266, y: 56, shortLabel: "🚕 تاكسي", pos: "bottom" }
+        ]
+      },
       potionNpc: {
         name: "Sly (슬라이 — بياع البوشن والمانا والشحن)",
         img: "assets/npcs/npc_sly.png",
         where: "ادخل باب Department Store شمال تحت في Leafre (X=110, Y=79)",
         tip: "مهم جداً تشحن نجماتك وتجيب Ginger Ales / Elixirs / Mana قبل ما تطلع Kentaurus أو Newts ☆ أو Temple of Time!"
       },
-      taxiNpc: { name: "Danger Zone Taxi (يمين وسط X=266) & Corba (محطة أقصى اليمين فوق X=322)", img: "assets/npcs/corba.png", where: "Spinel شمال وسط (X=72) لماليزيا، التاكسي يمين وسط، و Corba في المحطة فوق يمين!" },
+      weaponNpc: {
+        name: "Mos (모스 — صانع وبيّاع الأسلحة في ليفري)",
+        img: "assets/npcs/npc_mos.png",
+        where: "واقف بره فوق يمين القرية على المنصة العالية (X=199, Y=32)",
+        tip: "تبيع عنده الدروبز وتصنّع أسلحة التنانين — وللـ Red Craven و Reverse Lampion استخدم السوق (거래소)."
+      },
+      taxiNpc: { name: "Danger Zone Taxi (يمين وسط X=266) & Corba (محطة أقصى اليمين فوق X=322)", img: "assets/npcs/corba.png", where: "Spinel شمال وسط (X=72) لماليزيا، التاكسي يمين وسط (X=266)، و Corba في المحطة فوق يمين!" },
       extraNpcs: [
         { name: "Chief Tatamo (타타모)", img: "assets/npcs/tatamo.png", role: "عمدة Leafre (4th Job + بذور السحر)", where: "في النص وسط القرية (X=164)" },
         { name: "Hellin (헬린)", img: "assets/npcs/hellin.png", role: "مدربة الـ Night Lord (4th Job)", where: "جوه Forest of the Priest (شجرة Antelope فوق يمين)" },
@@ -558,17 +797,31 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       id: "malaysia",
-      city: "Malaysia: Kampung & Trend Zone (مقر Ilbi & GFA 60% · Lv.82–110)",
+      shortNameAr: "ماليزيا (كامبونج وملاهي 3) — 말레이시아",
+      city: "Malaysia: Kampung & Trend Zone (ملاهي 3 · Lv.82–93)",
       krCity: "말레이시아 (캄풍 마을 · 트렌드 존)",
       minimap: "assets/maps/malaysia_kampung_minimap.png",
-      portal: { w: 153, h: 87, x: 33, y: 70, label: "بياع البوشن Ali شمال تحت (33,70)" },
+      portal: {
+        w: 153, h: 87, x: 33, y: 70,
+        label: "البوشن (33,70) · المخزن/الرجوع (105,70)",
+        pins: [
+          { type: "potion", x: 33, y: 70, shortLabel: "🧪 بوشن", pos: "top" },
+          { type: "taxi", x: 105, y: 70, shortLabel: "📦 مخزن/رجوع", pos: "top" }
+        ]
+      },
       potionNpc: {
         name: "Ali (في Kampung شمال تحت X=33) و Chiang (في Trend Zone يمين تحت X=199)",
         img: "assets/npcs/npc_ali.png",
         where: "في قرية Kampung واقف بره شمال تحت (X=33, Y=70) — وفي Trend Zone عند X=199!",
-        tip: "أسهل شحن نجمات (충전) وشراء HP/MP وانت شغال على Baichrola و Gallopera من غير ما تخرج من ماليزيا!"
+        tip: "أسهل شحن نجمات (충전) وشراء HP/MP وانت شغال في ملاهي ماليزيا 3 من غير ما تخرج من ماليزيا!"
       },
-      taxiNpc: { name: "Spinel (للرجوع لأي مدينة بـ 3,000 ميزو)", img: "assets/npcs/spinel.png", where: "موجودة في أول نقطة نزول في Trend Zone Metropolis" },
+      weaponNpc: {
+        name: "مفيش محل أسلحة منفصل في قرية Kampung",
+        img: "assets/npcs/npc_ali.png",
+        where: "بيع دروبزك عند Ali (X=33, Y=70) — للأسلحة استخدم السوق (거래소)!",
+        tip: "في لفل 82–93 كل أسلحتك (코브라스티어 / 캐스터스) بتشتريها من السوق الحر (거래소)."
+      },
+      taxiNpc: { name: "Spinel (للرجوع لأي مدينة بـ 3,000 ميزو)", img: "assets/npcs/spinel.png", where: "امشي شمال لمدينة Trend Zone Metropolis تلاقي Spinel في أول نقطة نزول!" },
       extraNpcs: [
         { name: "Chiang (في Trend Zone)", img: "assets/npcs/npc_chiang.png", role: "متجر Trend Zone", where: "بره يمين تحت في أول ماليزيا (X=199)" }
       ]

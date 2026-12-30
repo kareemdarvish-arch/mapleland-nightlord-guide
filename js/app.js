@@ -459,6 +459,7 @@
     quickHelpQuery: "",
     quickHelpJob: "",
     routeInTownByKey: {},
+    qhTownId: "",
     activeJobId: "job-1",
     jobsShowAllSteps: false,
     taxiFromCity: "lith",
@@ -849,6 +850,52 @@
     if (!p || !p.w || !p.h) return "";
     const W = p.w;
     const H = p.h;
+
+    if (Array.isArray(p.pins) && p.pins.length) {
+      const palette = {
+        potion: { ring: "#10b981", bg: "rgba(5, 150, 105, 0.96)", stroke: "#a7f3d0", label: "🧪 بوشن" },
+        weapon: { ring: "#f59e0b", bg: "rgba(180, 83, 9, 0.96)", stroke: "#fde68a", label: "🗡️ أسلحة" },
+        taxi: { ring: "#38bdf8", bg: "rgba(2, 132, 199, 0.96)", stroke: "#bae6fd", label: "🚕 تاكسي" },
+        market: { ring: "#2dd4bf", bg: "rgba(15, 118, 110, 0.96)", stroke: "#99f6e4", label: "🧪🗡️ بوشن+أسلحة" }
+      };
+      const minDim = Math.min(W, H);
+      const rOuter = Math.max(4.5, Math.min(8.2, minDim * 0.095));
+      const rInner = Math.max(1.9, rOuter * 0.36);
+      const sw = Math.max(1.1, rOuter * 0.22);
+      const fontSize = Math.max(6.2, Math.min(8.8, W * 0.029));
+      const boxH = fontSize + 5.2;
+
+      const pinSvgs = p.pins
+        .map((pin) => {
+          const pal = palette[pin.type] || palette.taxi;
+          const lbl = pin.shortLabel || pal.label;
+          const x = Math.max(3, Math.min(W - 3, pin.x));
+          const y = Math.max(3, Math.min(H - 3, pin.y));
+          const arrowAbove = pin.pos === "bottom" ? false : pin.pos === "top" ? true : y - rOuter - boxH - 4 > 2;
+          const boxW = Math.min(W * 0.44, Math.max(34, lbl.length * fontSize * 0.56 + 10));
+          const bx = Math.max(2, Math.min(W - boxW - 2, x - boxW / 2));
+          const by = arrowAbove
+            ? Math.max(2, y - rOuter - boxH - 5)
+            : Math.min(H - boxH - 2, y + rOuter + 5);
+          const arrowPts = arrowAbove
+            ? `${x},${y - rOuter - 0.8} ${x - 3.6},${y - rOuter - 5.2} ${x + 3.6},${y - rOuter - 5.2}`
+            : `${x},${y + rOuter + 0.8} ${x - 3.6},${y + rOuter + 5.2} ${x + 3.6},${y + rOuter + 5.2}`;
+          return `
+            <g class="city-pin-group city-pin-${esc(pin.type || "taxi")}">
+              <circle cx="${x}" cy="${y}" r="${(rOuter * 1.45).toFixed(1)}" fill="rgba(15,23,42,0.28)" stroke="${pal.stroke}" stroke-width="${(sw * 0.72).toFixed(2)}" stroke-dasharray="2.2 1.6" />
+              <circle cx="${x}" cy="${y}" r="${rOuter.toFixed(1)}" fill="none" stroke="${pal.ring}" stroke-width="${sw.toFixed(2)}" />
+              <circle cx="${x}" cy="${y}" r="${rInner.toFixed(1)}" fill="${pal.stroke}" stroke="#0f172a" stroke-width="${(sw * 0.45).toFixed(2)}" />
+              <polygon points="${arrowPts}" fill="${pal.ring}" stroke="#0f172a" stroke-width="0.6" />
+              <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="3.2" fill="${pal.bg}" stroke="${pal.stroke}" stroke-width="0.85" />
+              <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + boxH - 3.4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="${fontSize.toFixed(1)}" font-weight="900">${esc(lbl)}</text>
+            </g>
+          `;
+        })
+        .join("");
+
+      return `<svg class="wm-overlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${pinSvgs}</svg>`;
+    }
+
     const x = p.x;
     const y = p.y;
     const minDim = Math.min(W, H);
@@ -883,9 +930,17 @@
     if (!src) return "";
     const resolvedSrc = assetSrc(src);
     const portalSvg = buildMinimapPortalSvg(portalObj);
+    const hasMultiPins = Array.isArray(portalObj?.pins) && portalObj.pins.length > 0;
     const noteText = portalObj && portalObj.label ? portalObj.label : "";
-    const capText = noteText ? `${kr} · علامة البوابة: ${noteText}` : `${kr} — اضغط للتكبير`;
+    const capText = noteText ? `${kr} · علامات الخريطة: ${noteText}` : `${kr} — اضغط للتكبير`;
     const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : "";
+    const legendHtml = hasMultiPins
+      ? `<div class="city-pins-legend" aria-label="دليل العلامات على الخريطة">
+          <span class="pin-leg is-potion">🟢 🧪 بيّاع البوشن</span>
+          <span class="pin-leg is-weapon">🟠 🗡️ بيّاع الأسلحة</span>
+          <span class="pin-leg is-taxi">🔵 🚕 التاكسي / المواصلات</span>
+        </div>`
+      : "";
     return `
       <div class="mini-map-thumb" data-src="${esc(resolvedSrc)}" data-title="${esc(prefixLabel)}: ${esc(kr)}" data-caption="${esc(capText)}">
         <div class="mini-map-canvas">
@@ -893,6 +948,7 @@
           ${portalSvg}
         </div>
         <span>${esc(prefixLabel)}: ${esc(kr)} 🔍</span>
+        ${legendHtml}
         ${noteText ? `<span class="portal-target-note">🎯 ${esc(noteText)}</span>` : ""}
       </div>
     `;
@@ -1575,6 +1631,18 @@
                 <span style="color:#a7f3d0;">${esc(tm.potionNpc?.tip)}</span>
               </div>
             </div>
+            ${
+              tm.weaponNpc
+                ? `<div class="city-npc-row weapon-row">
+                    <div class="city-npc-sprite"><img src="${esc(tm.weaponNpc?.img)}" alt="${esc(tm.weaponNpc?.name)}" /></div>
+                    <div class="city-npc-info">
+                      <strong>🗡️ بيّاع الأسلحة (무기점): ${esc(tm.weaponNpc?.name)}</strong>
+                      <span><strong>المكان:</strong> ${esc(tm.weaponNpc?.where)}</span>
+                      <span style="color:#fde68a;">${esc(tm.weaponNpc?.tip)}</span>
+                    </div>
+                  </div>`
+                : ""
+            }
             <div class="city-npc-row taxi-row">
               <div class="city-npc-sprite"><img src="${esc(tm.taxiNpc?.img)}" alt="${esc(tm.taxiNpc?.name)}" /></div>
               <div class="city-npc-info">
@@ -2456,10 +2524,10 @@
             <select id="beginnerTownSelect" class="town-picker-select">
               ${allTowns
                 .map(
-                  (tm) => `<option value="${esc(tm.id)}" ${selectedTown === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+                  (tm) => `<option value="${esc(tm.id)}" ${selectedTown === tm.id ? "selected" : ""}>${esc(tm.shortNameAr || `${tm.krCity} — ${tm.city}`)}</option>`
                 )
                 .join("")}
-              <option value="all" ${selectedTown === "all" ? "selected" : ""}>📚 عرض كل الـ 15 مدينة تحت بعض</option>
+              <option value="all" ${selectedTown === "all" ? "selected" : ""}>📚 عرض كل الـ ${allTowns.length} مدينة تحت بعض</option>
             </select>
           </div>
           <div class="filter-bar">
@@ -2835,10 +2903,10 @@
           <select id="beginnerTownSelect" class="town-picker-select">
             ${allTowns
               .map(
-                (tm) => `<option value="${esc(tm.id)}" ${selectedTown === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+                (tm) => `<option value="${esc(tm.id)}" ${selectedTown === tm.id ? "selected" : ""}>${esc(tm.shortNameAr || `${tm.krCity} — ${tm.city}`)}</option>`
               )
               .join("")}
-            <option value="all" ${selectedTown === "all" ? "selected" : ""}>📚 عرض كل الـ 15 مدينة</option>
+            <option value="all" ${selectedTown === "all" ? "selected" : ""}>📚 عرض كل الـ ${allTowns.length} مدينة</option>
           </select>
         </div>
         <div class="filter-bar">
@@ -4267,11 +4335,11 @@
             </div>
 
             <div class="town-picker-bar">
-              <strong style="color:var(--gold);font-size:0.94rem;">🏪 بيّاع البوشن وشحن النجمات في مدينتك الحالية:</strong>
+              <strong style="color:var(--gold);font-size:0.94rem;">🏙️ اختار اسم المدينة — شوف مكان بيّاع البوشن والأسلحة والتاكسي على الخريطة:</strong>
               <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
                 ${allTowns
                   .map(
-                    (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+                    (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.shortNameAr || `${tm.krCity} — ${tm.city}`)}</option>`
                   )
                   .join("")}
               </select>
@@ -4611,7 +4679,29 @@
     `;
 
     let panelHtml = "";
-    if (activeTab === "messages") {
+    if (activeTab === "cities") {
+      const allTowns = BEGINNER.townMerchants || [];
+      const defaultTownId = LEVEL_GUIDE?.getPlanForExactLevel?.(getEffectiveCurrentLevel())?.bracket?.townId || "kerning";
+      const activeTownId = allTowns.some((t) => t.id === state.qhTownId) ? state.qhTownId : allTowns.some((t) => t.id === defaultTownId) ? defaultTownId : "kerning";
+      state.qhTownId = activeTownId;
+      panelHtml = `
+        <div class="qh-panel">
+          <div class="town-picker-bar" style="margin:0;">
+            <label for="qhTownSelect" style="font-weight:800;font-size:0.9rem;color:#7dd3fc;">🏙️ اختار اسم المدينة:</label>
+            <select id="qhTownSelect" class="town-picker-select" aria-label="اختار اسم المدينة">
+              ${allTowns
+                .map(
+                  (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.shortNameAr || `${tm.krCity} — ${tm.city}`)}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+          <div class="single-city-wrap">
+            ${renderTownMerchantCards([activeTownId])}
+          </div>
+        </div>
+      `;
+    } else if (activeTab === "messages") {
       const q = (state.quickHelpQuery || "").trim().toLowerCase();
       panelHtml = `
         <div class="qh-panel">
@@ -5304,6 +5394,9 @@
         state.myTownId = e.target.value;
         saveUiState();
         renderJourneyView();
+      } else if (e.target.id === "qhTownSelect") {
+        state.qhTownId = e.target.value;
+        renderQuickHelpModalBody();
       } else if (e.target.id === "beginnerTownSelect") {
         state.beginnerTownId = e.target.value;
         state.townQuery = "";
