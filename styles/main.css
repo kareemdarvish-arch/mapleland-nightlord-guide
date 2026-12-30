@@ -5770,6 +5770,63 @@ details.lvl-formula-drawer summary strong {
   white-space: nowrap;
 }
 
+.buy-prio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.buy-prio-badge.is-must {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+.buy-prio-badge.is-free {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+
+.buy-prio-badge.is-recommended {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
+}
+
+.buy-prio-badge.is-optional {
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: #cbd5e1;
+}
+
+.buy-item-row.is-prio-must {
+  border-color: rgba(248, 113, 113, 0.48);
+  background: rgba(127, 29, 29, 0.16);
+}
+
+.buy-item-row.is-prio-free {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.buy-item-row.is-prio-optional {
+  border-color: rgba(148, 163, 184, 0.24);
+  opacity: 0.94;
+}
+
+.gear-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
 .buy-item-sub {
   display: flex;
   flex-wrap: wrap;

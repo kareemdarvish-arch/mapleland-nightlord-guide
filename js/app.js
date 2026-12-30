@@ -959,6 +959,18 @@
     return `<button type="button" class="btn-copy-kr" data-copy-kr="${esc(krText)}" title="اضغط لنسخ الكلمة الكورية وبعدين اعمل Ctrl+V في اللعبة">📋 ${esc(label)}: <span>${esc(krText)}</span></button>`;
   }
 
+  function renderPriorityBadge(priority) {
+    const map = {
+      must: { cls: "is-must", label: "🔴 مهم جداً" },
+      free: { cls: "is-free", label: "🎁 مجاني (كويست / دوجو)" },
+      recommended: { cls: "is-recommended", label: "🟡 مفيد (لو سعره حنين)" },
+      optional: { cls: "is-optional", label: "⚪ اختياري (استنى لو غالي)" }
+    };
+    const info = map[priority];
+    if (!info) return "";
+    return `<span class="buy-prio-badge ${info.cls}">${info.label}</span>`;
+  }
+
   function renderReturnScrollStrip(contextMode = "spot") {
     const title =
       contextMode === "route"
@@ -2753,7 +2765,10 @@
             <div class="gear-card">
               <div class="gear-icon-frame"><img src="${esc(b.icon)}" alt="${esc(b.name)}" class="pixel-art" /></div>
               <div class="gear-info">
-                <span class="gear-slot-tag">لفل ${esc(b.level)} · ${esc(b.slotAr)}</span>
+                <div class="gear-meta-tags">
+                  <span class="gear-slot-tag">لفل ${esc(b.level)} · ${esc(b.slotAr)}</span>
+                  ${renderPriorityBadge(b.priority)}
+                </div>
                 <h4>${esc(cleanKrLabel(b.name) || b.name)}</h4>
                 <p><strong>السعر / المصدر:</strong> ${esc(b.priceAr)}<br/><strong>الفايدة:</strong> ${esc(b.statsAr)}<br/>${esc(b.tipAr)}</p>
                 ${b.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(b.copyKr, "انسخ للبحث في السوق")}</div>` : ""}
@@ -2774,7 +2789,10 @@
             <div class="gear-card">
               <div class="gear-icon-frame"><img src="${esc(c.icon)}" alt="${esc(c.name)}" class="pixel-art" /></div>
               <div class="gear-info">
-                <span class="gear-slot-tag">لفل ${c.level} · ${esc(c.reqDex)}</span>
+                <div class="gear-meta-tags">
+                  <span class="gear-slot-tag">لفل ${c.level} · ${esc(c.reqDex)}</span>
+                  ${renderPriorityBadge(c.priority)}
+                </div>
                 <h4>${esc(cleanKrLabel(c.name) || c.name)}</h4>
                 <p><strong>تجيبه منين:</strong> ${esc(c.source)}<br/>${esc(c.note)}</p>
                 ${c.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(c.copyKr, "انسخ للبحث في السوق")}</div>` : ""}
@@ -2795,7 +2813,10 @@
             <div class="gear-card">
               <div class="gear-icon-frame"><img src="${esc(s.icon)}" alt="${esc(s.name)}" class="pixel-art" /></div>
               <div class="gear-info">
-                <span class="gear-slot-tag">لفل ${s.level} · ${esc(s.att)}</span>
+                <div class="gear-meta-tags">
+                  <span class="gear-slot-tag">لفل ${s.level} · ${esc(s.att)}</span>
+                  ${renderPriorityBadge(s.priority)}
+                </div>
                 <h4>${esc(cleanKrLabel(s.name) || s.name)}</h4>
                 <p>${esc(s.advice)}</p>
                 ${s.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(s.copyKr, "انسخ للبحث في السوق")}</div>` : ""}
@@ -3792,11 +3813,12 @@
             ${buyItemsList
               .map(
                 (it) => `
-              <div class="buy-item-row">
+              <div class="buy-item-row ${it.priority ? `is-prio-${esc(it.priority)}` : ""}">
                 <img src="${esc(it.icon)}" alt="${esc(it.nameAr)}" class="pixel-art buy-item-icon" />
                 <div class="buy-item-meta">
                   <div class="buy-item-top">
                     <span class="buy-slot-tag">${esc(it.slotAr)}</span>
+                    ${renderPriorityBadge(it.priority)}
                     <strong>${esc(it.nameAr)}</strong>
                   </div>
                   <div class="buy-item-sub">
