@@ -104,8 +104,6 @@ window.NL_ALL_JOBS = {
           mapKr: "커닝시티 → 도둑의 아지트",
           mainImg: "assets/ui/guide_job1_kerning_bar.png",
           mainCaption: "خريطة وسط كيرنينج المصوّرة: ① باب البار للتحول ← ② محل الأسلحة ← ③ صيدلية النجوم ← ④ التاكسي الأبيض",
-          subImg: "assets/maps/kerning_city_render.jpg",
-          subCaption: "شكل شارع مدينة كيرنينج (커닝시티) جوه اللعبة — باب البار يمين تحت (X=249)",
           minimapImg: "assets/maps/kerning_city_minimap.png",
           portal: { w: 344, h: 125, x: 249, y: 87, label: "باب البار (도둑의 아지트) يمين تحت X=249" },
           bullets: [
@@ -258,8 +256,6 @@ window.NL_ALL_JOBS = {
         {
           title: "3. أقصى شمال كيرنينج والتسلق لأعلى قمة في العمارة (북쪽공사장)",
           mapKr: "커닝시티 (أقصى الشمال X=19) → 북쪽공사장 (أعلى نقطة فوق)",
-          mainImg: "assets/maps/north_construction_render.jpg",
-          mainCaption: "خريطة العمارة الشمالية (북쪽공사장): اطلع بالحبال والسلالم لفوق خالص عند أعلى منصة فوق عامود النور!",
           minimapImg: "assets/maps/north_construction_minimap.png",
           portal: { w: 201, h: 125, x: 95, y: 20, label: "مدرب الامتحان فوق في أعلى نقطة بالنص/الشمال (فوق عامود النور!)" },
           items: [
@@ -492,8 +488,6 @@ window.NL_ALL_JOBS = {
         {
           title: "6. الصخرة المقدسة «성스러운 돌»: حل الـ 5 أسئلة بالكوري والترقية لـ «허밋»!",
           mapKr: "설원의 성지 (성스러운 돌) → 엘나스 아레크 (3차 전직: 허밋!)",
-          mainImg: "assets/maps/holy_ground_render.jpg",
-          mainCaption: "خريطة (설원의 성지): انزل للقاع عند الصخرة المقدسة (성스러운 돌) — وافتح حلال الأسئلة في موقعنا قبل ما تجاوب!",
           minimapImg: "assets/maps/holy_ground_minimap.png",
           portal: { w: 72, h: 131, x: 35, y: 115, label: "الصخرة المقدسة في القاع تحت (X=35, Y=115)" },
           items: [

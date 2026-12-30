@@ -1339,7 +1339,7 @@
   }
 
   function renderSpotCard(stage, spot, isSolo) {
-    const hasTwo = Boolean(spot.render && spot.minimap);
+    const hasTwo = false;
     const mobsHtml = (spot.mobSprites || []).length
       ? `
         <div style="padding:10px 16px 0;">
@@ -1380,9 +1380,8 @@
           <span class="map-badge ${getBadgeClass(spot.badgeType)}" style="font-size:0.84rem;padding:4px 12px;">${esc(spot.badge)}</span>
         </div>
 
-        <div class="map-media-grid ${hasTwo ? "two-col" : ""}">
-          ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name) : ""}
-          ${spot.minimap ? renderFigure(spot.minimap, `الـ Minimap اللي فوق شمال الشاشة: ${spot.krName}`, `${spot.name} minimap`, `${spot.name} — Minimap`, "is-pixel-minimap") : ""}
+        <div class="map-media-grid">
+          ${spot.render ? renderFigure(spot.render, `شكل الخريطة الكبير: ${spot.krName}`, spot.name, spot.name) : spot.minimap ? renderFigure(spot.minimap, `شكل الخريطة: ${spot.krName}`, spot.name, spot.name) : ""}
         </div>
 
         ${mobsHtml}
@@ -1832,7 +1831,7 @@
       mediaList.push(renderFigure(stepObj.subImg, stepObj.subCaption || stepObj.title, stepObj.title, stepObj.title));
     }
     if (stepObj.minimapImg) {
-      mediaList.push(renderMiniMapThumb(stepObj.minimapImg, "الخريطة الصغيرة فوق عالشمال", stepObj.mapKr || stepObj.title, stepObj.title, stepObj.portal));
+      mediaList.push(renderMiniMapThumb(stepObj.minimapImg, "📍 مكان البوابة / الشخصية على الخريطة", stepObj.mapKr || stepObj.title, stepObj.title, stepObj.portal));
     }
 
     return `
@@ -3095,7 +3094,7 @@
         </div>
 
         ${visualsHtml}
-        ${st.minimapImg ? `<div style="margin:12px 0;">${renderFigure(st.minimapImg, `الخريطة الصغيرة فوق عالشمال: ${st.krHeadline}`, st.title, st.title, "is-pixel-minimap")}</div>` : ""}
+        ${st.minimapImg && !(st.visuals || []).some((v) => String(v.src || "").includes("assets/maps/")) ? `<div style="margin:12px 0;">${renderFigure(st.minimapImg, `شكل الخريطة: ${st.krHeadline}`, st.title, st.title)}</div>` : ""}
         ${npcsHtml}
         ${st.menuPick ? renderMenuPickBox(st.menuPick) : ""}
         ${st.arrivedCity ? renderCityArrivalBanner(st.arrivedCity) : ""}
@@ -3996,8 +3995,7 @@
           }
 
           <div class="job-step-media-grid" style="margin:0 0 14px;">
-            ${renderFigure(br.renderImg, `🖼️ شكل الخريطة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
-            ${renderFigure(br.minimapImg, `🧭 الخريطة الصغيرة فوق عالشمال — طابق الكلمة الكوري: ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}
+            ${renderFigure(br.renderImg || br.minimapImg, `🖼️ شكل الخريطة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
           </div>
 
           <div class="mob-strip" style="padding:0;margin-bottom:12px;">

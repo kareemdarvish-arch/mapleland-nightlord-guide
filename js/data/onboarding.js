@@ -125,7 +125,6 @@ window.NL_ONBOARDING = (() => {
         { src: "assets/maps/snail_field_render.jpg", caption: "شكل حقول القواقع: اضرب القواقع بـ (Ctrl) ولمّ الفلوس والصدف بـ (Z) وامشي دايماً يمين" },
         { src: "assets/ui/guide_stat_s_window.png", caption: "كل ما تطلع لفل: دوس (S) وحط نقطك في DEX لحد ما توصل 25 بالظبط!" }
       ],
-      minimapImg: "assets/maps/snail_field_minimap.png",
       npcCards: [
         { img: "assets/mobs/snail.png", name: "قوقع أخضر (달팽이 Lv.1)", note: "ضربة واحدة بزرار Ctrl" },
         { img: "assets/mobs/blue_snail.png", name: "قوقع أزرق (파란달팽이 Lv.2)", note: "امشي يمين واضربه" },
@@ -145,8 +144,7 @@ window.NL_ONBOARDING = (() => {
       krHeadline: "암허스트 → العمدة 루카스 ← 루카스의 추천서",
       arrivedCity: { ar: "قرية أمهيرست على الجزيرة", kr: "암허스트" },
       visuals: [
-        { src: "assets/maps/amherst_render.jpg", caption: "شكل قرية أمهيرست (암허스트) — متشتريش دروع هنا، خد الجواب وكمل أقصى اليمين!" },
-        { src: "assets/maps/maple_amherst_minimap.png", caption: "الخريطة الصغيرة فوق شمال الشاشة: البنت ماريا والعمدة لوكاس في نص القرية والمخرج أقصى اليمين" }
+        { src: "assets/maps/amherst_render.jpg", caption: "شكل قرية أمهيرست (암허스트) — متشتريش دروع هنا، خد الجواب وكمل أقصى اليمين!" }
       ],
       npcCards: [
         { img: "assets/npcs/npc_maria.png", name: "ماريا (마리아 — في النص)", note: "توصيل جواب سريع" },
@@ -168,8 +166,7 @@ window.NL_ONBOARDING = (() => {
       krHeadline: "사우스페리 → القبطان 샹크스 (#1 예) → 리스항구",
       arrivedCity: { ar: "ميناء ساوث بيري", kr: "사우스페리" },
       visuals: [
-        { src: "assets/maps/maple_southperry_render.png", caption: "شكل ميناء ساوث بيري والمركب الكبيرة أقصى اليمين — اقف جنب القبطان شانكس أول ما توصل لفل 10" },
-        { src: "assets/maps/maple_southperry_minimap.png", caption: "الخريطة الصغيرة لميناء ساوث بيري: بيجز في الوسط والقبطان شانكس أقصى اليمين عند المركب" }
+        { src: "assets/maps/maple_southperry_render.png", caption: "شكل ميناء ساوث بيري والمركب الكبيرة أقصى اليمين — اقف جنب القبطان شانكس أول ما توصل لفل 10" }
       ],
       npcCards: [
         { img: "assets/mobs/red_snail.png", name: "قوقع أحمر (빨간달팽이 Lv.4)", note: "اضربه قبل الميناء لحد Lv.10" },
