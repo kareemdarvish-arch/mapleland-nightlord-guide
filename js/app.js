@@ -3773,7 +3773,7 @@
         }
         return `<button type="button" class="exact-lvl-pill ${hasBuy ? "has-buy" : ""} ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}" title="لفل ${l} ← ${l + 1}: ${esc(lt.avgAr)} (بكوبون 2x: ${esc(lt.avg2xAr)})${hasBuy ? " · 🛒 فيه حزام/دروع/تجهيز!" : ""}">
           <span class="pill-time-top">⏱ ${esc(lt.avgShortAr)}</span>
-          <span class="pill-lvl-main">Lv.${l}${buyDot}</span>
+          <span class="pill-lvl-main">${l === 0 ? "Lv.0" : `<bdi dir="ltr">${l}→${l + 1}</bdi>`}${buyDot}</span>
           <span class="pill-time-2x">⚡2x: ${esc(lt.avg2xShortAr)}</span>
         </button>`;
       })
@@ -4049,12 +4049,62 @@
 
           ${
             plan.timeEst
-              ? `
+              ? (() => {
+                  const stageRows =
+                    typeof LEVEL_GUIDE.getBracketLevelTimes === "function" ? LEVEL_GUIDE.getBracketLevelTimes(br) : [];
+                  const totalBrExp = stageRows.reduce((acc, r) => acc + (Number(r.expNeeded) || 0), 0);
+                  const totalBrKills = stageRows.reduce((acc, r) => acc + (Number(r.killsNeeded) || 0), 0);
+                  const brStartLbl = Math.max(1, br.min);
+                  const rowsHtml = stageRows
+                    .map(
+                      (r) => `
+                        <tr class="${r.lvl === curLvlInBracket ? "is-cur-lvl-row" : ""}">
+                          <td><button type="button" class="lvl-row-jump-btn" data-exact-lvl="${r.lvl}"><bdi dir="ltr">Lv.${r.lvl} → ${r.lvl + 1}</bdi></button></td>
+                          <td><bdi dir="ltr">${esc(r.expNeededFmt)}</bdi></td>
+                          <td class="lvl-td-1x"><strong>${esc(r.avgAr)}</strong></td>
+                          <td class="lvl-td-2x">${esc(r.avg2xAr)}</td>
+                          <td><bdi dir="ltr">~${esc(r.killsNeededFmt)}</bdi></td>
+                        </tr>
+                      `
+                    )
+                    .join("");
+                  return `
             <details class="lvl-formula-drawer">
               <summary>
-                <span>⏱ لفل ${curLvlInBracket}: <strong>${esc(plan.timeEst.avgAr)}</strong> · ⚡ 2x: <strong>${esc(plan.timeEst.avg2xAr)}</strong> · المرحلة: <strong>${esc(plan.timeEst.bracketAvgAr)}</strong></span>
-                <span class="lvl-formula-more">عرض الحسبة ▾</span>
+                <span>⏱️ من لفل <strong>${curLvlInBracket} ← ${curLvlInBracket + 1}</strong>: <strong class="lvl-eta-hl">${esc(plan.timeEst.avgAr)}</strong> · ⚡ <bdi dir="ltr">2x</bdi>: <strong class="lvl-eta-2x">${esc(plan.timeEst.avg2xAr)}</strong> · 💀 ~<bdi dir="ltr">${esc(plan.timeEst.killsNeededFmt)}</bdi> قتلة</span>
+                <span class="lvl-formula-more">📊 جدول كل لفل (${brStartLbl} ← ${br.leaveAtLevel}) + الحسبة ▾</span>
               </summary>
+              ${
+                stageRows.length
+                  ? `
+                <div class="lvl-breakdown-table-wrap">
+                  <table class="lvl-breakdown-table">
+                    <thead>
+                      <tr>
+                        <th>اللفل</th>
+                        <th>الخبرة (EXP)</th>
+                        <th>الوقت العادي (1x)</th>
+                        <th>بكوبون 2x</th>
+                        <th>القتلات</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${rowsHtml}
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td>📦 إجمالي المرحلة (${brStartLbl} ← ${br.leaveAtLevel})</td>
+                        <td><bdi dir="ltr">${esc(totalBrExp.toLocaleString("en-US"))}</bdi></td>
+                        <td class="lvl-td-1x"><strong>${esc(plan.timeEst.bracketAvgAr)}</strong></td>
+                        <td class="lvl-td-2x">${esc(plan.timeEst.bracketAvg2xAr)}</td>
+                        <td><bdi dir="ltr">~${esc(totalBrKills.toLocaleString("en-US"))}</bdi></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              `
+                  : ""
+              }
               <div class="lvl-time-formula-box" style="margin:8px 0 0;">
                 <div class="lvl-tf-metrics">
                   <span class="lvl-tf-chip is-normal">⏱️ متوسط وقت لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: <strong>${esc(plan.timeEst.avgAr)}</strong></span>
@@ -4071,7 +4121,8 @@
                 }
               </div>
             </details>
-          `
+          `;
+                })()
               : ""
           }
 
@@ -4440,6 +4491,7 @@
       return;
     }
     const lvl = getEffectiveCurrentLevel();
+    const nextLvlEst = lvl >= 1 && lvl <= 135 && typeof LEVEL_GUIDE.getTimeForLevel === "function" ? LEVEL_GUIDE.getTimeForLevel(lvl) : null;
     const to128 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 128);
     const to130 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 130);
     const to136 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 136);
@@ -4500,6 +4552,7 @@
         <summary class="goal-cd-summary">
           <span class="goal-cd-sum-title">⏳ من <span class="kr-tag">Lv.${lvl}</span>:</span>
           <div class="goal-cd-sum-chips">
+            ${nextLvlEst ? `<span class="goal-sum-chip is-next-lvl">⏱️ لفل ${lvl} ← ${lvl + 1}: <strong>${esc(nextLvlEst.avgAr)}</strong> <small>(2x: ${esc(nextLvlEst.avg2xShortAr)})</small></span>` : ""}
             <span class="goal-sum-chip is-mid">🔥 128: <strong>${to128.reached ? "✅ وصلت!" : esc(to128.normalAr)}</strong></span>
             <span class="goal-sum-chip">🎯 130: <strong>${to130.reached ? "✅ وصلت!" : esc(to130.normalAr)}</strong></span>
             <span class="goal-sum-chip is-max">👑 136: <strong>${to136.reached ? "✅ وصلت!" : esc(to136.normalAr)}</strong></span>
@@ -4508,6 +4561,11 @@
           <span class="goal-cd-toggle-hint">التفاصيل و 2x ▾</span>
         </summary>
         <div class="goal-cd-expanded">
+          ${
+            nextLvlEst
+              ? `<div class="goal-next-lvl-banner">⏱️ <strong>الوقت التقريبي لرفع لفلك الحالي (${lvl} ← ${lvl + 1}):</strong> <strong class="lvl-eta-hl">${esc(nextLvlEst.avgAr)}</strong> · ⚡ بكوبون <bdi dir="ltr">2x</bdi>: <strong class="lvl-eta-2x">${esc(nextLvlEst.avg2xAr)}</strong> · 💀 ~<bdi dir="ltr">${esc(nextLvlEst.killsNeededFmt)}</bdi> قتلة (<bdi dir="ltr">${esc(nextLvlEst.expNeededFmt)} EXP</bdi>)</div>`
+              : ""
+          }
           <div class="goal-cd-grid">
             ${renderGoalCard(to128, "🔥", "is-mid")}
             ${renderGoalCard(to130, "🎯", "")}

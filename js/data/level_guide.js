@@ -1408,10 +1408,20 @@ window.NL_LEVEL_GUIDE = (() => {
   function formatDurationAr(totalMins) {
     if (totalMins < 0.75) return "أقل من دقيقة";
     const m = Math.max(1, Math.round(totalMins));
-    if (m < 60) return `${m} دقيقة`;
+    if (m < 60) {
+      if (m === 1) return "دقيقة واحدة";
+      if (m === 2) return "دقيقتين";
+      if (m <= 10) return `${m} دقائق`;
+      return `${m} دقيقة`;
+    }
     const h = Math.floor(m / 60);
     const rem = m % 60;
-    if (rem === 0) return h === 1 ? "ساعة واحدة" : `${h} ساعات`;
+    if (rem === 0) {
+      if (h === 1) return "ساعة واحدة";
+      if (h === 2) return "ساعتين";
+      if (h <= 10) return `${h} ساعات`;
+      return `${h} ساعة`;
+    }
     return `${h}س ${rem}د`;
   }
 
@@ -1524,6 +1534,18 @@ window.NL_LEVEL_GUIDE = (() => {
     const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
     const br = LEVEL_BRACKETS.find((b) => lvl >= b.min && lvl <= b.max) || LEVEL_BRACKETS[0];
     return getEstimatedTimeForLevelAndBracket(lvl, br);
+  }
+
+  function getBracketLevelTimes(br) {
+    if (!br) return [];
+    const startL = Math.max(1, br.min);
+    const endL = Math.min(136, br.max);
+    const rows = [];
+    for (let l = startL; l <= endL; l += 1) {
+      const est = getEstimatedTimeForLevelAndBracket(l, br);
+      if (est) rows.push(est);
+    }
+    return rows;
   }
 
   function getRemainingTimeToTarget(rawFromLvl, rawTargetLvl) {
@@ -1678,6 +1700,7 @@ window.NL_LEVEL_GUIDE = (() => {
     getChapterIdForLevel,
     getChapterById,
     getTimeForLevel,
+    getBracketLevelTimes,
     getRemainingTimeToTarget,
     getPlanForExactLevel
   };
