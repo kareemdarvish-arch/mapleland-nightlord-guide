@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_UI_KEY = "nl_ml20_ui_v4";
-  const ASSET_VER = "hd1";
+  const ASSET_VER = "hd2";
 
   function assetSrc(src) {
     if (!src || typeof src !== "string") return "";
@@ -3787,38 +3787,126 @@
               : ""
           }
 
+          ${(() => {
+            const spBadgeAr =
+              curLvlInBracket <= 1
+                ? "لسه مفيش SP"
+                : curLvlInBracket <= 7
+                ? "+1 نقطة مبتدئ (SP)"
+                : curLvlInBracket <= 9
+                ? "مفيش SP (كمّل لـ 10)"
+                : curLvlInBracket === 10 || curLvlInBracket === 30 || curLvlInBracket === 70 || curLvlInBracket === 120
+                ? "+1 نقطة ترقية (SP)"
+                : "+3 نقط مهارة (SP)";
+            const howTxt = String(plan.skill.howToUse || "");
+            const isPassiveSkill = /تلقائي|مبتتسحبش|مش محتاجة زرار/.test(howTxt);
+            const skillTypeBadge = isPassiveSkill
+              ? `<span class="skill-type-pill is-passive">🛡️ تلقائية (شغالة لوحدها)</span>`
+              : `<span class="skill-type-pill is-active">🖱️ نشطة (اسحبها عالكيبورد)</span>`;
+            const boardImg = ch.skillBoardImg || "assets/ui/guide_skills_job1.png";
+            return `
           <div class="smart-lvl-grid">
-            <div class="smart-lvl-card">
+            <div class="smart-lvl-card is-skill-card">
               <div class="smart-lvl-card-head">
-                <span>⚡ 1. مهارة لفل ${curLvlInBracket} [K]</span>
-                <span class="kr-tag">${esc(plan.skill.tabKr)}</span>
-              </div>
-              <div class="smart-lvl-card-body">
-                <img src="${esc(plan.skill.icon)}" alt="${esc(plan.skill.arName)}" class="pixel-art" />
-                <div>
-                  <strong>${esc(plan.skill.krName)} (${esc(plan.skill.arName)})</strong>
-                  <p>${esc(plan.skill.actionNow)}</p>
+                <div class="smart-head-key-group">
+                  <kbd class="kbd-key-hero is-k" title="اضغط حرف K في الكيبورد">K</kbd>
+                  <div>
+                    <div class="smart-head-title">1. نقط المهارات (Skill Points)</div>
+                    <div class="smart-head-meta">
+                      <span class="sp-count-pill">${esc(spBadgeAr)}</span>
+                      <span class="kr-tag">${esc(plan.skill.tabKr)}</span>
+                    </div>
+                  </div>
                 </div>
+              </div>
+
+              <div class="skill-steps-strip">
+                <span>① دوس <kbd class="kbd-key-inline is-k">K</kbd></span>
+                <span class="step-arr">←</span>
+                <span>② تاب <strong>${esc(plan.skill.tabKr.split(" ")[0])}</strong></span>
+                <span class="step-arr">←</span>
+                <span>③ دوس <strong>[+]</strong> اللي بينوّر</span>
+              </div>
+
+              <div class="smart-lvl-card-body">
+                <img src="${esc(assetSrc(plan.skill.icon))}" alt="${esc(plan.skill.arName)}" class="skill-hero-icon" />
+                <div class="skill-body-copy">
+                  <div class="skill-title-row">
+                    <strong>${esc(plan.skill.krName)}</strong>
+                    <span class="skill-ar-sub">(${esc(plan.skill.arName)})</span>
+                  </div>
+                  ${skillTypeBadge}
+                </div>
+              </div>
+
+              <div class="skill-action-box">
+                <span class="skill-box-lbl">✅ تعمل إيه في لفل ${curLvlInBracket}؟</span>
+                <p>${esc(plan.skill.actionNow)}</p>
+              </div>
+
+              ${
+                howTxt
+                  ? `<div class="skill-how-box">
+                      <span class="skill-box-lbl">💡 إزاي تستعملها؟</span>
+                      <p>${esc(howTxt)}</p>
+                    </div>`
+                  : ""
+              }
+
+              <div class="smart-card-quick-actions">
+                <button type="button" class="btn-card-guide" data-open-img="assets/ui/guide_skill_k_keyboard.png" data-open-title="شاشة المهارات [K] والكيبورد بالصور" data-open-caption="اضغط K ← اختار التاب ← دوس زرار [+] اللي بينوّر ← اسحب المهارة النشطة بالماوس على الكيبورد">🖼️ شكل شاشة [K] بالصور</button>
+                <button type="button" class="btn-card-guide is-secondary" data-open-img="${esc(boardImg)}" data-open-title="جدول مهارات المرحلة بالصور" data-open-caption="ترتيب توزيع نقط المهارات [K] في المرحلة دي خطوة بخطوة">📋 جدول مهارات المرحلة</button>
               </div>
             </div>
 
-            <div class="smart-lvl-card">
+            <div class="smart-lvl-card is-stat-card">
               <div class="smart-lvl-card-head">
-                <span>📊 2. نقط لفل ${curLvlInBracket} [S]</span>
-                <span class="kr-tag">${esc(plan.stats.dexTarget)}</span>
-              </div>
-              <div class="smart-lvl-card-body">
-                <div class="smart-stat-badge">📊<span>[S]</span></div>
-                <div>
-                  <strong>${esc(plan.stats.headline)}</strong>
-                  <p>${esc(plan.stats.detail)}</p>
-                  ${inlineEvPlan && inlineEvPlan.statSynergyAr ? `<p class="event-stat-synergy">${esc(inlineEvPlan.statSynergyAr)}</p>` : ""}
+                <div class="smart-head-key-group">
+                  <kbd class="kbd-key-hero is-s" title="اضغط حرف S في الكيبورد">S</kbd>
+                  <div>
+                    <div class="smart-head-title">2. نقط القوة (Stat Points)</div>
+                    <div class="smart-head-meta">
+                      <span class="ap-count-pill">+5 نقط (AP)</span>
+                      <span class="kr-tag">${esc(plan.stats.dexTarget)}</span>
+                    </div>
+                  </div>
                 </div>
+              </div>
+
+              ${
+                plan.stats.autoAssign
+                  ? `<div class="auto-assign-spotlight">
+                      <div class="auto-assign-btn-wrap">
+                        <span class="auto-assign-glow-btn">✨ 자동배분 <small>التوزيع التلقائي</small></span>
+                        <span class="auto-assign-pointer">👆 اضغط ده!</span>
+                      </div>
+                      <div class="auto-assign-copy">
+                        <strong>أسهل وأضمن طريقة: دوس على الزرار اللي بينوّر في شاشة <kbd class="kbd-key-inline is-s">S</kbd>!</strong>
+                        <span>هيوزّعلك الـ 5 نقط تلقائياً صح بين LUK و DEX بضغطة واحدة ومن غير ما يلمس STR أو INT أبداً.</span>
+                      </div>
+                    </div>`
+                  : `<div class="auto-assign-spotlight is-island">
+                      <div class="auto-assign-copy">
+                        <strong>⚠️ استثناء جزيرة المبتدئين (قبل لفل 10):</strong>
+                        <span>دوس <kbd class="kbd-key-inline is-s">S</kbd> وزوّد <strong>DEX (민첩)</strong> يدوي بسهم ▲ لحد رقم <strong>25 بالظبط</strong> عشان مدرب الحرامية يحوّلك! ومن أول لفل 10 هتدوس على الزرار اللي بينوّر <strong>✨ 자동배분</strong> يوزّع تلقائي.</span>
+                      </div>
+                    </div>`
+              }
+
+              <div class="stat-detail-note">
+                <p>${esc(plan.stats.detail)}</p>
+                ${inlineEvPlan && inlineEvPlan.statSynergyAr ? `<p class="event-stat-synergy">${esc(inlineEvPlan.statSynergyAr)}</p>` : ""}
+              </div>
+
+              <div class="smart-card-quick-actions">
+                <button type="button" class="btn-card-guide is-stat" data-open-img="assets/ui/guide_stat_s_window.png" data-open-title="شاشة النقط [S] والزرار اللي بينوّر 자동배분" data-open-caption="اضغط S ← ودوس على الزرار اللي بينوّر «자동배분» للتوزيع التلقائي الصحيح (وقبل لفل 10 DEX لـ 25 يدوي)">🖼️ مكان الزرار اللي بينوّر في [S]</button>
               </div>
             </div>
 
             ${smartBuyCardHtml}
           </div>
+          `;
+          })()}
 
           <div class="hunt-tab-cta">
             ${
@@ -3991,7 +4079,7 @@
         <details id="drawer-skills" class="smart-on-demand-drawer">
           <summary>
             <div>
-              <span>📈 لوحة مهارات [K] وشاشة توزيع النقط [S] الكاملة بالصور (اضغط للفتح)</span>
+              <span>📈 لوحة مهارات <kbd class="kbd-key-inline is-k">K</kbd> وشاشة توزيع النقط <kbd class="kbd-key-inline is-s">S</kbd> والزرار اللي بينوّر <strong style="color:#fde047;">자동배분</strong> (اضغط للفتح)</span>
               <span class="tier-summary-sub">لو نسيت شكل الشاشة الكوري أو الترتيب العام للتخصص من لفل ${br.min} لـ ${br.max}</span>
             </div>
           </summary>
@@ -4730,6 +4818,15 @@
           if (src) {
             openImageLightbox(src, miniThumb.dataset.title, miniThumb.dataset.caption);
           }
+        }
+        return;
+      }
+
+      const openImgBtn = e.target.closest("[data-open-img]");
+      if (openImgBtn) {
+        const src = openImgBtn.dataset.openImg;
+        if (src) {
+          openImageLightbox(src, openImgBtn.dataset.openTitle || "معاينة الدليل", openImgBtn.dataset.openCaption || "");
         }
         return;
       }
