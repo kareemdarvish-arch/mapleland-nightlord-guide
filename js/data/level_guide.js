@@ -265,8 +265,8 @@ window.NL_LEVEL_GUIDE = (() => {
       spotKr: "돼지 농장 ☆ (جوه 헤네시스 동쪽풀숲)",
       routeId: "rt-1-hen-pig",
       chainKey: "rt-1-pigbeach",
-      renderImg: "assets/maps/pig_beach_render.png",
-      minimapImg: "assets/maps/pig_beach_minimap.png",
+      renderImg: "assets/maps/pig_farm_render.png",
+      minimapImg: "assets/maps/pig_farm_minimap.png",
       mobs: [
         { ar: "خنزير عادي", kr: "돼지 (Lv.7)", img: "assets/mobs/pig.png" },
         { ar: "خنزير بفيونكة حمرا", kr: "리본돼지 (Lv.10)", img: "assets/mobs/ribbon_pig.png" }

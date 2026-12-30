@@ -250,7 +250,7 @@ window.NL_STAGES = [
           badge: "🥇 السولو #1 (10→21)",
           badgeType: "primary",
           render: "assets/maps/hhg1_render.png",
-          minimap: "assets/maps/pig_beach_minimap.png",
+          minimap: "assets/maps/pig_farm_minimap.png",
           mobSprites: [
             { name: "Slime", krName: "슬라임 (Lv.6)", img: "assets/mobs/slime.png", dropNote: "ون شوت من لفل 10" },
             { name: "Orange Mushroom", krName: "주황버섯 (Lv.8)", img: "assets/mobs/orange_mushroom.png", dropNote: "40k–65k EXP/ساعة" },
@@ -450,7 +450,7 @@ window.NL_STAGES = [
             {
               fromKr: "헤네시스 동쪽풀숲 → 돼지 농장 ☆", fromEn: "East Grass → Pig Farm ☆",
               fromMinimap: "assets/maps/henesys_east_grass_minimap.png",
-              toMinimap: "assets/maps/pig_beach_minimap.png",
+              toMinimap: "assets/maps/pig_farm_minimap.png",
               fromPortal: { w: 151, h: 69, x: 95, y: 20, label: "بوابة النجمة الصفرا ☆ فوق في النص ↑" },
               portalHint: "نط فوق في النص عند بوابة النجمة ☆ واضغط (↑)",
               toKr: "돼지 농장 (☆)", toEn: "Henesys Pig Farm ☆",
