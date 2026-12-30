@@ -3238,7 +3238,13 @@
 
         const connectorHtml =
           i < chain.length - 1
-            ? `<div class="route-step-connector" aria-hidden="true"><span>⬇️ الخطوة اللي بعدها</span></div>`
+            ? `<div class="route-step-connector" aria-hidden="true">
+                <span class="route-arrow-label">الخطوة اللي بعدها</span>
+                <svg class="route-down-arrow-svg" viewBox="0 0 64 56" width="64" height="56" focusable="false">
+                  <path d="M32 4 L32 36" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                  <path d="M14 26 L32 48 L50 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>`
             : "";
 
         return `
@@ -3277,7 +3283,13 @@
       const destKr = cleanKrLabel(lastVSt.toKr) || br?.spotKr || "";
       const destCopyKr = destKr.split("·")[0].replace("☆", "").trim();
       finalArrivalHtml = `
-        <div class="route-step-connector is-goal" aria-hidden="true"><span>🎯 الوصول للخريطة المطلوبة!</span></div>
+        <div class="route-step-connector is-goal" aria-hidden="true">
+          <span class="route-arrow-label">🎯 الوصول للخريطة المطلوبة!</span>
+          <svg class="route-down-arrow-svg" viewBox="0 0 64 56" width="64" height="56" focusable="false">
+            <path d="M32 4 L32 36" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+            <path d="M14 26 L32 48 L50 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
         <article class="route-gallery-card is-goal">
           <div class="route-gallery-head">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">

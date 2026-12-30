@@ -6466,7 +6466,7 @@ img {
    V24 VERTICAL STACKED ROUTE MAPS (ALL IMAGES + TEXT BELOW)
    ============================================================ */
 .route-all-maps-gallery {
-  gap: 10px;
+  gap: 4px;
 }
 
 .route-gallery-card {
@@ -6491,26 +6491,44 @@ img {
 
 .route-step-connector {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 2px 0;
+  gap: 2px;
+  padding: 6px 0;
+  color: #38bdf8;
 }
 
-.route-step-connector span {
+.route-arrow-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 16px;
+  padding: 3px 12px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: #bae6fd;
   background: rgba(14, 165, 233, 0.14);
   border: 1px solid rgba(56, 189, 248, 0.42);
 }
 
-.route-step-connector.is-goal span {
+.route-down-arrow-svg {
+  display: block;
+  width: 46px;
+  height: 42px;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
+}
+
+.route-step-connector.is-goal {
+  color: #10b981;
+}
+
+.route-step-connector.is-goal .route-arrow-label {
   color: #a7f3d0;
   background: rgba(16, 185, 129, 0.16);
   border-color: rgba(16, 185, 129, 0.55);
+}
+
+.route-step-connector.is-goal .route-down-arrow-svg {
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.6));
 }
