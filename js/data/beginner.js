@@ -57,7 +57,7 @@ window.NL_BEGINNER_GUIDE = {
     { key: "1", img: "assets/items/potion_white.png", label: "بوشن الدم (HP)", kr: "하얀 포션" },
     { key: "2", img: "assets/items/potion_mana_elixir.png", label: "بوشن المانا (MP)", kr: "마나 엘릭서" },
     { key: "3", img: "assets/items/all_cure.png", label: "علاج السم والسيلينس", kr: "만병통치약" },
-    { key: "4", img: "assets/items/return_scroll.png", label: "رجوع سريع للمدينة!", kr: "귀환 주문서" }
+    { key: "4", img: "assets/items/return_scroll.png", label: "رجوع سريع للمدينة!", kr: "마을 귀환 주문서" }
   ],
   statsExplained: [
     {
@@ -630,7 +630,7 @@ window.NL_BEGINNER_GUIDE = {
     },
     {
       q: "10. تِهت في نص غابة أو كهف بعيد ومش عارف أرجع المدينة أو البوشنات خلصت!",
-      a: "دايماً خلي في شنطتك لفة (귀환 주문서 / Return Scroll to Nearest Town) اللي بتشتريها من محل البوشنات في أي مدينة. مجرد دبل كليك عليها (أو تحطها على زرار في الكيبورد) هتطيرك لأقرب مدينة في ثانية واحدة!"
+      a: "دايماً خلي في شنطتك 10–20 لفة «마을 귀환 주문서» (Return Scroll to Nearest Town) اللي بتشتريها من أي بيّاع بوشنات (잡화상점) في أي مدينة بـ 500 ميزو بس! افتح شنطتك [I] ← تاب 소비 ← واضغط عليها دبل كليك (أو اسحبها على زرار 4 في الكيبورد) هتطيرك لأقرب مدينة في ثانية واحدة بدون مشي!"
     },
     {
       q: "11. إيه الفرق بين الشراء من محل الـ NPC (상점) وبين السوق الحر (거래소 / Free Market)؟",

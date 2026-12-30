@@ -1155,7 +1155,8 @@ window.NL_LEVEL_GUIDE = (() => {
       items: [
         { slotAr: "🗡️ سلاح", nameAr: "جيرنير (بـ 2,500 ميزو)", kr: "가르니아", copyKr: "가르니아", icon: "assets/items/claw_garnier.png", noteAr: "من محل أسلحة كيرنينج (커닝시티)." },
         { slotAr: "⭐ نجوم", nameAr: "3 علب نجوم سوبي", kr: "수비 표창", copyKr: "수비 표창", icon: "assets/items/star_subi.png", noteAr: "من الصيدلية يمين البار عشان متعطلش." },
-        { slotAr: "👕 درع بداية", nameAr: "لبس حرامي لفل 10", kr: "방어구점", copyKr: "", icon: "assets/items/top_dark_scorpio.png", noteAr: "من محل دروع كيرنينج (커닝시티 방어구점) رخيص جداً." }
+        { slotAr: "👕 درع بداية", nameAr: "لبس حرامي لفل 10", kr: "방어구점", copyKr: "", icon: "assets/items/top_dark_scorpio.png", noteAr: "من محل دروع كيرنينج (커닝시티 방어구점) رخيص جداً." },
+        { slotAr: "📜 رجوع فوري", nameAr: "10–20 لفة رجوع للمدينة (500 ميزو!)", kr: "마을 귀환 주문서", copyKr: "마을 귀환 주문서", icon: "assets/items/return_scroll.png", noteAr: "من أي بياع بوشنات (잡화상점) — دبل كليك من شنطتك (I ← 소비) ترجّعك أقرب مدينة في ثانية!" }
       ]
     },
     15: {

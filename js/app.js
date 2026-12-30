@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_UI_KEY = "nl_ml20_ui_v4";
-  const ASSET_VER = "hd2";
+  const ASSET_VER = "hd3";
 
   function assetSrc(src) {
     if (!src || typeof src !== "string") return "";
@@ -896,6 +896,35 @@
   function renderCopyKrBtn(krText, label = "انسخ الكوري") {
     if (!krText) return "";
     return `<button type="button" class="btn-copy-kr" data-copy-kr="${esc(krText)}" title="اضغط لنسخ الكلمة الكورية وبعدين اعمل Ctrl+V في اللعبة">📋 ${esc(label)}: <span>${esc(krText)}</span></button>`;
+  }
+
+  function renderReturnScrollStrip(contextMode = "spot") {
+    const title =
+      contextMode === "route"
+        ? "📜 اختصار الرجوع السريع للمدينة: اشترِ واستعمل «마을 귀환 주문서»!"
+        : "📜 خلّصت نجومك أو بوشناتك أو وصلت لفل النقل؟ ارجع أقرب مدينة في ثانية بـ «마을 귀환 주문서»!";
+    return `
+      <div class="return-scroll-strip">
+        <div class="rs-icon-col">
+          <img src="${esc(assetSrc("assets/items/return_scroll.png"))}" alt="마을 귀환 주문서" class="rs-item-icon" />
+        </div>
+        <div class="rs-copy-col">
+          <h4 class="rs-title">${esc(title)}</h4>
+          <p class="rs-line">🛒 <strong>بتتجاب منين؟</strong> من أي بيّاع بوشنات (<span class="kr-tag">잡화상점</span>) في أي مدينة بـ <strong>500 ميزو بس</strong> — خلي معاك 10–20 لفة دايماً!</p>
+          <p class="rs-line">🖱️ <strong>بتستعملها إزاي؟</strong> افتح شنطتك <kbd class="kbd-key-inline is-s">I</kbd> ← تاب <strong>소비</strong> ← دبل كليك عليها (أو اسحبها على زرار <strong>4</strong> في الكيبورد) ترجّعك أقرب مدينة فوراً بدون مشي!</p>
+          <div class="rs-actions">
+            ${renderCopyKrBtn("마을 귀환 주문서", "انسخ الاسم الكوري")}
+            <button type="button" class="btn-card-guide is-stat" data-open-img="assets/items/return_scroll_ingame.jpg" data-open-title="شكل لفة الرجوع للمدينة جوه اللعبة (마을 귀환 주문서)" data-open-caption="마을 귀환 주문서 — بتتجاب من أي بيّاع بوشنات بـ 500 ميزو ودبل كليك ترجّعك أقرب مدينة فوراً!">🖼️ شوف شكلها جوه اللعبة</button>
+          </div>
+        </div>
+        <div class="rs-shot-col">
+          <button type="button" class="rs-shot-btn" data-open-img="assets/items/return_scroll_ingame.jpg" data-open-title="شكل لفة الرجوع للمدينة جوه اللعبة (마을 귀환 주문서)" data-open-caption="마을 귀환 주문서 — بتتجاب من أي بيّاع بوشنات بـ 500 ميزو ودبل كليك ترجّعك أقرب مدينة فوراً!" title="اضغط لتكبير الصورة">
+            <img src="${esc(assetSrc("assets/items/return_scroll_ingame.jpg"))}" alt="마을 귀환 주문서 — شكلها جوه اللعبة" />
+            <span>🔍 تكبير شكلها جوه اللعبة</span>
+          </button>
+        </div>
+      </div>
+    `;
   }
 
   function renderMovementPrimerAccordion() {
@@ -3923,6 +3952,7 @@
           <div class="journey-sec-head" style="margin-bottom:10px;">
             <h3>2️⃣ الطريق بالصور — محطة بمحطة</h3>
           </div>
+          ${renderReturnScrollStrip("route")}
           ${renderFocusedRouteStepper(chainKey, foundRoute, stage, curLvlInBracket, br, true, ch.id)}
         </section>
       `;
@@ -3989,6 +4019,7 @@
           <div class="visual-action-strip">
             🎯 ${esc(br.shortActionAr || br.whatToDoNow)}
           </div>
+          ${renderReturnScrollStrip("spot")}
         </section>
 
         ${inlineEventHtml}
