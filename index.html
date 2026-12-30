@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261230d" />
+  <link rel="stylesheet" href="styles/main.css?v=20261230e" />
 </head>
 <body>
   <!-- Top Header -->
@@ -19,28 +19,28 @@
           <img src="assets/ui/mapleland_leaf_icon.png" alt="MapleLand 메이플랜드" />
         </div>
         <div class="brand-text">
-          <h1>دليل MapleLand <span class="kr-tag" style="font-size:0.86rem;">메이플랜드</span> لحرامي النجوم</h1>
+          <h1>دليل MapleLand <span class="kr-tag" style="font-size:0.8rem;">메이플랜드</span> لحرامي النجوم</h1>
         </div>
       </div>
+
+      <!-- Primary Top Navigation (Single-Row on Desktop) -->
+      <nav class="main-nav" aria-label="الأقسام الرئيسية">
+        <button class="nav-btn active" data-view="journey">🚀 رحلتك</button>
+        <button class="nav-btn" data-view="gear">🗡️ الأسلحة والمدن</button>
+        <button class="nav-btn" data-view="travel">🗺️ الخرائط</button>
+      </nav>
 
       <div class="header-controls">
         <div class="level-jump-box" title="اكتب لفلك الحالي وشوف خطوتك دلوقتي فوراً">
-          <label for="levelJumpInput">لفلك كام؟</label>
-          <input id="levelJumpInput" type="number" min="0" max="136" placeholder="0 - 136" />
+          <label for="levelJumpInput">🎯 لفلك كام؟</label>
+          <input id="levelJumpInput" type="number" min="0" max="136" placeholder="0–136" />
           <button id="levelJumpBtn" type="button" class="btn-gold-sm">وريني خطوتي</button>
         </div>
-        <button id="openAiPromptHubBtn" type="button" class="btn-ai-prompt-hero" title="اكتب أي سؤال أو موقف في اللعبة واحصل على برومبت عربي جاهز للـ AI">
-          <span>🤖 اسأل الـ AI بالعربي</span>
+        <button id="openAiPromptHubBtn" type="button" class="btn-ai-prompt-hero" title="برومبت AI جاهز مربوط بلفلك ومكانك الحالي مع لينكات الداتا">
+          <span>🤖 اسأل الـ AI</span>
         </button>
       </div>
     </div>
-
-    <!-- Primary Top Navigation (1 Linear Journey + 2 Clean References) -->
-    <nav class="main-nav" aria-label="الأقسام الرئيسية">
-      <button class="nav-btn active" data-view="journey">🚀 رحلتك خطوة بخطوة</button>
-      <button class="nav-btn" data-view="gear">🗡️ الأسلحة والمدن</button>
-      <button class="nav-btn" data-view="travel">🗺️ الخرائط الكبيرة</button>
-    </nav>
   </header>
 
   <!-- Main Workspace -->
@@ -98,12 +98,19 @@
       <div class="lightbox-body ai-prompt-body">
         <div id="aiCopyToast" class="ai-copy-status">✅ اتنسخ البرومبت تلقائياً! افتح ChatGPT أو Gemini أو Claude واعمل Paste فوراً.</div>
 
-        <details class="ai-custom-builder" id="aiCustomBuilderDetails">
-          <summary>✍️ أو اكتب موقفك / سؤالك الخاص عشان الموقع يصيغلك برومبت AI مخصص</summary>
+        <details class="ai-custom-builder" id="aiCustomBuilderDetails" open>
+          <summary>✍️ اختر سؤال سريع بضغطة واحدة أو اكتب سؤالك الخاص</summary>
+          <div class="ai-quick-chips" role="group" aria-label="أسئلة سريعة للـ AI">
+            <button type="button" class="ai-quick-chip" data-ai-preset="lost_route">🧭 تايه في الطريق / البوابة</button>
+            <button type="button" class="ai-quick-chip" data-ai-preset="korean_msg">🇰🇷 رسالة أو قائمة كوري قدامي</button>
+            <button type="button" class="ai-quick-chip" data-ai-preset="damage_farm">⚔️ إزاي أضرب أسرع وأقوّي ضرري؟</button>
+            <button type="button" class="ai-quick-chip" data-ai-preset="gear_meso">🛒 أشتري إيه بالميزو؟</button>
+            <button type="button" class="ai-quick-chip" data-ai-preset="job_skills">👑 شرح الترقية والنقط [K]/[S]</button>
+          </div>
           <div class="ai-custom-grid">
             <div class="calc-field">
-              <label for="aiCustomLvl">لفلك الحالي (اختياري)</label>
-              <input id="aiCustomLvl" type="number" min="0" max="200" placeholder="مثلاً: 42" />
+              <label for="aiCustomLvl">لفلك الحالي</label>
+              <input id="aiCustomLvl" type="number" min="0" max="200" placeholder="مثلاً: 25" />
             </div>
             <div class="calc-field">
               <label for="aiCustomCat">الجزئية</label>
@@ -117,28 +124,31 @@
               </select>
             </div>
             <div class="calc-field ai-custom-full">
-              <label for="aiCustomQuestion">اكتب مشكلتك أو الحاجة اللي عايز تتفصل لك بالممل</label>
-              <input id="aiCustomQuestion" type="text" placeholder="مثلاً: تايه في Orbis Station ومش لاقي سفينة Ariant أو مش عارف أحط Shadow Partner في الكيبورد..." />
+              <label for="aiCustomQuestion">اكتب مشكلتك أو سؤالك المحدد</label>
+              <input id="aiCustomQuestion" type="text" placeholder="مثلاً: تايه في Orbis ومش لاقي سفينة Ariant أو عايز أحسن حزام لفل 35..." />
             </div>
           </div>
-          <button type="button" id="aiCustomGenerateBtn" class="btn-gold-sm" style="margin-top:8px;">✨ ولّد برومبت مخصص وانسخه</button>
+          <button type="button" id="aiCustomGenerateBtn" class="btn-gold-sm" style="margin-top:8px;">✨ ولّد برومبت مربوط بلفلي وانسخه</button>
         </details>
 
         <div class="ai-mod-row">
-          <span class="ai-mod-title">⚙️ إضافات تخلي الـ AI يشرح أطول وأوضح:</span>
+          <span class="ai-mod-title">⚙️ إضافات تخلي الرد أدق وأسهل:</span>
           <div class="ai-mod-chips">
-            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="beginner" checked /> <span>👶 عاملني كإني مبتدئ تماماً</span></label>
-            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="korean" checked /> <span>🇰🇷 طلّع كل الكلمات الكوري وترجمها</span></label>
-            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="keys" /> <span>⌨️ فصّل كل زرار وكليك بالماوس</span></label>
-            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="rescue" /> <span>🛟 ضيف خطة الإنقاذ لو تهت أو غلطت</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="refs" checked /> <span>🔗 تضمين لينكات المراجع لـ Gemini / AI</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="beginner" checked /> <span>👶 عاملني كمبتدئ تماماً</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="korean" checked /> <span>🇰🇷 الكوري + ترجمته</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="keys" /> <span>⌨️ زرار بزرار</span></label>
+            <label class="ai-mod-chip"><input type="checkbox" class="ai-mod-check" value="rescue" /> <span>🛟 خطة إنقاذ لو تهت</span></label>
           </div>
         </div>
 
         <textarea id="aiPromptTextarea" class="ai-prompt-textarea" rows="12" aria-label="نص البرومبت العربي الجاهز للـ AI"></textarea>
 
         <div class="ai-prompt-actions">
-          <button type="button" id="aiCopyBtn" class="btn-ai-copy-main">📋 نسخ البرومبت مرة تانية (Copy)</button>
-          <span class="ai-paste-hint">بعد النسخ اضغط <kbd>Ctrl+V</kbd> جوه ChatGPT / Gemini / Claude</span>
+          <button type="button" id="aiCopyBtn" class="btn-ai-copy-main">📋 نسخ البرومبت</button>
+          <button type="button" id="aiOpenGeminiBtn" class="btn-ai-launch is-gemini">✨ انسخ وافتح Gemini</button>
+          <button type="button" id="aiOpenChatGptBtn" class="btn-ai-launch is-gpt">💬 انسخ وافتح ChatGPT</button>
+          <span class="ai-paste-hint">بعد الفتح اضغط <kbd>Ctrl+V</kbd> و Enter</span>
         </div>
       </div>
     </div>
@@ -160,17 +170,17 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/data/meta20.js?v=20261230d"></script>
-  <script src="js/data/beginner.js?v=20261230d"></script>
-  <script src="js/data/jobs.js?v=20261230d"></script>
-  <script src="js/data/prompts.js?v=20261230d"></script>
-  <script src="js/data/stages.js?v=20261230d"></script>
-  <script src="js/data/travel.js?v=20261230d"></script>
-  <script src="js/data/gear.js?v=20261230d"></script>
-  <script src="js/data/tools.js?v=20261230d"></script>
-  <script src="js/data/level_guide.js?v=20261230d"></script>
-  <script src="js/data/onboarding.js?v=20261230d"></script>
-  <script src="js/data/event_active.js?v=20261230d"></script>
-  <script src="js/app.js?v=20261230d"></script>
+  <script src="js/data/meta20.js?v=20261230e"></script>
+  <script src="js/data/beginner.js?v=20261230e"></script>
+  <script src="js/data/jobs.js?v=20261230e"></script>
+  <script src="js/data/prompts.js?v=20261230e"></script>
+  <script src="js/data/stages.js?v=20261230e"></script>
+  <script src="js/data/travel.js?v=20261230e"></script>
+  <script src="js/data/gear.js?v=20261230e"></script>
+  <script src="js/data/tools.js?v=20261230e"></script>
+  <script src="js/data/level_guide.js?v=20261230e"></script>
+  <script src="js/data/onboarding.js?v=20261230e"></script>
+  <script src="js/data/event_active.js?v=20261230e"></script>
+  <script src="js/app.js?v=20261230e"></script>
 </body>
 </html>

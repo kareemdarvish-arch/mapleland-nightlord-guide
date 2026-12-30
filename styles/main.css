@@ -5549,6 +5549,178 @@ details.lvl-formula-drawer summary strong {
   }
 }
 
+/* ============================================================
+   V17 HEADER POLISH, BIGGER LEVEL JUMP & SMART AI MODAL
+   ============================================================ */
+.site-header .header-inner {
+  max-width: 1260px;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.site-header .brand {
+  flex-shrink: 0;
+  gap: 9px;
+}
+
+.site-header .brand-text h1 {
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+.site-header .main-nav {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.site-header .nav-btn {
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  border-radius: 9px;
+}
+
+.site-header .header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.site-header .level-jump-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245, 158, 11, 0.13);
+  border: 1.5px solid rgba(245, 158, 11, 0.6);
+  padding: 6px 11px;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.14);
+}
+
+.site-header .level-jump-box label {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.site-header .level-jump-box input {
+  width: 84px;
+  height: 36px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: #070b14;
+  border: 1.5px solid rgba(251, 191, 36, 0.5);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.site-header .level-jump-box .btn-gold-sm {
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.site-header .btn-ai-prompt-hero {
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.main-container {
+  max-width: 1200px;
+  padding: 14px 18px 34px;
+}
+
+@media (max-width: 1120px) {
+  .site-header .header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .site-header .brand-text h1 {
+    white-space: normal;
+  }
+  .site-header .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* AI Quick Question Chips & Direct Launch Buttons */
+.ai-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 12px;
+}
+
+.ai-quick-chip {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  background: rgba(14, 116, 144, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.ai-quick-chip:hover,
+.ai-quick-chip.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.78);
+  color: #fef08a;
+}
+
+.ai-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-ai-launch {
+  cursor: pointer;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  border: 1.5px solid transparent;
+  transition: filter 0.14s ease, transform 0.12s ease;
+}
+
+.btn-ai-launch:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-ai-launch.is-gemini {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-color: rgba(167, 139, 250, 0.75);
+}
+
+.btn-ai-launch.is-gpt {
+  color: #ecfdf5;
+  background: linear-gradient(135deg, #059669, #047857);
+  border-color: rgba(52, 211, 153, 0.7);
+}
+
 .buy-item-row {
   display: flex;
   align-items: center;

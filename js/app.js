@@ -521,17 +521,40 @@
   }
 
   function applyPromptModifiers(basePrompt) {
+    let out = basePrompt || "";
+    const refsCheckbox = document.querySelector('.ai-mod-check[value="refs"]');
+    if (refsCheckbox && !refsCheckbox.checked) {
+      out = out.replace(/\n*🔗 مراجع الداتا الموثّقة[\s\S]*$/, "");
+    }
     const modTexts = {
-      beginner: "عاملني كإني مبتدئ تماماً بأول مرة أفتح اللعبة وفسر كل اختصار أو مصطلح من الصفر.",
-      korean: "اكتب لي كل الأسامي والأزرار والقوائم بالحروف الكوري + معناها بالإنجليزي والمصري.",
-      keys: "فصّل بالضبط كل زرار في الكيبورد أو نقرة بالماوس أعملها على الشاشة بالترتيب.",
-      rescue: "ضيف في الآخر خطة إنقاذ واضحة: لو تهت، حطيت نقطة غلطة، أو مت، أعمل إيه فوراً."
+      beginner: "عاملني كإني مبتدئ تماماً وفسر كل اختصار أو مصطلح من الصفر.",
+      korean: "اكتب كل الأسامي والأزرار والقوائم بالحروف الكوري + معناها بالمصري.",
+      keys: "فصّل بالضبط كل زرار في الكيبورد أو نقرة بالماوس أعملها بالترتيب.",
+      rescue: "ضيف في الآخر خطة إنقاذ واضحة: لو تهت أو غلطت أعمل إيه فوراً."
     };
     const checked = [...document.querySelectorAll(".ai-mod-check:checked")]
+      .filter((cb) => cb.value !== "refs")
       .map((cb) => modTexts[cb.value])
       .filter(Boolean);
-    if (!checked.length) return basePrompt;
-    return `${basePrompt}\n\n⚙️ تعليمات إضافية للأسلوب:\n${checked.map((line) => `- ${line}`).join("\n")}`;
+    if (!checked.length) return out;
+    return `${out}\n\n⚙️ تعليمات إضافية:\n${checked.map((line) => `- ${line}`).join("\n")}`;
+  }
+
+  function getCurrentLivePromptSnapshot() {
+    const lvl = getEffectiveCurrentLevel();
+    const ch = LEVEL_GUIDE?.getChapterById ? LEVEL_GUIDE.getChapterById(state.chapterId) : null;
+    const plan = LEVEL_GUIDE?.getPlanForExactLevel ? LEVEL_GUIDE.getPlanForExactLevel(lvl) : null;
+    const br = plan?.bracket || null;
+    const bm = plan?.buyMilestone || null;
+    return {
+      lvl,
+      chapterTitle: ch?.shortLabel || "",
+      spotTitleAr: br?.spotTitleAr || "",
+      spotKr: br?.spotKr || "",
+      skillLine: plan?.skill ? `${plan.skill.krName} (${plan.skill.arName}) — ${plan.skill.actionNow}` : "",
+      statLine: plan?.stats ? `${plan.stats.headline} | ${plan.stats.dexTarget}` : "",
+      buyLine: bm ? `${bm.titleAr} (${bm.kr})` : ""
+    };
   }
 
   async function openAiPromptModal(promptSpec, openCustom = false) {
@@ -2918,7 +2941,7 @@
             <select id="journeyChapterSelect" class="town-picker-select">
               ${chapters
                 .map(
-                  (c, i) => `<option value="${esc(c.id)}" ${c.id === ch.id ? "selected" : ""}>${i + 1}. ${esc(c.shortLabel)}</option>`
+                  (c) => `<option value="${esc(c.id)}" ${c.id === ch.id ? "selected" : ""}>${esc(c.shortLabel)}</option>`
                 )
                 .join("")}
             </select>
@@ -4264,15 +4287,34 @@
     });
 
     document.getElementById("openAiPromptHubBtn")?.addEventListener("click", () => {
-      const ch = LEVEL_GUIDE?.getChapterById ? LEVEL_GUIDE.getChapterById(state.chapterId) : null;
+      const snap = getCurrentLivePromptSnapshot();
+      const lvlEl = document.getElementById("aiCustomLvl");
+      if (lvlEl) lvlEl.value = String(snap.lvl);
       const spec = PROMPTS
         ? PROMPTS.forCustomQuestion(
-            ch ? ch.shortLabel : "",
-            "سؤال عام عن MapleLand 2.0 (Night Lord)",
-            "أهلاً! أنا حالياً في المرحلة دي وعايزك تشرحلي أعمل إيه بالتفصيل الممل أو تترجملي حاجة في اللعبة..."
+            snap.lvl,
+            "مساعدة فورية في مكاني الحالي",
+            "",
+            snap
           )
         : { title: "صانع برومبتات AI", subtitle: "", prompt: "" };
       openAiPromptModal(spec, true);
+    });
+
+    document.getElementById("aiOpenGeminiBtn")?.addEventListener("click", async () => {
+      const ta = document.getElementById("aiPromptTextarea");
+      const toast = document.getElementById("aiCopyToast");
+      if (ta) await copyTextToClipboard(ta.value);
+      if (toast) toast.textContent = "✅ اتنسخ البرومبت! جاري فتح Gemini — اضغط Ctrl+V و Enter فوراً.";
+      window.open("https://gemini.google.com/app", "_blank", "noopener");
+    });
+
+    document.getElementById("aiOpenChatGptBtn")?.addEventListener("click", async () => {
+      const ta = document.getElementById("aiPromptTextarea");
+      const toast = document.getElementById("aiCopyToast");
+      if (ta) await copyTextToClipboard(ta.value);
+      if (toast) toast.textContent = "✅ اتنسخ البرومبت! جاري فتح ChatGPT — اضغط Ctrl+V و Enter فوراً.";
+      window.open("https://chatgpt.com/", "_blank", "noopener");
     });
 
     document.getElementById("levelJumpBtn")?.addEventListener("click", jumpToLevel);
@@ -4308,10 +4350,11 @@
 
     document.getElementById("aiCustomGenerateBtn")?.addEventListener("click", () => {
       if (!PROMPTS) return;
-      const lvl = document.getElementById("aiCustomLvl")?.value.trim() || "";
+      const snap = getCurrentLivePromptSnapshot();
+      const lvl = document.getElementById("aiCustomLvl")?.value.trim() || String(snap.lvl);
       const cat = document.getElementById("aiCustomCat")?.value || "";
       const q = document.getElementById("aiCustomQuestion")?.value.trim() || "";
-      const spec = PROMPTS.forCustomQuestion(lvl, cat, q);
+      const spec = PROMPTS.forCustomQuestion(lvl, cat, q, snap);
       openAiPromptModal(spec, true);
     });
 
@@ -4589,6 +4632,25 @@
         const plan = ch && ch.type === "hunt" ? LEVEL_GUIDE.getPlanForExactLevel(ch.minLevel) : null;
         state.myTownId = plan ? plan.bracket.townId : "";
         renderJourneyView();
+        return;
+      }
+
+      const aiPresetBtn = e.target.closest("[data-ai-preset]");
+      if (aiPresetBtn && PROMPTS) {
+        const presetId = aiPresetBtn.dataset.aiPreset;
+        const preset = (PROMPTS.QUICK_PRESETS || []).find((p) => p.id === presetId);
+        if (preset) {
+          const snap = getCurrentLivePromptSnapshot();
+          const lvlEl = document.getElementById("aiCustomLvl");
+          const catEl = document.getElementById("aiCustomCat");
+          const qEl = document.getElementById("aiCustomQuestion");
+          if (lvlEl) lvlEl.value = String(snap.lvl);
+          if (catEl) catEl.value = preset.cat;
+          if (qEl) qEl.value = preset.q;
+          document.querySelectorAll("[data-ai-preset]").forEach((b) => b.classList.toggle("active", b === aiPresetBtn));
+          const spec = PROMPTS.forCustomQuestion(snap.lvl, preset.cat, preset.q, snap);
+          openAiPromptModal(spec, true);
+        }
         return;
       }
 
