@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_UI_KEY = "nl_ml20_ui_v4";
-  const ASSET_VER = "hd7";
+  const ASSET_VER = "hd8";
 
   function assetSrc(src) {
     if (!src || typeof src !== "string") return "";

@@ -2803,7 +2803,7 @@ window.NL_STAGES = [
         { slot: "النجمات", name: "Ilbi (+25) → Hwabi (+27 ATT)", icon: "assets/items/star_hwabi.png", desc: "استنى لـ Hwabi بعد ما تضمن TT 20 الأول." },
         { slot: "الخوذة", name: "Targa / Scarlion Hat / Canal Hood (100)", icon: "assets/items/hat_dark_canal.png", desc: "أعلى ستات للرأس.", extra: true },
         { slot: "الأحذية", name: "Gatina Boots (Lv.100)", icon: "assets/items/shoes_katina.png", desc: "أفضل بوت لـ Lv.100–136+.", extra: true },
-        { slot: "العباءة", name: "Pink Adventurer Cape (+LUK / ATT)", icon: "assets/items/cape_pink_adv.png", desc: "بيفرق جداً مع مضاعف Triple Throw.", extra: true }
+        { slot: "العباءة", name: "이카루스의 망토 (+10 سرعة مطوّر LUK/DEX) أو 검은색 모험가의 망토 / 가이아의 망토", icon: "assets/items/cape_icarus.png", desc: "أفضل كيب فعلي في MapleLand للنايت لورد (الكيب الوردي غير نازل في MapleLand) — اختار كيب مطوّر LUK/DEX عالي!", extra: true }
       ]
     },
     jobAdvance: {

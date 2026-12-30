@@ -1262,14 +1262,14 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     50: {
       titleAr: "سلاح دارك سلاين + جوانتي هوانجوول + كيب المغامر + جزمة وحلق 50",
-      kr: "다크 슬레인 · 황월 장갑 · 분홍색 모험가의 망토 · 레드 고니슈즈 · 해골 귀고리",
+      kr: "다크 슬레인 · 황월 장갑 · 모험가의 망토 (검은색/파란색) · 레드 고니슈즈 · 해골 귀고리",
       copyKr: "슬레인",
       icon: "assets/items/claw_dark_slain.png",
-      noteAr: "الأسماء الحقيقية 100% من داتا MapleLand 2.0 (KMS): دور بالاسم الكوري الصح — وبالذات «분홍색 모험가의 망토» مش «핑크»!",
+      noteAr: "الأسماء الحقيقية 100% من سوق MapleLand: لو معاك «이카루스의 망토» (Lv.42 +10 سرعة مطوّر LUK/DEX) كمّل بيه، وإلا ابحث بـ «모험가의 망토» (الوردي 분홍색 مش نازل في MapleLand!).",
       items: [
         { slotAr: "🗡️ سلاح Lv.50", nameAr: "دارك سلاين (90 DEX · أيضاً 스틸/블러드 슬레인)", kr: "다크 슬레인", copyKr: "슬레인", icon: "assets/items/claw_dark_slain.png", noteAr: "طوّره بـ 7 لفات 100% عند ميرجيل (44F)." },
         { slotAr: "🧤 جوانتي Lv.50", nameAr: "جوانتي هوانجوول (أو 청월/적월 장갑)", kr: "황월 장갑", copyKr: "황월 장갑", icon: "assets/items/gloves_hwangwol.png", noteAr: "بنص سعر جوانتي الشغل (+5~6 هجوم). بديل لبس Lv.50: 청일/적일 (ولد) · 황월/적월 (بنت)." },
-        { slotAr: "🧣 كيب Lv.50", nameAr: "كيب المغامر الوردي (ATT +2)", kr: "분홍색 모험가의 망토", copyKr: "분홍색 모험가의 망토", icon: "assets/items/cape_pink_adv.png", noteAr: "الاسم الكوري الصح في اللعبة هو «분홍색 모험가의 망토»!" },
+        { slotAr: "🧣 كيب Lv.50", nameAr: "كيب المغامر Lv.50 (검은색/파란색/초록색/빨간색/흰색) — أو كمّل بـ إيكاروس", kr: "검은색 모험가의 망토", copyKr: "모험가의 망토", icon: "assets/items/cape_black_adv.png", noteAr: "الكيب الوردي (분홍색) مش نازل في MapleLand! انسخ «모험가의 망토» هيطلعلك الألوان الحقيقية (검은색/파란색/초록색/빨간색/흰색) — أو الأفضل تكمّل بـ «이카루스의 망토» (+10 سرعة مطوّر LUK/DEX)!" },
         { slotAr: "🥾 جزمة Lv.50", nameAr: "ريد جوني شوز (أو 블루/그린/퍼플 고니슈즈)", kr: "레드 고니슈즈", copyKr: "고니슈즈", icon: "assets/items/shoes_red_goni.png", noteAr: "جزمة لفل 50 الحقيقية في السوق." },
         { slotAr: "💍 حلق Lv.50", nameAr: "حلق الجمجمة (Lv.50)", kr: "해골 귀고리", copyKr: "해골 귀고리", icon: "assets/items/ear_skull.png", noteAr: "أرخص حلق لفل 50 في السوق لتطوير DEX أو LUK." }
       ]

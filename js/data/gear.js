@@ -217,7 +217,7 @@ window.NL_GEAR_DATA = {
     capesAndEarrings: [
       { level: "20–35", item: "에메랄드 귀고리 (30) / 별 귀고리 (30) / 사파이어 귀고리 (35)", monsters: "Alex's Request Quest (Lv.20) أو السوق", source: "وبلو مون أو أرخص حلق مطوّر DEX/LUK في السوق" },
       { level: "42", item: "이카루스의 망토 (Icarus Cape)", monsters: "كويست Icarus Lv.42 (Kerning Swamp Witchgrass)", source: "أفضل خيار هو +10 Speed (33.3%)" },
-      { level: "50–55", item: "분홍색 모험가의 망토 (Lv.50) · 해골 귀고리 (50) · 크리스탈 플라워링 (55)", monsters: "دروب الوحوش / السوق", source: "انتبه للاسم الصح: «분홍색 모험가의 망토» (مش 핑크) و«크리스탈 플라워링»!" },
+      { level: "50–55", item: "검은색 / 파란색 / 초록색 모험가의 망토 (Lv.50) · 해골 귀고리 (50) · 크리스탈 플라워링 (55)", monsters: "كويست 에오스탑 보수 작업 · دروب الوحوش / السوق", source: "الكيب الوردي غير موجود في MapleLand — ابحث بـ «모험가의 망토» للألوان الحقيقية، والأفضل للنايت لورد تكمّل بـ «이카루스의 망토» (+10 سرعة مطوّر LUK/DEX) أو «가이아의 망토» في لفل 65!" },
       { level: "75–90", item: "하프 이어링 (75) · 골드 에메랄드 이어링 (80) · 장미꽃 귀고리 (90)", monsters: "Dual Pirate / Shark / Firedog", source: "الاسم الكوري الصحيح لـ Lv.90 هو «장미꽃 귀고리»!" }
     ],
     belts: [
