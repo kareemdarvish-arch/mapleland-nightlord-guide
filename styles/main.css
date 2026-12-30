@@ -6461,3 +6461,56 @@ img {
   height: auto;
   image-rendering: auto;
 }
+
+/* ============================================================
+   V24 VERTICAL STACKED ROUTE MAPS (ALL IMAGES + TEXT BELOW)
+   ============================================================ */
+.route-all-maps-gallery {
+  gap: 10px;
+}
+
+.route-gallery-card {
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.route-single-map-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.route-single-map-wrap .mini-map-thumb {
+  width: 100%;
+}
+
+.route-gallery-card .route-text-panel {
+  margin-top: 8px;
+}
+
+.route-step-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.route-step-connector span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #bae6fd;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+
+.route-step-connector.is-goal span {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.55);
+}

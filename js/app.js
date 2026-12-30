@@ -3117,218 +3117,194 @@
     `;
   }
 
-  function renderFocusedVisualStep(vStep, sc, br, sIdx) {
-    const krCtx = `${sc?.kr || ""} ${vStep?.fromKr || ""} ${vStep?.toKr || ""}`;
-    let helperGuideHtml = "";
-    if (br?.routeId === "rt-0-amherst" && sIdx === 0) {
-      helperGuideHtml = renderFigure("assets/ui/guide_maple_island_route.png", "خريطة جزيرة المبتدئين الكاملة بالصور من قرية المشروم لحد الميناء والتاكسي الأبيض", "مسار جزيرة المبتدئين", "خريطة جزيرة المبتدئين");
-    } else if (krCtx.includes("죠엘") || krCtx.includes("체리") || krCtx.includes("선실") || krCtx.includes("오르비스 정거장")) {
-      helperGuideHtml = renderFigure("assets/ui/guide_orbis_ship_balrog.png", "خريطة سفر السفينة، الكابينة (선실) هرباً من بالروج، وتذاكر مطار أورابيس بالصور", "مركب إلينيا ومطار أورابيس", "دليل المركب والمطار");
-    } else if (krCtx.includes("중형택시")) {
-      helperGuideHtml = renderFigure("assets/ui/guide_white_vs_black_taxi.png", "التاكسي الأبيض العادي للمدن (중형택시 ✅) مقابل التاكسي الأسود الفخ (모범택시 🚫)", "التاكسي الأبيض والأسود", "التاكسي الأبيض مقابل الأسود");
-    }
-
-    const hasMinimaps = Boolean(vStep && (vStep.fromMinimap || vStep.toMinimap));
-    const visualMapsHtml = hasMinimaps
-      ? `
-        <div class="step-minimap-pair">
-          ${renderMiniMapThumb(vStep.fromMinimap, "مكانك دلوقتي", cleanKrLabel(vStep.fromKr) || vStep.fromKr, vStep.fromEn, vStep.fromPortal)}
-          <span class="mini-arrow-mid">◀ ${esc(vStep.portalHint)} ◀</span>
-          ${renderMiniMapThumb(vStep.toMinimap, "البوابة بتوديك", cleanKrLabel(vStep.toKr) || vStep.toKr, vStep.toEn, vStep.toPortal)}
-        </div>
-      `
-      : br
-      ? `
-        <div class="job-step-media-grid" style="margin-top:8px;">
-          ${renderFigure(br.renderImg, `شكل الوجهة النهائية جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
-          ${br.minimapImg ? renderMiniMapThumb(br.minimapImg, "خريطة الوصول (فوق شمال الشاشة)", br.spotKr, br.spotTitleAr) : ""}
-        </div>
-      `
-      : "";
-
-    const transitionHtml = vStep
-      ? `
-        <div class="route-transition-bar" style="margin-bottom:10px;">
-          <span class="map-name-chip">${esc(cleanKrLabel(vStep.fromKr) || vStep.fromKr)}</span>
-          <span class="portal-dir-pill">◀ ${esc(vStep.portalHint)} ◀</span>
-          <span class="map-name-chip target-chip">${esc(cleanKrLabel(vStep.toKr) || vStep.toKr)}</span>
-        </div>
-      `
-      : "";
-
-    const npcsHtml =
-      vStep && (vStep.npcImg || (vStep.extraNpcs && vStep.extraNpcs.length))
-        ? `
-          <div class="npc-strip-row">
-            ${
-              vStep.npcImg
-                ? `<div class="npc-inline-card"><img src="${esc(vStep.npcImg)}" alt="${esc(vStep.npcName)}" class="pixel-art" /><div><strong>${esc(vStep.npcName)}</strong><span style="display:block;font-size:0.78rem;color:var(--text-muted);">الشخصية اللي هتتعامل معاها في المحطة دي</span></div></div>`
-                : ""
-            }
-            ${(vStep.extraNpcs || [])
-              .map(
-                (ex) => `<div class="npc-inline-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);"><img src="${esc(ex.img)}" alt="${esc(ex.name)}" class="pixel-art" /><div><strong>${esc(ex.name)}</strong><span style="display:block;font-size:0.78rem;color:#6ee7b7;">${esc(ex.note || "")}</span></div></div>`
-              )
-              .join("")}
-          </div>
-        `
-        : "";
-
-    return `
-      <div style="margin-top:8px;">
-        ${transitionHtml}
-        ${helperGuideHtml ? `<div style="margin-bottom:12px;">${helperGuideHtml}</div>` : ""}
-        ${visualMapsHtml}
-        ${npcsHtml}
-        ${vStep?.menuPick ? renderMenuPickBox(vStep.menuPick) : ""}
-      </div>
-    `;
-  }
-
   function renderFocusedRouteStepper(chainKey, foundRoute, stage, lvl, br, inlineMode = false, chapterId = "") {
     const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[chainKey] || [];
     const route = foundRoute?.route || null;
-    if (state.myRouteId !== chainKey) {
-      state.myRouteId = chainKey;
-      state.myStationIdx = 0;
-    }
+    state.myRouteId = chainKey;
+    state.myStationIdx = Math.max(0, chain.length - 1);
 
     if (!chain.length && route) {
       return renderDetailedRoutes([route]);
     }
 
     const activeChId = chapterId || state.chapterId || chainKey;
-    const sIdx = Math.max(0, Math.min(chain.length - 1, state.myStationIdx || 0));
-    state.myStationIdx = sIdx;
-    const maxVisited = Math.max(sIdx, (state.maxRouteStation && state.maxRouteStation[activeChId]) || 0);
-    if (!state.maxRouteStation) state.maxRouteStation = {};
-    state.maxRouteStation[activeChId] = maxVisited;
-    if (sIdx >= chain.length - 1 || state.routeShowAll) {
-      if (!state.completedRoutes) state.completedRoutes = {};
-      state.completedRoutes[activeChId] = true;
-    }
+    if (!state.completedRoutes) state.completedRoutes = {};
+    state.completedRoutes[activeChId] = true;
 
-    const sc = chain[sIdx];
     const rSteps = route?.steps || [];
-    const mappedIdx = Number.isInteger(sc.stepIdx) ? Math.min(rSteps.length - 1, sc.stepIdx) : Math.min(rSteps.length - 1, sIdx);
-    const visualStep = rSteps.length && mappedIdx >= 0 ? rSteps[mappedIdx] : null;
-    const cleanKrForCopy = (sc.kr || "").split("→")[0].split("(")[0].replace("☆", "").trim();
-    const isLastStation = sIdx >= chain.length - 1;
-    const arrived = sc.arrivedCity || detectCityArrival(visualStep?.toKr || "");
+    const shownGuides = new Set();
+    let lastShownMapSrc = "";
 
-    const toggleAllBtn =
-      chain.length > 2
-        ? `<button type="button" id="toggleAllRouteStationsBtn" data-toggle-all-routes="1" class="btn-toggle-all-maps">${
-            state.routeShowAll
-              ? "🔙 رجوع لعرض خريطة بخريطة"
-              : `🖼️ عرض كل الـ ${chain.length} خرائط ورا بعض`
-          }</button>`
-        : "";
+    const lastItem = chain[chain.length - 1] || null;
+    const lastMappedIdx = lastItem
+      ? Number.isInteger(lastItem.stepIdx)
+        ? Math.min(rSteps.length - 1, lastItem.stepIdx)
+        : Math.min(rSteps.length - 1, chain.length - 1)
+      : -1;
+    const lastVSt = rSteps.length && lastMappedIdx >= 0 ? rSteps[lastMappedIdx] : null;
+    const willAppendGoalCard = Boolean(lastVSt && lastVSt.toMinimap && lastVSt.toMinimap !== lastVSt.fromMinimap);
 
-    if (state.routeShowAll && chain.length > 2) {
-      const galleryCardsHtml = chain
-        .map((item, i) => {
-          const mIdx = Number.isInteger(item.stepIdx) ? Math.min(rSteps.length - 1, item.stepIdx) : Math.min(rSteps.length - 1, i);
-          const vSt = rSteps.length && mIdx >= 0 ? rSteps[mIdx] : null;
-          const isFinal = i === chain.length - 1;
-          return `
-            <article class="route-gallery-card ${isFinal ? "is-goal" : ""}">
-              <div class="route-gallery-head">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                  <span class="screen-num-pill">${esc(item.num)}</span>
-                  <span class="screen-dir-icon">${esc(item.icon)}</span>
-                  <strong class="route-gallery-kr">${esc(item.kr)}</strong>
-                </div>
-                ${isFinal ? `<span class="tier-pill-best">🎯 الوصول</span>` : ""}
+    const cardsHtml = chain
+      .map((item, i) => {
+        const mIdx = Number.isInteger(item.stepIdx)
+          ? Math.min(rSteps.length - 1, item.stepIdx)
+          : Math.min(rSteps.length - 1, i);
+        const vSt = rSteps.length && mIdx >= 0 ? rSteps[mIdx] : null;
+
+        const nextItem = i + 1 < chain.length ? chain[i + 1] : null;
+        const nextMIdx = nextItem
+          ? Number.isInteger(nextItem.stepIdx)
+            ? Math.min(rSteps.length - 1, nextItem.stepIdx)
+            : Math.min(rSteps.length - 1, i + 1)
+          : -1;
+        const nextVSt = nextItem && rSteps.length && nextMIdx >= 0 ? rSteps[nextMIdx] : null;
+
+        const isLast = i === chain.length - 1;
+        const cleanKrForCopy = (item.kr || "").split("→")[0].split("(")[0].replace("☆", "").trim();
+        const arrived = item.arrivedCity || detectCityArrival(vSt?.toKr || "");
+
+        // Optional helper guide (deduplicated per route)
+        const krCtx = `${item.kr || ""} ${vSt?.fromKr || ""} ${vSt?.toKr || ""}`;
+        let helperGuideHtml = "";
+        if (br?.routeId === "rt-0-amherst" && i === 0 && !shownGuides.has("maple-island")) {
+          shownGuides.add("maple-island");
+          helperGuideHtml = renderFigure("assets/ui/guide_maple_island_route.png", "خريطة جزيرة المبتدئين الكاملة بالصور من قرية المشروم لحد الميناء والتاكسي الأبيض", "مسار جزيرة المبتدئين", "خريطة جزيرة المبتدئين");
+        } else if ((krCtx.includes("죠엘") || krCtx.includes("체리") || krCtx.includes("선실") || krCtx.includes("오르비스 정거장")) && !shownGuides.has("orbis-ship")) {
+          shownGuides.add("orbis-ship");
+          helperGuideHtml = renderFigure("assets/ui/guide_orbis_ship_balrog.png", "خريطة سفر السفينة، الكابينة (선실) هرباً من بالروج، وتذاكر مطار أورابيس بالصور", "مركب إلينيا ومطار أورابيس", "دليل المركب والمطار");
+        } else if (krCtx.includes("중형택시") && !shownGuides.has("white-taxi")) {
+          shownGuides.add("white-taxi");
+          helperGuideHtml = renderFigure("assets/ui/guide_white_vs_black_taxi.png", "التاكسي الأبيض العادي للمدن (중형택시 ✅) مقابل التاكسي الأسود الفخ (모범택시 🚫)", "التاكسي الأبيض والأسود", "التاكسي الأبيض مقابل الأسود");
+        }
+
+        // Map image(s) — full-width HD, deduplicated across consecutive steps
+        let mapsHtml = "";
+        if (vSt && (vSt.fromMinimap || vSt.toMinimap)) {
+          const mapChunks = [];
+          if (vSt.fromMinimap && vSt.fromMinimap !== lastShownMapSrc) {
+            mapChunks.push(renderMiniMapThumb(vSt.fromMinimap, `خريطة ${i + 1}`, cleanKrLabel(vSt.fromKr) || vSt.fromKr, vSt.fromEn, vSt.fromPortal, i > 2));
+            lastShownMapSrc = vSt.fromMinimap;
+          }
+          const shouldAlsoShowTo =
+            !isLast &&
+            vSt.toMinimap &&
+            vSt.toMinimap !== vSt.fromMinimap &&
+            vSt.toMinimap !== lastShownMapSrc &&
+            nextVSt?.fromMinimap !== vSt.toMinimap;
+          if (shouldAlsoShowTo) {
+            mapChunks.push(`<div class="mini-arrow-mid">◀ ${esc(vSt.portalHint)} ◀</div>`);
+            mapChunks.push(renderMiniMapThumb(vSt.toMinimap, `خريطة ${i + 2}`, cleanKrLabel(vSt.toKr) || vSt.toKr, vSt.toEn, vSt.toPortal, i > 2));
+            lastShownMapSrc = vSt.toMinimap;
+          }
+          if (mapChunks.length) {
+            mapsHtml = `<div class="route-single-map-wrap">${mapChunks.join("")}</div>`;
+          }
+        } else if (chain.length === 1 && br && (br.renderImg || br.minimapImg)) {
+          mapsHtml = `<div class="route-single-map-wrap">${renderFigure(br.renderImg || br.minimapImg, `🖼️ شكل الخريطة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}</div>`;
+        }
+
+        const transitionHtml = vSt
+          ? `
+            <div class="route-transition-bar" style="margin-bottom:10px;">
+              <span class="map-name-chip">${esc(cleanKrLabel(vSt.fromKr) || vSt.fromKr)}</span>
+              <span class="portal-dir-pill">◀ ${esc(vSt.portalHint)} ◀</span>
+              <span class="map-name-chip target-chip">${esc(cleanKrLabel(vSt.toKr) || vSt.toKr)}</span>
+            </div>
+          `
+          : "";
+
+        const npcsHtml =
+          vSt && (vSt.npcImg || (vSt.extraNpcs && vSt.extraNpcs.length))
+            ? `
+              <div class="npc-strip-row">
+                ${
+                  vSt.npcImg
+                    ? `<div class="npc-inline-card"><img src="${esc(vSt.npcImg)}" alt="${esc(vSt.npcName)}" class="pixel-art" /><div><strong>${esc(vSt.npcName)}</strong><span style="display:block;font-size:0.78rem;color:var(--text-muted);">الشخصية اللي هتتعامل معاها في الخطوة دي</span></div></div>`
+                    : ""
+                }
+                ${(vSt.extraNpcs || [])
+                  .map(
+                    (ex) => `<div class="npc-inline-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);"><img src="${esc(ex.img)}" alt="${esc(ex.name)}" class="pixel-art" /><div><strong>${esc(ex.name)}</strong><span style="display:block;font-size:0.78rem;color:#6ee7b7;">${esc(ex.note || "")}</span></div></div>`
+                  )
+                  .join("")}
               </div>
-              ${
-                vSt && (vSt.fromMinimap || vSt.toMinimap)
-                  ? `
-                    <div class="step-minimap-pair">
-                      ${renderMiniMapThumb(vSt.fromMinimap, `خريطة ${i + 1}`, cleanKrLabel(vSt.fromKr) || vSt.fromKr, vSt.fromEn, vSt.fromPortal, i > 2)}
-                      <span class="mini-arrow-mid">◀ ${esc(vSt.portalHint)} ◀</span>
-                      ${renderMiniMapThumb(vSt.toMinimap, isFinal ? "الوصول" : `خريطة ${i + 2}`, cleanKrLabel(vSt.toKr) || vSt.toKr, vSt.toEn, vSt.toPortal, i > 2)}
-                    </div>
-                  `
-                  : ""
-              }
-              <p class="route-gallery-text">${esc(item.ar)}</p>
-            </article>
-          `;
-        })
-        .join("");
+            `
+            : "";
 
-      return `
-        <div class="station-focus-shell">
-          <div class="station-shell-head-row">
-            <strong style="color:#6ee7b7;font-size:1.02rem;">🗺️ كل خرائط الطريق بالترتيب (${chain.length} خريطة — من البداية لحد الوصول!)</strong>
-            ${toggleAllBtn}
+        const inlineSpotArrivalHtml =
+          isLast && !willAppendGoalCard && br
+            ? `<div class="spot-arrival-banner">🎯🎉 إنت وصلت لخريطة الصيد المطلوبة: <strong>${esc(br.spotTitleAr)}</strong> <span class="city-arrival-kr">${esc(br.spotKr)}</span></div>`
+            : "";
+
+        const connectorHtml =
+          i < chain.length - 1
+            ? `<div class="route-step-connector" aria-hidden="true"><span>⬇️ الخطوة اللي بعدها</span></div>`
+            : "";
+
+        return `
+          <article class="route-gallery-card ${isLast && !willAppendGoalCard ? "is-goal" : ""}">
+            <div class="route-gallery-head">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span class="screen-num-pill">${esc(item.num)}</span>
+                <span class="screen-dir-icon">${esc(item.icon)}</span>
+                <strong class="route-gallery-kr">${esc(item.kr)}</strong>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+                ${cleanKrForCopy ? renderCopyKrBtn(cleanKrForCopy, "انسخ اسم المكان") : ""}
+                ${isLast && !willAppendGoalCard ? `<span class="tier-pill-best">🎯 الوصول</span>` : ""}
+              </div>
+            </div>
+            ${helperGuideHtml ? `<div style="margin-bottom:10px;">${helperGuideHtml}</div>` : ""}
+            ${mapsHtml}
+            ${transitionHtml}
+            <div class="route-text-panel">
+              <div class="route-text-label">👣 تعمل إيه في الخطوة دي بالظبط؟</div>
+              <p class="route-text-body">${esc(item.ar)}</p>
+              ${vSt?.text && vSt.text !== item.ar ? `<p class="route-text-extra">📌 <strong>تفاصيل البوابة:</strong> ${esc(vSt.text)}</p>` : ""}
+            </div>
+            ${npcsHtml}
+            ${vSt?.menuPick ? renderMenuPickBox(vSt.menuPick) : ""}
+            ${arrived ? renderCityArrivalBanner(arrived) : ""}
+            ${inlineSpotArrivalHtml}
+          </article>
+          ${connectorHtml}
+        `;
+      })
+      .join("");
+
+    let finalArrivalHtml = "";
+    if (lastVSt?.toMinimap && lastVSt.toMinimap !== lastShownMapSrc) {
+      const destKr = cleanKrLabel(lastVSt.toKr) || br?.spotKr || "";
+      const destCopyKr = destKr.split("·")[0].replace("☆", "").trim();
+      finalArrivalHtml = `
+        <div class="route-step-connector is-goal" aria-hidden="true"><span>🎯 الوصول للخريطة المطلوبة!</span></div>
+        <article class="route-gallery-card is-goal">
+          <div class="route-gallery-head">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="tier-pill-best">🎯 خريطة الوصول</span>
+              <strong class="route-gallery-kr">${esc(destKr)}</strong>
+            </div>
+            ${destCopyKr ? renderCopyKrBtn(destCopyKr, "انسخ اسم الخريطة") : ""}
           </div>
-          <div class="route-all-maps-gallery">
-            ${galleryCardsHtml}
+          <div class="route-single-map-wrap">
+            ${renderMiniMapThumb(lastVSt.toMinimap, "خريطة الوصول", destKr || lastVSt.toKr, lastVSt.toEn, lastVSt.toPortal, chain.length > 2)}
           </div>
-          <div class="station-focus-nav" style="margin-top:12px;">
-            <button type="button" class="btn-lvl-adj" data-toggle-all-routes="1">🔙 رجوع لعرض خريطة بخريطة</button>
-            <button type="button" class="btn-next-wizard" data-hunt-tab="spot">🎯 وصلت! 3️⃣ شوف هتضرب فين ⬅️</button>
-          </div>
-        </div>
-        ${inlineMode ? "" : renderMovementPrimerAccordion()}
+          <div class="spot-arrival-banner">🎯🎉 إنت وصلت لخريطة الصيد المطلوبة: <strong>${esc(br?.spotTitleAr || lastVSt.toEn || "")}</strong> <span class="city-arrival-kr">${esc(br?.spotKr || destKr)}</span></div>
+        </article>
       `;
     }
 
     return `
       <div class="station-focus-shell">
         <div class="station-shell-head-row">
-          <strong style="color:#6ee7b7;font-size:1.02rem;">🗺️ خريطة ${sIdx + 1} من ${chain.length} — خلّصهم بالترتيب عشان المرحلة الجاية تفتحلك</strong>
-          ${toggleAllBtn}
+          <strong style="color:#6ee7b7;font-size:1.02rem;">🗺️ كل خرائط الطريق ورا بعض (${chain.length === 1 ? "خطوة واحدة" : `${chain.length} خطوة`} — انزل تحت وشوف شرح كل صورة!)</strong>
         </div>
-
-        <div class="station-pills-bar" role="tablist" aria-label="محطات الطريق">
-          ${chain
-            .map(
-              (item, i) => `
-            <button type="button" class="station-pill ${i === sIdx ? "active" : i < sIdx ? "is-done" : ""}" data-station-idx="${i}" ${i > maxVisited ? "disabled" : ""}>
-              ${i < sIdx ? "✅ " : i > maxVisited ? "🔒 " : ""}${esc(item.num)}
-            </button>
-          `
-            )
-            .join("")}
+        <div class="route-all-maps-gallery">
+          ${cardsHtml}
+          ${finalArrivalHtml}
         </div>
-
-        <div class="station-focus-card">
-          <div class="station-focus-head">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <span class="screen-num-pill">${esc(sc.num)}</span>
-              <span class="screen-dir-icon">${esc(sc.icon)}</span>
-              <span class="screen-kr-sign" style="font-size:1.02rem;">${esc(sc.kr)}</span>
-            </div>
-            ${cleanKrForCopy ? renderCopyKrBtn(cleanKrForCopy, "انسخ اسم المكان") : ""}
-          </div>
-
-          ${renderFocusedVisualStep(visualStep, sc, br, sIdx)}
-
-          ${
-            arrived
-              ? renderCityArrivalBanner(arrived)
-              : isLastStation && br
-              ? `<div class="spot-arrival-banner">🎯🎉 إنت وصلت لخريطة الصيد المطلوبة: <strong>${esc(br.spotTitleAr)}</strong> <span class="city-arrival-kr">${esc(br.spotKr)}</span></div>`
-              : ""
-          }
-
-          <div class="route-text-panel">
-            <div class="route-text-label">👣 تعمل إيه في الخطوة دي بالظبط؟</div>
-            <p class="route-text-body">${esc(sc.ar)}</p>
-            ${visualStep?.text && visualStep.text !== sc.ar ? `<p class="route-text-extra">📌 <strong>تفاصيل البوابة:</strong> ${esc(visualStep.text)}</p>` : ""}
-          </div>
-
-          <div class="station-focus-nav">
-            ${sIdx > 0 ? `<button type="button" class="btn-lvl-adj" id="prevStationBtn">➡️ المحطة اللي قبلها</button>` : "<span></span>"}
-            ${
-              isLastStation
-                ? `<button type="button" class="btn-next-wizard" data-hunt-tab="spot">🎯 وصلت! 3️⃣ شوف هتضرب فين ⬅️</button>`
-                : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ خلصت محطة ${sIdx + 1}/${chain.length} — هات محطة ${sIdx + 2} ⬅️</button>`
-            }
-          </div>
+        <div class="station-focus-nav" style="margin-top:12px;justify-content:flex-end;">
+          <button type="button" class="btn-next-wizard" data-hunt-tab="spot">🎯 وصلت! 3️⃣ شوف هتضرب فين ⬅️</button>
         </div>
       </div>
       ${inlineMode ? "" : renderMovementPrimerAccordion()}
@@ -3527,7 +3503,7 @@
       if (!state.completedRoutes) state.completedRoutes = {};
       state.completedRoutes[ch.id] = true;
     }
-    const isRouteDone = Boolean(state.completedRoutes && state.completedRoutes[ch.id]) || chain.length <= 1 || sIdx >= chain.length - 1;
+    const isRouteDone = true;
     const activeList = getActiveEvents();
     const activeWinter = activeList.find((e) => e.id === "winter-2026-happyville") || null;
     const activeGolden = activeList.find((e) => e.id === "golden-temple-2026") || null;
@@ -3765,7 +3741,7 @@
         </button>
         <button type="button" class="hunt-step-tab ${activeHuntTab === "route" ? "active" : ""} ${isRouteDone ? "is-done" : ""}" data-hunt-tab="route" role="tab" aria-selected="${activeHuntTab === "route"}">
           <span>${isRouteDone ? "✅ " : ""}2️⃣ الطريق بالصور</span>
-          <small>${chain.length <= 1 ? "بدون سفر" : `${Math.min(sIdx + 1, chain.length)}/${chain.length} محطة`}</small>
+          <small>${chain.length <= 1 ? "بدون سفر" : `${chain.length} خرائط ورا بعض`}</small>
         </button>
         <button type="button" class="hunt-step-tab ${activeHuntTab === "spot" ? "active" : ""}" data-hunt-tab="spot" role="tab" aria-selected="${activeHuntTab === "spot"}">
           <span>3️⃣ اضرب فين</span>
@@ -3949,7 +3925,7 @@
       activePanelHtml = `
         <section id="block-route" class="journey-section-block block-route">
           <div class="journey-sec-head" style="margin-bottom:10px;">
-            <h3>2️⃣ الطريق بالصور — محطة بمحطة</h3>
+            <h3>2️⃣ الطريق بالصور — كل الخرائط ورا بعض</h3>
           </div>
           ${renderReturnScrollStrip("route")}
           ${renderFocusedRouteStepper(chainKey, foundRoute, stage, curLvlInBracket, br, true, ch.id)}
