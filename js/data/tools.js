@@ -172,36 +172,60 @@ window.NL_TOOLS_DATA = {
   ],
   "clawDexTargets": [
     {
-      "label": "Lv.10 Garnier (가르니아) — 25 DEX",
+      "label": "Lv.10 Garnier (가니어) — 0 DEX (التحول 25)",
       "dex": 25
     },
     {
-      "label": "Lv.15 Meba (메바) — 40 DEX",
+      "label": "Lv.15 Steel Titans (스틸 티탄즈) — 30 DEX",
+      "dex": 30
+    },
+    {
+      "label": "Lv.20 Igor (이고르) — 40 DEX",
       "dex": 40
     },
     {
-      "label": "Lv.25 Guardian (가디언) — 55 DEX",
-      "dex": 55
+      "label": "Lv.25 Meba (메바 — Very Fast!) — 50 DEX",
+      "dex": 50
     },
     {
-      "label": "Lv.35 Maple Claw / Lv.43 Kandayo / Lv.64 Skanda — 0 DEX",
+      "label": "Lv.35 Dark Guardian (다크 가디언) — 70 DEX",
+      "dex": 70
+    },
+    {
+      "label": "Lv.35 메이플 스론즈 / Lv.43 메이플 칸데오 / Lv.64 메이플 스칸다 — 0 DEX",
       "dex": 0
+    },
+    {
+      "label": "Lv.40 Dark Bonin (다크 보닌) — 80 DEX",
+      "dex": 80
     },
     {
       "label": "Lv.50 Steel/Dark Slain (슬레인) — 90 DEX",
       "dex": 90
     },
     {
-      "label": "Lv.60 Black Scarab — 100 DEX",
+      "label": "Lv.60 Dark Gigantic (다크 기간틱) — 100 DEX",
       "dex": 100
     },
     {
-      "label": "Lv.70 Shinobi Bracer (시노비) — 110 DEX",
+      "label": "Lv.70 Scarab (흑갑충 / 청갑충) — 110 DEX",
       "dex": 110
+    },
+    {
+      "label": "Lv.80 Black Mamba (코브라스티어) — 120 DEX",
+      "dex": 120
+    },
+    {
+      "label": "Lv.90 Casters (캐스터스) — 130 DEX",
+      "dex": 130
     },
     {
       "label": "Lv.100 Red Craven (레드 크리븐) — 140 DEX",
       "dex": 140
+    },
+    {
+      "label": "Lv.110 Dragon Sleve (드래곤 퍼플 슬레브) — 150 DEX",
+      "dex": 150
     },
     {
       "label": "Lv.120 Reverse Lampion (리버스 람피온) — 160 DEX",

@@ -159,7 +159,7 @@ window.NL_STAGES = [
       priorityTip: "وانت من لفل 0 لـ 10 متشتريش أي سلاح أو درع خالص — البس اللي بتلاقيه أو اللي بيبدأ معاك، وحوش كل الفلوس عشان تشترى أول نجمات و Claw في لفل 10!",
       items: [
         { slot: "سلاح Lv.0–9", name: "الضرب اليدوي / Three Snails", icon: "assets/mobs/snail.png", desc: "اضرب الحلزونات عادي (Ctrl) لحد Lv.10، وأول ما تتحول بتلبس Garnier." },
-        { slot: "أول Claw عند Lv.10", name: "Garnier (가르니아 — 25 DEX)", icon: "assets/items/claw_garnier.png", desc: "تشتريها من محل أسلحة Kerning City أو تاخدها مع التحول الأول." }
+        { slot: "أول Claw عند Lv.10", name: "Garnier (가니어 — 0 DEX للسلاح / التحول 25)", icon: "assets/items/claw_garnier.png", desc: "تشتريها من محل أسلحة Kerning City بـ 2,500 ميزو." }
       ]
     },
     jobAdvance: {
@@ -195,14 +195,14 @@ window.NL_STAGES = [
     icon: "assets/skills/lucky_seven.png",
     quickStart: {
       goal: "تتعود على رمي النجمات وتلفّل من 10 لـ 30 في جزيرة فيكتوريا بس (بدون أي مراكب مضيعة للوقت!) بأعلى خبرة/ساعة.",
-      weapon: "Garnier (Lv.10) ← Meba (Lv.15 — 40 DEX!) + 2–3 علب Subi/Kumbi.",
+      weapon: "Garnier (Lv.10) ← Steel Titans (Lv.15 — 30 DEX) ← Igor (Lv.20) ← Meba (Lv.25 — 50 DEX!).",
       bestMap: "돼지 농장 ☆ (15→22) → 와일드보어의 땅 2 (22→30)",
       bestMapWarmup: "البداية (10–14): 헤네시스 사냥터 1 (ون شوت!)",
       bestRouteId: "rt-1-wildboar",
-      statFocus: "وصّل DEX لـ 40 (لسلاح Meba)، والباقي كله LUK! ولو لفل 25 معاك 55 DEX."
+      statFocus: "وصّل DEX لـ 30 لـ Steel Titans (15)، و40 لـ Igor (20)، و50 لـ Meba (25)، والباقي كله LUK!"
     },
     build: {
-      statRule: "قاعدة الـ Normal DEX بالبساطة الكاملة: في لفل 15 هتعوز سلاح Meba (شرطه 40 DEX)، وفي لفل 25 لو احتجت سلاح Guardian شرطه 55 DEX. بص على رقم الـ DEX بتاعك (الأصلي + اللبس)، أول ما توصل شرط السلاح وقف DEX فوراً وحط كل نقطك في LUK!",
+      statRule: "قاعدة الـ DEX ببساطة: في لفل 15 هتعوز Steel Titans (30 DEX)، وفي 20 Igor (40 DEX)، وفي 25 أهم سلاح اقتصادي Meba (50 DEX — سرعة Very Fast 3!). أول ما توصل شرط السلاح وقف DEX وحط كل نقطك في LUK!",
       allLukWarning: "تحذير مهم جداً للمبتدئ: إوعى تمشي ورا كلام قديم وتعمل All-LUK (تسيب الـ DEX على 25) وانت لسه جديد ومعكش فلوس — ساعتها مش هتقدر تلبس الأسلحة القوية وهتبقى أضعف بكتير!",
       skillRoutes: [
         {
@@ -790,11 +790,11 @@ window.NL_STAGES = [
       ]
     },
     gear: {
-      priorityTip: "في المرحلة دي أهم استثمار ليك: سلاح Meba عند Lv.15 (سريع جداً!) + تشيل 2–3 علب نجمات عشان الشحن. ومتصرفش فلوس على خوذ أو دروع غالية لأنك بتطير من الليفلات دي بسرعة!",
+      priorityTip: "في المرحلة دي أهم استثمار ليك: سلاح Steel Titans عند Lv.15 ثم Meba عند Lv.25 (أسرع Claw!) + تشيل 2–3 علب نجمات عشان الشحن. ومتصرفش فلوس على خوذ أو دروع غالية لأنك بتطير من الليفلات دي بسرعة!",
       items: [
-        { slot: "سلاح Lv.10", name: "Garnier (가르니아 — 25 DEX)", icon: "assets/items/claw_garnier.png", desc: "من متجر أسلحة Kerning City أول ما تتحول Rogue." },
-        { slot: "سلاح Lv.15 (الأهم!)", name: "Meba (메바 — 40 DEX)", icon: "assets/items/claw_meba.png", desc: "أسرع Attack Speed في الفئة دي — تقدر تكمل بيها من 15 لحد لفل 35!" },
-        { slot: "سلاح Lv.25 (اختياري)", name: "Bronze / Dark Guardian (55 DEX)", icon: "assets/items/claw_bronze_guardian.png", desc: "اشترِه بس لو حسيت إنك بتضرب الوحش في 4 ضربات بـ Meba.", extra: true },
+        { slot: "سلاح Lv.10", name: "Garnier (가니어 — 0 DEX للسلاح / التحول 25)", icon: "assets/items/claw_garnier.png", desc: "من متجر أسلحة Kerning City أول ما تتحول Rogue." },
+        { slot: "سلاح Lv.15", name: "Steel Titans (스틸 티탄즈 — 30 DEX)", icon: "assets/items/claw_titans.png", desc: "سلاح لفل 15 الصحيح (هجوم 12 · سرعة Fast 4)." },
+        { slot: "سلاح Lv.25 (الأهم!)", name: "Meba (메바 — 50 DEX · Very Fast!)", icon: "assets/items/claw_meba.png", desc: "أسرع Attack Speed (3) في اللعبة — تقدر تكمل بيها من 25 لحد لفل 40–50!", extra: true },
         { slot: "النجمات", name: "Subi → Wolbi / Kumbi (+21 ATT)", icon: "assets/items/star_kumbi.png", desc: "ابدأ بـ Subi، ولما تجمع شوية فلوس هات 2–3 مجموعات Kumbi (+21 ATT)." },
         { slot: "أفرول DEX للمستقبل", name: "Sauna Robe + 10x DEX 100% (اختياري)", icon: "assets/items/robe_blue_sauna.png", desc: "تقدر تجيب 10 سكرولات Overall DEX 100% من Tulkas بـ 350k ميزو يدوك +10 DEX مضمونة طول اللعبة!", extra: true }
       ]
@@ -820,15 +820,15 @@ window.NL_STAGES = [
     icon: "assets/skills/haste.png",
     quickStart: {
       goal: "بعد التحول Assassin عند 30، سافر مرة واحدة بس لصحراء ساهيل 2 واقعد ون شوت لحد لفل 47 ← ثم توصيلة جمل 5 ثواني لماجاتيا C-1!",
-      weapon: "Meba (أو Maple Claw Lv.35 لو 0 DEX) ← Maple Kandayo (Lv.43) + 3 علب Tobi.",
+      weapon: "Meba (Lv.25) أو 메이플 스론즈 (Lv.35 · 0 DEX) ← 메이플 칸데오 (Lv.43) + 3 علب Tobi.",
       bestMap: "사헬지대 2 · 모래바람 부는 언덕 ☆ (Lv.30–47)",
       bestMapWarmup: "من لفل 48: توصيلة جمل 5 ثواني لمعمل ماجاتيا C-1!",
       bestRouteId: "rt-1-sahel",
       statFocus: "ارفع DEX بس على قد الـ Claw الجاية (والباقي كله LUK!)."
     },
     build: {
-      statRule: "كمّل بـ Normal DEX: إذا لبست Maple Claw (Lv.35) أو Maple Kandayo (Lv.43) اللي شرطهم 0 DEX هترتاح شوية وتقدر تحط أكتر في LUK، بس افتكر تخلي عندك DEX كافي لو ناوي تلبس Slain في Lv.50 (90 DEX) أو تجهّز Sauna/جير DEX!",
-      allLukWarning: "لو استغنيت عن الـ DEX ولبست Maple Claw/Kandayo بدون ما تحسب للفل 50–100، ممكن تلاقي نفسك عاجز عن لبس Slain / Shinobi / Red Craven بعدين — فدايماً احسب بأداتنا فوق (حاسبة DEX)!",
+      statRule: "كمّل بـ Normal DEX: إذا لبست 메이플 스론즈 (Lv.35) أو 메이플 칸데오 (Lv.43) اللي شرطهم 0 DEX هترتاح شوية وتقدر تحط أكتر في LUK، بس افتكر تخلي عندك DEX كافي لو ناوي تلبس Slain في Lv.50 (90 DEX) أو تجهّز Sauna/جير DEX!",
+      allLukWarning: "لو استغنيت عن الـ DEX ولبست 메이플 스론즈 / 칸데오 بدون ما تحسب للفل 50–100، ممكن تلاقي نفسك عاجز عن لبس Slain / 갑충 / Red Craven بعدين!",
       partyRouteNote: "تعديل مهارات البارتي (لو هتلعب Ludi PQ كتير في 35–50): تقدر تبدأ بـ Haste 20 الأول ثم Claw Mastery 5 ← Booster 6 ← Critical Throw 30 عشان بارتيات Ludi PQ بتطلب Haste ماكس في الأول.",
       skillRoutes: [
         {
@@ -1075,10 +1075,10 @@ window.NL_STAGES = [
       ]
     },
     gear: {
-      priorityTip: "لو معكش DEX عالي، اشترِ Maple Claw (Lv.35) أو Maple Kandayo (Lv.43) من الـ 거래소 (0 DEX!). ومتنساش تروح Mirgel في Eos 44F تجيب Shoes Speed 100% بـ 34k للواحدة!",
+      priorityTip: "لو معكش DEX عالي، اشترِ 메이플 스론즈 (Lv.35) أو 메이플 칸데오 (Lv.43) من الـ 거래소 (0 DEX!). ومتنساش تروح Mirgel في Eos 44F تجيب Shoes Speed 100% بـ 34k للواحدة!",
       items: [
-        { slot: "سلاح Lv.35", name: "Maple Claw (0 DEX) أو سلاح 35 مسكرل", icon: "assets/items/claw_maple.png", desc: "لو عامل 0 DEX، Maple Claw هي الحل الأسهل في السوق." },
-        { slot: "سلاح Lv.43 (رائع!)", name: "Maple Kandayo (칸다요 — 0 DEX)", icon: "assets/items/claw_kandayo.png", desc: "أسرع وأقوى Claw تفضل معاك من Lv.43 لحد Lv.60+!" },
+        { slot: "سلاح Lv.35", name: "메이플 스론즈 (0 DEX) أو 다크 가디언 (70 DEX)", icon: "assets/items/claw_maple.png", desc: "لو عامل 0 DEX، 메이플 스론즈 هي الحل الأسهل في السوق." },
+        { slot: "سلاح Lv.43 (رائع!)", name: "메이플 칸데오 (0 DEX)", icon: "assets/items/claw_kandayo.png", desc: "أسرع وأقوى Claw تفضل معاك من Lv.43 لحد Lv.60+!" },
         { slot: "نجمات Lv.40", name: "Tobi Throwing-Stars (토비 +23 ATT)", icon: "assets/items/star_tobi.png", desc: "ترقية ممتازة وسعرها حلو بين Kumbi و Ilbi." },
         { slot: "قفازات هجوم", name: "Work Gloves (+5~7 ATT)", icon: "assets/items/gloves_work.png", desc: "قفازات فيها +ATT بتزود ضرب كل نجمة بشكل ملحوظ." },
         { slot: "شوز السرعة", name: "Eisen + Shoes Speed 100% (عند Mirgel 44F)", icon: "assets/items/shoes_red_snowshoes.png", desc: "بـ 34k للسكرول في Eos 44F بتمنع زحلقة التلج وتسرّع مشيك!", extra: true }
@@ -1115,11 +1115,11 @@ window.NL_STAGES = [
     icon: "assets/mobs/roid.png",
     quickStart: {
       goal: "تلفّل سولو بسرعة وثبات في معامل Magatia C-1 (48–57) ← C-2 (58–69) من غير أي مراكب وتجهّز نفسك للتحول التالت عند Lv.70.",
-      weapon: "Slain (50) ← Black Scarab (60) أو Maple Skanda (64 — 0 DEX!) + Tobi.",
+      weapon: "Slain (Lv.50 · 90 DEX) ← Dark Gigantic (Lv.60 · 100 DEX) أو Maple Skanda (64 — 0 DEX!) + Tobi.",
       bestMap: "마가티아: 알카드노 연구소 C-1 → C-2",
       bestMapWarmup: "الانتقال من ساهيل 2: توصيلة جمل 5 ثواني فقط!",
       bestRouteId: "rt-3-magatia",
-      statFocus: "اجمع LUK على قد ما تقدر وحط DEX بس لو بتجهّز لـ Slain (90) / Scarab (100) / Shinobi (110)."
+      statFocus: "اجمع LUK على قد ما تقدر وحط DEX بس لو بتجهّز لـ Slain (90) / Gigantic (100) / 갑충 (110)."
     },
     build: {
       statRule: "لو وصلت لفل 57 هتلاحظ لأول مرة إن اللفل الواحد عدّى المليون EXP (1,031,036)! متقلقش، كل المطلوب تموت الوحوش في 2–3 ضربات بالـ Critical & Booster. احسب الـ DEX المطلوب لأسلحة لفل 60–70 عشان متعطلش لما توصل 70.",
@@ -1454,8 +1454,8 @@ window.NL_STAGES = [
     gear: {
       priorityTip: "أول ما توصل Lv.64 تقدر تلبس Maple Skanda (0 DEX!) لو لقيتها بسعر حلو، أو تكمل بـ Kandayo + قفازات ATT! وجهّز 2 Refined Dark Crystals للتحول التالت عند لفل 70!",
       items: [
-        { slot: "سلاح Lv.43–64", name: "Maple Kandayo → Maple Skanda (0 DEX!)", icon: "assets/items/claw_maple_skanda.png", desc: "Skanda عند لفل 64 بتديك هجوم عالي ومن غير أي شرط DEX!" },
-        { slot: "سلاح Lv.50–60 (بـ DEX)", name: "Steel/Dark Slain (90 DEX) / Black Scarab (100 DEX)", icon: "assets/items/claw_dark_slain.png", desc: "للـ Normal DEX لو جاهز بمعدات DEX كافية.", extra: true },
+        { slot: "سلاح Lv.43–64", name: "메이플 칸데오 → 메이플 스칸다 (0 DEX!)", icon: "assets/items/claw_maple_skanda.png", desc: "Skanda عند لفل 64 بتديك هجوم عالي ومن غير أي شرط DEX!" },
+        { slot: "سلاح Lv.50–60 (بـ DEX)", name: "Dark Slain (90 DEX) / Dark Gigantic (100 DEX)", icon: "assets/items/claw_gigantic.png", desc: "للـ Normal DEX لو جاهز بمعدات DEX كافية.", extra: true },
         { slot: "الخوذة", name: "Dark Identity / Dark Hidehood (أو Zakum Helm)", icon: "assets/items/hat_zakum.png", desc: "Dark Hidehood بتقع من Dark Stone Golem؛ أو لو اشتريت Zakum Helm بـ DEX/LUK.", extra: true },
         { slot: "قفازات الهجوم", name: "Work Gloves (+6~8 ATT) / Moonlight", icon: "assets/items/gloves_steal_pow.png", desc: "أهم قطعة بترفع الضرب في Magatia." },
         { slot: "شوز", name: "Eisen المسكرل Speed (أو Moss Boots Lv.60)", icon: "assets/items/shoes_red_snowshoes.png", desc: "السرعة على Eisen مفيدة جداً خصوصاً لما تروح El Nath في لفل 70.", extra: true },
@@ -1483,14 +1483,14 @@ window.NL_STAGES = [
     icon: "assets/skills/shadow_partner.png",
     quickStart: {
       goal: "تتحول Hermit عند 70، وتفتح Flash Jump وتوصل Shadow Partner Lv.21، وتلفّل صاروخ في ماليزيا!",
-      weapon: "Maple Skanda (64) ← Shinobi Bracer (Lv.70 — 110 DEX) / Casters + نجمات Ilbi (+25 ATT!).",
+      weapon: "Scarab 갑충 (Lv.70 · 110 DEX) ← Black Mamba 코브라스티어 (Lv.80 · 120 DEX) ← Casters 캐스터스 (Lv.90 · 130 DEX) + Ilbi!",
       bestMap: "말레이시아: 판타지 테마파크 3 → 스푸키 월드 입구",
       bestMapWarmup: "البداية (70–82): 마가티아 연구소 201호 لحد ما Shadow Partner يوصل Lv.21",
       bestRouteId: "rt-4-malaysia",
-      statFocus: "ارفع DEX لحد شرط Shinobi/Red Craven القادم (110 ثم 140 عند Lv.100) والباقي كله LUK!"
+      statFocus: "ارفع DEX لحد شرط 갑충/코브라스티어/캐스터스 (110 → 120 → 130 ثم 140 عند Lv.100) والباقي كله LUK!"
     },
     build: {
-      statRule: "في المرحلة التالتة كل نقطك رايحة LUK ما عدا اللي محتاجه بس توصل لـ 110 DEX (لـ Shinobi Bracer) ثم تخطط لـ 140 DEX عند لفل 100 (لـ Red Craven)! استخدم حاسبة الـ DEX عندنا عشان تطرح DEX اللبس متغلطش.",
+      statRule: "في المرحلة التالتة كل نقطك رايحة LUK ما عدا اللي محتاجه بس توصل لـ 110 DEX (لـ 갑충) ثم 120 (코브라스티어) و130 (캐스터스) و140 عند لفل 100 (لـ Red Craven)!",
       allLukWarning: "خدعة مهمة في بدايات Lv.70: أول ما تتحول، Shadow Partner لفل 1 بيدوم 60 ثانية بس وضعيف — كمل في Magatia 201 لحد ما توصله Lv.21 (بيبقى 180 ثانية = 3 دقايق كاملة!).",
       partyRouteNote: "تعديل للبارتي (لو هتلعب أغلب وقتك بارتي مجمّع وحوش كتير): تقدر ترفع Avenger لـ 30 بعد Shadow Partner 21 وقبل Meso Up عشان تضرب مجاميع أسرع.",
       skillRoutes: [
@@ -1973,9 +1973,9 @@ window.NL_STAGES = [
       ]
     },
     gear: {
-      priorityTip: "في المرحلة دي سعر نجمات Ilbi (+25 ATT) رخص في 2026 وبقى ~400k–860k بفضل ماليزيا! اشترِها جاهزة من السوق بدل ما تتعب نفسك، بس الأول ظبّط الـ Claw (Skanda أو Shinobi Bracer) وقفازات هجوم (+7~10 ATT)!",
+      priorityTip: "في المرحلة دي سعر نجمات Ilbi (+25 ATT) رخص وبقى ~400k–860k بفضل ماليزيا! اشترِها جاهزة من السوق، بس الأول ظبّط الـ Claw (흑갑충/청갑충 عند 70 ← 코브라스티어 عند 80 ← 캐스터스 عند 90) وقفازات هجوم (+7~10 ATT)!",
       items: [
-        { slot: "Claw Lv.64–80", name: "Maple Skanda (0 DEX) / Shinobi Bracer (110 DEX) / Casters", icon: "assets/items/claw_shinobi.png", desc: "Shinobi Bracer & Casters أقوى أسلحة للـ Hermit في 70–99." },
+        { slot: "Claw Lv.70–90", name: "흑갑충/청갑충 (110 DEX) ← 코브라스티어 (120) ← 캐스터스 (130)", icon: "assets/items/claw_scarab.png", desc: "أقوى تسلسل أسلحة للـ Hermit من لفل 70 لـ 99." },
         { slot: "نجمات Lv.70 (ميتا 2026)", name: "Ilbi Throwing-Stars (뇌전 수리검 +25 ATT)", icon: "assets/items/star_ilbi.png", desc: "رخصت في باتش أكتوبر 2026 بسبب Baichrola — اشتريها جاهزة من السوق!" },
         { slot: "اللبس Lv.70–80", name: "Brown Stud (M) / Red Ruteed (F) / Green Pirate", icon: "assets/items/top_brown_stud.png", desc: "Brown Stud رخيص ومتوفر بكثرة في السوق.", extra: true },
         { slot: "القبعة", name: "Zakum Helm (50) → Targa Hat (LUK) / Scarlion (DEX)", icon: "assets/items/hat_targa.png", desc: "Zakum يكفي، أو عند Lv.90+ تقدر تجيب Targa/Scarlion.", extra: true },
@@ -2400,6 +2400,7 @@ window.NL_STAGES = [
       priorityTip: "عند Lv.100 بتركّب Red Craven (140 DEX)! أهم قرار مالي: احجز على جنب 10M للتحول الرابع (أو هتقتل Manon و Griffey مع بارتي) + فلوس كتاب Triple Throw 20 Book!",
       items: [
         { slot: "Claw Lv.100", name: "Red Craven (레드 크리븐 — 140 DEX)", icon: "assets/items/claw_red_craven.png", desc: "سلاح المرحلة الأهم (بيقع من Road of Regrets 4 أو اشتريه مسكرل)." },
+        { slot: "Claw Lv.110", name: "Dragon Purple/Green Sleve (드래곤 퍼플 슬레브 — 150 DEX)", icon: "assets/items/claw_dragon_sleve.png", desc: "ترقية هجوم 50 أساسي قبل ريفيرس لامبيون (120)!" },
         { slot: "Gloves Lv.100", name: "Work Gloves (+8~12 ATT) / Dark Anelin", icon: "assets/items/gloves_dark_aneline.png", desc: "قفازات هجوم عالية تقلل الضربات في الـ Newts." },
         { slot: "ميزانية Lv.120!", name: "10M Secret Scroll + TT 20 Book", icon: "assets/items/star_ilbi.png", desc: "ماتبعترش فلوسك على Hwabi قبل ما تضمن الـ TT 20!" },
         { slot: "Hat Lv.90–100", name: "Targa / Scarlion Hat / Canal Hood", icon: "assets/items/hat_dark_canal.png", desc: "Targa (LUK) أو Scarlion (DEX) من ماليزيا أقوى من Zakum Helm.", extra: true },
