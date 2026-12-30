@@ -3143,7 +3143,7 @@
     const maxVisited = Math.max(sIdx, (state.maxRouteStation && state.maxRouteStation[activeChId]) || 0);
     if (!state.maxRouteStation) state.maxRouteStation = {};
     state.maxRouteStation[activeChId] = maxVisited;
-    if (sIdx >= chain.length - 1) {
+    if (sIdx >= chain.length - 1 || state.routeShowAll) {
       if (!state.completedRoutes) state.completedRoutes = {};
       state.completedRoutes[activeChId] = true;
     }
@@ -3156,10 +3156,71 @@
     const isLastStation = sIdx >= chain.length - 1;
     const arrived = sc.arrivedCity || detectCityArrival(visualStep?.toKr || "");
 
+    const toggleAllBtn =
+      chain.length > 2
+        ? `<button type="button" id="toggleAllRouteStationsBtn" data-toggle-all-routes="1" class="btn-toggle-all-maps">${
+            state.routeShowAll
+              ? "🔙 رجوع لعرض خريطة بخريطة"
+              : `🖼️ عرض كل الـ ${chain.length} خرائط ورا بعض`
+          }</button>`
+        : "";
+
+    if (state.routeShowAll && chain.length > 2) {
+      const galleryCardsHtml = chain
+        .map((item, i) => {
+          const mIdx = Number.isInteger(item.stepIdx) ? Math.min(rSteps.length - 1, item.stepIdx) : Math.min(rSteps.length - 1, i);
+          const vSt = rSteps.length && mIdx >= 0 ? rSteps[mIdx] : null;
+          const isFinal = i === chain.length - 1;
+          return `
+            <article class="route-gallery-card ${isFinal ? "is-goal" : ""}">
+              <div class="route-gallery-head">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <span class="screen-num-pill">${esc(item.num)}</span>
+                  <span class="screen-dir-icon">${esc(item.icon)}</span>
+                  <strong class="route-gallery-kr">${esc(item.kr)}</strong>
+                </div>
+                ${isFinal ? `<span class="tier-pill-best">🎯 الوصول</span>` : ""}
+              </div>
+              ${
+                vSt && (vSt.fromMinimap || vSt.toMinimap)
+                  ? `
+                    <div class="step-minimap-pair">
+                      ${renderMiniMapThumb(vSt.fromMinimap, `خريطة ${i + 1}`, cleanKrLabel(vSt.fromKr) || vSt.fromKr, vSt.fromEn, vSt.fromPortal, i > 2)}
+                      <span class="mini-arrow-mid">◀ ${esc(vSt.portalHint)} ◀</span>
+                      ${renderMiniMapThumb(vSt.toMinimap, isFinal ? "الوصول" : `خريطة ${i + 2}`, cleanKrLabel(vSt.toKr) || vSt.toKr, vSt.toEn, vSt.toPortal, i > 2)}
+                    </div>
+                  `
+                  : ""
+              }
+              <p class="route-gallery-text">${esc(item.ar)}</p>
+            </article>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="station-focus-shell">
+          <div class="station-shell-head-row">
+            <strong style="color:#6ee7b7;font-size:1.02rem;">🗺️ كل خرائط الطريق بالترتيب (${chain.length} خريطة — من البداية لحد الوصول!)</strong>
+            ${toggleAllBtn}
+          </div>
+          <div class="route-all-maps-gallery">
+            ${galleryCardsHtml}
+          </div>
+          <div class="station-focus-nav" style="margin-top:12px;">
+            <button type="button" class="btn-lvl-adj" data-toggle-all-routes="1">🔙 رجوع لعرض خريطة بخريطة</button>
+            <button type="button" class="btn-next-wizard" data-hunt-tab="spot">🎯 وصلت! 3️⃣ شوف هتضرب فين ⬅️</button>
+          </div>
+        </div>
+        ${inlineMode ? "" : renderMovementPrimerAccordion()}
+      `;
+    }
+
     return `
       <div class="station-focus-shell">
-        <div>
-          <strong style="color:#6ee7b7;font-size:1.02rem;">🧭 محطة ${sIdx + 1} من ${chain.length} — خلّصهم بالترتيب عشان المرحلة الجاية تفتحلك</strong>
+        <div class="station-shell-head-row">
+          <strong style="color:#6ee7b7;font-size:1.02rem;">🗺️ خريطة ${sIdx + 1} من ${chain.length} — خلّصهم بالترتيب عشان المرحلة الجاية تفتحلك</strong>
+          ${toggleAllBtn}
         </div>
 
         <div class="station-pills-bar" role="tablist" aria-label="محطات الطريق">
@@ -4277,7 +4338,7 @@
         return;
       }
 
-      if (e.target.closest("#toggleAllRouteStationsBtn")) {
+      if (e.target.closest("#toggleAllRouteStationsBtn, [data-toggle-all-routes]")) {
         state.routeShowAll = !state.routeShowAll;
         saveUiState();
         renderJourneyView();

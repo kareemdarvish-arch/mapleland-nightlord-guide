@@ -390,7 +390,7 @@ window.NL_STAGES = [
         {
           id: "rt-1-hen-pig",
           tier: "solo",
-          title: "1. الطريق السولو (Lv.10–20): ساحات Henesys (HHG1) ومزرعة الخنازير (Pig Farm ☆)",
+          title: "1. الطريق السولو (Lv.10–21): ساحات Henesys (HHG1) ومزرعة الخنازير (Pig Farm ☆)",
           summaryTime: "🚩 تبدأ منين؟ مدينة Kerning City (بعد التحول Rogue) | 🎯 رايح فين؟ ساحات Henesys HHG1 أو مزرعة الخنازير Pig Farm ☆ (30 غرفة)",
           steps: [
             {
@@ -406,7 +406,7 @@ window.NL_STAGES = [
                 { img: "assets/npcs/npc_dr_faymus.png", name: "Dr. Faymus (صيدلية Kerning X=224)", note: "بوشن وشحن نجمات" },
                 { img: "assets/npcs/npc_luna.png", name: "Luna (متجر Henesys Market X=256)", note: "مانا و HP في Henesys" }
               ],
-              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على عربية التاكسي البيضا (중형택시 — بـ 1,000 ميزو)، ومن القائمة اختار #2 헤네시스 (بعد #1 리스항구 — طابق كلمة 헤네시스!) ثم 예 (موافق). 2) التاكسي هينزلك في أقصى شمال Henesys (عند X=76)!",
+              text: "📍 مكانك الحالي: مدينة Kerning City. ◀ 1) قبل ما تتحرك لو نجماتك فاضية أو عايز مانا وHP، ادخل الصيدلية عند Dr. Faymus (فوق يمين مقر البار X=224). بعدها امشي «يمين تحت في الشارع (X=273)» واضغط على عربية التاكسي البيضا (중형택시 — بـ 1,000 ميزو)، ومن القائمة اختار #2 헤네시스 (بعد #1 리스항구 — طابق كلمة 헤네시스!) ثم 예 (موافق).",
               menuPick: {
                 npc: "قائمة التاكسي الأبيض (중형택시) وانت في 커닝시티",
                 items: [
@@ -428,13 +428,33 @@ window.NL_STAGES = [
               text: "📍 مكانك الحالي: نزلت من التاكسي الأبيض شمال مدينة هينيسيس! ◀ امشي على الأرض ناحية الشمال خالص لآخر الشاشة (X=9) ودوس سهم فوق (↑) جوه النور — وصلت ساحة الصيد 1 (헤네시스 사냥터 1)!"
             },
             {
-              fromKr: "헤네시스 → 동쪽 풀숲", fromEn: "Henesys → East Grass → Pig Farm ☆",
+              fromKr: "헤네시스 → 헤네시스 동쪽언덕", fromEn: "Henesys → East Hill of Henesys",
               fromMinimap: "assets/maps/henesys_minimap.png",
+              toMinimap: "assets/maps/henesys_east_hill_minimap.png",
+              fromPortal: { w: 465, h: 86, x: 436, y: 70, label: "بوابة اليمين تحت (X=436) ↑" },
+              toPortal: { w: 172, h: 97, x: 160, y: 76, label: "بوابة اليمين تحت ↑" },
+              portalHint: "امشي أقصى اليمين تحت في Henesys (X=436) واضغط (↑)",
+              toKr: "헤네시스 동쪽언덕", toEn: "The Hill East of Henesys",
+              text: "📍 مكانك الحالي: جوه مدينة هينيسيس! ◀ امشي على الأرض تحت لأقصى اليمين خالص (عند X=436 المحددة بالأحمر) ودوس سهم فوق (↑) تدخل (헤네시스 동쪽언덕)!"
+            },
+            {
+              fromKr: "헤네시스 동쪽언덕 → 헤네시스 동쪽풀숲", fromEn: "East Hill → Rain-Forest East of Henesys",
+              fromMinimap: "assets/maps/henesys_east_hill_minimap.png",
+              toMinimap: "assets/maps/henesys_east_grass_minimap.png",
+              fromPortal: { w: 172, h: 97, x: 160, y: 76, label: "بوابة اليمين تحت ↑" },
+              toPortal: { w: 151, h: 69, x: 95, y: 20, label: "بوابة النجمة الصفرا ☆ فوق في النص ↑" },
+              portalHint: "امشي أقصى اليمين تحت في التل واضغط (↑)",
+              toKr: "헤네시스 동쪽풀숲", toEn: "The Rain-Forest East of Henesys",
+              text: "📍 مكانك الحالي: خريطة (헤네시스 동쪽언덕)! ◀ انزل على الأرض وامشي لأقصى اليمين خالص (X=160, Y=76) ودوس سهم فوق (↑) تدخل (헤네시스 동쪽풀숲)!"
+            },
+            {
+              fromKr: "헤네시스 동쪽풀숲 → 돼지 농장 ☆", fromEn: "East Grass → Pig Farm ☆",
+              fromMinimap: "assets/maps/henesys_east_grass_minimap.png",
               toMinimap: "assets/maps/pig_beach_minimap.png",
-              fromPortal: { w: 465, h: 86, x: 436, y: 70, label: "أقصى اليمين تحت ↑" },
-              portalHint: "من Henesys أقصى اليمين تحت ← كمل خريطتين يمين ← اطلع في النص فوق لبوابة ☆",
+              fromPortal: { w: 151, h: 69, x: 95, y: 20, label: "بوابة النجمة الصفرا ☆ فوق في النص ↑" },
+              portalHint: "نط فوق في النص عند بوابة النجمة ☆ واضغط (↑)",
               toKr: "돼지 농장 (☆)", toEn: "Henesys Pig Farm ☆",
-              text: "📍 مكانك الحالي: جوه مدينة Henesys (وعايز تروح مزرعة الخنازير ☆!). ◀ 1) امشي في Henesys على الأرض تحت لأقصى اليمين خالص (عند البوابة X=436 المحددة بالأحمر) واضغط (↑) ← تخرج على East Hill. 2) كمل كمان لأقصى اليمين تحت واضغط (↑) ← توصل خريطة (헤네시스 동쪽 풀숲). 3) نط على المنصات لفوق في النص بالظبط تلاقي البوابة المضيئة عليها ☆ — اضغط (↑) تدخل Pig Farm (30 غرفة خاصة ليك لوحدك)!"
+              text: "📍 مكانك الحالي: خريطة (헤네시스 동쪽풀숲)! ◀ نط بـ (Alt) على المنصات لفوق عند البوابة المنوّرة فوقها نجمة صفرا (☆ عند X=95, Y=20) ودوس (↑) تدخل مزرعة الخنازير الخاصة (30 أوضة ليك لوحدك)!"
             }
           ]
         },
@@ -442,14 +462,14 @@ window.NL_STAGES = [
           id: "rt-1-wildboar",
           tier: "solo",
           title: "2. الطريق السولو بدون مراكب (Lv.22–29): أرض الخنازير البرية 2 (Wild Boar Land 2)",
-          summaryTime: "🚩 تبدأ منين؟ مدينة Henesys (أو Kerning) | 🎯 رايح فين؟ التاكسي الأبيض لبيري온 ← بوابة اليمين تحت ← 와일드보어의 땅 2",
+          summaryTime: "🚩 تبدأ منين؟ مدينة Henesys | 🎯 رايح فين؟ التاكسي الأبيض لبيري온 ← كل خريطة بصورتها لحد البوابة السرية في 페리온 동쪽령 ← 와일드보어의 땅 2",
           steps: [
             {
               fromKr: "헤네시스 → 페리온", fromEn: "Henesys → Perion (White Taxi)",
               fromMinimap: "assets/maps/henesys_minimap.png",
               toMinimap: "assets/maps/perion_town_minimap.png",
               fromPortal: { w: 465, h: 86, x: 76, y: 58, label: "التاكسي الأبيض شمال وسط (X=76)" },
-              toPortal: { w: 211, h: 184, x: 176, y: 108, label: "مخرج يمين بيري온 ↑" },
+              toPortal: { w: 211, h: 184, x: 180, y: 124, label: "مخرج يمين بيري온 ↑" },
               portalHint: "اركب التاكسي الأبيض (중형택시 — 1,000 ميزو) ← اختار #3 페리온!",
               toKr: "페리온 (المدينة)", toEn: "Perion Town",
               npcImg: "assets/npcs/regular_cab.png", npcName: "التاكسي الأبيض (중형택시 — بـ 1,000 ميزو)",
@@ -465,14 +485,64 @@ window.NL_STAGES = [
               text: "📍 مكانك الحالي: مدينة Henesys. ◀ اركب التاكسي الأبيض (بـ 1,000 ميزو فقط — من غير أي مركب!) واختار #3 «페리온» (أقصر كلمة 3 حروف!)."
             },
             {
-              fromKr: "페리온 → 바위길 1~3 → 페리온 동쪽령", fromEn: "Perion → Rocky Roads → East Domain of Perion",
+              fromKr: "페리온 → 페리온 동쪽길목", fromEn: "Perion → Perion Street Corner",
               fromMinimap: "assets/maps/perion_town_minimap.png",
+              toMinimap: "assets/maps/perion_street_corner_minimap.png",
+              fromPortal: { w: 211, h: 184, x: 180, y: 124, label: "مخرج يمين بيري온 ↑" },
+              toPortal: { w: 250, h: 95, x: 230, y: 24, label: "بوابة يمين فوق ↑" },
+              portalHint: "من يمين مدينة بيري온 (X=180, Y=124) اضغط (↑)",
+              toKr: "페리온 동쪽길목", toEn: "Perion Street Corner",
+              text: "📍 مكانك الحالي: مدينة بيري온! ◀ امشي يمين على المنصة الوسطانية لحد البوابة (X=180, Y=124) واضغط (↑) تدخل (페리온 동쪽길목)."
+            },
+            {
+              fromKr: "페리온 동쪽길목 → 동쪽바위산 1", fromEn: "Street Corner → East Rocky Mountain I",
+              fromMinimap: "assets/maps/perion_street_corner_minimap.png",
+              toMinimap: "assets/maps/perion_east_rocky_1_minimap.png",
+              fromPortal: { w: 250, h: 95, x: 230, y: 24, label: "أقصى اليمين فوق ↑" },
+              toPortal: { w: 131, h: 145, x: 100, y: 76, label: "بوابة يمين وسط ↑" },
+              portalHint: "اطلع يمين فوق في 동쪽길목 (X=230, Y=24) واضغط (↑)",
+              toKr: "동쪽바위산 1", toEn: "East Rocky Mountain I",
+              text: "📍 مكانك الحالي: (페리온 동쪽길목)! ◀ اطلع الحبال والمنصات لليمين فوق خالص (X=230, Y=24) واضغط (↑) تدخل (동쪽바위산 1)."
+            },
+            {
+              fromKr: "동쪽바위산 1 → 바위길 1", fromEn: "East Rocky Mountain I → Rocky Road I",
+              fromMinimap: "assets/maps/perion_east_rocky_1_minimap.png",
+              toMinimap: "assets/maps/perion_rocky_road_1_minimap.png",
+              fromPortal: { w: 131, h: 145, x: 100, y: 76, label: "بوابة يمين وسط ↑" },
+              toPortal: { w: 137, h: 119, x: 103, y: 58, label: "بوابة يمين وسط ↑" },
+              portalHint: "امشي يمين وسط في 동쪽바위산 1 (X=100, Y=76) واضغط (↑)",
+              toKr: "바위길 1", toEn: "Rocky Road I",
+              text: "📍 مكانك الحالي: (동쪽바위산 1)! ◀ اقف عند البوابة اليمين وسط (X=100, Y=76) واضغط (↑) تدخل (바위길 1)."
+            },
+            {
+              fromKr: "바위길 1 → 바위길 2", fromEn: "Rocky Road I → Rocky Road II",
+              fromMinimap: "assets/maps/perion_rocky_road_1_minimap.png",
+              toMinimap: "assets/maps/perion_rocky_road_2_minimap.png",
+              fromPortal: { w: 137, h: 119, x: 103, y: 58, label: "بوابة يمين وسط ↑" },
+              toPortal: { w: 137, h: 115, x: 103, y: 54, label: "بوابة يمين وسط ↑" },
+              portalHint: "امشي يمين وسط في 바위길 1 (X=103, Y=58) واضغط (↑)",
+              toKr: "바위길 2", toEn: "Rocky Road II",
+              text: "📍 مكانك الحالي: (바위길 1)! ◀ نط للمنصة اليمين وسط عند البوابة (X=103, Y=58) واضغط (↑) تدخل (바위길 2)."
+            },
+            {
+              fromKr: "바위길 2 → 바위길 3", fromEn: "Rocky Road II → Rocky Road III",
+              fromMinimap: "assets/maps/perion_rocky_road_2_minimap.png",
+              toMinimap: "assets/maps/perion_rocky_road_3_minimap.png",
+              fromPortal: { w: 137, h: 115, x: 103, y: 54, label: "بوابة يمين وسط ↑" },
+              toPortal: { w: 137, h: 111, x: 100, y: 52, label: "بوابة يمين وسط ↑" },
+              portalHint: "امشي يمين وسط في 바위길 2 (X=103, Y=54) واضغط (↑)",
+              toKr: "바위길 3", toEn: "Rocky Road III",
+              text: "📍 مكانك الحالي: (바위길 2)! ◀ نط للمنصة اليمين وسط عند البوابة (X=103, Y=54) واضغط (↑) تدخل (바위길 3)."
+            },
+            {
+              fromKr: "바위길 3 → 페리온 동쪽령", fromEn: "Rocky Road III → East Domain of Perion",
+              fromMinimap: "assets/maps/perion_rocky_road_3_minimap.png",
               toMinimap: "assets/maps/perion_east_domain_minimap.png",
-              fromPortal: { w: 211, h: 184, x: 176, y: 108, label: "بوابة يمين المدينة ↑" },
-              toPortal: { w: 146, h: 170, x: 130, y: 54, label: "البوابة السرية يمين فوق ↑" },
-              portalHint: "من يمين بيري온 ← 동쪽길목 ← 동쪽바위산 1 ← 바위길 1~3 ← 페리온 동쪽령!",
-              toKr: "페리온 동쪽령 (مدخل البوابة السرية)", toEn: "East Domain of Perion",
-              text: "📍 مكانك الحالي: مدينة بيري온. ◀ اخرج من البوابة اللي عاليمين (X=176) وكمّل عبر (동쪽길목 ← 동쪽바위산 1 ← 바위길 1 ← 바위길 2 ← 바위길 3) لحد ما تقرأ فوق عالشمال (페리온 동쪽령)!"
+              fromPortal: { w: 137, h: 111, x: 100, y: 52, label: "بوابة اليمين عند اللافتة ↑" },
+              toPortal: { w: 146, h: 170, x: 130, y: 54, label: "البوابة السرية يمين فوق عند الرمح ↑" },
+              portalHint: "امشي للمنصة اليمين عند اللافتة (X=100, Y=52) واضغط (↑)",
+              toKr: "페리온 동쪽령", toEn: "East Domain of Perion",
+              text: "📍 مكانك الحالي: (바위길 3)! ◀ اطلع للمنصة اليمين عند اللافتة/البوابة (X=100, Y=52) واضغط (↑) تدخل (페리온 동쪽령)."
             },
             {
               fromKr: "페리온 동쪽령 → 와일드보어의 땅 2", fromEn: "Hidden Street Portal → Wild Boar Land 2",
@@ -481,7 +551,7 @@ window.NL_STAGES = [
               fromPortal: { w: 146, h: 170, x: 130, y: 54, label: "البوابة السرية يمين فوق عند الرمح ↑" },
               portalHint: "نط يمين فوق عند علامة الرمح/اليافطة ودوس سهم فوق (↑)!",
               toKr: "와일드보어의 땅 2", toEn: "The Land of Wild Boar II",
-              text: "📍 مكانك الحالي: خريطة (페리온 동쪽령). ◀ نط لفوق لأعلى منصة عاليمين (X=130, Y=54) عند علامة اليافطة/الرمح ودوس سهم فوق (↑) — دي بوابة سرية تدخّلك (와일드보어의 땅 2) مباشرة بدون وحوش 부기 مزعجة، وتلمّ فيها 100 ناب خنزير لمهمة جوانتي الهجوم 60% لحد لفل 30!"
+              text: "📍 مكانك الحالي: خريطة (페리온 동쪽령). ◀ نط لفوق لأعلى منصة عاليمين (X=130, Y=54) عند علامة اليافطة/الرمح ودوس سهم فوق (↑) — دي بوابة سرية تدخّلك (와일드보어의 땅 2) مباشرة، وتلمّ فيها 100 ناب خنزير لمهمة جوانتي الهجوم 60% لحد لفل 30!"
             }
           ]
         },
@@ -520,36 +590,47 @@ window.NL_STAGES = [
         {
           id: "rt-1-sahel",
           tier: "solo",
-          title: "2. الطريق السولو الأساسي (Lv.20–30): صحراء Sahel 2 و تل العواصف (☆)",
-          summaryTime: "🚩 تبدأ منين؟ مدينة Henesys أو Kerning City | 🎯 رايح فين؟ Ellinia ← سفينة Orbis ← سفينة Ariant ← صحراء Sahel 2 و Minidungeon ☆",
+          title: "2. الطريق السولو الأساسي (Lv.30–47): صحراء Sahel 2 و تل العواصف (☆)",
+          summaryTime: "🚩 تبدأ منين؟ Henesys أو Kerning | 🎯 رايح فين؟ Ellinia ← مركب Orbis ← مركب Ariant ← كل شاشة صحراء بصورتها لحد Sahel 2 ☆",
           steps: [
             {
-              fromKr: "헤네시스 / 커닝시티", fromEn: "Henesys أو Kerning → Ellinia",
+              fromKr: "헤네시스 / 커닝시티 → 엘리니아", fromEn: "Henesys / Kerning → Ellinia (White Taxi)",
               fromMinimap: "assets/maps/henesys_minimap.png",
               toMinimap: "assets/maps/ellinia_minimap.png",
-              toPortal: { w: 179, h: 321, x: 131, y: 99, label: "الرصيف يمين فوق ↑" },
-              portalHint: "التاكسي الأبيض ← طابق كلمة 엘리니아 (#2 من هينيسيس / #3 من كيرنينج) ← اطلع يمين فوق ليافطة SIXTOPIA",
-              toKr: "엘리니아 정거장", toEn: "Ellinia → Ellinia Station",
+              fromPortal: { w: 465, h: 86, x: 76, y: 58, label: "التاكسي الأبيض شمال وسط (X=76)" },
+              toPortal: { w: 179, h: 321, x: 131, y: 99, label: "يافطة SIXTOPIA يمين فوق ↑" },
+              portalHint: "التاكسي الأبيض ← طابق كلمة 엘리니아 (#2 من هينيسيس / #3 من كيرنينج)",
+              toKr: "엘리니아", toEn: "Ellinia Town",
               npcImg: "assets/npcs/regular_cab.png", npcName: "التاكسي الأبيض 중형택시 (بـ 1,000 ميزو)",
-              text: "📍 مكانك الحالي: في Henesys أو Kerning City. ◀ 1) دوس مرتين على عربية التاكسي البيضا (중형택시) وطابق كلمة «엘리니아» (#2 لو انت في Henesys بعد #1 리스항구، أو #3 لو انت في Kerning بعد #1 리스항구 و #2 헤네시스) ثم 예 (1,000 ميزو). 2) أول ما تنزل Ellinia اطلع لفوق عن طريق السلالم/المنصات وامشي ناحية اليمين في الجزء اللي فوق عند البوابة اللي فوقيها يافطة (SIXTOPIA) عند (X=131, Y=99) ودوس (↑) تدخل رصيف المحطة (엘리니아 정거장).",
+              text: "📍 مكانك الحالي: في Henesys أو Kerning City. ◀ دوس مرتين على التاكسي الأبيض (중형택시) وطابق كلمة «엘리니아» (#2 لو انت في Henesys بعد #1 리스항구، أو #3 لو في Kerning بعد #1 리스항구 و #2 헤네시스) ثم 예 (1,000 ميزو).",
               menuPick: {
                 npc: "قائمة التاكسي الأبيض (중형택시) للذهاب لـ 엘리니아",
                 items: [
                   { opt: "#2 (من Henesys)", kr: "엘리니아", ar: "تاني خيار لو انت في Henesys (بعد #1 리스항구)!", pick: true },
                   { opt: "#3 (من Kerning)", kr: "엘리니아", ar: "تالت خيار لو في Kerning (بعد #1 리스항구 و #2 헤네시스)", pick: true },
                   { opt: "باقي المدن", kr: "페리온 / 커닝시티 / 리스항구", ar: "Perion / Kerning / Lith" }
-                ],
-                note: "المدينة اللي انت واقف فيها مبتظهرش في القائمة — دور علطول على الحروف: 엘리니아."
+                ]
               }
             },
             {
-              fromKr: "엘리니아 정거장", fromEn: "Ellinia Station → Orbis Ship",
+              fromKr: "엘리니아 → 엘리니아 정거장", fromEn: "Ellinia → Ellinia Station",
+              fromMinimap: "assets/maps/ellinia_minimap.png",
+              toMinimap: "assets/maps/ellinia_station_minimap.png",
+              fromPortal: { w: 179, h: 321, x: 131, y: 99, label: "بوابة SIXTOPIA يمين فوق ↑" },
+              toPortal: { w: 138, h: 65, x: 60, y: 40, label: "موظف التذاكر Joel (X=60)" },
+              portalHint: "اطلع السلالم لفوق يمين عند يافطة (SIXTOPIA) واضغط (↑)",
+              toKr: "엘리니아 정거장", toEn: "Ellinia Station",
+              text: "📍 مكانك الحالي: مدينة إلينيا! ◀ اطلع السلالم لفوق خالص وامشي يمين عند البوابة اللي فوقيها يافطة (SIXTOPIA — عند X=131, Y=99) واضغط (↑) تدخل رصيف المحطة."
+            },
+            {
+              fromKr: "엘리니아 정거장 → 오르비스 정거장", fromEn: "Ellinia Station → Orbis Ship",
               fromMinimap: "assets/maps/ellinia_station_minimap.png",
               toMinimap: "assets/maps/orbis_station_minimap.png",
+              fromPortal: { w: 138, h: 65, x: 60, y: 40, label: "Joel (죠엘) ثم Cherry (체리)" },
               portalHint: "Joel (죠엘 X=60) ← #1 오르비스행 티켓 | ثم Cherry (체리 X=129) ← #1 예!",
               toKr: "오르비스 정거장", toEn: "Orbis Station",
-              npcImg: "assets/mobs/crimson_balrog.png", npcName: "تحذير السفينة: ادخل الـ Cabin!",
-              text: "📍 مكانك الحالي: رصيف Ellinia Station. ◀ 1) اشترِ التذكرة من الموظف Joel (죠엘 X=60): اختار #1 오르비스행 티켓 (تذكرة لـ Orbis بـ 20,000 ميزو) ← اضغط 예. 2) لما السفينة تفتح، كلم الموظفة Cherry (체리 X=129) واختار #1 예 / 탑승하겠습니다 تدخل السفينة. 3) تحذير مهم جداً للمبتدئ: أول ما السفينة تتحرك في السماء انزل الباب اللي في نص السفينة (الـ Cabin المقفول) واقعد جواه لحد ما توصل عشان وحوش Crimson Balrog متقتلكش على السطح!",
+              npcImg: "assets/mobs/crimson_balrog.png", npcName: "تحذير السفينة: ادخل الـ Cabin (선실)!",
+              text: "📍 مكانك الحالي: رصيف Ellinia Station. ◀ اشترِ التذكرة بـ 20,000 ميزو من (죠엘 #1)، واركب من عند (체리 #1). أول ما السفينة تتحرك انزل باب الكابينة في النص (선실) عشان وحوش بالروج متقتلكش!",
               menuPick: {
                 npc: "محطة 엘리니아 정거장 (Ellinia Station)",
                 items: [
@@ -559,38 +640,99 @@ window.NL_STAGES = [
               }
             },
             {
-              fromKr: "오르비스 정거장", fromEn: "Orbis Station → Ariant Ship",
+              fromKr: "오르비스 정거장 → 아리안트", fromEn: "Orbis Station → Ariant Ship",
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/ariant_minimap.png",
-              toPortal: { w: 367, h: 57, x: 302, y: 39, label: "بوابة الصحراء أقصى اليمين تحت ↑" },
-              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #3 아리안트) ← ثم ادخل بوابة الرصيف عاليمين!",
+              fromPortal: { w: 292, h: 58, x: 104, y: 38, label: "شباك 이프 (X=104) ثم الرصيف يمين" },
+              toPortal: { w: 367, h: 57, x: 302, y: 39, label: "بوابة الحارس يمين (X=302) ↑" },
+              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #3 아리안트) ← ثم الرصيف يمين!",
               toKr: "아리안트", toEn: "Ariant City",
-              npcImg: "assets/npcs/npc_orbis_ticket.png", npcName: "موظفة التذاكر 이프 (تشتري التذكرة ثم تدخل الرصيف يمين)",
-              text: "📍 مكانك الحالي: نزلت في مطار أورابيس (오르비스 정거장). ◀ متخرجش للمدينة! 1) كلّم موظفة شباك التذاكر «이프» (X=104) واشترِ تذكرة #3 «아리안트행 티켓» بـ 6,000 ميزو. 2) بعد شراء التذكرة، امشي عاليمين وادخل بوابة رصيف الصحراء وكلّم موظف الركوب (السفينة بتطلع كل 10 دقايق بالظبط: الدقيقة 00, 10, 20, 30, 40, 50 والرحلة 5 دقايق آمنة بدون وحوش!).",
+              npcImg: "assets/npcs/npc_orbis_ticket.png", npcName: "موظفة التذاكر 이프 (تذكرة #3 아리안트)",
+              text: "📍 مكانك الحالي: مطار أورابيس (오르비스 정거장)! ◀ متخرجش للمدينة — اشترِ تذكرة #3 «아리안트행 티켓» بـ 6,000 ميزو من «이프» وادخل بوابة الرصيف عاليمين (بتطلع كل 10 دقايق وآمنة تماماً).",
               menuPick: {
                 npc: "مطار Orbis — موظف التذاكر 이프 (X=104)",
                 items: [
-                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium (برج الألعاب)" },
-                  { opt: "#2", kr: "엘리니아", ar: "Ellinia (Victoria)" },
+                  { opt: "#1", kr: "루디브리엄", ar: "Ludibrium" },
+                  { opt: "#2", kr: "엘리니아", ar: "Ellinia" },
                   { opt: "#3", kr: "아리안트", ar: "Ariant — اضغط #3 للسفر للصحراء!", pick: true },
-                  { opt: "#4", kr: "리프레", ar: "Leafre (الغابات)" },
-                  { opt: "#5", kr: "무릉", ar: "Mu Lung (عن طريق Crane)" }
+                  { opt: "#4", kr: "리프레", ar: "Leafre" },
+                  { opt: "#5", kr: "무릉", ar: "Mu Lung" }
                 ]
               }
             },
             {
-              fromKr: "아리안트 → 사헬지대 2", fromEn: "Ariant (أقصى اليمين تحت!) → Sahel 2 ☆",
+              fromKr: "아리안트 → 아리안트 북쪽 입구", fromEn: "Ariant → Outside North Entrance",
               fromMinimap: "assets/maps/ariant_minimap.png",
-              toMinimap: "assets/maps/sahel_2_minimap.png",
-              fromPortal: { w: 367, h: 57, x: 302, y: 39, label: "أقصى اليمين تحت ↑ (مخرج الصحراء!)" },
-              toPortal: { w: 124, h: 77, x: 59, y: 20, label: "بوابة ☆ في النص فوق ↑" },
-              portalHint: "أقصى اليمين تحت في Ariant ← ثم كمل يمين لحد Sahel 3 ← أقصى اليمين تحت توصل Sahel 2!",
-              toKr: "사헬지대 2 (모래바람 부는 언덕 ☆)", toEn: "Sahel 2 & Hill of Sandstorms ☆",
+              toMinimap: "assets/maps/ariant_north_ent_minimap.png",
+              fromPortal: { w: 367, h: 57, x: 302, y: 39, label: "بوابة الحارس يمين (X=302 — قبل آخر الطرف!)" },
+              toPortal: { w: 164, h: 60, x: 155, y: 42, label: "أقصى اليمين تحت ↑" },
+              portalHint: "بعد بياع البوشن SagaT امشي عند الحارس (X=302) واضغط (↑)",
+              toKr: "아리안트 북쪽 입구", toEn: "Outside North Entrance of Ariant",
               npcImg: "assets/npcs/npc_sagat.png", npcName: "SagaT (بياع المانا والدم بره يمين Ariant X=290!)",
               extraNpcs: [
                 { img: "assets/npcs/npc_ahmad.png", name: "Ahmad (المخزن أقصى الشمال X=42)", note: "تخزين الأغراض في Ariant" }
               ],
-              text: "📍 مكانك الحالي: مدينة الصحراء Ariant (ركز هنا عشان اسم البوابة خادع!). ◀ 1) امشي في Ariant لأقصى اليمين تحت (يدك اليمين بعد القصر) — وانت خارج هتلاقي قدامك مباشرة بياع المانا والدم «SagaT (X=290)» تقدر تشتري منه HP/MP وتشحن نجماتك من غير ما تدخل أي باب! 2) بعديه بكام خطوة عند الحارس (X=302, Y=39 — قبل آخر الطرف اليمين!) اضغط (↑) تخرج للصحراء. 3) كمل كل بوابة أقصى اليمين لحد Sahel 3 ← أقصى اليمين تحت توصل Sahel 2! 4) جوه Sahel 2 نط لفوق في نص الخريطة (X=59, Y=20) تلاقي بوابة ☆ الخاصة بـ 35 أوضة لوحدك!"
+              text: "📍 مكانك الحالي: مدينة الصحراء أريانت! ◀ امشي يمين (عدّي على بياع المانا «SagaT X=290») واقف عند البوابة اللي عند الحارس (X=302, Y=39 — قبل آخر الطرف اليمين!) واضغط (↑)."
+            },
+            {
+              fromKr: "아리안트 북쪽 입구 → 북쪽 사막길 1", fromEn: "North Entrance → North Desert Road 1",
+              fromMinimap: "assets/maps/ariant_north_ent_minimap.png",
+              toMinimap: "assets/maps/ariant_north_road_1_minimap.png",
+              fromPortal: { w: 164, h: 60, x: 155, y: 42, label: "أقصى اليمين ↑" },
+              toPortal: { w: 163, h: 64, x: 155, y: 46, label: "أقصى اليمين ↑" },
+              portalHint: "امشي أقصى اليمين (X=155) واضغط (↑)",
+              toKr: "북쪽 사막길 1", toEn: "North Desert Road 1",
+              text: "📍 مكانك الحالي: (아리안트 북쪽 입구)! ◀ امشي يمين لآخر الشاشة (X=155) واضغط (↑) تدخل (북쪽 사막길 1)."
+            },
+            {
+              fromKr: "북쪽 사막길 1 → 북쪽 사막길 2", fromEn: "North Desert Road 1 → Road 2",
+              fromMinimap: "assets/maps/ariant_north_road_1_minimap.png",
+              toMinimap: "assets/maps/ariant_north_road_2_minimap.png",
+              fromPortal: { w: 163, h: 64, x: 155, y: 46, label: "أقصى اليمين ↑" },
+              toPortal: { w: 157, h: 51, x: 150, y: 33, label: "أقصى اليمين ↑" },
+              portalHint: "امشي أقصى اليمين (X=155) واضغط (↑)",
+              toKr: "북쪽 사막길 2", toEn: "North Desert Road 2",
+              text: "📍 مكانك الحالي: (북쪽 사막길 1)! ◀ امشي يمين لآخر الشاشة (X=155) واضغط (↑) تدخل (북쪽 사막길 2)."
+            },
+            {
+              fromKr: "북쪽 사막길 2 → 붉은 모래 사막", fromEn: "North Desert Road 2 → Desert of Red Sand",
+              fromMinimap: "assets/maps/ariant_north_road_2_minimap.png",
+              toMinimap: "assets/maps/ariant_red_sand_minimap.png",
+              fromPortal: { w: 157, h: 51, x: 150, y: 33, label: "أقصى اليمين ↑" },
+              toPortal: { w: 157, h: 64, x: 150, y: 46, label: "أقصى اليمين ↑" },
+              portalHint: "امشي أقصى اليمين (X=150) واضغط (↑)",
+              toKr: "붉은 모래 사막", toEn: "The Desert of Red Sand",
+              text: "📍 مكانك الحالي: (북쪽 사막길 2)! ◀ امشي يمين لآخر الشاشة (X=150) واضغط (↑) تدخل (붉은 모래 사막)."
+            },
+            {
+              fromKr: "붉은 모래 사막 → 유랑단의 텐트", fromEn: "Red Sand → Ruins of Desert Nomads",
+              fromMinimap: "assets/maps/ariant_red_sand_minimap.png",
+              toMinimap: "assets/maps/ariant_nomad_ruins_minimap.png",
+              fromPortal: { w: 157, h: 64, x: 150, y: 46, label: "أقصى اليمين ↑" },
+              toPortal: { w: 157, h: 60, x: 148, y: 38, label: "أقصى اليمين ↑" },
+              portalHint: "امشي أقصى اليمين (X=150) واضغط (↑)",
+              toKr: "유랑단의 텐트", toEn: "The Ruins of Desert Nomads",
+              text: "📍 مكانك الحالي: (붉은 모래 사막)! ◀ امشي يمين لآخر الشاشة (X=150) واضغط (↑) تدخل (유랑단의 텐트)."
+            },
+            {
+              fromKr: "유랑단의 텐트 → 사헬지대 3", fromEn: "Nomad Ruins → Sahel 3",
+              fromMinimap: "assets/maps/ariant_nomad_ruins_minimap.png",
+              toMinimap: "assets/maps/sahel_3_minimap.png",
+              fromPortal: { w: 157, h: 60, x: 148, y: 38, label: "أقصى اليمين ↑" },
+              toPortal: { w: 118, h: 55, x: 110, y: 37, label: "أقصى اليمين ↑" },
+              portalHint: "امشي أقصى اليمين (X=148) واضغط (↑)",
+              toKr: "사헬지대 3", toEn: "Sahel 3",
+              text: "📍 مكانك الحالي: (유랑단의 텐트)! ◀ امشي يمين لآخر الشاشة (X=148) واضغط (↑) تدخل (사헬지대 3)."
+            },
+            {
+              fromKr: "사헬지대 3 → 사헬지대 2", fromEn: "Sahel 3 → Sahel 2 ☆",
+              fromMinimap: "assets/maps/sahel_3_minimap.png",
+              toMinimap: "assets/maps/sahel_2_minimap.png",
+              fromPortal: { w: 118, h: 55, x: 110, y: 37, label: "أقصى اليمين ↑" },
+              toPortal: { w: 124, h: 77, x: 59, y: 20, label: "بوابة ☆ في النص فوق ↑" },
+              portalHint: "امشي أقصى اليمين في Sahel 3 (X=110) واضغط (↑)",
+              toKr: "사헬지대 2 (모래바람 부는 언덕 ☆)", toEn: "Sahel 2 & Hill of Sandstorms ☆",
+              text: "📍 مكانك الحالي: (사헬지대 3)! ◀ امشي يمين لآخر الشاشة (X=110) واضغط (↑) — وصلت صحراء (사헬지대 2)! ولو زحمة نط لفوق في النص (X=59, Y=20) لبوابة ☆ الخاصة."
             },
             {
               fromKr: "사헬지대 2 (مكانك الحالي!)", fromEn: "Sahel 2 Stay (Lv.40–47 — Zero Travel!)",
@@ -1135,8 +1277,8 @@ window.NL_STAGES = [
         {
           id: "rt-3-magatia",
           tier: "solo",
-          title: "1. الطريق السولو #1 (Lv.54–70): معامل Magatia (C-2 و 201 و 202)",
-          summaryTime: "🚩 تبدأ منين؟ صحراء Sahel 2 أو مدينة Ariant | 🎯 رايح فين؟ مدينة Magatia ← المبنى اليمين Alcadno (C-2) أو المبنى أقصى الشمال Zenumist (201/202)",
+          title: "1. الطريق السولو #1 (Lv.48–69): معامل Magatia (C-1 ثم C-2)",
+          summaryTime: "🚩 تبدأ منين؟ صحراء Sahel 2 | 🎯 رايح فين؟ كل خريطة بصورتها لحد معمل Alcadno B-1 → C-1 → C-2!",
           steps: [
             {
               fromKr: "사헬지대 2 → 사헬지대 1", fromEn: "Sahel 2 → Sahel 1",
@@ -1167,27 +1309,58 @@ window.NL_STAGES = [
               text: "📍 مكانك الحالي: Sahel 1. ◀ نط فوق يمين تكلّم الجمل Camel Cab (낙타 택시 عند X=79, Y=21) واختار #1 «마가티아 (1,500 메소)» ← 예 ينقلك جوه مدينة Magatia في ثانية!"
             },
             {
-              fromKr: "마가티아 → 연구소 C-1 구역", fromEn: "Magatia Alcadno → Lab Area C-1",
+              fromKr: "마가티아 → 알카드노 협회", fromEn: "Magatia → Alcadno Society",
               fromMinimap: "assets/maps/magatia_town_minimap.png",
-              toMinimap: "assets/maps/magatia_c1_minimap.png",
+              toMinimap: "assets/maps/magatia_alcadno_minimap.png",
               fromPortal: { w: 456, h: 88, x: 368, y: 57, label: "مبنى Alcadno يمين المدينة ↑" },
-              toPortal: { w: 106, h: 52, x: 61, y: 27, label: "أرض مسطحة سطر واحد (C-1)" },
-              portalHint: "يمين المدينة (X=368 بعد بياع البوشن Jerry) ← Center Gate ← بوابة C-1!",
-              toKr: "연구소 C-1 구역", toEn: "Lab Area C-1 (Roid)",
+              toPortal: { w: 90, h: 52, x: 72, y: 37, label: "الباب اليمين المنوّر ↑" },
+              portalHint: "امشي يمين بعد بياع البوشن Jerry ← ادخل مبنى Alcadno (X=368)",
+              toKr: "알카드노 협회", toEn: "Alcadno Society",
               npcImg: "assets/npcs/npc_jerry.png", npcName: "Jerry (بياع المانا والدم بره يمين تحت X=286!)",
               extraNpcs: [
                 { img: "assets/npcs/npc_rosen.png", name: "Rosen (المخزن في النص X=186)", note: "واقف بره في الشارع" }
               ],
-              text: "📍 مكانك الحالي: مدينة Magatia (بياع البوشن وشحن النجمات «Jerry» واقف بره في الشارع X=286!). ◀ امشي يمين بعد Jerry وادخل مبنى Alcadno (X=368) ← انزل من البوابة الوسطانية اللي تحت لـ Center Gate ← ادخل بوابة «연구소 C-1 구역»!"
+              text: "📍 مكانك الحالي: مدينة Magatia (بياع البوشن «Jerry» واقف بره X=286). ◀ امشي يمين بعد Jerry وادخل باب مبنى Alcadno (X=368, Y=57) واضغط (↑)."
+            },
+            {
+              fromKr: "알카드노 협회 → 연구소 중앙게이트", fromEn: "Alcadno Society → Lab Center Gate",
+              fromMinimap: "assets/maps/magatia_alcadno_minimap.png",
+              toMinimap: "assets/maps/magatia_center_gate_minimap.png",
+              fromPortal: { w: 90, h: 52, x: 72, y: 37, label: "الباب اليمين المنوّر ↑" },
+              toPortal: { w: 106, h: 50, x: 9, y: 36, label: "بوابة أقصى الشمال ↑" },
+              portalHint: "ادخل الباب اليمين المنوّر (X=72, Y=37) واضغط (↑)",
+              toKr: "연구소 중앙게이트", toEn: "Lab - Center Gate",
+              text: "📍 مكانك الحالي: جوه صالة (알카드노 협회)! ◀ امشي يمين عند الباب الأبيض المنوّر (X=72, Y=37) واضغط (↑) تدخل (연구소 중앙게이트)."
+            },
+            {
+              fromKr: "연구소 중앙게이트 → 연구소 B-1 구역", fromEn: "Center Gate → Lab Area B-1",
+              fromMinimap: "assets/maps/magatia_center_gate_minimap.png",
+              toMinimap: "assets/maps/magatia_b1_minimap.png",
+              fromPortal: { w: 106, h: 50, x: 9, y: 36, label: "بوابة أقصى الشمال ↑" },
+              toPortal: { w: 131, h: 52, x: 60, y: 39, label: "البوابة اللي في النص تحت ↑" },
+              portalHint: "امشي أقصى الشمال في Center Gate (X=9, Y=36) واضغط (↑)",
+              toKr: "연구소 B-1 구역", toEn: "Lab - Area B-1",
+              text: "📍 مكانك الحالي: (연구소 중앙게이트)! ◀ امشي شمال خالص (X=9, Y=36) واضغط (↑) تدخل (연구소 B-1 구역)."
+            },
+            {
+              fromKr: "연구소 B-1 구역 → 연구소 C-1 구역", fromEn: "Lab Area B-1 → Lab Area C-1",
+              fromMinimap: "assets/maps/magatia_b1_minimap.png",
+              toMinimap: "assets/maps/magatia_c1_minimap.png",
+              fromPortal: { w: 131, h: 52, x: 60, y: 39, label: "البوابة اللي في النص تحت ↑" },
+              toPortal: { w: 106, h: 52, x: 98, y: 30, label: "أقصى اليمين ← C-2" },
+              portalHint: "انزل البوابة اللي في النص تحت (X=60, Y=39) واضغط (↑)",
+              toKr: "연구소 C-1 구역", toEn: "Lab - Area C-1 (Roid)",
+              text: "📍 مكانك الحالي: (연구소 B-1 구역)! ◀ اقف عند البوابة اللي في النص تحت (X=60, Y=39) واضغط (↑) — وصلت معمل (연구소 C-1 구역)!"
             },
             {
               fromKr: "연구소 C-1 구역 → 연구소 C-2 구역", fromEn: "Lab Area C-1 → Lab Area C-2",
               fromMinimap: "assets/maps/magatia_c1_minimap.png",
               toMinimap: "assets/maps/magatia_c2_minimap.png",
+              fromPortal: { w: 106, h: 52, x: 98, y: 30, label: "بوابة أقصى اليمين (X=98) ↑" },
               toPortal: { w: 157, h: 52, x: 72, y: 25, label: "في النص وسط (C-2)" },
-              portalHint: "اخرج من C-1 لـ Center Gate ← ادخل بوابة C-2 اللي جنبك!",
-              toKr: "연구소 C-2 구역", toEn: "Lab Area C-2 (Roid & Neo Huroid)",
-              text: "📍 مكانك الحالي: معمل ألكادنو C-1. ◀ بوابة واحدة جنبك في نفس المبنى! اخرج من C-1 وادخل بوابة «연구소 C-2 구역» (مفيش أي سفر!) واضرب الروبوتات لحد لفل 70!"
+              portalHint: "امشي أقصى اليمين في C-1 (X=98, Y=30) واضغط (↑)",
+              toKr: "연구소 C-2 구역", toEn: "Lab - Area C-2 (Roid & Neo Huroid)",
+              text: "📍 مكانك الحالي: معمل ألكادنو C-1. ◀ بوابة واحدة يمين! امشي لأقصى اليمين (X=98, Y=30) واضغط (↑) تدخل (연구소 C-2 구역) مباشرة!"
             }
           ]
         },
@@ -1509,65 +1682,183 @@ window.NL_STAGES = [
         {
           id: "rt-4-magatia201",
           tier: "solo",
-          title: "1. الطريق السولو #1 (Lv.70–82): معمل Magatia غرفة 201 (مكان Jerry و Rosen)",
-          summaryTime: "🚩 تبدأ منين؟ مدينة Magatia | 🎯 رايح فين؟ المبنى اللي أقصى الشمال Zenumist ← الدور التاني ← غرفة 201 (أمن سولو لـ Shadow Partner 21!)",
+          title: "1. الطريق السولو #1 (Lv.70–81): معمل Magatia غرفة 202 و 201",
+          summaryTime: "🚩 تبدأ منين؟ مدينة Magatia | 🎯 رايح فين؟ مبنى Zenumist أقصى الشمال ← كل شاشة بصورتها لحد 202·201!",
           steps: [
             {
-              fromKr: "마가티아 (202호 · 201호)", fromEn: "Magatia Town → Zenumist 2F → Lab Unit 202",
+              fromKr: "마가티아 → 제뉴미스트 협회", fromEn: "Magatia Town → Zenumist Society",
               fromMinimap: "assets/maps/magatia_town_minimap.png",
-              toMinimap: "assets/maps/magatia_202_minimap.png",
-              fromPortal: { w: 456, h: 88, x: 28, y: 57, label: "Zenumist أقصى الشمال ↑" },
-              portalHint: "أقصى شمال مدينة Magatia (X=28) ← الممر للدور التاني ← 202",
-              toKr: "제뉴미스트 연구소 202호 · 201호", toEn: "Lab Unit 202 & 201 (Saitie & Homunculus)",
+              toMinimap: "assets/maps/magatia_zenumist_minimap.png",
+              fromPortal: { w: 456, h: 88, x: 28, y: 57, label: "مبنى Zenumist أقصى الشمال ↑" },
+              toPortal: { w: 240, h: 181, x: 86, y: 142, label: "الباب تحت الكريستالة ↑" },
+              portalHint: "امشي لأقصى شمال مدينة Magatia (X=28, Y=57) واضغط (↑)",
+              toKr: "제뉴미스트 협회", toEn: "Zenumist Society",
               npcImg: "assets/npcs/npc_jerry.png", npcName: "Jerry (بياع المانا والبوشن بره يمين تحت X=286!)",
               extraNpcs: [
                 { img: "assets/npcs/npc_rosen.png", name: "Rosen (المخزن في النص X=186)", note: "تخزين الأغراض في Magatia" }
               ],
-              text: "📍 مكانك الحالي: مدينة Magatia (هات المانا وشحن النجمات من Jerry في الشارع الأول). ◀ امشي لأقصى الشمال في المدينة (يدك الشمال آخر الشارع X=28) وادخل مبنى Zenumist ← ثم البوابة اللي في نص الدور الأول للدور التاني ← وادخل غرفة 201 (Saitie 68 & Homunculus 65، بدون وحوش ضد الماكرو ودروب Chaos Scroll 60%!)."
+              text: "📍 مكانك الحالي: مدينة Magatia (هات المانا وشحن النجمات من Jerry الأول). ◀ امشي لأقصى الشمال في الشارع (X=28, Y=57) وادخل مبنى Zenumist!"
+            },
+            {
+              fromKr: "제뉴미스트 협회 → 연구소 1층 복도", fromEn: "Zenumist Society → Lab 1st Floor Hallway",
+              fromMinimap: "assets/maps/magatia_zenumist_minimap.png",
+              toMinimap: "assets/maps/magatia_1f_hall_minimap.png",
+              fromPortal: { w: 240, h: 181, x: 86, y: 142, label: "الباب تحت الكريستالة ↑" },
+              toPortal: { w: 145, h: 37, x: 106, y: 26, label: "بوابة يمين وسط ↑ (2F)" },
+              portalHint: "ادخل الباب اللي تحت الكريستالة الزرقا واضغط (↑)",
+              toKr: "연구소 1층 복도", toEn: "Lab - 1st Floor Hallway",
+              text: "📍 مكانك الحالي: صالة (제뉴미스트 협회)! ◀ اقف تحت الكريستالة الزرقا الكبيرة (عند القوس في النص تحت X=86, Y=142) واضغط (↑) تدخل ممر الدور الأول!"
+            },
+            {
+              fromKr: "연구소 1층 복도 → 연구소 2층 복도", fromEn: "1st Floor Hallway → 2nd Floor Hallway",
+              fromMinimap: "assets/maps/magatia_1f_hall_minimap.png",
+              toMinimap: "assets/maps/magatia_2f_hall_minimap.png",
+              fromPortal: { w: 145, h: 37, x: 106, y: 26, label: "البوابة يمين الممر (X=106) ↑" },
+              toPortal: { w: 144, h: 37, x: 52, y: 24, label: "باب غرفة 202 / 201 ↑" },
+              portalHint: "امشي يمين في ممر الدور الأول (X=106, Y=26) واضغط (↑)",
+              toKr: "연구소 2층 복도", toEn: "Lab - 2nd Floor Hallway",
+              text: "📍 مكانك الحالي: ممر الدور الأول (연구소 1층 복도)! ◀ امشي يمين للبوابة (X=106, Y=26) واضغط (↑) تطلع ممر الدور التاني!"
+            },
+            {
+              fromKr: "연구소 2층 복도 → 연구소 202호 · 201호", fromEn: "2nd Floor Hallway → Lab Unit 202 / 201",
+              fromMinimap: "assets/maps/magatia_2f_hall_minimap.png",
+              toMinimap: "assets/maps/magatia_202_minimap.png",
+              fromPortal: { w: 144, h: 37, x: 52, y: 24, label: "باب غرفة 202 / 201 ↑" },
+              portalHint: "ادخل باب غرفة 202 (X=52) أو 201 واضغط (↑)",
+              toKr: "제뉴미스트 연구소 202호 · 201호", toEn: "Lab Unit 202 & 201 (Saitie & Homunculus)",
+              text: "📍 مكانك الحالي: ممر الدور التاني (연구소 2층 복도)! ◀ ادخل باب غرفة 202 أو 201 جنب بعض بـ (↑) — أرض مسطحة سطر واحد مع التوأم الخفي!"
             }
           ]
         },
         {
           id: "rt-4-malaysia",
           tier: "solo",
-          title: "2. الطريق السولو #1 في 2026 (Lv.82–100): ماليزيا Theme Park 3 (Ilbi) → Spooky Ent. (GFA 60%)",
-          summaryTime: "🚩 تبدأ منين؟ أي مدينة رئيسية (عند Spinel) | 🎯 رايح فين؟ Trend Zone ← كمل يمين لـ Kampung ← أقصى اليمين تحت لـ Theme Park 3 ← أقصى اليمين تحت لـ Spooky Ent.",
+          title: "2. الطريق السولو #1 في 2026 (Lv.82–93): ماليزيا Fantasy Theme Park 3 (كل خريطة بصورتها)",
+          summaryTime: "🚩 تبدأ منين؟ أي مدينة عند Spinel | 🎯 رايح فين؟ Trend Zone ← Outskirts ← Muddy Banks 1–3 ← Kampung ← Hibiscus 1–2 ← FTP 1–3",
           screenshot: "assets/blog/1610_3.png",
           screenshotCaption: "شكل مرشدة السفر Spinel (스피넬) جوه اللعبة وبوابة السفر الزرقاء بجانبها",
           steps: [
             {
-              fromKr: "أي مدينة رئيسية", fromEn: "Henesys / Kerning / Orbis / Ludi",
+              fromKr: "أي مدينة (스피넬) → 트렌드 존 메트로폴리스", fromEn: "Spinel → Trend Zone Metropolis",
               fromMinimap: "assets/maps/henesys_minimap.png",
               toMinimap: "assets/maps/malaysia_trend_minimap.png",
-              toPortal: { w: 306, h: 89, x: 299, y: 73, label: "أقصى اليمين تحت ← Muddy Banks" },
+              toPortal: { w: 306, h: 89, x: 298, y: 73, label: "أقصى اليمين تحت (X=298) ↑" },
               portalHint: "كـلّـم Spinel (스피넬) ← #1 예 ← طابق كلمة «말레이시아» ← #1 예 (3k)",
               toKr: "트렌드 존 메트로폴리스", toEn: "Trend Zone Metropolis (Malaysia)",
               npcImg: "assets/npcs/spinel.png", npcName: "Spinel (스피넬 — بـ 3,000 ميزو)",
-              text: "📍 مكانك الحالي: أي مدينة رئيسية (Henesys, Kerning, Orbis, Ludi). ◀ كلّم البنت Spinel (스피넬) واختار #1 예 (أيوة أسافر) ← ثم طابق الكلمة الكوري «말레이시아» (4 حروف تبدأ بـ 말) ← ثم أكد #1 예 (خصم 3,000 ميزو) — هتنزل فوراً في Trend Zone! من هنا امشي أقصى اليمين تحت (X=299) وادخل كل بوابة يمين: Outskirts → Muddy Banks 1 → 2 → 3 → قرية Kampung Village!",
+              text: "📍 مكانك الحالي: أي مدينة رئيسية. ◀ كلّم Spinel (스피넬) ← #1 예 ← طابق كلمة «말레이시아» (4 حروف تبدأ بـ 말) ← #1 예 (3,000 ميزو) تنزل Trend Zone!",
               menuPick: {
                 npc: "Spinel World Tour (스피넬 — سفر ماليزيا 3,000 ميزو)",
                 items: [
                   { opt: "#1", kr: "버섯신사 / 일본", ar: "اليابان" },
                   { opt: "#2", kr: "쇼와마을", ar: "Showa" },
-                  { opt: "#3", kr: "말레이시아 (3,000 메소)", ar: "ماليزيا — اضغط #3 ثم 예!", pick: true },
+                  { opt: "#3", kr: "말레이시아 (3,000 메소)", ar: "ماليزيا — طابق كلمة 말레이시아!", pick: true },
                   { opt: "#4", kr: "대만", ar: "تايوان" },
                   { opt: "#5", kr: "중국", ar: "الصين" }
                 ]
               }
             },
             {
-              fromKr: "캄풍 마을 → 테마파크 3 → 스푸키", fromEn: "Kampung Village → Theme Park 3 → Spooky Ent.",
+              fromKr: "트렌드 존 메트로폴리스 → 메트로폴리스 외곽", fromEn: "Trend Zone → Outskirts of Muddy Banks",
+              fromMinimap: "assets/maps/malaysia_trend_minimap.png",
+              toMinimap: "assets/maps/malaysia_outskirts_minimap.png",
+              fromPortal: { w: 306, h: 89, x: 298, y: 73, label: "أقصى اليمين تحت (X=298) ↑" },
+              toPortal: { w: 144, h: 95, x: 135, y: 80, label: "أقصى اليمين تحت ↑" },
+              portalHint: "امشي أقصى اليمين تحت في Trend Zone (X=298) واضغط (↑)",
+              toKr: "메트로폴리스 외곽", toEn: "Outskirts of Muddy Banks",
+              npcImg: "assets/npcs/npc_chiang.png", npcName: "Chiang (متجر Trend Zone يمين تحت X=199)",
+              text: "📍 مكانك الحالي: مدينة Trend Zone! ◀ امشي أقصى اليمين تحت (X=298, Y=73) واضغط (↑) تدخل (메트로폴리스 외곽)."
+            },
+            {
+              fromKr: "메트로폴리스 외곽 → 진흙강 1", fromEn: "Outskirts → Muddy Banks 1",
+              fromMinimap: "assets/maps/malaysia_outskirts_minimap.png",
+              toMinimap: "assets/maps/malaysia_muddy_1_minimap.png",
+              fromPortal: { w: 144, h: 95, x: 135, y: 80, label: "أقصى اليمين تحت ↑" },
+              toPortal: { w: 149, h: 94, x: 137, y: 33, label: "أقصى اليمين فوق ↑" },
+              portalHint: "امشي أقصى اليمين تحت (X=135, Y=80) واضغط (↑)",
+              toKr: "진흙강 1", toEn: "Muddy Banks 1",
+              text: "📍 مكانك الحالي: (메트로폴리스 외곽)! ◀ امشي أقصى اليمين تحت (X=135, Y=80) واضغط (↑) تدخل (진흙강 1)."
+            },
+            {
+              fromKr: "진흙강 1 → 진흙강 2", fromEn: "Muddy Banks 1 → Muddy Banks 2",
+              fromMinimap: "assets/maps/malaysia_muddy_1_minimap.png",
+              toMinimap: "assets/maps/malaysia_muddy_2_minimap.png",
+              fromPortal: { w: 149, h: 94, x: 137, y: 33, label: "أقصى اليمين فوق (X=137) ↑" },
+              toPortal: { w: 127, h: 71, x: 119, y: 53, label: "أقصى اليمين تحت ↑" },
+              portalHint: "اطلع المنصة أقصى اليمين فوق (X=137, Y=33) واضغط (↑)",
+              toKr: "진흙강 2", toEn: "Muddy Banks 2",
+              text: "📍 مكانك الحالي: (진흙강 1)! ◀ اطلع الحبل والمنصة العلوية أقصى اليمين فوق (X=137, Y=33) واضغط (↑) تدخل (진흙강 2)."
+            },
+            {
+              fromKr: "진흙강 2 → 진흙강 3", fromEn: "Muddy Banks 2 → Muddy Banks 3",
+              fromMinimap: "assets/maps/malaysia_muddy_2_minimap.png",
+              toMinimap: "assets/maps/malaysia_muddy_3_minimap.png",
+              fromPortal: { w: 127, h: 71, x: 119, y: 53, label: "أقصى اليمين تحت ↑" },
+              toPortal: { w: 134, h: 66, x: 127, y: 30, label: "أقصى اليمين فوق ↑" },
+              portalHint: "امشي أقصى اليمين تحت (X=119, Y=53) واضغط (↑)",
+              toKr: "진흙강 3", toEn: "Muddy Banks 3",
+              text: "📍 مكانك الحالي: (진흙강 2)! ◀ امشي أقصى اليمين تحت (X=119, Y=53) واضغط (↑) تدخل (진흙강 3)."
+            },
+            {
+              fromKr: "진흙강 3 → 캄풍 마을", fromEn: "Muddy Banks 3 → Kampung Village",
+              fromMinimap: "assets/maps/malaysia_muddy_3_minimap.png",
+              toMinimap: "assets/maps/malaysia_kampung_minimap.png",
+              fromPortal: { w: 134, h: 66, x: 127, y: 30, label: "أقصى اليمين فوق ↑" },
+              toPortal: { w: 153, h: 87, x: 143, y: 70, label: "أقصى اليمين تحت ↑" },
+              portalHint: "اطلع أقصى اليمين فوق (X=127, Y=30) واضغط (↑)",
+              toKr: "캄풍 마을", toEn: "Kampung Village",
+              npcImg: "assets/npcs/npc_ali.png", npcName: "Ali (بياع المانا والبوشن شمال تحت X=33)",
+              text: "📍 مكانك الحالي: (진흙강 3)! ◀ اطلع أقصى اليمين فوق (X=127, Y=30) واضغط (↑) توصل قرية (캄풍 마을) — التاجر Ali واقف شمال تحت يشحنلك نجومك!"
+            },
+            {
+              fromKr: "캄풍 마을 → 히비스커스 길 1", fromEn: "Kampung Village → Hibiscus Road 1",
               fromMinimap: "assets/maps/malaysia_kampung_minimap.png",
+              toMinimap: "assets/maps/malaysia_hibiscus_1_minimap.png",
+              fromPortal: { w: 153, h: 87, x: 143, y: 70, label: "أقصى اليمين تحت (X=143) ↑" },
+              toPortal: { w: 138, h: 69, x: 120, y: 40, label: "أقصى اليمين وسط ↑" },
+              portalHint: "اخرج من Kampung أقصى اليمين تحت (X=143, Y=70) واضغط (↑)",
+              toKr: "히비스커스 길 1", toEn: "Hibiscus Road 1",
+              text: "📍 مكانك الحالي: قرية (캄풍 마을)! ◀ امشي أقصى اليمين تحت (X=143, Y=70) واضغط (↑) تدخل (히비스커스 길 1)."
+            },
+            {
+              fromKr: "히비스커스 길 1 → 히비스커스 길 2", fromEn: "Hibiscus Road 1 → Hibiscus Road 2",
+              fromMinimap: "assets/maps/malaysia_hibiscus_1_minimap.png",
+              toMinimap: "assets/maps/malaysia_hibiscus_2_minimap.png",
+              fromPortal: { w: 138, h: 69, x: 120, y: 40, label: "أقصى اليمين وسط ↑" },
+              toPortal: { w: 138, h: 119, x: 132, y: 42, label: "أقصى اليمين فوق ↑" },
+              portalHint: "امشي أقصى اليمين وسط (X=120, Y=40) واضغط (↑)",
+              toKr: "히비스커스 길 2", toEn: "Hibiscus Road 2",
+              text: "📍 مكانك الحالي: (히비스커스 길 1)! ◀ امشي أقصى اليمين وسط (X=120, Y=40) واضغط (↑) تدخل (히비스커스 길 2)."
+            },
+            {
+              fromKr: "히비스커스 길 2 → 판타지 테마파크 1", fromEn: "Hibiscus Road 2 → Fantasy Theme Park 1",
+              fromMinimap: "assets/maps/malaysia_hibiscus_2_minimap.png",
+              toMinimap: "assets/maps/malaysia_ftp_1_minimap.png",
+              fromPortal: { w: 138, h: 119, x: 132, y: 42, label: "أقصى اليمين فوق (X=132) ↑" },
+              toPortal: { w: 145, h: 111, x: 139, y: 94, label: "أقصى اليمين تحت ↑" },
+              portalHint: "اطلع أقصى اليمين فوق (X=132, Y=42) واضغط (↑)",
+              toKr: "판타지 테마파크 1", toEn: "Fantasy Theme Park 1",
+              text: "📍 مكانك الحالي: (히비스커스 길 2)! ◀ اطلع المنصة أقصى اليمين فوق (X=132, Y=42) واضغط (↑) تدخل (판타지 테마파크 1)."
+            },
+            {
+              fromKr: "판타지 테마파크 1 → 판타지 테마파크 2", fromEn: "Fantasy Theme Park 1 → Theme Park 2",
+              fromMinimap: "assets/maps/malaysia_ftp_1_minimap.png",
+              toMinimap: "assets/maps/malaysia_ftp_2_minimap.png",
+              fromPortal: { w: 145, h: 111, x: 139, y: 94, label: "أقصى اليمين تحت ↑" },
+              toPortal: { w: 104, h: 94, x: 98, y: 77, label: "أقصى اليمين تحت ↑" },
+              portalHint: "امشي أقصى اليمين تحت (X=139, Y=94) واضغط (↑)",
+              toKr: "판타지 테마파크 2", toEn: "Fantasy Theme Park 2",
+              text: "📍 مكانك الحالي: (판타지 테마파크 1)! ◀ انزل على الأرض وامشي أقصى اليمين تحت (X=139, Y=94) واضغط (↑) تدخل (판타지 테마파크 2)."
+            },
+            {
+              fromKr: "판타지 테마파크 2 → 판타지 테마파크 3", fromEn: "Fantasy Theme Park 2 → Theme Park 3",
+              fromMinimap: "assets/maps/malaysia_ftp_2_minimap.png",
               toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png",
-              fromPortal: { w: 153, h: 87, x: 143, y: 70, label: "Kampung أقصى اليمين تحت ↑" },
-              toPortal: { w: 138, h: 79, x: 130, y: 62, label: "Theme Park 3 أقصى اليمين تحت ← Spooky Ent." },
-              portalHint: "من Kampung أقصى اليمين تحت (Hibiscus 1→2) ← Theme Park 1→2→3 ← ثم أقصى اليمين تحت لـ Spooky Ent.!",
-              toKr: "판타지 테마파크 3 / 스푸키 월드 입구", toEn: "Fantasy Theme Park 3 & Spooky World Ent.",
-              npcImg: "assets/npcs/npc_ali.png", npcName: "Ali (بياع المانا والبوشن في Kampung شمال تحت X=33)",
-              extraNpcs: [
-                { img: "assets/npcs/npc_chiang.png", name: "Chiang (متجر Trend Zone يمين تحت X=199)", note: "أول ما تنزل عند Spinel" }
-              ],
-              text: "📍 مكانك الحالي: وصلت قرية Kampung Village (لو احتجت مانا وبوشن وشحن نجمات كلّم التاجر «Ali» واقف بره شمال تحت X=33 من غير ما تدخل أي باب!). ◀ 1) من Kampung امشي لأقصى اليمين تحت (عند العلامة الحمراء X=143) واضغط (↑) ← تدخل Hibiscus Road 1 ← 2 ← ثم تلف لـ Fantasy Theme Park 1 → 2 → 3 (هنا وحوش Baichrola Lv.87 بتوقع نجمات Ilbi!). 2) لما توصل 90+ وعايز Gallopera: في Theme Park 3 امشي «لأقصى اليمين تحت» (عند X=130 المحددة بالأحمر) واضغط (↑) تدخل Spooky World Entrance (عندها Safe Spots الدور الأول يمين وشمال)!"
+              fromPortal: { w: 104, h: 94, x: 98, y: 77, label: "أقصى اليمين تحت ↑" },
+              toPortal: { w: 138, h: 79, x: 130, y: 62, label: "بوابة Spooky يمين تحت (لفل 92+)" },
+              portalHint: "امشي أقصى اليمين تحت (X=98, Y=77) واضغط (↑)",
+              toKr: "판타지 테마파크 3", toEn: "Fantasy Theme Park 3",
+              text: "📍 مكانك الحالي: (판타지 테마파크 2)! ◀ امشي أقصى اليمين تحت (X=98, Y=77) واضغط (↑) — وصلت ملاهي 3 (판타지 테마파크 3) مكان صيد لفل 82–93!"
             }
           ]
         },
@@ -1591,42 +1882,91 @@ window.NL_STAGES = [
         {
           id: "rt-4-leafre-mid",
           tier: "alt",
-          title: "4. طريق البديل المضمون 30 غرفة ☆: Leafre (الطاولة المستديرة Kentaurus ☆ و Forest: Crossroad)",
-          summaryTime: "🚩 تبدأ منين؟ Orbis Station أو قرية Leafre | 🎯 رايح فين؟ أقصى الشمال تحت في Leafre ← Minar West ← Crossroad أو Battlefield ☆ (30 غرفة)",
+          title: "4. الطريق السولو (Lv.94–104): Leafre → الطاولة المستديرة (Kentaurus Round Table ☆)",
+          summaryTime: "🚩 تبدأ منين؟ Orbis Station | 🎯 رايح فين؟ كل خريطة بصورتها من Leafre شمال لحد 켄타우로스의 원탁 ☆ (30 غرفة)",
           steps: [
             {
-              fromKr: "오르비스 → 리프레", fromEn: "Orbis Station → Leafre Town",
+              fromKr: "오르비스 정거장 → 리프레", fromEn: "Orbis Station → Leafre Town",
               fromMinimap: "assets/maps/orbis_station_minimap.png",
               toMinimap: "assets/maps/leafre_minimap.png",
+              fromPortal: { w: 292, h: 58, x: 104, y: 38, label: "شباك 이프 (X=104) ثم الرصيف يمين" },
               toPortal: { w: 336, h: 102, x: 11, y: 80, label: "مخرج الغابة أقصى الشمال تحت ↑!" },
-              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #4 리프레) ← الرصيف يمين | في القرية أقصى الشمال تحت (X=11)",
-              toKr: "리프레 (أقصى الشمال تحت)", toEn: "Leafre → West Leafre Forest",
+              portalHint: "شباك 이프 (تذكرة 6,000 ميزو #4 리프레) ← الرصيف يمين",
+              toKr: "리프레", toEn: "Leafre Town",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر المانا والبوشن شمال تحت Leafre X=110)",
               extraNpcs: [
                 { img: "assets/npcs/npc_orbis_ticket.png", name: "موظفة التذاكر 이프 (في مطار Orbis)", note: "تذكرة #4 리프레 بـ 6,000 ميزو" },
-                { img: "assets/npcs/danger_taxi.png", name: "Danger Zone Taxi (يمين وسط Leafre X=266)", note: "تاكسي مدخل غابة التنين 55k" },
                 { img: "assets/npcs/npc_koscu.png", name: "Koscu (المخزن في النص تحت X=138)", note: "تخزين الأغراض في Leafre" }
               ],
-              text: "📍 مكانك الحالي: مطار Orbis Station (اشترِ من شباك الموظفة «이프» تذكرة #4 «리프레행 티켓» بـ 6,000 ميزو، ثم ادخل بوابة الرصيف عاليمين — السفينة بتتحرك كل 10 دقايق). ◀ لما تنزل قرية Leafre: إوعى تروح يمين (يمين ده للـ Station و Corba فقط)! ◀ 1) لو عايز بوشنات مانا أو تشحن نجمات الأول، ادخل باب Department Store (شمال تحت في القرية X=110 عند «Sly»). 2) بعدها امشي لأقصى «الشمال تحت» (يدك الشمال آخر القرية عند X=11 المحدد بالأحمر) واضغط (↑) تدخل West Leafre Forest ← ثم كمل شمال لـ Minar Forest: West Border!",
+              text: "📍 مكانك الحالي: مطار أورابيس! ◀ اشترِ تذكرة #4 «리프레행 티켓» بـ 6,000 ميزو من «이프» واركب من الرصيف عاليمين لقرية ليفري!",
               menuPick: {
                 npc: "مطار Orbis — شباك التذاكر 이프 (6,000 메소)",
                 items: [
                   { opt: "#1", kr: "루디브리엄행 티켓", ar: "لوديبريوم" },
                   { opt: "#2", kr: "엘리니아행 티켓", ar: "إلينيا" },
                   { opt: "#3", kr: "아리안트행 티켓", ar: "الصحراء أريانت" },
-                  { opt: "#4", kr: "리프레행 티켓 (6,000 메소)", ar: "الغابة ليفري — اشترِ دي ثم ادخل الرصيف عاليمين!", pick: true }
+                  { opt: "#4", kr: "리프레행 티켓 (6,000 메소)", ar: "الغابة ليفري — اشترِ دي!", pick: true }
                 ]
               }
             },
             {
-              fromKr: "미나르 서쪽 경계 → 붉은 켄타우로스의 영역", fromEn: "Minar West → Red Kentaurus → Round Table ☆",
-              fromMinimap: "assets/maps/forest_crossroad_minimap.png",
+              fromKr: "리프레 → 리프레 서쪽 숲", fromEn: "Leafre → West Leafre Forest",
+              fromMinimap: "assets/maps/leafre_minimap.png",
+              toMinimap: "assets/maps/leafre_west_forest_minimap.png",
+              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت (X=11) ↑" },
+              toPortal: { w: 149, h: 92, x: 10, y: 66, label: "أقصى الشمال تحت ↑" },
+              portalHint: "امشي أقصى الشمال تحت في Leafre (X=11, Y=80) واضغط (↑)",
+              toKr: "리프레 서쪽 숲", toEn: "West Leafre Forest",
+              text: "📍 مكانك الحالي: قرية ليفري! ◀ هات بوشناتك من Sly (X=110) وامشي أقصى الشمال تحت (X=11, Y=80) واضغط (↑) تدخل (리프레 서쪽 숲)."
+            },
+            {
+              fromKr: "리프레 서쪽 숲 → 미나르숲 서쪽 경계", fromEn: "West Leafre Forest → West Border",
+              fromMinimap: "assets/maps/leafre_west_forest_minimap.png",
+              toMinimap: "assets/maps/leafre_west_border_minimap.png",
+              fromPortal: { w: 149, h: 92, x: 10, y: 66, label: "أقصى الشمال تحت ↑" },
+              toPortal: { w: 195, h: 113, x: 10, y: 87, label: "أقصى الشمال تحت ↑" },
+              portalHint: "امشي أقصى الشمال (X=10, Y=66) واضغط (↑)",
+              toKr: "미나르숲 서쪽 경계", toEn: "Minar Forest: West Border",
+              text: "📍 مكانك الحالي: (리프레 서쪽 숲)! ◀ امشي أقصى الشمال (X=10, Y=66) واضغط (↑) تدخل (미나르숲 서쪽 경계)."
+            },
+            {
+              fromKr: "미나르숲 서쪽 경계 → 털복숭이의 숲", fromEn: "West Border → Cranky Forest",
+              fromMinimap: "assets/maps/leafre_west_border_minimap.png",
+              toMinimap: "assets/maps/leafre_cranky_forest_minimap.png",
+              fromPortal: { w: 195, h: 113, x: 10, y: 87, label: "أقصى الشمال تحت ↑" },
+              toPortal: { w: 182, h: 92, x: 92, y: 77, label: "البوابة في النص تحت ↑" },
+              portalHint: "امشي أقصى الشمال (X=10, Y=87) واضغط (↑)",
+              toKr: "털복숭이의 숲", toEn: "Cranky Forest",
+              text: "📍 مكانك الحالي: (미나르숲 서쪽 경계)! ◀ امشي أقصى الشمال (X=10, Y=87) واضغط (↑) تدخل (털복숭이의 숲)."
+            },
+            {
+              fromKr: "털복숭이의 숲 → 붉은 켄타우로스의 영역", fromEn: "Cranky Forest → Area of Red Kentaurus",
+              fromMinimap: "assets/maps/leafre_cranky_forest_minimap.png",
+              toMinimap: "assets/maps/leafre_red_centaur_minimap.png",
+              fromPortal: { w: 182, h: 92, x: 92, y: 77, label: "البوابة في النص تحت (X=92) ↑" },
+              toPortal: { w: 134, h: 121, x: 124, y: 35, label: "أقصى اليمين فوق ↑" },
+              portalHint: "ادخل البوابة اللي في النص تحت (X=92, Y=77) واضغط (↑)",
+              toKr: "붉은 켄타우로스의 영역", toEn: "The Area of Red Kentaurus",
+              text: "📍 مكانك الحالي: (털복숭이의 숲)! ◀ اقف في نص الشاشة تحت (X=92, Y=77) واضغط (↑) تدخل (붉은 켄타우로스의 영역)."
+            },
+            {
+              fromKr: "붉은 켄타우로스의 영역 → 불과 물의 전장", fromEn: "Red Kentaurus → Battlefield of Fire & Water",
+              fromMinimap: "assets/maps/leafre_red_centaur_minimap.png",
+              toMinimap: "assets/maps/leafre_fire_water_minimap.png",
+              fromPortal: { w: 134, h: 121, x: 124, y: 35, label: "البوابة العلوية يمين فوق (X=124) ↑" },
+              toPortal: { w: 131, h: 112, x: 112, y: 62, label: "بوابة ☆ يمين وسط ↑" },
+              portalHint: "اطلع أقصى اليمين فوق (X=124, Y=35) واضغط (↑)",
+              toKr: "불과 물의 전장", toEn: "Battlefield of Fire and Water",
+              text: "📍 مكانك الحالي: (붉은 켄타우로스의 영역)! ◀ اطلع الحبال لفوق يمين عند البوابة العلوية (X=124, Y=35) واضغط (↑) تدخل (불과 물의 전장)."
+            },
+            {
+              fromKr: "불과 물의 전장 → 켄타우로스의 원탁 ☆", fromEn: "Battlefield → Kentaurus Round Table ☆",
+              fromMinimap: "assets/maps/leafre_fire_water_minimap.png",
               toMinimap: "assets/maps/round_table_minimap.png",
-              fromPortal: { w: 130, h: 100, x: 15, y: 86, label: "طريق الغابة شمال تحت" },
-              toPortal: { w: 131, h: 112, x: 113, y: 75, label: "بوابة ☆ يمين تحت (Kentaurus 30 غرفة!)" },
-              portalHint: "من Minar West → 털복숭이의 숲 → 붉은 켄타우로스 (البوابة يمين فوق) → 불과 물의 전장 → بوابة ☆!",
+              fromPortal: { w: 131, h: 112, x: 112, y: 62, label: "بوابة ☆ المنوّرة يمين وسط ↑" },
+              portalHint: "ادخل بوابة النجمة ☆ يمين وسط (X=112, Y=62) واضغط (↑)",
               toKr: "켄타우로스의 원탁 ☆", toEn: "Kentaurus Round Table ☆ (30 Private Rooms)",
-              text: "📍 مكانك الحالي: خريطة Minar Forest: West Border. ◀ كمّل شمال لـ (털복숭이의 숲) ← ادخل البوابة في النص لـ (붉은 켄타우로스의 영역) ← اطلع البوابة العلوية يمين فوق توصل (불과 물의 전장) ← عند المنصة اليمين تحت (X=113, Y=75) تلاقي بوابة ☆ الخاصة بالـ Round Table (30 أوضة فاضية)!"
+              text: "📍 مكانك الحالي: (불과 물의 전장)! ◀ اقف عند البوابة المنوّرة يمين وسط (X=112, Y=62) واضغط (↑) تدخل الطاولة المستديرة (30 أوضة خاصة)!"
             }
           ]
         }
@@ -1866,22 +2206,22 @@ window.NL_STAGES = [
         {
           id: "rt-5-newts",
           tier: "solo",
-          title: "2. الطريق السولو #1 (105–120): عش التنانين المحمي في Leafre (Newt Secured Zone ☆)",
-          summaryTime: "🚩 تبدأ منين؟ وسط قرية Leafre | 🎯 رايح فين؟ التاكسي الأسود بـ 55k لأول الغابة (أو مشي شمال) ← عش التنانين المحمي ☆",
+          title: "2. الطريق السولو #1 (105–128): عش التنانين المحمي في Leafre (Newt Secured Zone ☆)",
+          summaryTime: "🚩 تبدأ منين؟ قرية Leafre (التاكسي الأسود بـ 55k) | 🎯 رايح فين؟ كل خريطة بصورتها لحد 뉴트 보호구역 ☆!",
           steps: [
             {
-              fromKr: "리프레 → 용의 숲 입구", fromEn: "Leafre → Bullet Taxi (55k) أو مشي شمال",
+              fromKr: "리프레 → 용의 숲 입구", fromEn: "Leafre → Bullet Taxi (55k) → Dragon Forest Ent.",
               fromMinimap: "assets/maps/leafre_minimap.png",
-              toMinimap: "assets/maps/forest_crossroad_minimap.png",
-              fromPortal: { w: 336, h: 102, x: 11, y: 80, label: "أقصى الشمال تحت ↑ (أو التاكسي 266,70)" },
-              toPortal: { w: 130, h: 100, x: 15, y: 86, label: "أقصى الشمال تحت ↑ (Dragon Forest!)" },
-              portalHint: "التاكسي الأسود (X=266): #1 미나르숲 : 용의 숲 입구 (55,000 ميزو) | أو مشي من أقصى الشمال تحت",
+              toMinimap: "assets/maps/dragon_forest_ent_minimap.png",
+              fromPortal: { w: 336, h: 102, x: 266, y: 70, label: "التاكسي الأسود يمين وسط (X=266)" },
+              toPortal: { w: 194, h: 111, x: 187, y: 92, label: "أقصى اليمين تحت ↑" },
+              portalHint: "التاكسي الأسود (X=266): #1 미나르숲 : 용의 숲 입구 (55,000 ميزو)",
               toKr: "용의 숲 입구", toEn: "Entrance to Dragon Forest",
               npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (متجر البوشن شمال تحت Leafre X=110)",
               extraNpcs: [
                 { img: "assets/npcs/danger_taxi.png", name: "تاكسي المناطق الخطرة (يمين وسط Leafre X=266)", note: "#1 용의 숲 입구 بـ 55,000 ميزو" }
               ],
-              text: "📍 مكانك الحالي: وسط قرية الغابة (리프레 — هات بوشناتك واشحن نجومك من البياع Sly شمال تحت X=110 الأول!). ◀ طريقتين للوصول لـ (용의 숲 입구): (1) الاختصار السريع: كلّم التاكسي الأسود يمين وسط القرية (X=266) واختار وجهته الوحيدة #1 «미나르숲 : 용의 숲 입구 (55,000 메소)» ← 예 ينزّلك عند مدخل غابة التنانين فوراً! (2) المشي ببلاش: اخرج من أقصى الشمال تحت (X=11) ← كمل شمال لحد مفترق الغابة (숲의 갈림길) ← ادخل البوابة اللي في أقصى الشمال تحت (X=15).",
+              text: "📍 مكانك الحالي: قرية الغابة (리프레 — هات بوشناتك واشحن نجومك من Sly X=110 الأول!). ◀ كلّم التاكسي الأسود (X=266) واختار #1 «미나르숲 : 용의 숲 입구 (55,000 메소)» ← 예 ينزّلك عند مدخل غابة التنانين!",
               menuPick: {
                 npc: "تاكسي المناطق الخطرة في قرية الغابة (위험지역 총알택시 X=266)",
                 items: [
@@ -1890,14 +2230,103 @@ window.NL_STAGES = [
               }
             },
             {
-              fromKr: "용의 둥지 입구 → 망가진 용의 둥지", fromEn: "Entrance to Dragon Nest → Destroyed Nest → Newt Secured Zone ☆",
+              fromKr: "용의 숲 입구 → 용의 숲 1", fromEn: "Dragon Forest Ent. → Dragon Forest I",
+              fromMinimap: "assets/maps/dragon_forest_ent_minimap.png",
+              toMinimap: "assets/maps/dragon_forest_1_minimap.png",
+              fromPortal: { w: 194, h: 111, x: 187, y: 92, label: "أقصى اليمين تحت ↑" },
+              toPortal: { w: 227, h: 127, x: 217, y: 64, label: "أقصى اليمين وسط ↑" },
+              portalHint: "امشي أقصى اليمين تحت (X=187, Y=92) واضغط (↑)",
+              toKr: "용의 숲 1", toEn: "Dragon Forest I",
+              text: "📍 مكانك الحالي: (용의 숲 입구)! ◀ امشي أقصى اليمين تحت (X=187, Y=92) واضغط (↑) تدخل (용의 숲 1)."
+            },
+            {
+              fromKr: "용의 숲 1 → 용의 숲 2", fromEn: "Dragon Forest I → Dragon Forest II",
+              fromMinimap: "assets/maps/dragon_forest_1_minimap.png",
+              toMinimap: "assets/maps/dragon_forest_2_minimap.png",
+              fromPortal: { w: 227, h: 127, x: 217, y: 64, label: "أقصى اليمين وسط ↑" },
+              toPortal: { w: 194, h: 107, x: 183, y: 68, label: "أقصى اليمين وسط ↑" },
+              portalHint: "امشي أقصى اليمين وسط (X=217, Y=64) واضغط (↑)",
+              toKr: "용의 숲 2", toEn: "Dragon Forest II",
+              text: "📍 مكانك الحالي: (용의 숲 1)! ◀ امشي أقصى اليمين وسط (X=217, Y=64) واضغط (↑) تدخل (용의 숲 2)."
+            },
+            {
+              fromKr: "용의 숲 2 → 용의 숲 3", fromEn: "Dragon Forest II → Dragon Forest III",
+              fromMinimap: "assets/maps/dragon_forest_2_minimap.png",
+              toMinimap: "assets/maps/dragon_forest_3_minimap.png",
+              fromPortal: { w: 194, h: 107, x: 183, y: 68, label: "أقصى اليمين وسط ↑" },
+              toPortal: { w: 192, h: 92, x: 184, y: 74, label: "أقصى اليمين تحت ↑" },
+              portalHint: "امشي أقصى اليمين وسط (X=183, Y=68) واضغط (↑)",
+              toKr: "용의 숲 3", toEn: "Dragon Forest III",
+              text: "📍 مكانك الحالي: (용의 숲 2)! ◀ امشي أقصى اليمين وسط (X=183, Y=68) واضغط (↑) تدخل (용의 숲 3)."
+            },
+            {
+              fromKr: "용의 숲 3 → 용의 협곡", fromEn: "Dragon Forest III → The Dragon Canyon",
+              fromMinimap: "assets/maps/dragon_forest_3_minimap.png",
+              toMinimap: "assets/maps/dragon_canyon_minimap.png",
+              fromPortal: { w: 192, h: 92, x: 184, y: 74, label: "أقصى اليمين تحت ↑" },
+              toPortal: { w: 62, h: 154, x: 31, y: 142, label: "انزل لتحت خالص في القاع ↑" },
+              portalHint: "امشي أقصى اليمين تحت (X=184, Y=74) واضغط (↑)",
+              toKr: "용의 협곡", toEn: "The Dragon Canyon",
+              text: "📍 مكانك الحالي: (용의 숲 3)! ◀ امشي أقصى اليمين تحت (X=184, Y=74) واضغط (↑) تدخل (용의 협곡)."
+            },
+            {
+              fromKr: "용의 협곡 → 협곡의 갈림길", fromEn: "Dragon Canyon → Canyon: Crossroad",
+              fromMinimap: "assets/maps/dragon_canyon_minimap.png",
+              toMinimap: "assets/maps/canyon_crossroad_minimap.png",
+              fromPortal: { w: 62, h: 154, x: 31, y: 142, label: "انزل لتحت خالص في القاع ↑" },
+              toPortal: { w: 62, h: 162, x: 13, y: 142, label: "البوابة شمال تحت ↑" },
+              portalHint: "انزل المنصات لتحت خالص في القاع (X=31, Y=142) واضغط (↑)",
+              toKr: "협곡의 갈림길", toEn: "Canyon: Crossroad",
+              text: "📍 مكانك الحالي: (용의 협곡)! ◀ انزل المنصات لتحت خالص عند قاع الوادي (X=31, Y=142) واضغط (↑) تدخل (협곡의 갈림길)."
+            },
+            {
+              fromKr: "협곡의 갈림길 → 협곡의 서쪽길", fromEn: "Crossroad → Canyon: West Road",
+              fromMinimap: "assets/maps/canyon_crossroad_minimap.png",
+              toMinimap: "assets/maps/canyon_west_road_minimap.png",
+              fromPortal: { w: 62, h: 162, x: 13, y: 142, label: "البوابة شمال تحت (X=13) ↑" },
+              toPortal: { w: 62, h: 152, x: 11, y: 125, label: "البوابة شمال تحت ↑" },
+              portalHint: "انزل البوابة شمال تحت (X=13, Y=142) واضغط (↑)",
+              toKr: "협곡의 서쪽길", toEn: "Canyon: West Road",
+              text: "📍 مكانك الحالي: (협곡의 갈림길)! ◀ انزل لتحت وادخل البوابة اللي شمال تحت (X=13, Y=142) تدخل (협곡의 서쪽길)."
+            },
+            {
+              fromKr: "협곡의 서쪽길 → 와이번의 협곡", fromEn: "West Road → Wyvern Canyon",
+              fromMinimap: "assets/maps/canyon_west_road_minimap.png",
+              toMinimap: "assets/maps/wyvern_canyon_minimap.png",
+              fromPortal: { w: 62, h: 152, x: 11, y: 125, label: "البوابة شمال تحت (X=11) ↑" },
+              toPortal: { w: 66, h: 136, x: 50, y: 87, label: "البوابة يمين تحت وسط ↑" },
+              portalHint: "انزل البوابة شمال تحت (X=11, Y=125) واضغط (↑)",
+              toKr: "와이번의 협곡", toEn: "Wyvern Canyon",
+              text: "📍 مكانك الحالي: (협곡의 서쪽길)! ◀ انزل لتحت وادخل البوابة شمال تحت (X=11, Y=125) تدخل (와이번의 협곡)."
+            },
+            {
+              fromKr: "와이번의 협곡 → 용의 둥지 입구", fromEn: "Wyvern Canyon → Entrance to Dragon Nest",
+              fromMinimap: "assets/maps/wyvern_canyon_minimap.png",
+              toMinimap: "assets/maps/dragon_nest_ent_minimap.png",
+              fromPortal: { w: 66, h: 136, x: 50, y: 87, label: "البوابة يمين تحت وسط ↑" },
+              toPortal: { w: 106, h: 75, x: 92, y: 22, label: "البوابة اليمين فوق ↑" },
+              portalHint: "اقف عند البوابة يمين (X=50, Y=87) واضغط (↑)",
+              toKr: "용의 둥지 입구", toEn: "Entrance to Dragon Nest",
+              text: "📍 مكانك الحالي: (와이번의 협곡)! ◀ اقف عند البوابة اليمين (X=50, Y=87) واضغط (↑) تدخل (용의 둥지 입구)."
+            },
+            {
+              fromKr: "용의 둥지 입구 → 망가진 용의 둥지", fromEn: "Dragon Nest Ent. → Destroyed Dragon Nest",
+              fromMinimap: "assets/maps/dragon_nest_ent_minimap.png",
+              toMinimap: "assets/maps/destroyed_nest_minimap.png",
+              fromPortal: { w: 106, h: 75, x: 92, y: 22, label: "البوابة اليمين فوق (X=92) ↑" },
+              toPortal: { w: 106, h: 94, x: 53, y: 48, label: "بوابة ☆ في النص ↑" },
+              portalHint: "اطلع البوابة اليمين فوق (X=92, Y=22) واضغط (↑)",
+              toKr: "망가진 용의 둥지", toEn: "Destroyed Dragon Nest",
+              text: "📍 مكانك الحالي: (용의 둥지 입구)! ◀ اطلع الحبل والمنصة اليمين فوق (X=92, Y=22) واضغط (↑) تدخل (망가진 용의 둥지)."
+            },
+            {
+              fromKr: "망가진 용의 둥지 → 뉴트 보호구역 ☆", fromEn: "Destroyed Nest → Newt Secured Zone ☆",
               fromMinimap: "assets/maps/destroyed_nest_minimap.png",
               toMinimap: "assets/maps/newt_zone_minimap.png",
-              fromPortal: { w: 106, h: 94, x: 9, y: 74, label: "بوابة الخروج/النجمة ☆" },
-              toPortal: { w: 106, h: 94, x: 53, y: 48, label: "أوضة 뉴트 보호구역 ☆ (30 غرفة!)" },
-              portalHint: "من Dragon Nest Ent.: البوابة اليمين فوق → Destroyed Nest → بوابة ☆!",
+              fromPortal: { w: 106, h: 94, x: 53, y: 48, label: "بوابة النجمة الصفرا ☆ في النص ↑" },
+              portalHint: "اقف عند بوابة النجمة الصفرا ☆ واضغط (↑)",
               toKr: "뉴트 보호구역 ☆", toEn: "Newt Secured Zone ☆ (السولو #1)",
-              text: "📍 مكانك الحالي: دخلت Dragon Canyon ← امشي عبر Canyon Crossroad → Wyvern Canyon ← Entrance to Dragon Nest: ◀ ادخل البوابة اليمين فوق توصل (망가진 용의 둥지 — Destroyed Dragon Nest) ← جواها هتلاقي بوابة النجمة الصفرا (☆) دوس عندها (↑) تدخل أوضتك الخاصة (뉴트 보호구역 ☆ — 30 غرفة فاضية)!"
+              text: "📍 مكانك الحالي: (망가진 용의 둥지)! ◀ اقف عند بوابة النجمة الصفرا (☆ في النص X=53, Y=48) واضغط (↑) تدخل أوضتك الخاصة (뉴트 보호구역 ☆ — 30 غرفة فاضية)!"
             }
           ]
         },
@@ -2197,49 +2626,152 @@ window.NL_STAGES = [
         {
           id: "rt-6-regrets-obliv1",
           tier: "solo",
-          title: "2. الطريق السولو #1 (Lv.129–136+): خرائط Regrets 4 و Oblivion 1–2",
-          summaryTime: "🚩 تبدأ منين؟ Corba أقصى يمين Leafre (#1 예 / 변신) ← Three Doors | 🎯 رايح فين؟ Memory 1→5 ← بوابة أقصى اليمين في كل خريطة ← Regrets 2–4 ← Oblivion 1–2",
+          title: "2. الطريق السولو #1 (Lv.129–136+): معبد الزمن — كل خريطة بصورتها لحد Oblivion 2",
+          summaryTime: "🚩 تبدأ منين؟ قرية Leafre | 🎯 رايح فين؟ Corba ← Three Doors ← Memory 1→5 ← Regrets 1→5 ← Oblivion 1→2",
           steps: [
             {
-              fromKr: "리프레 정거장 (코르바) → 세 개의 문", fromEn: "Leafre Station (Corba) → Three Doors",
+              fromKr: "리프레 → 리프레 정거장", fromEn: "Leafre Town → Leafre Station",
               fromMinimap: "assets/maps/leafre_minimap.png",
-              toMinimap: "assets/maps/tot_three_doors_minimap.png",
+              toMinimap: "assets/maps/leafre_station_minimap.png",
               fromPortal: { w: 336, h: 102, x: 322, y: 20, label: "محطة الطيران يمين فوق ↑" },
+              toPortal: { w: 153, h: 112, x: 140, y: 95, label: "التنين العجوز 코르바 (أقصى اليمين)" },
+              portalHint: "اطلع أقصى اليمين فوق في Leafre (X=322, Y=20) واضغط (↑)",
+              toKr: "리프레 정거장", toEn: "Leafre Station",
+              npcImg: "assets/npcs/npc_sly.png", npcName: "Sly (اشترِ بوشناتك وشحن نجومك الأول X=110!)",
+              text: "📍 مكانك الحالي: قرية ليفري! ◀ اشتري بوشنات كتير واشحن كل نجومك من Sly الأول (مفيش محل بوشنات جوه المعبد)، وبعدها اطلع أقصى اليمين فوق (X=322, Y=20) للمحطة."
+            },
+            {
+              fromKr: "리프레 정거장 (코르바) → 세 개의 문", fromEn: "Corba (#1) → Three Doors",
+              fromMinimap: "assets/maps/leafre_station_minimap.png",
+              toMinimap: "assets/maps/tot_three_doors_minimap.png",
+              fromPortal: { w: 153, h: 112, x: 140, y: 95, label: "كلّم 코르바 أقصى اليمين ↑" },
               toPortal: { w: 281, h: 59, x: 166, y: 47, label: "بوابة الدخول في النص تحت ↑" },
-              portalHint: "من قرية Leafre أقصى اليمين فوق ← كلّم 코르바 (#1 예 / 변신)!",
-              toKr: "세 개의 문 (Three Doors)", toEn: "Temple of Time: Three Doors",
+              portalHint: "امشي لآخر الرصيف يمين ← كلّم 코르바 (#1 예 / 변신)",
+              toKr: "세 개의 문", toEn: "Temple of Time: Three Doors",
               npcImg: "assets/npcs/corba.png", npcName: "Corba (코르바 محطة Leafre يمين)",
-              extraNpcs: [
-                { img: "assets/npcs/npc_sly.png", name: "Sly (متجر Leafre لشحن النجمات X=110)", note: "اشترِ بوشناتك الأول!" },
-                { img: "assets/npcs/npc_temple_keeper.png", name: "Temple Keeper (في Three Doors X=40)", note: "حارس المعبد" }
-              ],
-              menuPick: {
-                npc: "Corba (코르바 — أقصى يمين محطة Leafre للوصول للـ ToT)",
-                items: [
-                  { opt: "#1", kr: "예 / 변신한다 (تحويل لتنين طائر)", ar: "اطير نحو Three Doors → Memory 1", pick: true }
-                ]
-              },
-              text: "📍 مكانك الحالي: قرية الغابة Leafre. ◀ اشتري بوشناتك واشحن نجومك من «Sly» (X=110) الأول لأن مفيش بياع جوه المعبد! بعدها اطلع أقصى اليمين فوق (X=322) للمحطة وكلّم التنين العجوز «코르바» واختار #1 «예 / 변신» يطيرك لـ Three Doors!"
+              extraNpcs: [{ img: "assets/npcs/npc_temple_keeper.png", name: "Temple Keeper (في Three Doors X=40)", note: "حارس المعبد" }],
+              menuPick: { npc: "Corba (코르바)", items: [{ opt: "#1", kr: "예 / 변신한다", ar: "تحويل لتنين والطيران لـ Three Doors!", pick: true }] },
+              text: "📍 مكانك الحالي: محطة (리프레 정거장)! ◀ امشي لآخر الرصيف يمين كلّم (코르바) واختار #1 «예 / 변신» يطيرك لـ Three Doors!"
             },
             {
-              fromKr: "세 개의 문 → 후회의 길 4", fromEn: "Three Doors → Memory 1..5 → Regrets 1..4",
+              fromKr: "세 개의 문 → 추억의 길 1", fromEn: "Three Doors → Memory Lane 1",
               fromMinimap: "assets/maps/tot_three_doors_minimap.png",
-              toMinimap: "assets/maps/tot_regrets_2_minimap.png",
-              fromPortal: { w: 281, h: 59, x: 166, y: 47, label: "بوابة الدخول في النص تحت ↑" },
-              toPortal: { w: 156, h: 113, x: 78, y: 100, label: "بوابة صعود مخفية في النص تحت ↑" },
-              portalHint: "كل خريطة 999 وحش → كلّم الحارس → البوابة يمين!",
-              toKr: "후회의 길 4 (ممر الندم 4)", toEn: "Road to Regrets 4 (Red Craven!)",
-              text: "📍 مكانك الحالي: Three Doors. ◀ ادخل البوابة في النص تحت (X=166) على Memory Lane 1 ← وبعد ما تقتل 999 وحش في كل خريطة وتكلم الحارس افتح البوابة اللي عاليمين لحد ما توصل (후회의 길 4 — بيقع منه Red Craven!)!"
+              toMinimap: "assets/maps/tot_memory_1_minimap.png",
+              fromPortal: { w: 281, h: 59, x: 166, y: 47, label: "البوابة في النص تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "ادخل البوابة في النص تحت (X=166, Y=47) واضغط (↑)",
+              toKr: "추억의 길 1", toEn: "Memory Lane 1",
+              text: "📍 مكانك الحالي: (세 개의 문)! ◀ ادخل البوابة في النص تحت (X=166, Y=47) واضغط (↑) تبدأ (추억의 길 1)."
             },
             {
-              fromKr: "후회의 길 4 → 망각의 길 1·2", fromEn: "Regrets 4 → Oblivion 1 & 2",
+              fromKr: "추억의 길 1 → 추억의 길 2", fromEn: "Memory Lane 1 → Memory Lane 2",
+              fromMinimap: "assets/maps/tot_memory_1_minimap.png",
+              toMinimap: "assets/maps/tot_memory_2_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑ (بعد 999 وحش)" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد 999 وحش وكلام الحارس: يمين تحت (X=140, Y=100) ↑",
+              toKr: "추억의 길 2", toEn: "Memory Lane 2",
+              text: "📍 مكانك الحالي: (추억의 길 1)! ◀ اقتل 999 وحش وكلّم الحارس ثم ادخل البوابة يمين تحت (X=140, Y=100) توصل (추억의 길 2)."
+            },
+            {
+              fromKr: "추억의 길 2 → 추억의 길 3", fromEn: "Memory Lane 2 → Memory Lane 3",
+              fromMinimap: "assets/maps/tot_memory_2_minimap.png",
+              toMinimap: "assets/maps/tot_memory_3_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "추억의 길 3", toEn: "Memory Lane 3",
+              text: "📍 مكانك الحالي: (추억의 길 2)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (추억의 길 3)."
+            },
+            {
+              fromKr: "추억의 길 3 → 추억의 길 4", fromEn: "Memory Lane 3 → Memory Lane 4",
+              fromMinimap: "assets/maps/tot_memory_3_minimap.png",
+              toMinimap: "assets/maps/tot_memory_4_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "추억의 길 4", toEn: "Memory Lane 4",
+              text: "📍 مكانك الحالي: (추억의 길 3)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (추억의 길 4)."
+            },
+            {
+              fromKr: "추억의 길 4 → 추억의 길 5", fromEn: "Memory Lane 4 → Memory Lane 5",
+              fromMinimap: "assets/maps/tot_memory_4_minimap.png",
+              toMinimap: "assets/maps/tot_memory_5_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "추억의 길 5", toEn: "Memory Lane 5",
+              text: "📍 مكانك الحالي: (추억의 길 4)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (추억의 길 5)."
+            },
+            {
+              fromKr: "추억의 길 5 → 후회의 길 1", fromEn: "Memory Lane 5 → Road of Regrets 1",
+              fromMinimap: "assets/maps/tot_memory_5_minimap.png",
+              toMinimap: "assets/maps/tot_regrets_1_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 157, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "후회의 길 1", toEn: "Road of Regrets 1",
+              text: "📍 مكانك الحالي: (추억의 길 5)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) تدخل منطقة الندم (후회의 길 1)."
+            },
+            {
+              fromKr: "후회의 길 1 → 후회의 길 2", fromEn: "Road of Regrets 1 → Regrets 2",
+              fromMinimap: "assets/maps/tot_regrets_1_minimap.png",
+              toMinimap: "assets/maps/tot_regrets_2_minimap.png",
+              fromPortal: { w: 157, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "후회의 길 2", toEn: "Road of Regrets 2",
+              text: "📍 مكانك الحالي: (후회의 길 1)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (후회의 길 2)."
+            },
+            {
+              fromKr: "후회의 길 2 → 후회의 길 3", fromEn: "Road of Regrets 2 → Regrets 3",
               fromMinimap: "assets/maps/tot_regrets_2_minimap.png",
+              toMinimap: "assets/maps/tot_regrets_3_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "후회의 길 3", toEn: "Road of Regrets 3",
+              text: "📍 مكانك الحالي: (후회의 길 2)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (후회의 길 3)."
+            },
+            {
+              fromKr: "후회의 길 3 → 후회의 길 4", fromEn: "Road of Regrets 3 → Regrets 4 (Red Craven)",
+              fromMinimap: "assets/maps/tot_regrets_3_minimap.png",
+              toMinimap: "assets/maps/tot_regrets_4_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "후회의 길 4", toEn: "Road of Regrets 4",
+              text: "📍 مكانك الحالي: (후회의 길 3)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (후회의 길 4 — بيقع منه Red Craven!)."
+            },
+            {
+              fromKr: "후회의 길 4 → 후회의 길 5", fromEn: "Road of Regrets 4 → Regrets 5",
+              fromMinimap: "assets/maps/tot_regrets_4_minimap.png",
+              toMinimap: "assets/maps/tot_regrets_5_minimap.png",
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 157, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "후회의 길 5", toEn: "Road of Regrets 5",
+              text: "📍 مكانك الحالي: (후회의 길 4)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) توصل (후회의 길 5)."
+            },
+            {
+              fromKr: "후회의 길 5 → 망각의 길 1", fromEn: "Road of Regrets 5 → Oblivion 1",
+              fromMinimap: "assets/maps/tot_regrets_5_minimap.png",
+              toMinimap: "assets/maps/tot_oblivion_1_minimap.png",
+              fromPortal: { w: 157, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              toPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "망각의 길 1", toEn: "Road to Oblivion 1",
+              text: "📍 مكانك الحالي: (후회의 길 5)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) تدخل طريق النسيان (망각의 길 1)."
+            },
+            {
+              fromKr: "망각의 길 1 → 망각의 길 2", fromEn: "Road to Oblivion 1 → Oblivion 2",
+              fromMinimap: "assets/maps/tot_oblivion_1_minimap.png",
               toMinimap: "assets/maps/tot_oblivion_2_minimap.png",
-              fromPortal: { w: 156, h: 113, x: 78, y: 100, label: "بوابة مخفية نص الدور التحتاني ↑" },
+              fromPortal: { w: 156, h: 113, x: 140, y: 100, label: "البوابة يمين تحت ↑" },
               toPortal: { w: 156, h: 113, x: 77, y: 53, label: "بوابة مخفية نص الدور التالت ↑" },
-              portalHint: "كمّل يمين لـ (망각의 길 1·2) واستخدم البوابات المخفية في نص الأدوار!",
-              toKr: "망각의 길 1 · 망각의 길 2", toEn: "Road to Oblivion 1 & 2",
-              text: "📍 مكانك الحالي: خلّصت ممر الندم 4! ◀ كمّل يمين توصل طريق النسيان 1 و 2 (망각의 길 1·2) — واستخدم البوابات الخفية في نص الدور الأول (X=78, Y=100) والتالت (X=77, Y=53) تدوس (↑) تطيرك بين الأدوار فوراً!"
+              portalHint: "بعد المهمة: يمين تحت (X=140, Y=100) ↑",
+              toKr: "망각의 길 2", toEn: "Road to Oblivion 2",
+              text: "📍 مكانك الحالي: (망각의 길 1)! ◀ ادخل البوابة يمين تحت (X=140, Y=100) — وصلت طريق النسيان (망각의 길 2)!"
             }
           ]
         },
