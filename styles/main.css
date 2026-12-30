@@ -6420,3 +6420,44 @@ img {
     margin: 0 auto;
   }
 }
+
+/* ============================================================
+   V23 FULL-WIDTH ULTRA-CLEAR HD RENDER ROUTE MAPS
+   ============================================================ */
+.step-minimap-pair {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 14px;
+}
+
+.mini-arrow-mid {
+  justify-self: center;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+
+.mini-map-canvas,
+.route-all-maps-gallery .mini-map-canvas {
+  height: auto;
+  min-height: 220px;
+  max-height: 460px;
+  padding: 0;
+  background: #05070e;
+}
+
+.mini-map-canvas img,
+.mini-map-thumb img {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+#lightboxVisualHost .mini-map-canvas img {
+  min-width: min(1050px, 92vw);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  image-rendering: auto;
+}

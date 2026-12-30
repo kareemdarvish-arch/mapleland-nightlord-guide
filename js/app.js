@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_UI_KEY = "nl_ml20_ui_v4";
-  const ASSET_VER = "hd5";
+  const ASSET_VER = "hd6";
 
   function assetSrc(src) {
     if (!src || typeof src !== "string") return "";
@@ -847,29 +847,29 @@
     const x = p.x;
     const y = p.y;
     const minDim = Math.min(W, H);
-    const rOuter = Math.max(7, Math.min(14, minDim * 0.16));
-    const rInner = Math.max(3, rOuter * 0.48);
-    const cross = rOuter + Math.max(4, rOuter * 0.5);
-    const sw = Math.max(1.5, rOuter * 0.24);
-    const arrowAbove = y - rOuter - 10 > 6;
+    const rOuter = Math.max(5.5, Math.min(9.5, minDim * 0.11));
+    const rInner = Math.max(2.2, rOuter * 0.36);
+    const cross = rOuter + Math.max(3.5, rOuter * 0.45);
+    const sw = Math.max(1.2, rOuter * 0.22);
+    const arrowAbove = y - rOuter - 9 > 6;
     const arrowPts = arrowAbove
-      ? `${x},${y - rOuter - 1.5} ${x - 5.5},${y - rOuter - 10} ${x + 5.5},${y - rOuter - 10}`
-      : `${x},${y + rOuter + 1.5} ${x - 5.5},${y + rOuter + 10} ${x + 5.5},${y + rOuter + 10}`;
-    const boxW = Math.min(44, Math.max(30, W * 0.19));
-    const boxH = 13;
+      ? `${x},${y - rOuter - 1.5} ${x - 4.8},${y - rOuter - 9} ${x + 4.8},${y - rOuter - 9}`
+      : `${x},${y + rOuter + 1.5} ${x - 4.8},${y + rOuter + 9} ${x + 4.8},${y + rOuter + 9}`;
+    const boxW = Math.min(40, Math.max(26, W * 0.16));
+    const boxH = 12;
     const bx = Math.max(2, Math.min(W - boxW - 2, x - boxW / 2));
-    const by = arrowAbove ? Math.max(2, y - rOuter - 24) : Math.min(H - boxH - 2, y + rOuter + 12);
+    const by = arrowAbove ? Math.max(2, y - rOuter - 21) : Math.min(H - boxH - 2, y + rOuter + 10);
 
     return `
       <svg class="wm-overlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
-        <circle cx="${x}" cy="${y}" r="${(rOuter * 1.5).toFixed(1)}" fill="rgba(239, 68, 68, 0.28)" stroke="#fde047" stroke-width="${(sw * 0.85).toFixed(2)}" stroke-dasharray="3 2" />
+        <circle cx="${x}" cy="${y}" r="${(rOuter * 1.48).toFixed(1)}" fill="rgba(239, 68, 68, 0.18)" stroke="#fde047" stroke-width="${(sw * 0.85).toFixed(2)}" stroke-dasharray="2.5 1.8" />
         <circle cx="${x}" cy="${y}" r="${rOuter.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="${sw.toFixed(2)}" />
-        <circle cx="${x}" cy="${y}" r="${rInner.toFixed(1)}" fill="#fef08a" stroke="#991b1b" stroke-width="${(sw * 0.65).toFixed(2)}" />
-        <line x1="${x - cross}" y1="${y}" x2="${x + cross}" y2="${y}" stroke="#ffffff" stroke-width="${(sw * 0.65).toFixed(2)}" opacity="0.95" />
-        <line x1="${x}" y1="${y - cross}" x2="${x}" y2="${y + cross}" stroke="#ffffff" stroke-width="${(sw * 0.65).toFixed(2)}" opacity="0.95" />
-        <polygon points="${arrowPts}" fill="#fef08a" stroke="#b91c1c" stroke-width="1" />
-        <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="4" fill="rgba(185, 28, 28, 0.94)" stroke="#fef08a" stroke-width="1" />
-        <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 9.8).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="8.2" font-weight="900">هنا 🎯</text>
+        <circle cx="${x}" cy="${y}" r="${rInner.toFixed(1)}" fill="rgba(254, 240, 138, 0.45)" stroke="#991b1b" stroke-width="${(sw * 0.6).toFixed(2)}" />
+        <line x1="${x - cross}" y1="${y}" x2="${x + cross}" y2="${y}" stroke="#ffffff" stroke-width="${(sw * 0.58).toFixed(2)}" opacity="0.92" />
+        <line x1="${x}" y1="${y - cross}" x2="${x}" y2="${y + cross}" stroke="#ffffff" stroke-width="${(sw * 0.58).toFixed(2)}" opacity="0.92" />
+        <polygon points="${arrowPts}" fill="#fef08a" stroke="#b91c1c" stroke-width="0.9" />
+        <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="3.5" fill="rgba(185, 28, 28, 0.94)" stroke="#fef08a" stroke-width="0.9" />
+        <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 9.0).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="7.4" font-weight="900">هنا 🎯</text>
       </svg>
     `;
   }
