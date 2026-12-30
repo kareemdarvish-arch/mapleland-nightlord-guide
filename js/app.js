@@ -349,6 +349,10 @@
   function renderActiveEventBar() {
     const host = document.getElementById("activeEventHost");
     if (!host) return;
+    if (state.view !== "journey") {
+      host.innerHTML = "";
+      return;
+    }
     const activeList = getActiveEvents();
     lastActiveEventSig = activeList.map((e) => e.id).join("|");
     if (!activeList.length) {
@@ -357,28 +361,23 @@
       return;
     }
     host.innerHTML = `
-      <div class="event-live-strip-stack">
-        ${activeList
-          .map((ev) => {
-            const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
-            const isGolden = ev.theme === "golden";
-            return `
-              <div class="event-live-strip ${isGolden ? "is-golden" : ""}" role="region" aria-label="${esc(ev.titleAr)}" data-event-strip="${esc(ev.id)}">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                  <span style="font-size:1.15rem;">${esc(ev.icon || "🎁")}</span>
-                  <div>
-                    <strong style="color:#ffffff;font-size:0.95rem;">${esc(ev.titleAr)}</strong>
-                    <span style="display:block;font-size:0.78rem;color:${isGolden ? "#fde68a" : "#bae6fd"};">${esc(ev.titleKr)} · ${esc(ev.stripSubAr || "")}</span>
-                  </div>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                  <span class="event-timer-pill">⏳ باقي: <strong ${ev.id === "winter-2026-happyville" ? 'id="eventCountdownText"' : ""} data-event-countdown="${esc(ev.id)}">${esc(formatCountdownAr(msLeft))}</strong></span>
-                  <button type="button" ${ev.id === activeList[0].id ? 'id="openEventModalBtn"' : ""} class="event-open-btn ${isGolden ? "is-golden" : ""}" data-open-event-id="${esc(ev.id)}">${esc(ev.openBtnAr || "🎁 التفاصيل")}</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("")}
+      <div class="event-compact-bar" role="region" aria-label="الإيفنتات الحالية">
+        <span class="event-compact-label">🎁 إيفنتات شغالة الآن:</span>
+        <div class="event-compact-pills">
+          ${activeList
+            .map((ev) => {
+              const msLeft = Math.max(0, Date.parse(ev.endsAtIso) - Date.now());
+              const isGolden = ev.theme === "golden";
+              const shortLabel = isGolden ? "المعبد الذهبي" : "القرية السعيدة";
+              return `
+                <button type="button" ${ev.id === activeList[0].id ? 'id="openEventModalBtn"' : ""} class="event-compact-pill ${isGolden ? "is-golden" : ""}" data-event-strip="${esc(ev.id)}" data-open-event-id="${esc(ev.id)}" title="${esc(ev.titleAr)} — اضغط للتفاصيل">
+                  <span>${esc(ev.icon || "🎁")} ${esc(shortLabel)}</span>
+                  <span class="event-compact-timer">⏳ <strong ${ev.id === "winter-2026-happyville" ? 'id="eventCountdownText"' : ""} data-event-countdown="${esc(ev.id)}">${esc(formatCountdownAr(msLeft))}</strong></span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
       </div>
     `;
   }
@@ -437,6 +436,7 @@
   const state = {
     view: "journey",
     chapterId: "ch-start",
+    huntTab: "prep",
     refTab: "weapons",
     routeShowAll: false,
     inlineQuizQuery: "",
@@ -464,8 +464,6 @@
     travelQuery: "",
     gearDropTab: "hats",
     gearDropQuery: "",
-    quizQuery: "",
-    quizCategory: "all",
     faqQuery: "",
     townQuery: ""
   };
@@ -570,11 +568,14 @@
     try {
       const savedUi = JSON.parse(localStorage.getItem(STORAGE_UI_KEY) || "{}");
       if (savedUi && typeof savedUi === "object") {
-        if (["journey", "gear", "travel", "tools"].includes(savedUi.view)) {
+        if (["journey", "gear", "travel"].includes(savedUi.view)) {
           state.view = savedUi.view;
         }
         if (savedUi.chapterId && LEVEL_GUIDE?.JOURNEY_CHAPTERS?.some((c) => c.id === savedUi.chapterId)) {
           state.chapterId = savedUi.chapterId;
+        }
+        if (["prep", "route", "spot"].includes(savedUi.huntTab)) {
+          state.huntTab = savedUi.huntTab;
         }
         if (["weapons", "cities", "controls"].includes(savedUi.refTab)) {
           state.refTab = savedUi.refTab;
@@ -620,6 +621,7 @@
         JSON.stringify({
           view: state.view,
           chapterId: state.chapterId,
+          huntTab: state.huntTab,
           refTab: state.refTab,
           myLevel: state.myLevel,
           onboardingIdx: state.onboardingIdx,
@@ -1813,7 +1815,6 @@
               <div class="inline-quiz-box">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
                   <strong style="color:#fde68a;font-size:0.96rem;">🧮 حل الـ 5 أسئلة بتوع الصخرة فوراً هنا (انسخ أو اكتب أول كلمتين كوري من السؤال):</strong>
-                  <button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:5px 10px;">📖 الجدول الكامل للـ 60 سؤال</button>
                 </div>
                 <input type="search" id="inlineQuizSearchInput" style="width:100%;padding:9px 12px;border-radius:8px;background:#070b14;color:#fff;border:1.5px solid #38bdf8;font-family:inherit;font-size:0.92rem;" placeholder="اكتب أول كلمتين كوري من السؤال (مثلاً: 도둑، 하인즈، 아레크، 스톤볼)..." value="${esc(state.inlineQuizQuery)}" />
                 <div id="inlineQuizResults">${renderInlineQuizRowsHtml()}</div>
@@ -1886,11 +1887,6 @@
             )
             .join("")}
         </div>
-        ${
-          job.id === "job-3"
-            ? `<div style="margin-top:12px;"><button type="button" class="btn-gold-sm" id="jumpToQuizSolverBtn" style="padding:10px 16px;font-size:0.92rem;">🧮 افتح أداة حل امتحان الـ 3rd Job (60 سؤال فوراً)</button></div>`
-            : ""
-        }
         ${job.screenshot ? `<div style="margin-top:14px;">${renderFigure(job.screenshot, job.screenshotCaption || job.title, job.title, job.title)}</div>` : ""}
       `;
 
@@ -2864,301 +2860,6 @@
     `;
   }
 
-  function filterQuizItems() {
-    const q = state.quizQuery.trim().toLowerCase();
-    return (TOOLS_DATA.quiz60 || []).filter((item) => {
-      if (state.quizCategory !== "all" && item.category !== state.quizCategory) return false;
-      if (!q) return true;
-      const hay = `${item.no} ${item.category} ${item.questionKr} ${item.answerKr} ${item.noteKr} ${item.arHint}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }
-
-  function renderQuizRowsHtml(items) {
-    if (!items.length) {
-      return `<tr><td colspan="4" style="text-align:center;color:var(--crimson);">مفيش أسئلة مطابقة لـ "${esc(state.quizQuery)}" — جرب كلمة واحدة من السؤال الكوري زي 도둑 أو 하인즈 أو 스톤볼.</td></tr>`;
-    }
-    return items
-      .map(
-        (item) => `
-      <tr>
-        <td class="mono">${item.no}</td>
-        <td>
-          <div style="font-weight:700;">${esc(item.questionKr)}</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">${esc(item.arHint)}</div>
-        </td>
-        <td><strong style="color:var(--emerald);">${esc(item.answerKr)}</strong></td>
-        <td style="font-size:0.82rem;color:var(--text-muted);">${esc(item.noteKr)}</td>
-      </tr>
-    `
-      )
-      .join("");
-  }
-
-  function updateExpCalc() {
-    const startLvl = Math.max(1, Math.min(135, parseInt(document.getElementById("calcStartLvl")?.value || "50", 10) || 1));
-    const curPct = Math.max(0, Math.min(99.9, parseFloat(document.getElementById("calcCurPct")?.value || "0") || 0));
-    const targetLvl = Math.max(startLvl + 1, Math.min(136, parseInt(document.getElementById("calcTargetLvl")?.value || "70", 10) || startLvl + 1));
-    const expPerHr = Math.max(0, parseFloat(document.getElementById("calcExpHr")?.value || "0") || 0);
-    const out = document.getElementById("expCalcResult");
-    if (!out) return;
-
-    const table = TOOLS_DATA.expTable1to136 || [];
-    const curLevelFullExp = table[startLvl] || 0;
-    const remainingCurrent = curLevelFullExp * (1 - curPct / 100);
-    let totalExp = remainingCurrent;
-    for (let l = startLvl + 1; l < targetLvl; l++) {
-      totalExp += table[l] || 0;
-    }
-
-    const hoursStr = expPerHr > 0 ? `${(totalExp / expPerHr).toFixed(2)} ساعة` : "اكتب EXP/ساعة لحساب الوقت";
-    out.innerHTML = `
-      <div><strong>الـ EXP المطلوب للفل الحالي (${startLvl} → ${startLvl + 1}):</strong> <span class="mono">${formatNum(curLevelFullExp)}</span> (المتبقي لك: <span class="mono">${formatNum(remainingCurrent)}</span>)</div>
-      <div style="margin-top:6px;"><strong>إجمالي الـ EXP من Lv.${startLvl} (${curPct}%) → Lv.${targetLvl}:</strong> <span class="mono" style="color:var(--gold);font-size:1.05rem;">${formatNum(totalExp)}</span></div>
-      <div style="margin-top:6px;"><strong>الوقت المتوقع عند سرعتك:</strong> <span style="color:var(--emerald);font-weight:800;">${esc(hoursStr)}</span></div>
-    `;
-  }
-
-  function updateDexCalc() {
-    const targetDex = Math.max(0, parseInt(document.getElementById("calcTargetClaw")?.value || "140", 10) || 0);
-    const baseDex = Math.max(0, parseInt(document.getElementById("calcBaseDex")?.value || "80", 10) || 0);
-    const gearDex = Math.max(0, parseInt(document.getElementById("calcGearDex")?.value || "35", 10) || 0);
-    const mwOn = Boolean(document.getElementById("calcMwToggle")?.checked);
-    const out = document.getElementById("dexCalcResult");
-    if (!out) return;
-
-    const mwBonus = mwOn ? Math.floor(baseDex * 0.1) : 0;
-    const effectiveDex = baseDex + mwBonus + gearDex;
-    const diff = effectiveDex - targetDex;
-
-    let advice = "";
-    if (targetDex === 0) {
-      advice = "السلاح ده 0 DEX (Maple Series)! يعني مش محتاج أي DEX زيادة عشان تلبسه — ركز كل الباقي في LUK.";
-    } else if (diff >= 0) {
-      advice = `✅ تمام جداً! معاك زيادة <strong style="color:var(--emerald);">+${diff} DEX</strong> فوق شرط السلاح. تقدر تحط أي نقط جديدة في LUK.`;
-    } else {
-      const missing = Math.abs(diff);
-      const saunaNote = missing <= 10 ? " (تقدر تعوّضه فوراً بـ Blue/Red Sauna Robe 10x DEX 100% بـ 350k عند Tulkas!)" : ` (محتاج ${missing} نقطة من Base DEX أو Gear زي Sauna +10).`;
-      advice = `⚠️ ناقصك <strong style="color:var(--crimson);">${missing} DEX</strong> عشان تلبس السلاح المطلوب${saunaNote}`;
-    }
-
-    out.innerHTML = `
-      <div><strong>إجمالي الـ DEX الفعلي:</strong> <span class="mono" style="color:var(--gold);">${effectiveDex} DEX</span> (${baseDex} Base${mwOn ? ` + ${mwBonus} MW19` : ""} + ${gearDex} Gear)</div>
-      <div style="margin-top:6px;">${advice}</div>
-    `;
-  }
-
-  function updateTenMinCalc() {
-    const exp10 = Math.max(0, parseFloat(document.getElementById("calc10Exp")?.value || "0") || 0);
-    const meso10 = parseFloat(document.getElementById("calc10Meso")?.value || "0") || 0;
-    const cost10 = Math.max(0, parseFloat(document.getElementById("calc10Cost")?.value || "0") || 0);
-    const hits = Math.max(1, parseInt(document.getElementById("calc10Hits")?.value || "2", 10) || 2);
-    const lvl = Math.max(1, Math.min(136, parseInt(document.getElementById("calc10Lvl")?.value || "50", 10) || 50));
-    const out = document.getElementById("tenMinCalcResult");
-    if (!out) return;
-
-    const expHr = exp10 * 6;
-    const netHr = (meso10 - cost10) * 6;
-    const lvlNeed = (TOOLS_DATA.expTable1to136 || [])[lvl] || 1;
-    const pctHr = (expHr / lvlNeed) * 100;
-
-    const hitVerdict =
-      hits <= 3
-        ? `<span style="color:var(--emerald);font-weight:800;">✅ ممتاز (${hits} ضربات = مكسب صافي في 2.0)</span>`
-        : `<span style="color:var(--crimson);font-weight:800;">⚠️ بطيء (${hits} ضربات! في 2.0 يفضّل تغير الـ Claw الأول أو تنزل ماب أقل)</span>`;
-
-    out.innerHTML = `
-      <div><strong>EXP في الساعة (× 6):</strong> <span class="mono" style="color:var(--gold);">${formatNum(expHr)}</span> (${pctHr.toFixed(1)}% من Lv.${lvl})</div>
-      <div style="margin-top:5px;"><strong>صافي الميزو / ساعة (순메소):</strong> <span class="mono" style="color:${netHr >= 0 ? "var(--emerald)" : "var(--crimson)"};">${netHr >= 0 ? "+" : ""}${formatNum(netHr)}</span></div>
-      <div style="margin-top:5px;"><strong>تقييم 2.0 (Hits-to-Kill):</strong> ${hitVerdict}</div>
-    `;
-  }
-
-  function renderToolsView() {
-    const view = document.getElementById("view-tools");
-    if (!view) return;
-
-    const categories = [...new Set((TOOLS_DATA.quiz60 || []).map((q) => q.category))];
-    const filteredQuiz = filterQuizItems();
-
-    view.innerHTML = `
-      <div class="calc-grid" style="margin-bottom:18px;">
-        <div class="panel-box" style="margin-bottom:0;">
-          <h3>📈 حاسبة الـ EXP (الجدول الرسمي Lv.1 → Lv.136)</h3>
-          <div class="calc-field">
-            <label for="calcStartLvl">لفلك الحالي (1 – 135)</label>
-            <input id="calcStartLvl" type="number" min="1" max="135" value="50" />
-          </div>
-          <div class="calc-field">
-            <label for="calcCurPct">نسبة الـ EXP الحالية (%)</label>
-            <input id="calcCurPct" type="number" min="0" max="99.9" step="0.1" value="0" />
-          </div>
-          <div class="calc-field">
-            <label for="calcTargetLvl">اللفل المستهدف (2 – 136)</label>
-            <input id="calcTargetLvl" type="number" min="2" max="136" value="70" />
-          </div>
-          <div class="calc-field">
-            <label for="calcExpHr">سرعتك في الساعة (EXP/hr — اختياري)</label>
-            <input id="calcExpHr" type="number" min="0" step="10000" value="300000" />
-          </div>
-          <div class="calc-result" id="expCalcResult"></div>
-          <div class="ai-btn-bar"><button type="button" class="btn-ai-prompt btn-ai-prompt-xs" data-ai-live-tool="exp">🤖 برومبت AI يحلل أرقام الـ EXP بتاعتك دلوقتي</button></div>
-        </div>
-
-        <div class="panel-box" style="margin-bottom:0;">
-          <h3>🎯 حاسبة الـ DEX والـ Claw القادمة (Normal vs All-LUK)</h3>
-          <div class="calc-field">
-            <label for="calcTargetClaw">اختار الـ Claw اللي عايز تلبسها</label>
-            <select id="calcTargetClaw">
-              ${(TOOLS_DATA.clawDexTargets || [])
-                .map((c) => `<option value="${c.dex}" ${c.dex === 140 ? "selected" : ""}>${esc(c.label)}</option>`)
-                .join("")}
-            </select>
-          </div>
-          <div class="calc-field">
-            <label for="calcBaseDex">Base DEX بتاعك (النقط الأصلية)</label>
-            <input id="calcBaseDex" type="number" min="4" max="300" value="80" />
-          </div>
-          <div class="calc-field">
-            <label for="calcGearDex">إجمالي DEX من اللبس (Sauna + ZHelm + إلخ)</label>
-            <input id="calcGearDex" type="number" min="0" max="200" value="35" />
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;font-size:0.86rem;">
-            <input id="calcMwToggle" type="checkbox" />
-            <span>تفعيل بونص Maple Warrior Lv.19 (+10% من Base DEX)</span>
-          </label>
-          <div class="calc-result" id="dexCalcResult"></div>
-          <div class="ai-btn-bar"><button type="button" class="btn-ai-prompt btn-ai-prompt-xs" data-ai-live-tool="dex">🤖 برومبت AI يراجع الـ DEX والـ Claw معاك</button></div>
-        </div>
-
-        <div class="panel-box" style="margin-bottom:0;">
-          <h3>⏱️ حاسبة اختبار الـ 10 دقائق (ميتا MapleLand 2.0)</h3>
-          <div class="calc-field">
-            <label for="calc10Lvl">لفلك الحالي</label>
-            <input id="calc10Lvl" type="number" min="1" max="136" value="75" />
-          </div>
-          <div class="calc-field">
-            <label for="calc10Exp">الـ EXP اللي جبته في 10 دقائق</label>
-            <input id="calc10Exp" type="number" min="0" step="1000" value="180000" />
-          </div>
-          <div class="calc-field">
-            <label for="calc10Meso">الميزو + الدروبات في 10 دقائق</label>
-            <input id="calc10Meso" type="number" min="0" step="1000" value="45000" />
-          </div>
-          <div class="calc-field">
-            <label for="calc10Cost">تكلفة البوشنات والنجمات في 10 دقائق</label>
-            <input id="calc10Cost" type="number" min="0" step="1000" value="25000" />
-          </div>
-          <div class="calc-field">
-            <label for="calc10Hits">بتقتل الوحش في كام ضربة (Hits-to-Kill)؟</label>
-            <input id="calc10Hits" type="number" min="1" max="20" value="2" />
-          </div>
-          <div class="calc-result" id="tenMinCalcResult"></div>
-          <div class="ai-btn-bar"><button type="button" class="btn-ai-prompt btn-ai-prompt-xs" data-ai-live-tool="tenmin">🤖 برومبت AI يقيّم خريطتك من نتيجة الـ 10 دقايق</button></div>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;">👥 بونص الـ Party EXP في MapleLand 2.0</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("نظام الـ Party EXP في باتش 2.0 وقانون فرق الـ 6 لفلات", ["صاحب أعلى ضرر 20% والـ 80% بنسبة اللفل × بونص البارتي، بس فرق 6 لفلات يوقف الشير، والـ AFK دقيقتين يتحرم."]), "🤖 برومبت AI: شرح نظام البارتي في 2.0", true) : ""}
-        </div>
-        <div class="callout callout-warn">
-          <strong>⚠️ قاعدة 9 يناير 2026:</strong>
-          <div>صاحب أعلى ضرر بياخد 20% والـ 80% بتتوزع بنسبة اللفل × البونص. بس لو فرق اللفل بينك وبين الوحش <strong>6 لفلات أو أكتر</strong>، بتاخد EXP على قد ضررك فقط! والـ AFK لأكتر من دقيقتين بيتشال من التوزيع.</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>عدد أفراد البارتي</th>
-                <th>مُعامل البونص</th>
-                <th>ملاحظة الـ Break-Even (المكافئ للسولو)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${(TOOLS_DATA.partyBonuses || [])
-                .map(
-                  (pb) => `
-                <tr>
-                  <td><strong>${pb.members} لاعب</strong></td>
-                  <td class="mono" style="color:var(--gold);">${pb.bonus.toFixed(2)}x</td>
-                  <td>${esc(pb.note)}</td>
-                </tr>
-              `
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;">🚨 مصائد امتحان التحول التالت TOP 7 (عشان متخسرش Dark Crystal!)</h3>
-          ${PROMPTS ? renderAiBtn(PROMPTS.forGearGlobalSection("امتحان الصخرة (Holy Stone Quiz 60) في التحول التالت Lv.70", (TOOLS_DATA.top7Traps || []).map((t) => `${t.rank} ${t.keyword}: الغلط (${t.arTrap}) | الصح: ${t.answer}`)), "🤖 برومبت AI: شرح ألغاز امتحان الـ 3rd Job ومصائده", true) : ""}
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الترتيب</th>
-                <th>موضوع السؤال</th>
-                <th>المصيدة (الغلط)</th>
-                <th>الإجابة الصح والتفسير</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${(TOOLS_DATA.top7Traps || [])
-                .map(
-                  (t) => `
-                <tr>
-                  <td><strong style="color:var(--crimson);">${esc(t.rank)}</strong></td>
-                  <td>${esc(t.arKeyword)} <span class="kr-tag">${esc(t.keyword)}</span></td>
-                  <td style="color:#fca5a5;">${esc(t.arTrap)}</td>
-                  <td style="color:#6ee7b7;"><strong>${esc(t.answer)}</strong><br/><span style="color:var(--text-muted);font-size:0.83rem;">${esc(t.arAnswer)}</span></td>
-                </tr>
-              `
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <h3>🔍 بنك أسئلة الـ Holy Stone Quiz الكامل (60 سؤال — بحث فوري أثناء الامتحان!)</h3>
-        <div class="filter-bar">
-          <input type="search" id="quizSearchInput" placeholder="اكتب أي كلمة كورية من السؤال في اللعبة (مثلاً: 도둑, 하인즈, 스톤볼, 새벽, 아지트, 네펜데스) أو كلمة عربي..." value="${esc(state.quizQuery)}" />
-          <select id="quizCategorySelect">
-            <option value="all" ${state.quizCategory === "all" ? "selected" : ""}>كل الأقسام (60 سؤال)</option>
-            ${categories.map((cat) => `<option value="${esc(cat)}" ${state.quizCategory === cat ? "selected" : ""}>${esc(cat)}</option>`).join("")}
-          </select>
-        </div>
-        <p id="quizCountText" style="font-size:0.86rem;color:var(--text-muted);margin:0 0 8px;">عرض ${filteredQuiz.length} من أصل ${(TOOLS_DATA.quiz60 || []).length} سؤال</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>السؤال الكوري + التوضيح المصري</th>
-                <th>الإجابة الصح</th>
-                <th>التنبيه الكوري</th>
-              </tr>
-            </thead>
-            <tbody id="quizTableBody">
-              ${renderQuizRowsHtml(filteredQuiz)}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
-
-    updateExpCalc();
-    updateDexCalc();
-    updateTenMinCalc();
-  }
-
   function findRouteById(routeId) {
     if (!routeId) return null;
     for (const st of STAGES) {
@@ -3173,6 +2874,7 @@
     const ch = chapters.find((c) => c.id === chapterId) || chapters[0];
     if (!ch) return;
     state.chapterId = ch.id;
+    state.huntTab = "prep";
     if (ch.type === "hunt") {
       const br = (LEVEL_GUIDE?.LEVEL_BRACKETS || []).find((b) => b.min === ch.bracketMin);
       if (!br || state.myLevel < br.min || state.myLevel > br.max) {
@@ -3207,13 +2909,13 @@
     return `
       <div class="journey-topbar" data-active-chapter="${esc(ch.id)}">
         <div class="journey-topbar-row">
-          <div>
-            <span class="ob-card-badge" style="margin-bottom:4px;">المرحلة ${chIdx + 1} من ${chapters.length} · رحلة موحدة من الصفر لـ 136</span>
-            <h2 style="margin:0;font-size:1.22rem;color:#ffffff;">${esc(ch.shortLabel)}</h2>
+          <div class="journey-topbar-title">
+            <span class="ob-card-badge">مرحلة ${chIdx + 1}/${chapters.length}</span>
+            <h2>${esc(ch.shortLabel)}</h2>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-            <label for="journeyChapterSelect" style="font-size:0.84rem;font-weight:800;color:#7dd3fc;">📍 نطّ لأي مرحلة:</label>
-            <select id="journeyChapterSelect" class="town-picker-select" style="min-width:230px;">
+          <div class="journey-topbar-jump">
+            <label for="journeyChapterSelect">نطّ لمرحلة:</label>
+            <select id="journeyChapterSelect" class="town-picker-select">
               ${chapters
                 .map(
                   (c, i) => `<option value="${esc(c.id)}" ${c.id === ch.id ? "selected" : ""}>${i + 1}. ${esc(c.shortLabel)}</option>`
@@ -3222,14 +2924,8 @@
             </select>
           </div>
         </div>
-        <div class="journey-progress-wrap" aria-label="نسبة التقدم في الرحلة">
-          <div class="journey-progress-meta">
-            <span>📊 تقدمك في الرحلة: <strong>المرحلة ${chIdx + 1} من ${chapters.length}</strong> · <code>Lv.${state.myLevel || ch.focusLvl || 1} / 136</code></span>
-            <span class="journey-progress-pct">${pct}%</span>
-          </div>
-          <div class="journey-progress-track">
-            <div class="journey-progress-fill" style="width:${pct}%;"></div>
-          </div>
+        <div class="journey-progress-track is-slim" aria-label="تقدمك في الرحلة ${pct}%">
+          <div class="journey-progress-fill" style="width:${pct}%;"></div>
         </div>
       </div>
     `;
@@ -3508,7 +3204,7 @@
             ${sIdx > 0 ? `<button type="button" class="btn-lvl-adj" id="prevStationBtn">➡️ المحطة اللي قبلها</button>` : "<span></span>"}
             ${
               isLastStation
-                ? `<span class="tier-pill-best">🎯 وصلت الخريطة! انزل للخطوة 3 تحت (تضرب فين) 👇</span>`
+                ? `<button type="button" class="btn-next-wizard" data-hunt-tab="spot">🎯 وصلت! 3️⃣ شوف هتضرب فين ⬅️</button>`
                 : `<button type="button" class="btn-next-wizard" id="nextStationBtn">✅ خلصت محطة ${sIdx + 1}/${chain.length} — هات محطة ${sIdx + 2} ⬅️</button>`
             }
           </div>
@@ -3801,368 +3497,397 @@
     const inlineEventHtml =
       inlineEvPlan || inlineGoldenPlan
         ? `
-      <!-- 4. ORGANIZED ACTIVE SEASONAL EVENTS (EACH AUTO-EXPIRES INDEPENDENTLY) -->
-      <section id="block-event-inline" class="journey-section-block block-event">
-        <div class="journey-sec-head" style="margin-bottom:10px;padding-bottom:10px;">
+      <!-- 4. COLLAPSED ACTIVE SEASONAL EVENTS DRAWER (EACH AUTO-EXPIRES INDEPENDENTLY) -->
+      <details id="block-event-inline" class="smart-on-demand-drawer event-drawer">
+        <summary>
           <div>
-            <h3>${
+            <span>${
               inlineEvPlan && inlineGoldenPlan
-                ? `🎁 4. إيفنتات حالية تساعدك تلفّل أسرع (القرية السعيدة + المعبد الذهبي!)`
+                ? `🎁 إيفنتات تزوّد خبرتك في لفل ${curLvlInBracket} (القرية السعيدة + المعبد الذهبي)`
                 : inlineGoldenPlan
-                ? `🏛️ 4. إيفنت المعبد الذهبي (مؤقت — فاضله ${goldenDaysLeft} يوم!) — أوضة سولو خاصة`
-                : `❄️ 4. إيفنت القرية السعيدة (مؤقت — فاضله ${evDaysLeft} يوم!) — اعمله وانت بتلفل`
-            }</h3>
-            <span style="display:block;font-size:0.84rem;color:#bae6fd;margin-top:3px;">${
+                ? `🏛️ إيفنت المعبد الذهبي في لفل ${curLvlInBracket} (فاضله ${goldenDaysLeft} يوم)`
+                : `❄️ إيفنت القرية السعيدة في لفل ${curLvlInBracket} (فاضله ${evDaysLeft} يوم)`
+            }</span>
+            <span class="tier-summary-sub">${
               inlineEvPlan
-                ? `${esc(activeWinter.titleKr)} · مفتوح ليك حتى الآن <strong>${inlineEvPlan.unlockedTotal} كوبون خبرة 2x</strong>`
-                : `${esc(activeGolden.titleKr)} · تذكرتين يومياً (골든 티켓) لحد 1 فبراير 2027`
+                ? `مفتوح ليك ${inlineEvPlan.unlockedTotal} كوبون 2x${inlineGoldenPlan ? " + أوضة سولو بالمعبد" : ""} — اضغط للتفاصيل`
+                : `أوضة سولو خاصة تذكرتين يومياً — اضغط للتفاصيل`
             }</span>
           </div>
+        </summary>
+        <div class="tier-details-body">
           ${
             inlineEvPlan
-              ? `<button type="button" class="event-inline-pill" data-open-event-id="winter-2026-happyville">🎟️ جدول الـ 41 كوبون والصور</button>`
+              ? `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button type="button" class="event-inline-pill" data-open-event-id="winter-2026-happyville">🎟️ جدول الـ 41 كوبون والصور</button></div>`
+              : ""
+          }
+          ${goldenInlineCardHtml}
+
+          ${
+            inlineEvPlan
+              ? `
+          <div class="event-inline-steps">
+            <div class="event-inline-step-row">
+              <span class="event-inline-step-num">1</span>
+              <div class="event-inline-step-body">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <img src="assets/events/winter26_buff_slush.png" alt="بف الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                  <img src="assets/events/winter26_shoulder.png" alt="كتّافة الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                  <img src="assets/events/winter26_chaos_scroll.png" alt="لفة التطوير 60%" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                  <strong style="color:#fef08a;">دورة الساعتين (قبل وأثناء الصيد):</strong>
+                </div>
+                <p>${esc(inlineEvPlan.step1Daily)}</p>
+              </div>
+            </div>
+
+            <div class="event-inline-step-row">
+              <span class="event-inline-step-num">2</span>
+              <div class="event-inline-step-body">
+                <strong style="color:#7dd3fc;display:block;margin-bottom:3px;">ربط الإيفنت بخريطة لفلك (Lv.${curLvlInBracket}):</strong>
+                <p>${esc(inlineEvPlan.huntingTipAr)}</p>
+              </div>
+            </div>
+
+            <div class="event-inline-step-row">
+              <span class="event-inline-step-num">3</span>
+              <div class="event-inline-step-body">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <img src="assets/events/winter26_exp_coupon.png" alt="كوبون 2x" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
+                  <strong style="color:#6ee7b7;">${esc(inlineEvPlan.step2Label)}</strong>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  ${(inlineEvPlan.step2Quests || [])
+                    .map(
+                      (q) => `
+                    <div class="event-quest-row is-unlocked" style="margin:0;">
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+                        <strong style="color:#ffffff;">${esc(q.count)}× كوبون 2x</strong>
+                        <span class="kr-tag">${esc(q.questKr)}</span>
+                        ${renderCopyKrBtn(q.npcKr.split("(")[0].trim(), "انسخ اسم الـ NPC")}
+                      </div>
+                      <div style="font-size:0.83rem;color:#d1fae5;margin-top:3px;">${esc(q.whereAr)}</div>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="event-inline-step-row">
+              <span class="event-inline-step-num">4</span>
+              <div class="event-inline-step-body">
+                <strong style="color:#fde68a;display:block;margin-bottom:3px;">قاعدة التوقيت (إياك تضيعهم!):</strong>
+                <p>${esc(inlineEvPlan.step3HowToActivate)}</p>
+                <p style="margin-top:4px;font-size:0.82rem;color:#bae6fd;">📅 ${esc(inlineEvPlan.weekendNote)}</p>
+                <div class="event-deadline-chips">
+                  <span class="event-deadline-chip is-red">🔴 لفات 60%: حتى 7 يناير</span>
+                  <span class="event-deadline-chip is-gold">🟡 الكتّافة والصودا: حتى 1 فبراير</span>
+                  <span class="event-deadline-chip is-green">🟢 الكوبون: 7 أيام من الاستلام</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${goldenTeaserHtml}
+          `
               : ""
           }
         </div>
-
-        ${goldenInlineCardHtml}
-
-        ${
-          inlineEvPlan
-            ? `
-        <div class="event-inline-steps">
-          <div class="event-inline-step-row">
-            <span class="event-inline-step-num">1</span>
-            <div class="event-inline-step-body">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                <img src="assets/events/winter26_buff_slush.png" alt="بف الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
-                <img src="assets/events/winter26_shoulder.png" alt="كتّافة الكريسماس" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
-                <img src="assets/events/winter26_chaos_scroll.png" alt="لفة التطوير 60%" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
-                <strong style="color:#fef08a;">دورة الساعتين (قبل وأثناء الصيد):</strong>
-              </div>
-              <p>${esc(inlineEvPlan.step1Daily)}</p>
-            </div>
-          </div>
-
-          <div class="event-inline-step-row">
-            <span class="event-inline-step-num">2</span>
-            <div class="event-inline-step-body">
-              <strong style="color:#7dd3fc;display:block;margin-bottom:3px;">ربط الإيفنت بخريطة لفلك (Lv.${curLvlInBracket}):</strong>
-              <p>${esc(inlineEvPlan.huntingTipAr)}</p>
-            </div>
-          </div>
-
-          <div class="event-inline-step-row">
-            <span class="event-inline-step-num">3</span>
-            <div class="event-inline-step-body">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                <img src="assets/events/winter26_exp_coupon.png" alt="كوبون 2x" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" />
-                <strong style="color:#6ee7b7;">${esc(inlineEvPlan.step2Label)}</strong>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:7px;">
-                ${(inlineEvPlan.step2Quests || [])
-                  .map(
-                    (q) => `
-                  <div class="event-quest-row is-unlocked" style="margin:0;">
-                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
-                      <strong style="color:#ffffff;">${esc(q.count)}× كوبون 2x</strong>
-                      <span class="kr-tag">${esc(q.questKr)}</span>
-                      ${renderCopyKrBtn(q.npcKr.split("(")[0].trim(), "انسخ اسم الـ NPC")}
-                    </div>
-                    <div style="font-size:0.83rem;color:#d1fae5;margin-top:3px;">${esc(q.whereAr)}</div>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
-            </div>
-          </div>
-
-          <div class="event-inline-step-row">
-            <span class="event-inline-step-num">4</span>
-            <div class="event-inline-step-body">
-              <strong style="color:#fde68a;display:block;margin-bottom:3px;">قاعدة التوقيت (إياك تضيعهم!):</strong>
-              <p>${esc(inlineEvPlan.step3HowToActivate)}</p>
-              <p style="margin-top:4px;font-size:0.82rem;color:#bae6fd;">📅 ${esc(inlineEvPlan.weekendNote)}</p>
-              <div class="event-deadline-chips">
-                <span class="event-deadline-chip is-red">🔴 لفات 60%: حتى 7 يناير</span>
-                <span class="event-deadline-chip is-gold">🟡 الكتّافة والصودا: حتى 1 فبراير</span>
-                <span class="event-deadline-chip is-green">🟢 الكوبون: 7 أيام من الاستلام</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        ${goldenTeaserHtml}
-        `
-            : ""
-        }
-      </section>
+      </details>
       `
         : "";
 
-    return `
-      <!-- 1. SMART PER-LEVEL ACTION BAR -->
-      <section id="smart-level-bar" class="smart-level-bar">
-        <div class="smart-bar-head-row">
-          <strong style="color:#fef08a;font-size:1.06rem;">1️⃣ جهّز لفلك دلوقتي (الوقت محسوب فوق كل لفل — دوس على لفلك):</strong>
-        </div>
+    const activeHuntTab = ["prep", "route", "spot"].includes(state.huntTab) ? state.huntTab : "prep";
+    state.huntTab = activeHuntTab;
 
-        <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
-          ${exactLvlPills}
-        </div>
+    const huntTabsHtml = `
+      <div class="hunt-step-tabs" role="tablist" aria-label="خطوات المرحلة الحالية">
+        <button type="button" class="hunt-step-tab ${activeHuntTab === "prep" ? "active" : ""}" data-hunt-tab="prep" role="tab" aria-selected="${activeHuntTab === "prep"}">
+          <span>1️⃣ جهّز لفلك</span>
+          <small>المهارة والنقط والشراء</small>
+        </button>
+        <button type="button" class="hunt-step-tab ${activeHuntTab === "route" ? "active" : ""} ${isRouteDone ? "is-done" : ""}" data-hunt-tab="route" role="tab" aria-selected="${activeHuntTab === "route"}">
+          <span>${isRouteDone ? "✅ " : ""}2️⃣ الطريق بالصور</span>
+          <small>${chain.length <= 1 ? "بدون سفر" : `${Math.min(sIdx + 1, chain.length)}/${chain.length} محطة`}</small>
+        </button>
+        <button type="button" class="hunt-step-tab ${activeHuntTab === "spot" ? "active" : ""}" data-hunt-tab="spot" role="tab" aria-selected="${activeHuntTab === "spot"}">
+          <span>3️⃣ اضرب فين</span>
+          <small>الخريطة والوحوش والنصايح</small>
+        </button>
+      </div>
+    `;
 
-        ${
-          plan.timeEst
-            ? `
-          <div class="lvl-time-formula-box">
-            <div class="lvl-tf-metrics">
-              <span class="lvl-tf-chip is-normal">⏱️ متوسط وقت لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: <strong>${esc(plan.timeEst.avgAr)}</strong></span>
-              <span class="lvl-tf-chip is-coupon">⚡ مع كوبون 2x: <strong>${esc(plan.timeEst.avg2xAr)}</strong></span>
-              <span class="lvl-tf-chip is-bracket">📦 المرحلة كلها (${br.min} ← ${br.leaveAtLevel}): <strong>${esc(plan.timeEst.bracketAvgAr)}</strong> · بـ 2x: <strong>${esc(plan.timeEst.bracketAvg2xAr)}</strong></span>
+    let activePanelHtml = "";
+    if (activeHuntTab === "prep") {
+      activePanelHtml = `
+        <section id="smart-level-bar" class="smart-level-bar">
+          <div class="smart-bar-head-row">
+            <strong style="color:#fef08a;font-size:1.02rem;">1️⃣ دوس على رقم لفلك دلوقتي:</strong>
+            ${buyM ? `<span class="lvl-buy-ping">🔔 فيه شراء مطلوب في لفل ${curLvlInBracket}</span>` : ""}
+          </div>
+
+          <div class="exact-lvl-pills" role="tablist" aria-label="اختار رقم لفلك بالظبط">
+            ${exactLvlPills}
+          </div>
+
+          ${
+            plan.timeEst
+              ? `
+            <details class="lvl-formula-drawer">
+              <summary>
+                <span>⏱ لفل ${curLvlInBracket}: <strong>${esc(plan.timeEst.avgAr)}</strong> · ⚡ 2x: <strong>${esc(plan.timeEst.avg2xAr)}</strong> · المرحلة: <strong>${esc(plan.timeEst.bracketAvgAr)}</strong></span>
+                <span class="lvl-formula-more">عرض الحسبة ▾</span>
+              </summary>
+              <div class="lvl-time-formula-box" style="margin:8px 0 0;">
+                <div class="lvl-tf-metrics">
+                  <span class="lvl-tf-chip is-normal">⏱️ متوسط وقت لفل ${curLvlInBracket} ← ${curLvlInBracket + 1}: <strong>${esc(plan.timeEst.avgAr)}</strong></span>
+                  <span class="lvl-tf-chip is-coupon">⚡ مع كوبون 2x: <strong>${esc(plan.timeEst.avg2xAr)}</strong></span>
+                  <span class="lvl-tf-chip is-bracket">📦 المرحلة كلها (${br.min} ← ${br.leaveAtLevel}): <strong>${esc(plan.timeEst.bracketAvgAr)}</strong> · بـ 2x: <strong>${esc(plan.timeEst.bracketAvg2xAr)}</strong></span>
+                </div>
+                <div class="lvl-tf-formula">
+                  🧮 <strong>الحسبة:</strong> إجمالي خبرة لفل ${curLvlInBracket} (<bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi>) على متوسط (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)} EXP/min</bdi>) ← حوالي <strong>${esc(plan.timeEst.killsNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avgAr)}</strong> · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.kills2xNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avg2xAr)}</strong>!
+                </div>
+                ${
+                  plan.timeEst.golden
+                    ? `<div class="lvl-tf-golden">🏛️ <strong>بالمعبد الذهبي (${esc(plan.timeEst.golden.roomKr)} · أسرع +${plan.timeEst.golden.fasterPct}%!):</strong> <bdi dir="ltr">${esc(plan.timeEst.golden.expPer30MinFmt)} EXP</bdi> / تذكرة (30د) · <bdi dir="ltr">${esc(plan.timeEst.golden.expPerHrFmt)}/hr</bdi> ← لفل ${curLvlInBracket} ياخد <strong>${esc(plan.timeEst.golden.avgAr)}</strong> (~${plan.timeEst.golden.tickets} تذكرة) · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.golden.avg2xAr)}</strong>!</div>`
+                    : ""
+                }
+              </div>
+            </details>
+          `
+              : ""
+          }
+
+          <div class="smart-lvl-grid">
+            <div class="smart-lvl-card">
+              <div class="smart-lvl-card-head">
+                <span>⚡ 1. مهارة لفل ${curLvlInBracket} [K]</span>
+                <span class="kr-tag">${esc(plan.skill.tabKr)}</span>
+              </div>
+              <div class="smart-lvl-card-body">
+                <img src="${esc(plan.skill.icon)}" alt="${esc(plan.skill.arName)}" class="pixel-art" />
+                <div>
+                  <strong>${esc(plan.skill.krName)} (${esc(plan.skill.arName)})</strong>
+                  <p>${esc(plan.skill.actionNow)}</p>
+                </div>
+              </div>
             </div>
-            <div class="lvl-tf-formula">
-              🧮 <strong>الحسبة:</strong> إجمالي خبرة لفل ${curLvlInBracket} (<bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi>) على متوسط (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)} EXP/min</bdi>) ← حوالي <strong>${esc(plan.timeEst.killsNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avgAr)}</strong> · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.kills2xNeededFmt)} قتلة</strong> ≈ <strong>${esc(plan.timeEst.avg2xAr)}</strong>!
+
+            <div class="smart-lvl-card">
+              <div class="smart-lvl-card-head">
+                <span>📊 2. نقط لفل ${curLvlInBracket} [S]</span>
+                <span class="kr-tag">${esc(plan.stats.dexTarget)}</span>
+              </div>
+              <div class="smart-lvl-card-body">
+                <div class="smart-stat-badge">📊<span>[S]</span></div>
+                <div>
+                  <strong>${esc(plan.stats.headline)}</strong>
+                  <p>${esc(plan.stats.detail)}</p>
+                  ${inlineEvPlan && inlineEvPlan.statSynergyAr ? `<p class="event-stat-synergy">${esc(inlineEvPlan.statSynergyAr)}</p>` : ""}
+                </div>
+              </div>
             </div>
+
+            ${smartBuyCardHtml}
+          </div>
+
+          <div class="hunt-tab-cta">
             ${
-              plan.timeEst.golden
-                ? `<div class="lvl-tf-golden">🏛️ <strong>بالمعبد الذهبي (${esc(plan.timeEst.golden.roomKr)} · أسرع +${plan.timeEst.golden.fasterPct}%!):</strong> <bdi dir="ltr">${esc(plan.timeEst.golden.expPer30MinFmt)} EXP</bdi> / تذكرة (30د) · <bdi dir="ltr">${esc(plan.timeEst.golden.expPerHrFmt)}/hr</bdi> ← لفل ${curLvlInBracket} ياخد <strong>${esc(plan.timeEst.golden.avgAr)}</strong> (~${plan.timeEst.golden.tickets} تذكرة) · ومع كوبون <bdi dir="ltr">2x</bdi>: <strong>${esc(plan.timeEst.golden.avg2xAr)}</strong>!</div>`
-                : ""
+              chain.length <= 1
+                ? `<button type="button" class="btn-next-wizard" data-hunt-tab="spot">التالي: 3️⃣ اضرب فين (مفيش سفر) ⬅️</button>`
+                : `<button type="button" class="btn-next-wizard" data-hunt-tab="route">التالي: 2️⃣ الطريق بالصور ⬅️</button>`
             }
           </div>
-        `
-            : ""
-        }
-
-        <div class="smart-lvl-grid">
-          <div class="smart-lvl-card">
-            <div class="smart-lvl-card-head">
-              <span>⚡ 1. مهارة لفل ${curLvlInBracket} [K]</span>
-              <span class="kr-tag">${esc(plan.skill.tabKr)}</span>
-            </div>
-            <div class="smart-lvl-card-body">
-              <img src="${esc(plan.skill.icon)}" alt="${esc(plan.skill.arName)}" class="pixel-art" />
-              <div>
-                <strong>${esc(plan.skill.krName)} (${esc(plan.skill.arName)})</strong>
-                <p>${esc(plan.skill.actionNow)}</p>
+        </section>
+      `;
+    } else if (activeHuntTab === "route") {
+      activePanelHtml = `
+        <section id="block-route" class="journey-section-block block-route">
+          <div class="journey-sec-head" style="margin-bottom:10px;">
+            <h3>2️⃣ الطريق بالصور — محطة بمحطة</h3>
+          </div>
+          ${renderFocusedRouteStepper(chainKey, foundRoute, stage, curLvlInBracket, br, true, ch.id)}
+        </section>
+      `;
+    } else {
+      activePanelHtml = `
+        <section id="block-spot" class="journey-section-block block-spot">
+          <div class="journey-sec-head">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px;">
+                <span class="wtl-stay-pill">🟢 اضرب هنا: من لفل ${br.min} لـ ${br.max}</span>
+                <span class="wtl-leave-pill">${nextCh ? `🚦 امشي عند لفل ${br.leaveAtLevel}!` : "👑 قمة التلفيل الفردي!"}</span>
+              </div>
+              <h3>3️⃣ اضرب فين دلوقتي: ${esc(br.spotTitleAr)}</h3>
+              <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span class="map-giant-kr" style="font-size:1.1rem;">${esc(br.spotKr)}</span>
+                ${renderCopyKrBtn(br.spotKr.split("·")[0].replace("☆", "").trim(), "انسخ اسم الخريطة")}
               </div>
             </div>
           </div>
 
-          <div class="smart-lvl-card">
-            <div class="smart-lvl-card-head">
-              <span>📊 2. نقط لفل ${curLvlInBracket} [S]</span>
-              <span class="kr-tag">${esc(plan.stats.dexTarget)}</span>
-            </div>
-            <div class="smart-lvl-card-body">
-              <div class="smart-stat-badge">📊<span>[S]</span></div>
-              <div>
-                <strong>${esc(plan.stats.headline)}</strong>
-                <p>${esc(plan.stats.detail)}</p>
-                ${inlineEvPlan && inlineEvPlan.statSynergyAr ? `<p class="event-stat-synergy">${esc(inlineEvPlan.statSynergyAr)}</p>` : ""}
+          ${
+            br.expPerHrAr
+              ? `
+            <div class="spot-exp-metrics is-three">
+              <div class="spot-metric-card is-exp">
+                <span class="spot-metric-label">⚡ الخبرة المتوقعة / الساعة</span>
+                <strong>${esc(br.expPerHrAr)}</strong>
+                ${br.whyFastAr ? `<span class="spot-metric-sub">${esc(br.whyFastAr)}</span>` : ""}
               </div>
-            </div>
-          </div>
-
-          ${smartBuyCardHtml}
-        </div>
-      </section>
-
-      <!-- 2. HOW TO GET THERE (SPACIOUS VISUAL STEPPER) -->
-      <section id="block-route" class="journey-section-block block-route">
-        <div class="journey-sec-head" style="margin-bottom:10px;">
-          <h3>2️⃣ الطريق بالصور — محطة بمحطة</h3>
-        </div>
-        ${renderFocusedRouteStepper(chainKey, foundRoute, stage, curLvlInBracket, br, true, ch.id)}
-      </section>
-
-      <!-- 3. WHERE TO HUNT + WHEN TO LEAVE -->
-      <section id="block-spot" class="journey-section-block block-spot">
-        <div class="journey-sec-head">
-          <div>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px;">
-              <span class="wtl-stay-pill">🟢 اضرب هنا: من لفل ${br.min} لـ ${br.max}</span>
-              <span class="wtl-leave-pill">${nextCh ? `🚦 امشي عند لفل ${br.leaveAtLevel}!` : "👑 قمة التلفيل الفردي!"}</span>
-            </div>
-            <h3>3️⃣ اضرب فين دلوقتي: ${esc(br.spotTitleAr)}</h3>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <span class="map-giant-kr" style="font-size:1.1rem;">${esc(br.spotKr)}</span>
-              ${renderCopyKrBtn(br.spotKr.split("·")[0].replace("☆", "").trim(), "انسخ اسم الخريطة")}
-            </div>
-          </div>
-        </div>
-
-        ${
-          br.expPerHrAr
-            ? `
-          <div class="spot-exp-metrics">
-            <div class="spot-metric-card is-exp">
-              <span class="spot-metric-label">⚡ الخبرة المتوقعة / الساعة</span>
-              <strong>${esc(br.expPerHrAr)}</strong>
-              ${br.whyFastAr ? `<span class="spot-metric-sub">${esc(br.whyFastAr)}</span>` : ""}
-            </div>
-            ${
-              plan.timeEst
-                ? `
-            <div class="spot-metric-card is-time">
-              <span class="spot-metric-label">⏱️ متوسط الوقت والحسبة (لفل ${curLvlInBracket} ← ${curLvlInBracket + 1})</span>
-              <strong>${esc(plan.timeEst.avgAr)} · مع كوبون <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.avg2xAr)}</strong>
-              <span class="spot-metric-sub">🧮 <bdi dir="ltr">${esc(plan.timeEst.expNeededFmt)} EXP</bdi> ÷ (<bdi dir="ltr">${esc(plan.timeEst.killsPerMin)} × ${esc(plan.timeEst.avgMobExpFmt)} = ${esc(plan.timeEst.expPerMinFmt)}/min</bdi>) ≈ ${esc(plan.timeEst.killsNeededFmt)} قتلة · المرحلة كلها: ${esc(plan.timeEst.bracketAvgAr)} (بـ <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.bracketAvg2xAr)})</span>
-              ${
-                plan.timeEst.golden
-                  ? `<span class="spot-metric-sub" style="color:#fde68a;font-weight:700;">🏛️ بالمعبد الذهبي (${esc(plan.timeEst.golden.roomKr)} · أسرع +${plan.timeEst.golden.fasterPct}%): ${esc(plan.timeEst.golden.avgAr)} · بـ <bdi dir="ltr">2x</bdi>: ${esc(plan.timeEst.golden.avg2xAr)}</span>`
-                  : ""
-              }
-            </div>
-            `
-                : ""
-            }
-            <div class="spot-metric-card is-kill">
-              <span class="spot-metric-label">🎯 سرعة القتل المطلوبة</span>
-              <strong>${esc(br.killTargetAr || "1–2 ضربة")}</strong>
-            </div>
-            <div class="spot-metric-card is-why">
-              <span class="spot-metric-label">🕹️ إزاي تضرب هنا بـ Night Lord</span>
-              <strong>${esc(br.nlPlayTipAr || br.whyFastAr || "")}</strong>
-            </div>
-          </div>
-        `
-            : ""
-        }
-
-        <div class="job-step-media-grid" style="margin:0 0 14px;">
-          ${renderFigure(br.renderImg, `🖼️ شكل الخريطة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
-          ${renderFigure(br.minimapImg, `🧭 الخريطة الصغيرة فوق عالشمال — طابق الكلمة الكوري: ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}
-        </div>
-
-        <div class="mob-strip" style="padding:0;margin-bottom:12px;">
-          ${(br.mobs || [])
-            .map(
-              (m) => `
-            <div class="mob-chip">
-              <div class="mob-sprite-box"><img src="${esc(m.img)}" alt="${esc(m.ar)}" /></div>
-              <div class="mob-info">
-                <strong>${esc(m.ar)}</strong>
-                <span>${esc(m.kr)}</span>
+              <div class="spot-metric-card is-kill">
+                <span class="spot-metric-label">🎯 سرعة القتل المطلوبة</span>
+                <strong>${esc(br.killTargetAr || "1–2 ضربة")}</strong>
+              </div>
+              <div class="spot-metric-card is-why">
+                <span class="spot-metric-label">🕹️ إزاي تضرب هنا بـ Night Lord</span>
+                <strong>${esc(br.nlPlayTipAr || br.whyFastAr || "")}</strong>
               </div>
             </div>
           `
-            )
-            .join("")}
-        </div>
-
-        <div class="visual-action-strip">
-          🎯 ${esc(br.shortActionAr || br.whatToDoNow)}
-        </div>
-      </section>
-
-      ${inlineEventHtml}
-
-      <!-- ON-DEMAND COLLAPSED DRAWERS (HIDDEN UNTIL NEEDED) -->
-      <details id="drawer-buy" class="smart-on-demand-drawer">
-        <summary>
-          <div>
-            <span>🛒 لو احتجت تشتري سلاح أو نجوم أو تروح لبيّاع البوشن في المدينة (اضغط للفتح بالصور)</span>
-            <span class="tier-summary-sub">${buyM ? `🔔 في شراء في لفل ${curLvlInBracket}: ${esc(buyM.kr)}` : "مخفي لحد ما تحتاجه — افتحه لو خلصت نجومك أو عايز بوشن"}</span>
-          </div>
-        </summary>
-        <div class="tier-details-body">
-          <div class="gear-grid" style="margin-bottom:14px;">
-            ${
-              wp
-                ? `
-              <div class="gear-card">
-                <div class="gear-icon-frame"><img src="${esc(wp.icon)}" alt="${esc(wp.ar)}" class="pixel-art" /></div>
-                <div class="gear-info">
-                  <span class="gear-slot-tag">🗡️ سلاح إيدك هنا</span>
-                  <h4>${esc(wp.ar)} <span class="kr-tag">${esc(wp.kr)}</span></h4>
-                  <p>${esc(wp.howAr)}</p>
-                  ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق")}</div>` : ""}
-                </div>
-              </div>
-            `
-                : ""
-            }
-            ${
-              sr
-                ? `
-              <div class="gear-card">
-                <div class="gear-icon-frame"><img src="${esc(sr.icon)}" alt="${esc(sr.ar)}" class="pixel-art" /></div>
-                <div class="gear-info">
-                  <span class="gear-slot-tag">⭐ نجوم الرمي هنا</span>
-                  <h4>${esc(sr.ar)} <span class="kr-tag">${esc(sr.kr)}</span></h4>
-                  <p>${esc(sr.howAr)}</p>
-                  ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق")}</div>` : ""}
-                </div>
-              </div>
-            `
-                : ""
-            }
-            ${
-              extraBuy
-                ? `
-              <div class="gear-card" style="border-color:rgba(168,85,247,0.55);">
-                <div class="gear-icon-frame"><img src="${esc(extraBuy.icon)}" alt="${esc(extraBuy.ar)}" class="pixel-art" /></div>
-                <div class="gear-info">
-                  <span class="gear-slot-tag">🪨 مطلوب للتوأم الخفي</span>
-                  <h4>${esc(extraBuy.ar)} <span class="kr-tag">${esc(extraBuy.kr)}</span></h4>
-                  <p>${esc(extraBuy.howAr)}</p>
-                  ${extraBuy.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(extraBuy.copyKr, "انسخ للسوق")}</div>` : ""}
-                </div>
-              </div>
-            `
-                : ""
-            }
-          </div>
-
-          <div style="margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);">
-            <span style="font-size:0.86rem;color:#d1fae5;font-weight:700;">💡 متنساش الحزام (허리띠) والطاقية الخوص (갈색 삿갓) وروب الحمام (가운) وجوانتي الهجوم الرخيص!</span>
-            <button type="button" class="btn-secondary" data-open-budget-gear="1" style="padding:7px 12px;font-size:0.82rem;">💰 شوف قائمة الحزام واللبس الرخيص كاملة</button>
-          </div>
+              : ""
+          }
 
           <div class="job-step-media-grid" style="margin:0 0 14px;">
-            ${renderFigure("assets/ui/guide_market_search_buy.png", "طريقة الشراء من السوق الكوري بـ Ctrl + V بدون ما تكتب حرف كوري واحد!", "الشراء من السوق الكوري", "الشراء من السوق الكوري", "", true)}
-            ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجوم الفاضية بزرار (충전) جوه أي بياع بوشن!", "شحن النجمات 충전", "شحن النجمات في المحل", "", true)}
+            ${renderFigure(br.renderImg, `🖼️ شكل الخريطة جوه اللعبة: ${br.spotTitleAr} (${br.spotKr})`, br.spotTitleAr, br.spotTitleAr)}
+            ${renderFigure(br.minimapImg, `🧭 الخريطة الصغيرة فوق عالشمال — طابق الكلمة الكوري: ${br.spotKr}`, br.spotKr, br.spotKr, "is-pixel-minimap")}
           </div>
 
-          <div class="town-picker-bar">
-            <strong style="color:var(--gold);font-size:0.94rem;">🏪 بيّاع البوشن وشحن النجمات في مدينتك الحالية:</strong>
-            <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
-              ${allTowns
-                .map(
-                  (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
-                )
-                .join("")}
-            </select>
+          <div class="mob-strip" style="padding:0;margin-bottom:12px;">
+            ${(br.mobs || [])
+              .map(
+                (m) => `
+              <div class="mob-chip">
+                <div class="mob-sprite-box"><img src="${esc(m.img)}" alt="${esc(m.ar)}" /></div>
+                <div class="mob-info">
+                  <strong>${esc(m.ar)}</strong>
+                  <span>${esc(m.kr)}</span>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
           </div>
-          <div class="single-city-wrap">
-            ${renderTownMerchantCards([activeTownId])}
-          </div>
-        </div>
-      </details>
 
-      <details id="drawer-skills" class="smart-on-demand-drawer">
-        <summary>
-          <div>
-            <span>📈 لو احتجت تشوف لوحة مهارات [K] وشاشة توزيع النقط [S] الكاملة بالصور (اضغط للفتح)</span>
-            <span class="tier-summary-sub">لو نسيت شكل الشاشة الكوري أو الترتيب العام للتخصص من لفل ${br.min} لـ ${br.max}</span>
+          <div class="visual-action-strip">
+            🎯 ${esc(br.shortActionAr || br.whatToDoNow)}
           </div>
-        </summary>
-        <div class="tier-details-body">
-          <div class="job-step-media-grid" style="margin-top:0;">
-            ${renderFigure(ch.skillBoardImg || "assets/ui/guide_skills_job1.png", "ترتيب المهارات بالصور في شاشة [K] للمرحلة دي", "ترتيب المهارات بالصور", "مهارات المرحلة", "", true)}
-            ${renderFigure("assets/ui/guide_stat_s_window.png", "توزيع الـ 5 نقط في شاشة [S]: DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S", "", true)}
+        </section>
+
+        ${inlineEventHtml}
+
+        <!-- ON-DEMAND COLLAPSED DRAWERS (HIDDEN UNTIL NEEDED) -->
+        <details id="drawer-buy" class="smart-on-demand-drawer">
+          <summary>
+            <div>
+              <span>🛒 السلاح والنجوم وبيّاع البوشن في مدينتك (اضغط للفتح)</span>
+              <span class="tier-summary-sub">${buyM ? `🔔 في شراء في لفل ${curLvlInBracket}: ${esc(buyM.kr)}` : "مخفي لحد ما تحتاجه — افتحه لو خلصت نجومك أو عايز بوشن"}</span>
+            </div>
+          </summary>
+          <div class="tier-details-body">
+            <div class="gear-grid" style="margin-bottom:14px;">
+              ${
+                wp
+                  ? `
+                <div class="gear-card">
+                  <div class="gear-icon-frame"><img src="${esc(wp.icon)}" alt="${esc(wp.ar)}" class="pixel-art" /></div>
+                  <div class="gear-info">
+                    <span class="gear-slot-tag">🗡️ سلاح إيدك هنا</span>
+                    <h4>${esc(wp.ar)} <span class="kr-tag">${esc(wp.kr)}</span></h4>
+                    <p>${esc(wp.howAr)}</p>
+                    ${wp.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(wp.copyKr, "انسخ للسوق")}</div>` : ""}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+              ${
+                sr
+                  ? `
+                <div class="gear-card">
+                  <div class="gear-icon-frame"><img src="${esc(sr.icon)}" alt="${esc(sr.ar)}" class="pixel-art" /></div>
+                  <div class="gear-info">
+                    <span class="gear-slot-tag">⭐ نجوم الرمي هنا</span>
+                    <h4>${esc(sr.ar)} <span class="kr-tag">${esc(sr.kr)}</span></h4>
+                    <p>${esc(sr.howAr)}</p>
+                    ${sr.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(sr.copyKr, "انسخ للسوق")}</div>` : ""}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+              ${
+                extraBuy
+                  ? `
+                <div class="gear-card" style="border-color:rgba(168,85,247,0.55);">
+                  <div class="gear-icon-frame"><img src="${esc(extraBuy.icon)}" alt="${esc(extraBuy.ar)}" class="pixel-art" /></div>
+                  <div class="gear-info">
+                    <span class="gear-slot-tag">🪨 مطلوب للتوأم الخفي</span>
+                    <h4>${esc(extraBuy.ar)} <span class="kr-tag">${esc(extraBuy.kr)}</span></h4>
+                    <p>${esc(extraBuy.howAr)}</p>
+                    ${extraBuy.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(extraBuy.copyKr, "انسخ للسوق")}</div>` : ""}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+            </div>
+
+            <div style="margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);">
+              <span style="font-size:0.86rem;color:#d1fae5;font-weight:700;">💡 متنساش الحزام (허리띠) والطاقية الخوص (갈색 삿갓) وروب الحمام (가운) وجوانتي الهجوم الرخيص!</span>
+              <button type="button" class="btn-secondary" data-open-budget-gear="1" style="padding:7px 12px;font-size:0.82rem;">💰 شوف قائمة الحزام واللبس الرخيص كاملة</button>
+            </div>
+
+            <div class="job-step-media-grid" style="margin:0 0 14px;">
+              ${renderFigure("assets/ui/guide_market_search_buy.png", "طريقة الشراء من السوق الكوري بـ Ctrl + V بدون ما تكتب حرف كوري واحد!", "الشراء من السوق الكوري", "الشراء من السوق الكوري", "", true)}
+              ${renderFigure("assets/ui/guide_shop_recharge.png", "طريقة شحن النجوم الفاضية بزرار (충전) جوه أي بياع بوشن!", "شحن النجمات 충전", "شحن النجمات في المحل", "", true)}
+            </div>
+
+            <div class="town-picker-bar">
+              <strong style="color:var(--gold);font-size:0.94rem;">🏪 بيّاع البوشن وشحن النجمات في مدينتك الحالية:</strong>
+              <select id="myCurrentTownSelect" class="town-picker-select" aria-label="اختار مدينتك الحالية">
+                ${allTowns
+                  .map(
+                    (tm) => `<option value="${esc(tm.id)}" ${activeTownId === tm.id ? "selected" : ""}>${esc(tm.krCity)} — ${esc(tm.city)}</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+            <div class="single-city-wrap">
+              ${renderTownMerchantCards([activeTownId])}
+            </div>
           </div>
-          <div class="visual-action-strip gold">
-            📊 ${esc(ch.statShortAr)}
+        </details>
+
+        <details id="drawer-skills" class="smart-on-demand-drawer">
+          <summary>
+            <div>
+              <span>📈 لوحة مهارات [K] وشاشة توزيع النقط [S] الكاملة بالصور (اضغط للفتح)</span>
+              <span class="tier-summary-sub">لو نسيت شكل الشاشة الكوري أو الترتيب العام للتخصص من لفل ${br.min} لـ ${br.max}</span>
+            </div>
+          </summary>
+          <div class="tier-details-body">
+            <div class="job-step-media-grid" style="margin-top:0;">
+              ${renderFigure(ch.skillBoardImg || "assets/ui/guide_skills_job1.png", "ترتيب المهارات بالصور في شاشة [K] للمرحلة دي", "ترتيب المهارات بالصور", "مهارات المرحلة", "", true)}
+              ${renderFigure("assets/ui/guide_stat_s_window.png", "توزيع الـ 5 نقط في شاشة [S]: DEX على قد السلاح وكل الباقي في LUK!", "توزيع نقط القوة S", "شاشة النقط S", "", true)}
+            </div>
+            <div class="visual-action-strip gold">
+              📊 ${esc(ch.statShortAr)}
+            </div>
+            <div class="visual-action-strip purple">
+              ⚡ ${esc(ch.skillShortAr)}
+            </div>
           </div>
-          <div class="visual-action-strip purple">
-            ⚡ ${esc(ch.skillShortAr)}
-          </div>
-        </div>
-      </details>
+        </details>
+      `;
+    }
+
+    return `
+      ${huntTabsHtml}
+      ${activePanelHtml}
 
       <!-- NEXT CHAPTER BAR (GATED UNTIL ROUTE STATIONS FINISHED) -->
-      <div class="my-next-step-bar" style="padding:14px 18px;background:rgba(13,19,34,0.92);border-radius:14px;border:1.5px solid rgba(16,185,129,0.45);">
+      <div class="my-next-step-bar hunt-next-bar">
         ${prevCh ? `<button type="button" class="btn-lvl-adj" data-go-chapter="${esc(prevCh.id)}">➡️ المرحلة اللي قبلها</button>` : "<span></span>"}
         ${
           nextCh
@@ -4196,7 +3921,11 @@
 
   function renderGoalCountdownBar() {
     const host = document.getElementById("goalCountdownHost");
-    if (!host || !LEVEL_GUIDE || typeof LEVEL_GUIDE.getRemainingTimeToTarget !== "function") return;
+    if (!host) return;
+    if (state.view !== "journey" || !LEVEL_GUIDE || typeof LEVEL_GUIDE.getRemainingTimeToTarget !== "function") {
+      host.innerHTML = "";
+      return;
+    }
     const lvl = getEffectiveCurrentLevel();
     const to128 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 128);
     const to130 = LEVEL_GUIDE.getRemainingTimeToTarget(lvl, 130);
@@ -4254,18 +3983,26 @@
       : "";
 
     host.innerHTML = `
-      <div class="goal-countdown-bar" data-goal-from-lvl="${lvl}">
-        <div class="goal-cd-head">
-          <span>⏳ عدّاد الوقت التقريبي المتبقي من لفلك الحالي <span class="kr-tag">Lv.${lvl}</span></span>
-          <span class="goal-cd-hint">محسوب تلقائياً من خبرة كل مستوى ÷ سرعة القتل في كل خريطة</span>
+      <details class="goal-countdown-bar" data-goal-from-lvl="${lvl}">
+        <summary class="goal-cd-summary">
+          <span class="goal-cd-sum-title">⏳ من <span class="kr-tag">Lv.${lvl}</span>:</span>
+          <div class="goal-cd-sum-chips">
+            <span class="goal-sum-chip is-mid">🔥 128: <strong>${to128.reached ? "✅ وصلت!" : esc(to128.normalAr)}</strong></span>
+            <span class="goal-sum-chip">🎯 130: <strong>${to130.reached ? "✅ وصلت!" : esc(to130.normalAr)}</strong></span>
+            <span class="goal-sum-chip is-max">👑 136: <strong>${to136.reached ? "✅ وصلت!" : esc(to136.normalAr)}</strong></span>
+            ${activeGolden ? `<span class="goal-sum-chip is-gold">🏛️ المعبد (${gtDays}ي)</span>` : ""}
+          </div>
+          <span class="goal-cd-toggle-hint">التفاصيل و 2x ▾</span>
+        </summary>
+        <div class="goal-cd-expanded">
+          <div class="goal-cd-grid">
+            ${renderGoalCard(to128, "🔥", "is-mid")}
+            ${renderGoalCard(to130, "🎯", "")}
+            ${renderGoalCard(to136, "👑", "is-max")}
+          </div>
+          ${goldenStripHtml}
         </div>
-        <div class="goal-cd-grid">
-          ${renderGoalCard(to128, "🔥", "is-mid")}
-          ${renderGoalCard(to130, "🎯", "")}
-          ${renderGoalCard(to136, "👑", "is-max")}
-        </div>
-        ${goldenStripHtml}
-      </div>
+      </details>
     `;
   }
 
@@ -4301,9 +4038,13 @@
 
   function setMyLevel(rawLvl) {
     const lvl = Math.max(0, Math.min(136, Math.floor(Number(rawLvl) || 0)));
+    const prevCh = state.chapterId;
     state.myLevel = lvl;
     const chId = LEVEL_GUIDE?.getChapterIdForLevel ? LEVEL_GUIDE.getChapterIdForLevel(lvl) : "ch-start";
     state.chapterId = chId;
+    if (chId !== prevCh) {
+      state.huntTab = "prep";
+    }
     const plan = LEVEL_GUIDE ? LEVEL_GUIDE.getPlanForExactLevel(lvl) : null;
     if (plan) {
       state.myTownId = plan.bracket.townId;
@@ -4326,7 +4067,7 @@
   }
 
   function switchView(viewName) {
-    state.view = ["journey", "gear", "travel", "tools"].includes(viewName) ? viewName : "journey";
+    state.view = ["journey", "gear", "travel"].includes(viewName) ? viewName : "journey";
     saveUiState();
     promptRegistry.clear();
 
@@ -4338,14 +4079,13 @@
     });
 
     renderGoalCountdownBar();
+    renderActiveEventBar();
     if (state.view === "journey") {
       renderJourneyView();
     } else if (state.view === "gear") {
       renderGearView();
     } else if (state.view === "travel") {
       renderTravelAtlasView();
-    } else if (state.view === "tools") {
-      renderToolsView();
     }
   }
 
@@ -4419,34 +4159,6 @@
     const host = document.getElementById("lightboxVisualHost");
     if (host) host.innerHTML = "";
     if (modal) modal.hidden = true;
-  }
-
-  function buildLiveToolPrompt(toolKey) {
-    if (!PROMPTS) return null;
-    if (toolKey === "exp") {
-      const start = document.getElementById("calcStartLvl")?.value || "50";
-      const pct = document.getElementById("calcCurPct")?.value || "0";
-      const target = document.getElementById("calcTargetLvl")?.value || "70";
-      const expHr = document.getElementById("calcExpHr")?.value || "300000";
-      const summary = document.getElementById("expCalcResult")?.textContent || "";
-      return PROMPTS.forToolsLive("حاسبة الـ EXP", `اللفل الحالي: Lv.${start} (${pct}%) -> المستهدف: Lv.${target} | سرعتي: ${expHr} EXP/ساعة | النتيجة: ${summary}`);
-    }
-    if (toolKey === "dex") {
-      const sel = document.getElementById("calcTargetClaw");
-      const targetLabel = sel?.options?.[sel.selectedIndex]?.text || "";
-      const base = document.getElementById("calcBaseDex")?.value || "80";
-      const gear = document.getElementById("calcGearDex")?.value || "35";
-      const mw = document.getElementById("calcMwToggle")?.checked ? "مفعّل MW19 (+10%)" : "بدون MW19";
-      const summary = document.getElementById("dexCalcResult")?.textContent || "";
-      return PROMPTS.forToolsLive("حاسبة الـ DEX والـ Claw", `الكلو المستهدفة: ${targetLabel} | Base DEX: ${base} | Gear DEX: ${gear} | ${mw} | النتيجة: ${summary}`);
-    }
-    const lvl = document.getElementById("calc10Lvl")?.value || "75";
-    const exp10 = document.getElementById("calc10Exp")?.value || "0";
-    const meso10 = document.getElementById("calc10Meso")?.value || "0";
-    const cost10 = document.getElementById("calc10Cost")?.value || "0";
-    const hits = document.getElementById("calc10Hits")?.value || "2";
-    const summary = document.getElementById("tenMinCalcResult")?.textContent || "";
-    return PROMPTS.forToolsLive("اختبار الـ 10 دقائق في 2.0", `Lv.${lvl} | EXP في 10 دقايق: ${exp10} | مكسب الميزو/دروب: ${meso10} | تكلفة بوشن ونجمات: ${cost10} | عدد الضربات لقتل الوحش: ${hits} | النتيجة: ${summary}`);
   }
 
   function wireEvents() {
@@ -4696,8 +4408,22 @@
         return;
       }
 
+      const huntTabBtn = e.target.closest("[data-hunt-tab]");
+      if (huntTabBtn) {
+        state.huntTab = ["prep", "route", "spot"].includes(huntTabBtn.dataset.huntTab) ? huntTabBtn.dataset.huntTab : "prep";
+        saveUiState();
+        renderJourneyView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       if (e.target.closest("#scrollToRouteBtn")) {
-        document.getElementById("block-route")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        state.huntTab = "route";
+        saveUiState();
+        renderJourneyView();
+        setTimeout(() => {
+          document.getElementById("block-route")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
         return;
       }
 
@@ -4776,21 +4502,6 @@
         return;
       }
 
-      const aiLiveBtn = e.target.closest("[data-ai-live-tool]");
-      if (aiLiveBtn) {
-        const spec = buildLiveToolPrompt(aiLiveBtn.dataset.aiLiveTool);
-        if (spec) openAiPromptModal(spec, false);
-        return;
-      }
-
-      if (e.target.closest("#jumpToQuizSolverBtn")) {
-        switchView("tools");
-        setTimeout(() => {
-          document.getElementById("quizSearchInput")?.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 60);
-        return;
-      }
-
       if (e.target.closest("#stage0ToBeginnerBtn")) {
         state.refTab = "cities";
         saveUiState();
@@ -4824,8 +4535,12 @@
       if (gotoRouteBtn) {
         gotoRouteBtn.blur();
         const routeId = gotoRouteBtn.dataset.gotoRoute || "";
+        state.huntTab = "route";
+        saveUiState();
         if (state.view !== "journey") {
           switchView("journey");
+        } else {
+          renderJourneyView();
         }
         const targetEl = (routeId && document.getElementById(`route-${routeId}`)) || document.getElementById("block-route");
         if (targetEl) {
@@ -4861,14 +4576,7 @@
     });
 
     document.addEventListener("change", (e) => {
-      if (e.target.id === "quizCategorySelect") {
-        state.quizCategory = e.target.value;
-        const tbody = document.getElementById("quizTableBody");
-        const countEl = document.getElementById("quizCountText");
-        const items = filterQuizItems();
-        if (tbody) tbody.innerHTML = renderQuizRowsHtml(items);
-        if (countEl) countEl.textContent = `عرض ${items.length} من أصل ${(TOOLS_DATA.quiz60 || []).length} سؤال`;
-      } else if (e.target.id === "journeyChapterSelect") {
+      if (e.target.id === "journeyChapterSelect") {
         goToChapter(e.target.value, true);
       } else if (e.target.id === "myCurrentTownSelect") {
         state.myTownId = e.target.value;
@@ -4881,8 +4589,6 @@
         renderGearView();
       } else if (e.target.id === "obNameStyleSelect") {
         state.nameStyle = e.target.value;
-      } else if (["calcTargetClaw", "calcMwToggle"].includes(e.target.id)) {
-        updateDexCalc();
       }
     });
 
@@ -4919,19 +4625,6 @@
         state.inlineQuizQuery = e.target.value;
         const box = document.getElementById("inlineQuizResults");
         if (box) box.innerHTML = renderInlineQuizRowsHtml();
-      } else if (e.target.id === "quizSearchInput") {
-        state.quizQuery = e.target.value;
-        const tbody = document.getElementById("quizTableBody");
-        const countEl = document.getElementById("quizCountText");
-        const items = filterQuizItems();
-        if (tbody) tbody.innerHTML = renderQuizRowsHtml(items);
-        if (countEl) countEl.textContent = `عرض ${items.length} من أصل ${(TOOLS_DATA.quiz60 || []).length} سؤال`;
-      } else if (["calcStartLvl", "calcCurPct", "calcTargetLvl", "calcExpHr"].includes(e.target.id)) {
-        updateExpCalc();
-      } else if (["calcBaseDex", "calcGearDex"].includes(e.target.id)) {
-        updateDexCalc();
-      } else if (["calc10Lvl", "calc10Exp", "calc10Meso", "calc10Cost", "calc10Hits"].includes(e.target.id)) {
-        updateTenMinCalc();
       }
     });
   }
