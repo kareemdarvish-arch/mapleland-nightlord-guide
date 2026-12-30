@@ -1976,7 +1976,7 @@ window.NL_STAGES = [
       priorityTip: "في المرحلة دي سعر نجمات Ilbi (+25 ATT) رخص وبقى ~400k–860k بفضل ماليزيا! اشترِها جاهزة من السوق، بس الأول ظبّط الـ Claw (흑갑충/청갑충 عند 70 ← 코브라스티어 عند 80 ← 캐스터스 عند 90) وقفازات هجوم (+7~10 ATT)!",
       items: [
         { slot: "Claw Lv.70–90", name: "흑갑충/청갑충 (110 DEX) ← 코브라스티어 (120) ← 캐스터스 (130)", icon: "assets/items/claw_scarab.png", desc: "أقوى تسلسل أسلحة للـ Hermit من لفل 70 لـ 99." },
-        { slot: "نجمات Lv.55–70 (ميتا 2026)", name: "نجوم الرعد (뇌전 수리검 +25 ATT) ← ثم إلبي (일비 표창 +27 ATT)", icon: "assets/items/star_ilbi.png", desc: "رخصت 뇌전 수리검 في السوق بسبب Baichrola — اشتريها جاهزة من السوق ثم رقّي لـ 일비 표창!" },
+        { slot: "نجمات Lv.55–70 (ميتا 2026)", name: "نجوم الرعد (뇌전 수리검 +25 ATT) ← ثم إلبي (일비 표창 +27 ATT)", icon: "assets/items/star_steely.png", desc: "رخصت 뇌전 수리검 في السوق بسبب Baichrola — اشتريها جاهزة من السوق ثم رقّي لـ 일비 표창!" },
         { slot: "اللبس Lv.70–80", name: "Brown Stud (M) / Red Ruteed (F) / Green Pirate", icon: "assets/items/top_brown_stud.png", desc: "Brown Stud رخيص ومتوفر بكثرة في السوق.", extra: true },
         { slot: "القبعة", name: "Zakum Helm (50) → Targa Hat (LUK) / Scarlion (DEX)", icon: "assets/items/hat_targa.png", desc: "Zakum يكفي، أو عند Lv.90+ تقدر تجيب Targa/Scarlion.", extra: true },
         { slot: "القفازات", name: "Work Gloves (+7~10 ATT) / Gold Wyvern", icon: "assets/items/gloves_gold_rover.png", desc: "Gold Wyvern سهل يقع، لكن الـ +ATT هو الأهم." }

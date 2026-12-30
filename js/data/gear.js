@@ -55,7 +55,7 @@ window.NL_GEAR_DATA = {
       slotAr: "العقد الرخيص (الرقبة)",
       name: "عقد شبيجلمان (슈피겔만의 목걸이)",
       copyKr: "슈피겔만의 목걸이",
-      icon: "assets/items/necklace_strength.png",
+      icon: "assets/items/necklace_spiegelmann.png",
       priceAr: "رخيص جداً في السوق (거래소) لو مش معاك",
       statsAr: "+1~2 كل الستات (STR/DEX/INT/LUK)",
       tipAr: "ناس كتير بتنسى خانة الرقبة فاضية! العقد ده بيزوّدلك DEX و LUK مع بعض بسعر تافه."
@@ -65,7 +65,7 @@ window.NL_GEAR_DATA = {
       slotAr: "جزمة السرعة ومنع الزحلقة",
       name: "أيزن + 5~7 لفات سرعة 100% (아이젠 + 신이속 100%)",
       copyKr: "아이젠",
-      icon: "assets/items/shoes_red_snowshoes.png",
+      icon: "assets/items/shoes_red_eisen.png",
       priceAr: "اللفات بـ 34 ألف للفة عند التاجر ميرجيل (미르겔 — الدور 44)!",
       statsAr: "+5~7 سرعة مشي مضمونة + منع الزحلقة في ثلج إلناث!",
       tipAr: "السرعة بتزوّد عدد الوحوش اللي بتقتلها في الساعة، يعني خبرة أكتر ببلاش!"
