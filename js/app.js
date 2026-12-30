@@ -20,6 +20,7 @@
   const TOOLS_DATA = window.NL_TOOLS_DATA || {};
   const LEVEL_GUIDE = window.NL_LEVEL_GUIDE || null;
   const ONBOARDING = window.NL_ONBOARDING || { STEPS: [], SAMPLE_KOREAN_NAMES: [] };
+  const QUICK_HELP = window.NL_QUICK_HELP || null;
   const ACTIVE_EVENTS_FALLBACK = window.NL_ACTIVE_EVENTS || (window.NL_ACTIVE_EVENT ? [window.NL_ACTIVE_EVENT] : []);
   let eventTimerHandle = null;
   let activeModalEventId = "";
@@ -454,6 +455,9 @@
     myTownId: "",
     myJobId: "",
     myJobStepIdx: 0,
+    quickHelpTab: "messages",
+    quickHelpQuery: "",
+    quickHelpJob: "",
     activeJobId: "job-1",
     jobsShowAllSteps: false,
     taxiFromCity: "lith",
@@ -3872,6 +3876,7 @@
               <div class="smart-card-quick-actions">
                 <button type="button" class="btn-card-guide" data-open-img="assets/ui/guide_skill_k_keyboard.png" data-open-title="شاشة المهارات [K] والكيبورد بالصور" data-open-caption="اضغط K ← اختار التاب ← دوس زرار [+] اللي بينوّر ← اسحب المهارة النشطة بالماوس على الكيبورد">🖼️ شكل شاشة [K] بالصور</button>
                 <button type="button" class="btn-card-guide is-secondary" data-open-img="${esc(boardImg)}" data-open-title="جدول مهارات المرحلة بالصور" data-open-caption="ترتيب توزيع نقط المهارات [K] في المرحلة دي خطوة بخطوة">📋 جدول مهارات المرحلة</button>
+                <button type="button" class="btn-card-guide is-secondary" data-open-quick-help="keyboard">⌨️ ترتيب الكيبورد لتخصصك</button>
               </div>
             </div>
 
@@ -4006,6 +4011,12 @@
             🎯 ${esc(br.shortActionAr || br.whatToDoNow)}
           </div>
           ${renderReturnScrollStrip("spot")}
+          <div class="spot-quick-help-strip" aria-label="اختصارات سريعة">
+            <button type="button" class="spot-qh-chip" data-open-quick-help="channel">🔄 الخريطة زحمة؟ غيّر القناة</button>
+            <button type="button" class="spot-qh-chip" data-open-quick-help="recharge">⚡ شحن النجوم (충전)</button>
+            <button type="button" class="spot-qh-chip" data-open-quick-help="messages">🇰🇷 رسالة كوري غريبة؟</button>
+            <button type="button" class="spot-qh-chip" data-open-quick-help="market">🛒 السوق والأسعار</button>
+          </div>
         </section>
 
         ${inlineEventHtml}
@@ -4395,10 +4406,208 @@
     if (modal) modal.hidden = true;
   }
 
+  function detectQuickHelpJobKey() {
+    const lvl = getEffectiveCurrentLevel();
+    if (lvl >= 120) return "job4";
+    if (lvl >= 70) return "job3";
+    if (lvl >= 30) return "job2";
+    return "job1";
+  }
+
+  function renderQuickHelpModalBody() {
+    const body = document.getElementById("quickHelpBody");
+    if (!body || !QUICK_HELP) return;
+
+    const tabs = QUICK_HELP.TABS || [];
+    const activeTab = tabs.some((t) => t.id === state.quickHelpTab) ? state.quickHelpTab : "messages";
+    state.quickHelpTab = activeTab;
+
+    const tabsHtml = `
+      <div class="qh-tabs-bar" role="tablist" aria-label="أقسام المساعد السريع">
+        ${tabs
+          .map(
+            (t) => `<button type="button" class="qh-tab-btn ${t.id === activeTab ? "active" : ""}" data-qh-tab="${esc(t.id)}" role="tab" aria-selected="${t.id === activeTab}">${esc(t.label)}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    let panelHtml = "";
+    if (activeTab === "messages") {
+      const q = (state.quickHelpQuery || "").trim().toLowerCase();
+      panelHtml = `
+        <div class="qh-panel">
+          <input id="qhMsgSearch" type="search" class="qh-search-input" value="${esc(state.quickHelpQuery || "")}" placeholder="🔍 اكتب كلمة كوري أو عربي (مثلاً: 표창 أو شنطة أو مكان)..." aria-label="ابحث في الرسائل الكورية" />
+          <div class="qh-msg-grid" id="qhMsgGrid">
+            ${(QUICK_HELP.KOREAN_MESSAGES || [])
+              .map((m) => {
+                const hay = `${m.kr} ${m.pron} ${m.ar} ${m.action}`.toLowerCase();
+                const isHidden = q && !hay.includes(q);
+                return `
+                  <article class="qh-msg-card is-${esc(m.level || "info")}" data-qh-hay="${esc(hay)}" ${isHidden ? "hidden" : ""}>
+                    <div class="qh-msg-head">
+                      <span class="kr-tag qh-msg-kr">${esc(m.kr)}</span>
+                      <span class="qh-msg-pron">${esc(m.pron)}</span>
+                    </div>
+                    <strong class="qh-msg-ar">${esc(m.ar)}</strong>
+                    <p class="qh-msg-action">${esc(m.action)}</p>
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+          <p id="qhMsgEmpty" class="qh-empty-note" hidden>مفيش رسالة مطابقة لبحثك — جرّب تمسح البحث أو تضغط «🤖 اسأل الـ AI» فوق!</p>
+        </div>
+      `;
+    } else if (activeTab === "recharge") {
+      panelHtml = `
+        <div class="qh-panel">
+          ${renderFigure("assets/ui/guide_recharge_vs_sell.png", "شحن النجوم (충전 ✅) مقابل البيع بالغلط (팔기 🚫) وقواعد تنظيف الشنطة", "شحن النجوم vs البيع", "شحن النجوم vs البيع")}
+          <div class="qh-rules-grid">
+            ${(QUICK_HELP.RECHARGE_RULES || [])
+              .map(
+                (r) => `
+              <div class="qh-rule-card ${esc(r.cls || "")}">
+                <span class="qh-rule-badge">${esc(r.badge)}</span>
+                <strong>${esc(r.title)}</strong>
+                <p>${esc(r.text)}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+          <details class="qh-mini-details">
+            <summary>🖼️ شوف شكل المحل من جوه (زرار 충전 الأصفر)</summary>
+            <div style="margin-top:10px;">
+              ${renderFigure("assets/ui/guide_shop_recharge.png", "شكل نافذة المحل (상점): التاب التاني 소비 ثم اضغط زرار 충전 الأصفر!", "شحن النجوم في المحل", "شحن النجوم")}
+            </div>
+          </details>
+        </div>
+      `;
+    } else if (activeTab === "channel") {
+      panelHtml = `
+        <div class="qh-panel">
+          ${renderFigure("assets/ui/guide_channel_jari.png", "خطوات تغيير القناة (ESC ← 채널 변경) ومعنى كلمة 자리 في الشات", "تغيير القناة و 자리", "تغيير القناة و 자리")}
+          <div class="qh-steps-row">
+            ${(QUICK_HELP.CHANNEL_STEPS || [])
+              .map(
+                (s) => `
+              <div class="qh-step-mini">
+                <span class="qh-step-num">${esc(s.num)}</span>
+                <strong>${esc(s.title)}</strong>
+                <p>${esc(s.text)}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+          <div class="qh-jari-strip">
+            <div>
+              <strong>⚠️ لو لاعب كوري كتب <span class="kr-tag">자리</span> أو <span class="kr-tag">자리요</span>:</strong>
+              <span>معناها «المكان ده بتاعي» — ابعتله «آسف» وغير القناة فوراً.</span>
+            </div>
+            ${renderCopyKrBtn("죄송합니다", "انسخ: آسف (죄송합니다)")}
+          </div>
+        </div>
+      `;
+    } else if (activeTab === "keyboard") {
+      const presets = QUICK_HELP.KEYBOARD_PRESETS || {};
+      const activeJob = presets[state.quickHelpJob] ? state.quickHelpJob : detectQuickHelpJobKey();
+      state.quickHelpJob = activeJob;
+      const preset = presets[activeJob] || presets.job1;
+      panelHtml = `
+        <div class="qh-panel">
+          <div class="qh-job-pills" role="group" aria-label="اختار التخصص">
+            ${Object.entries(presets)
+              .map(
+                ([k, v]) => `<button type="button" class="qh-job-pill ${k === activeJob ? "active" : ""}" data-qh-job="${esc(k)}">${esc(v.label)}</button>`
+              )
+              .join("")}
+          </div>
+          <div class="qh-kbd-grid">
+            ${(preset?.keys || [])
+              .map(
+                (item) => `
+              <div class="qh-kbd-item">
+                <kbd class="qh-keycap ${esc(item.tone || "")}">${esc(item.key)}</kbd>
+                <img src="${esc(item.img)}" alt="${esc(item.ar)}" class="qh-kbd-sprite" />
+                <div class="qh-kbd-info">
+                  <strong>${esc(item.ar)}</strong>
+                  <span class="kr-tag">${esc(item.kr)}</span>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+          <details class="qh-mini-details" open>
+            <summary>🖼️ صورة التوزيع الكامل على الكيبورد</summary>
+            <div style="margin-top:10px;">
+              ${renderFigure("assets/ui/guide_nl_keyboard_layout.png", "أفضل توزيع كيبورد مريح للنايت لورد بالصور", "توزيع كيبورد النايت لورد", "كيبورد النايت لورد")}
+            </div>
+          </details>
+        </div>
+      `;
+    } else {
+      panelHtml = `
+        <div class="qh-panel">
+          ${renderFigure("assets/ui/guide_market_search_buy.png", "طريقة الشراء من السوق الكوري بـ Ctrl + V بدون كتابة حرف واحد", "الشراء من السوق الكوري", "الشراء من السوق")}
+          <div class="qh-market-cta">
+            <div>
+              <strong>🔍 راجع السعر الحقيقي قبل ما تشتري (موقع 메랜지지)</strong>
+              <span>انسخ اسم السلاح أو النجمة بالكوري من موقعنا ← الصقه في البحث عشان محدش يغلّي عليك السعر.</span>
+            </div>
+            <a href="https://mapleland.gg/" target="_blank" rel="noopener" class="qh-market-link">افتح mapleland.gg ↗</a>
+          </div>
+          <div class="qh-trade-grid">
+            ${(QUICK_HELP.MARKET_GLOSSARY || [])
+              .map(
+                (g) => `
+              <div class="qh-trade-card">
+                <div class="qh-trade-head">
+                  <span class="kr-tag">${esc(g.kr)}</span>
+                  ${renderCopyKrBtn(g.kr, "نسخ")}
+                </div>
+                <strong>${esc(g.ar)}</strong>
+                <p>${esc(g.note)}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    body.innerHTML = tabsHtml + panelHtml;
+  }
+
+  function openQuickHelpModal(tabId = "messages") {
+    const modal = document.getElementById("quickHelpModal");
+    if (!modal || !QUICK_HELP) return;
+    state.quickHelpTab = tabId || "messages";
+    if (tabId === "keyboard") {
+      state.quickHelpJob = detectQuickHelpJobKey();
+    }
+    renderQuickHelpModalBody();
+    modal.hidden = false;
+  }
+
+  function closeQuickHelpModal() {
+    const modal = document.getElementById("quickHelpModal");
+    if (modal) modal.hidden = true;
+  }
+
   function wireEvents() {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
+
+    document.getElementById("openQuickHelpBtn")?.addEventListener("click", () => {
+      openQuickHelpModal(state.quickHelpTab || "messages");
+    });
+    document.getElementById("quickHelpClose")?.addEventListener("click", closeQuickHelpModal);
+    document.getElementById("quickHelpBackdrop")?.addEventListener("click", closeQuickHelpModal);
 
     document.getElementById("openAiPromptHubBtn")?.addEventListener("click", () => {
       const snap = getCurrentLivePromptSnapshot();
@@ -4447,6 +4656,24 @@
         closeLightbox();
         closeAiPromptModal();
         closeEventModal();
+        closeQuickHelpModal();
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target && e.target.id === "qhMsgSearch") {
+        const val = e.target.value || "";
+        state.quickHelpQuery = val;
+        const q = val.trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll("#qhMsgGrid .qh-msg-card").forEach((card) => {
+          const hay = (card.dataset.qhHay || "").toLowerCase();
+          const hide = Boolean(q && !hay.includes(q));
+          card.hidden = hide;
+          if (!hide) shown += 1;
+        });
+        const emptyEl = document.getElementById("qhMsgEmpty");
+        if (emptyEl) emptyEl.hidden = shown > 0;
       }
     });
 
@@ -4500,6 +4727,29 @@
             copyKrBtn.innerHTML = orig;
           }, 2200);
         });
+        return;
+      }
+
+      const qhOpenBtn = e.target.closest("[data-open-quick-help]");
+      if (qhOpenBtn) {
+        openQuickHelpModal(qhOpenBtn.dataset.openQuickHelp || "messages");
+        return;
+      }
+
+      const qhTabBtn = e.target.closest("[data-qh-tab]");
+      if (qhTabBtn) {
+        state.quickHelpTab = qhTabBtn.dataset.qhTab || "messages";
+        if (state.quickHelpTab === "keyboard" && !state.quickHelpJob) {
+          state.quickHelpJob = detectQuickHelpJobKey();
+        }
+        renderQuickHelpModalBody();
+        return;
+      }
+
+      const qhJobBtn = e.target.closest("[data-qh-job]");
+      if (qhJobBtn) {
+        state.quickHelpJob = qhJobBtn.dataset.qhJob || "job1";
+        renderQuickHelpModalBody();
         return;
       }
 
