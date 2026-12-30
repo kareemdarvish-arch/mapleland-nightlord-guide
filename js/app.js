@@ -458,6 +458,7 @@
     quickHelpTab: "messages",
     quickHelpQuery: "",
     quickHelpJob: "",
+    routeInTownByKey: {},
     activeJobId: "job-1",
     jobsShowAllSteps: false,
     taxiFromCity: "lith",
@@ -3121,6 +3122,183 @@
     `;
   }
 
+  function buildReverseWalkBackSteps(prevBr) {
+    if (!prevBr) return [];
+    const prevKey = prevBr.chainKey || prevBr.routeId || "";
+    const prevChain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[prevKey] || [];
+    if (!prevChain.length) return [];
+    const reversed = [...prevChain].reverse();
+    return reversed
+      .map((item) => {
+        const krText = String(item.kr || "").trim();
+        if (!krText) return "";
+        if (krText.includes("→")) {
+          const parts = krText.split("→").map((p) => p.trim()).filter(Boolean);
+          if (parts.length >= 2) {
+            return `${parts[parts.length - 1]} ← ${parts[0]}`;
+          }
+        }
+        return krText;
+      })
+      .filter(Boolean);
+  }
+
+  function getSmartRouteEntryInfo(br, chainKey) {
+    const brackets = LEVEL_GUIDE?.LEVEL_BRACKETS || [];
+    const idx = brackets.findIndex((b) => b.min === br?.min && b.max === br?.max);
+    const prevBr = idx > 0 ? brackets[idx - 1] : null;
+
+    const directMap = {
+      "rt-1-hhg1": "✅ إنت بالفعل في مدينة كيرنينج (커닝시티) بعد التخصص الأول — ابدأ خطوة 1 تحت فوراً!",
+      "rt-2-sahel-stay": "✅ مش محتاج ترجع المدينة! إنت بالفعل واقف في صحراء ساهيل 2 (사헬지대 2).",
+      "rt-3-magatia-c1": "✅ مش محتاج ترجع المدينة! الطريق ده بيبدأ مباشرة من مكان فارمك اللي فات (사헬지대 2).",
+      "rt-3-magatia-c2-step": "✅ مش محتاج ترجع المدينة! بوابة واحدة يمين مباشرة من معمل C-1 لمعمل C-2."
+    };
+    if (directMap[chainKey]) {
+      return { mode: "direct", text: directMap[chainKey] };
+    }
+
+    const returnMap = {
+      15: {
+        fromSpot: "ساحة الصيد 1 (헤네시스 사냥터 1)",
+        targetTown: "مدينة هينيسيس (헤네시스)",
+        fastScrollText: "دوس دبل كليك على لفة الرجوع (마을 귀환 주문서) أو امشي بوابة واحدة يمين ترجع وسط هينيسيس فوراً!",
+        walkNote: "امشي بوابة واحدة ناحية اليمين ترجع هينيسيس.",
+        usePrevReverse: false
+      },
+      22: {
+        fromSpot: "مزرعة الخنازير (돼지 농장 ☆)",
+        targetTown: "مدينة هينيسيس (헤네시스)",
+        fastScrollText: "دوس دبل كليك على لفة الرجوع (마을 귀환 주문서) من شنطتك [I ← 소비] تنزّلك وسط هينيسيس في ثانية!",
+        walkNote: "",
+        usePrevReverse: true
+      },
+      30: {
+        fromSpot: "أرض الخنازير البرية 2 (와일드보어의 땅 2) أو التخصص التاني (커닝시티)",
+        targetTown: "بيريون (페리온) أو كيرنينج (커닝시티)",
+        fastScrollText: "لو لسه في الخنازير البرية 2 دوس لفة الرجوع (마을 귀환 주문서) ترجعك مدينة بيري온 (페리온) ومن التاكسي الأبيض فيها اختار «엘리니아» مباشرة! (ولو لسه مخلص التخصص التاني في كيرنينج ابدأ خطوة 1 تحت على طول).",
+        walkNote: "",
+        usePrevReverse: true
+      },
+      70: {
+        fromSpot: "معمل ماجاتيا C-2 (연구소 C-2 구역)",
+        targetTown: "مدينة ماجاتيا (마가티아)",
+        fastScrollText: "لو لسه في معمل C-2 دوس لفة الرجوع (마을 귀환 주문서) تنزّلك وسط مدينة ماجاتيا (마가티아) فوراً! (ولو لسه راجع من التخصص التالت في El Nath: انزل Orbis ← مركب Ariant ← الجمل لماجاتيا).",
+        walkNote: "اطلع شمال لـ C-1 ← فوق لـ B-1 ← يمين لـ 중앙게이트 ← شمال لمبنى Alcadno ← اخرج وسط مدينة ماجاتيا.",
+        usePrevReverse: false
+      },
+      82: {
+        fromSpot: "معمل ماجاتيا أوضة 201 (201호)",
+        targetTown: "أقرب مدينة فيها Spinel (스피넬)",
+        fastScrollText: "دوس لفة الرجوع (마을 귀환 주문서) ترجعك وسط ماجاتيا (마가티아) ← اركب الجمل لـ Ariant ← السفينة لـ Orbis ومن مطار أورابيس (أو أي مدينة في فيكتوريا) كلّم Spinel (스피넬)!",
+        walkNote: "بعد ما ترجع وسط ماجاتيا اركب الجمل لـ Ariant ثم السفينة لـ Orbis وكلّم Spinel (스피넬).",
+        usePrevReverse: true
+      },
+      94: {
+        fromSpot: "ملاهي ماليزيا 3 (판타지 테마파크 3)",
+        targetTown: "مطار أورابيس (오르비스 정거장)",
+        fastScrollText: "دوس لفة الرجوع (마을 귀환 주문서) ترجعك قرية كامبونج (캄풍 마을) ← امشي شمال لمدينة ماليزيا (Trend Zone Metropolis) وكلّم Spinel (스피넬) ترجعك القارة ← اطلع مطار أورابيس!",
+        walkNote: "",
+        usePrevReverse: true
+      },
+      105: {
+        fromSpot: "الطاولة المستديرة (켄타우로스의 원탁 ☆)",
+        targetTown: "قرية ليفري (리프레)",
+        fastScrollText: "دوس دبل كليك على لفة الرجوع (마을 귀환 주문서) من شنطتك [I ← 소비] تنزّلك وسط قرية ليفري (리프레) في ثانية واحدة!",
+        walkNote: "",
+        usePrevReverse: true
+      },
+      120: {
+        fromSpot: "غابة الكهنة بعد التخصص الرابع (사제의 숲)",
+        targetTown: "قرية ليفري (리프레)",
+        fastScrollText: "بعد ما تخلّص التخصص الرابع دوس لفة الرجوع (마을 귀환 주문서) ترجعك وسط قرية ليفري (리프레) فوراً، وبعدها ابدأ خطوة 1 تحت!",
+        walkNote: "أو اخرج من غابة الكهنة وامشي شمال في خرائط الغابة لحد ما ترجع قرية ليفري (리프레).",
+        usePrevReverse: false
+      },
+      129: {
+        fromSpot: "عش التنانين المحمي (뉴트 보호구역 ☆)",
+        targetTown: "قرية ليفري (리프레)",
+        fastScrollText: "دوس دبل كليك على لفة الرجوع (마을 귀환 주문서) من شنطتك [I ← 소비] تنزّلك وسط قرية ليفري (리프레) في ثانية واحدة، وبعدها ابدأ خطوة 1 تحت!",
+        walkNote: "",
+        usePrevReverse: true
+      }
+    };
+
+    const spec = returnMap[br?.min];
+    if (!spec) return null;
+
+    const reverseSteps = spec.usePrevReverse ? buildReverseWalkBackSteps(prevBr) : [];
+    return {
+      mode: "return_first",
+      key: `br-${br.min}-${chainKey}`,
+      fromSpot: spec.fromSpot,
+      targetTown: spec.targetTown,
+      fastScrollText: spec.fastScrollText,
+      walkNote: spec.walkNote,
+      reverseSteps
+    };
+  }
+
+  function renderSmartRouteStartCard(br, chainKey) {
+    const info = getSmartRouteEntryInfo(br, chainKey);
+    if (!info) return "";
+
+    if (info.mode === "direct") {
+      return `<div class="smart-route-direct-pill">${esc(info.text)}</div>`;
+    }
+
+    const inTown = Boolean(state.routeInTownByKey && state.routeInTownByKey[info.key]);
+    const walkListHtml = info.reverseSteps.length
+      ? `<ol class="smart-reverse-list">${info.reverseSteps.map((s) => `<li><span class="kr-tag">${esc(s)}</span></li>`).join("")}</ol>`
+      : "";
+
+    return `
+      <div class="smart-step0-wrap">
+        <div class="smart-step0-toggle" role="group" aria-label="مكانك الحالي دلوقتي">
+          <button type="button" class="smart-step0-toggle-btn ${!inTown ? "active" : ""}" data-route-in-town="0" data-route-key="${esc(info.key)}">⚔️ لسه في مكان الفارم اللي فات</button>
+          <button type="button" class="smart-step0-toggle-btn ${inTown ? "active is-done" : ""}" data-route-in-town="1" data-route-key="${esc(info.key)}">✅ أنا أصلاً في المدينة</button>
+        </div>
+        ${
+          inTown
+            ? `<div class="smart-route-direct-pill">✅ تمام! طالما إنت في ${esc(info.targetTown)} ابدأ خريطة 1 تحت على طول.</div>`
+            : `
+              <article class="smart-step0-card">
+                <div class="smart-step0-head">
+                  <span class="smart-step0-badge">📍 خطوة 0: ارجع للمدينة الأول</span>
+                  <span class="smart-step0-from">جاي من: <strong>${esc(info.fromSpot)}</strong></span>
+                </div>
+                <div class="smart-step0-scroll-row">
+                  <img src="${esc(assetSrc("assets/items/return_scroll.png"))}" alt="마을 귀환 주문서" class="smart-step0-icon" />
+                  <div class="smart-step0-copy">
+                    <p>${esc(info.fastScrollText)}</p>
+                    <div class="rs-actions">
+                      ${renderCopyKrBtn("마을 귀환 주문서", "انسخ الاسم الكوري")}
+                      <button type="button" class="btn-card-guide is-stat" data-open-img="assets/items/return_scroll_ingame.jpg" data-open-title="شكل لفة الرجوع للمدينة جوه اللعبة (마을 귀환 주문서)" data-open-caption="마을 귀환 주문서 — بتتجاب من أي بيّاع بوشنات بـ 500 ميزو ودبل كليك ترجّعك أقرب مدينة فوراً!">🖼️ شكل اللفة جوه اللعبة</button>
+                    </div>
+                  </div>
+                </div>
+                <details class="smart-step0-walk-details">
+                  <summary>🚶 ممعكش لفة رجوع؟ شوف خطوات الرجوع مشي بالعكس</summary>
+                  <div class="smart-step0-walk-body">
+                    ${info.walkNote ? `<p class="smart-step0-walk-note">${esc(info.walkNote)}</p>` : ""}
+                    ${walkListHtml}
+                    <p class="smart-step0-shop-tip">💡 نصيحة: أول ما توصل ${esc(info.targetTown)} اشترِ 10–20 لفة (<strong>마을 귀환 주문서</strong>) من بيّاع البوشنات بـ 500 ميزو عشان ترجع بعد كده في ثانية!</p>
+                  </div>
+                </details>
+              </article>
+              <div class="route-step-connector is-step0" aria-hidden="true">
+                <span class="route-arrow-label">بعد ما ترجع المدينة، ابدأ الطريق تحت</span>
+                <svg class="route-down-arrow-svg" viewBox="0 0 64 56" width="64" height="56" focusable="false">
+                  <path d="M32 4 L32 36" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                  <path d="M14 26 L32 48 L50 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            `
+        }
+      </div>
+    `;
+  }
+
   function renderFocusedRouteStepper(chainKey, foundRoute, stage, lvl, br, inlineMode = false, chapterId = "") {
     const chain = LEVEL_GUIDE?.ROUTE_SCREEN_CHAINS?.[chainKey] || [];
     const route = foundRoute?.route || null;
@@ -3944,7 +4122,7 @@
           <div class="journey-sec-head" style="margin-bottom:10px;">
             <h3>2️⃣ الطريق بالصور — كل الخرائط ورا بعض</h3>
           </div>
-          ${renderReturnScrollStrip("route")}
+          ${renderSmartRouteStartCard(br, chainKey)}
           ${renderFocusedRouteStepper(chainKey, foundRoute, stage, curLvlInBracket, br, true, ch.id)}
         </section>
       `;
@@ -4506,7 +4684,7 @@
               <strong>⚠️ لو لاعب كوري كتب <span class="kr-tag">자리</span> أو <span class="kr-tag">자리요</span>:</strong>
               <span>معناها «المكان ده بتاعي» — ابعتله «آسف» وغير القناة فوراً.</span>
             </div>
-            ${renderCopyKrBtn("죄송합니다", "انسخ: آسف (죄송합니다)")}
+            ${renderCopyKrBtn("죄송합니다", "انسخ: آسف")}
           </div>
         </div>
       `;
@@ -4727,6 +4905,18 @@
             copyKrBtn.innerHTML = orig;
           }, 2200);
         });
+        return;
+      }
+
+      const routeInTownBtn = e.target.closest("[data-route-in-town]");
+      if (routeInTownBtn) {
+        const key = routeInTownBtn.dataset.routeKey || "";
+        const val = routeInTownBtn.dataset.routeInTown === "1";
+        if (key) {
+          if (!state.routeInTownByKey) state.routeInTownByKey = {};
+          state.routeInTownByKey[key] = val;
+          renderJourneyView();
+        }
         return;
       }
 
