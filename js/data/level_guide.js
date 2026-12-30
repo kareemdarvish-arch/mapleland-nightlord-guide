@@ -431,7 +431,7 @@ window.NL_LEVEL_GUIDE = (() => {
       whatToDoNow: "بعد ما خدت التخصص التالت (허밋)، ادخل المبنى الشمال في ماجاتيا (202호) وشغّل التوأم الخفي والقفزة الطائرة على الأرض المسطحة لحد لفل 82!",
       shortActionAr: "شغّل التوأم الخفي بحجر (소환의 돌) والقفزة الطائرة، وكمّل هنا لحد لفل 82!",
       weaponNow: { ar: "سلاح جابتشونج الخنفساء ⭐ (청갑충 / 흑갑충 — Lv.70 · 110 DEX!)", kr: "흑갑충", copyKr: "갑충", icon: "assets/items/claw_scarab.png", howAr: "أشهر سلاح لفل 70 في MapleLand! انسخ «갑충» ودور على (흑갑충 / 청갑충 / 황갑충 — 110 DEX) في السوق!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم!)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "انسخ (뇌전 수리검) واشتريها جاهزة من السوق لما تحوّش تمنها!" },
+      starNow: { ar: "نجوم الرعد (+25 هجوم — 뇌전 수리검)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "انسخ (뇌전 수리검) واشتريها جاهزة من السوق — أو رقّي لـ (일비 표창 +27)!" },
       townId: "magatia"
     },
     {
@@ -457,7 +457,7 @@ window.NL_LEVEL_GUIDE = (() => {
       whatToDoNow: "سافر بـ 3,000 ميزو عن طريق المرشدة (스피넬 → #3 말레이시아)! وحش (바이크롤라) سريع جداً مع القفزة الطائرة والنجمة العملاقة (어벤져)، وبنتخطى (갤러페라) لأن دمه تقيل (49k HP) ودروبه اتقلل يوم 10 ديسمبر!",
       shortActionAr: "اضرب وحش الموتوسيكل بالتوأم الخفي والنجمة العملاقة (어벤져) لحد لفل 94!",
       weaponNow: { ar: "كوبرا ستير (코브라스티어 — Lv.80 · 120 DEX) ← ثم كاسترز (Lv.90 · 130 DEX)", kr: "코브라스티어", copyKr: "코브라스티어", icon: "assets/items/claw_mamba.png", howAr: "سلاح لفل 80 الصحيح هو (코브라스티어 — 120 DEX)، وبعدها عند لفل 90 (캐스터스 — 130 DEX) مع جوانتي هجوم!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك من البياع (علي) في قرية ماليزيا (캄풍 마을)." },
+      starNow: { ar: "نجوم الرعد (+25 هجوم — 뇌전 수리검)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك من البياع (علي) في قرية ماليزيا (캄풍 마을)." },
       townId: "malaysia"
     },
     {
@@ -484,7 +484,7 @@ window.NL_LEVEL_GUIDE = (() => {
       whatToDoNow: "سافر آخر مركب في حياتك لقرية الغابة (리프레) وادخل بوابة النجمة الصفرا (☆) في ساحة النار والماء — 30 أوضة فاضية ليك لوحدك من غير ما تستنى أي بارتي، وعند لفل 100 البس (레드 크리븐)!",
       shortActionAr: "ادخل أوضة النجمة (☆) واضرب الكينتور سولو وحوّش 10 مليون ميزو لحد لفل 105!",
       weaponNow: { ar: "كاسترز (캐스터스 — Lv.90 · 130 DEX) ← ثم ريد كريفن (Lv.100 · 140 DEX!)", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", howAr: "لحد 99 خليك بـ (캐스터스 — 130 DEX)، وأول ما تدخل لفل 100 البس (레드 크리븐 — 140 DEX) من السوق!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "إياك تصرف تحويشتك على نجوم أغلى قبل لفل 120 — شيل 10 مليون على جنب للتخصص الرابع!" },
+      starNow: { ar: "نجوم الرعد (+25 هجوم — 뇌전 수리검)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "إياك تصرف تحويشتك على نجوم أغلى قبل لفل 120 — شيل 10 مليون على جنب للتخصص الرابع!" },
       townId: "leafre"
     },
     {
@@ -510,7 +510,7 @@ window.NL_LEVEL_GUIDE = (() => {
       whatToDoNow: "المكان رقم #1 للعب الفردي من لفل 105 لحد 120! افتح الأوضة الخاصة (☆) وخلي معاك 10 مليون ميزو جاهزة للتخصص الرابع.",
       shortActionAr: "ادخل أوضة النجمة (☆) واضرب التنانين سولو لحد لفل 120!",
       weaponNow: { ar: "ريد كريفن (Lv.100 · 140 DEX) ← أو دراجون سليف (Lv.110 · 150 DEX)", kr: "드래곤 퍼플 슬레브", copyKr: "드래곤 퍼플 슬레브", icon: "assets/items/claw_dragon_sleve.png", howAr: "لو ميزو معاك حلو عند لفل 110 رقّي لـ (드래곤 퍼플 슬레브 / 드래곤 그린 슬레브 — 150 DEX · هجوم 50)، أو كمّل بريد كريفن!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحنها عند البياع سلاي في قرية الغابة (리프레) وخد معاك أحجار التوأم." },
+      starNow: { ar: "نجوم الرعد (+25 هجوم — 뇌전 수리검)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحنها عند البياع سلاي في قرية الغابة (리프레) وخد معاك أحجار التوأم." },
       townId: "leafre"
     },
     {
@@ -536,7 +536,7 @@ window.NL_LEVEL_GUIDE = (() => {
       whatToDoNow: "بعد ما خدت التخصص الرابع (나이트로드) باللفة السحرية، كمّل هنا بمهاراتك الجديدة (메이플 용사 + 베놈 + 페이크) لحد لفل 129 عشان تقتل بسرعة البرق!",
       shortActionAr: "شغّل بف القوة (메이플 용사) والسم (베놈) وكمّل التنانين لحد لفل 129!",
       weaponNow: { ar: "سلاح ريد كريفن (حتى تجهيز 160 DEX لـ 리버스 람피온)", kr: "리버스 람피온", copyKr: "리버스 람피온", icon: "assets/items/claw_reverse_lampion.png", howAr: "شغّل بف (메이플 용사) عشان يرفع الـ DEX لـ 160 وتلبس (리버스 람피온) فوراً!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك وحجر الاستدعاء (소환의 돌) من محل قرية الغابة (리프레)!" },
+      starNow: { ar: "نجوم الرعد (+25 هجوم — 뇌전 수리검)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", howAr: "اشحن نجومك واشترِ بوشناتك وحجر الاستدعاء (소환의 돌) من محل قرية الغابة (리프레)!" },
       townId: "leafre"
     },
     {
@@ -562,7 +562,7 @@ window.NL_LEVEL_GUIDE = (() => {
       whatToDoNow: "اطير من عند التنين العجوز (코르바) لمعبد الزمن واشتغل سولو في (후회의 길 4) ثم الدور الأول في (망각의 길 1·2) واستخدم البوابات السرية اللي في نص الأدوار للتنقل السريع!",
       shortActionAr: "اقعد في معبد الزمن (طريق النسيان 1·2) سولو للـ Lv.136+!",
       weaponNow: { ar: "سلاح ريفيرس لامبيون (160 DEX مع بف 메이플 용사)", kr: "리버스 람피온", copyKr: "리버스 람피온", icon: "assets/items/claw_reverse_lampion.png", howAr: "بمساعدة بف (메이플 용사) لفل 19 بتاخد +10% على كل نقطك فبتلبس السلاح بأقل دقة ممكنة!" },
-      starNow: { ar: "نجوم الرعد إلبي (+25) ثم هوابي (+27) بعد 120", kr: "화비 표창", copyKr: "화비 표창", icon: "assets/items/star_hwabi.png", howAr: "افتكر تشتري بوشناتك وتشحن كل علب النجوم في (리프레) قبل ما تطير للمعبد!" },
+      starNow: { ar: "نجوم إلبي (+27) أو هوابي (+27 · 1000 طلقة)", kr: "화비 표창", copyKr: "화비 표창", icon: "assets/items/star_hwabi.png", howAr: "افتكر تشتري بوشناتك وتشحن كل علب النجوم في (리프레) قبل ما تطير للمعبد!" },
       townId: "leafre"
     }
   ];
@@ -1179,52 +1179,52 @@ window.NL_LEVEL_GUIDE = (() => {
       ]
     },
     20: {
-      titleAr: "إيجور (Lv.20) + حلق أليكس + روب الحمام + جوانتي الشغل",
-      kr: "이고르 · 귀고리 · 파란색 가운 · 노가다 목장갑",
-      copyKr: "귀고리",
+      titleAr: "إيجور (Lv.20) + حلق أليكس + جوانتي الشغل",
+      kr: "이고르 · 귀고리 · 노가다 목장갑",
+      copyKr: "이고르",
       icon: "assets/items/ear_gold.png",
-      noteAr: "في لفل 20: تقدر تلبس سلاح إيجور (40 DEX) + روب الحمام والحلق وجوانتي الهجوم لأول مرة!",
+      noteAr: "في لفل 20: تقدر تلبس سلاح إيجور (40 DEX) + الحلق وجوانتي الهجوم (روب الحمام بيتلبس من لفل 30 في MapleLand!).",
       items: [
         { slotAr: "🗡️ سلاح Lv.20", nameAr: "سلاح إيجور (40 DEX · اختياري)", kr: "이고르", copyKr: "이고르", icon: "assets/items/claw_igor.png", noteAr: "يمشيك 5 لفلات لحد ميبا الأسطوري في لفل 25!" },
         { slotAr: "💍 حلق", nameAr: "حلق أليكس المجاني (أو من السوق)", kr: "귀고리", copyKr: "귀고리", icon: "assets/items/ear_gold.png", noteAr: "خلّص مهمة أليكس في كيرنينج أو هات أرخص حلق DEX/LUK." },
-        { slotAr: "👘 درع / أفرول", nameAr: "روب الحمام (ولد أزرق / بنت أحمر)", kr: "파란색 가운", copyKr: "파란색 가운", icon: "assets/items/robe_blue_sauna.png", noteAr: "يتلبس من لفل 20! جهّزه لتطوير +10 DEX في لفل 30." },
         { slotAr: "🧤 جوانتي", nameAr: "جوانتي الشغل (أو Steal Line)", kr: "노가다 목장갑", copyKr: "노가다 목장갑", icon: "assets/items/gloves_work.png", noteAr: "من كويست نيلا لفل 20 أو أرخص جوانتي هجوم في السوق." }
       ]
     },
     25: {
-      titleAr: "سلاح ميبا (50 DEX ⭐!) + الحزام الأبيض + الطاقية الخوص",
+      titleAr: "سلاح ميبا (50 DEX ⭐!) + الحزام الأبيض (دوجو) + الطاقية الخوص",
       kr: "메바 · 흰색 허리띠 · 갈색 삿갓 · 허름한 망토",
       copyKr: "메바",
       icon: "assets/items/claw_meba.png",
-      noteAr: "في لفل 25: أهم سلاح اقتصادي «메바» (50 DEX · سرعة Very Fast 3!) + أول حزام من دوجو مورينج (+1 كل الستات) + الطاقية الخوص!",
+      noteAr: "في لفل 25: أهم سلاح اقتصادي «메바» (50 DEX · سرعة Very Fast 3!) + أول حزام من دوجو مورينج (+1 كل الستات — غير قابل للبيع في السوق) + الطاقية الخوص!",
       items: [
         { slotAr: "🗡️ سلاح Lv.25 ⭐", nameAr: "سلاح ميبا السريع جداً (50 DEX!)", kr: "메바", copyKr: "메바", icon: "assets/items/claw_meba.png", noteAr: "سرعة 3 Very Fast — بيعيش معاك مستريح لحد لفل 40–50!" },
-        { slotAr: "🥋 حزام #1", nameAr: "الحزام الأبيض (+1 كل الستات)", kr: "흰색 허리띠", copyKr: "허리띠", icon: "assets/items/belt_dojo_white.png", noteAr: "200 نقطة دوجو مورينج ببلاش (أو رخيص من السوق)." },
+        { slotAr: "🥋 حزام #1", nameAr: "الحزام الأبيض (+1 كل الستات)", kr: "흰색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_white.png", noteAr: "🚫 مش في السوق — ببلاش من NPC 소공 في 무릉도장 بـ 200 نقطة!" },
         { slotAr: "🎩 طاقية", nameAr: "الطاقية الخوص البني", kr: "갈색 삿갓", copyKr: "갈색 삿갓", icon: "assets/items/hat_bamboo.png", noteAr: "بتعيش معاك سولو لحد لفل 80+ بدل الزعماء!" },
-        { slotAr: "🧣 كيب / جزمة", nameAr: "كيب الدقة (허름한 망토) / شبشب فونلا", kr: "허름한 망토 · 폰라의 슬리퍼", copyKr: "허름한 망토", icon: "assets/items/cape_raggedy.png", noteAr: "دوّر على كيب DEX (+5~8) بسعر حنين، وشبشب فونلا للسرعة." }
+        { slotAr: "🧣 كيب", nameAr: "كيب الدقة (허름한 망토)", kr: "허름한 망토", copyKr: "허름한 망토", icon: "assets/items/cape_raggedy.png", noteAr: "دوّر على كيب DEX (+5~8) بسعر حنين (وشبشب فونلا بيتلبس من لفل 30!)." }
       ]
     },
     30: {
-      titleAr: "روب الحمام +10 DEX + عقد شبيجلمان + 3 علب نجوم توبي",
-      kr: "파란색 가운 · 슈피겔만의 목걸이 · 토비 표창",
+      titleAr: "روب الحمام +10 DEX + عقد شبيجلمان + نجوم توبي + جزمة لفل 30",
+      kr: "파란색 가운 · 슈피겔만의 목걸이 · 토비 표창 · 폰라의 슬리퍼",
       copyKr: "토비 표창",
       icon: "assets/items/robe_blue_sauna.png",
-      noteAr: "في لفل 30: ركّب 10 لفات دقة 100% من تولكاس على روب الحمام، وهات العقد والنجوم!",
+      noteAr: "في لفل 30: البس روب الحمام (파란색 가운 للولد / 빨간색 가운 للبنت) وركّب 10 لفات دقة 100% من تولكاس، وهات العقد والنجوم!",
       items: [
-        { slotAr: "👘 درع / أفرول", nameAr: "روب الحمام + 10 لفات DEX 100%", kr: "파란색 가운 · 전민 100%", copyKr: "파란색 가운", icon: "assets/items/robe_blue_sauna.png", noteAr: "تولكاس (툴카스) بـ 350 ألف = +10 DEX مضمونة للفل 70+!" },
+        { slotAr: "👘 درع / أفرول", nameAr: "روب الحمام (Lv.30) + 10 لفات DEX 100%", kr: "파란색 가운", copyKr: "파란색 가운", icon: "assets/items/robe_blue_sauna.png", noteAr: "تولكاس (툴카스) بـ 350 ألف = +10 DEX مضمونة للفل 70+! (البنت: 빨간색 가운)" },
         { slotAr: "📿 عقد", nameAr: "عقد شبيجلمان (+1~2 كل الستات)", kr: "슈피겔만의 목걸이", copyKr: "슈피겔만의 목걸이", icon: "assets/items/necklace_strength.png", noteAr: "رخيص جداً في السوق وبيقوّي خانة الرقبة الفاضية." },
-        { slotAr: "⭐ نجوم", nameAr: "3 علب نجوم توبي (+23 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", noteAr: "أفضل نجمة اقتصادية من لفل 30 لـ 70." }
+        { slotAr: "⭐ نجوم", nameAr: "3 علب نجوم توبي (+23 هجوم)", kr: "토비 표창", copyKr: "토비 표창", icon: "assets/items/star_tobi.png", noteAr: "أفضل نجمة اقتصادية من لفل 30 لـ 55." },
+        { slotAr: "🥾 جزمة Lv.30", nameAr: "شبشب فونلا أو ريد أيزن (اختياري)", kr: "폰라의 슬리퍼", copyKr: "폰라의 슬리퍼", icon: "assets/items/shoes_fonla.png", noteAr: "من كويست تايلاند (폰라의 슬리퍼) أو اشترِ (레드 아이젠) لـ Lv.30." }
       ]
     },
     35: {
-      titleAr: "الحزام الأصفر + جزمة أيزن (+سرعة) + جوانتي هجوم +5~6",
-      kr: "노란색 허리띠 · 아이젠 · 노가다 목장갑",
-      copyKr: "노란색 허리띠",
+      titleAr: "الحزام الأصفر (دوجو) + جزمة أيزن (+سرعة) + جوانتي هجوم +5~6",
+      kr: "노란색 허리띠 · 레드 아이젠 · 노가다 목장갑",
+      copyKr: "아이젠",
       icon: "assets/items/belt_dojo_white.png",
-      noteAr: "في لفل 35: رقّي حزامك للأصفر وزوّد سرعتك وهجوم الجوانتي لقتل أسرع في ساهيل!",
+      noteAr: "في لفل 35: رقّي حزامك للأصفر من دوجو مورينج وزوّد سرعتك وهجوم الجوانتي لقتل أسرع في ساهيل!",
       items: [
-        { slotAr: "🥋 حزام #2", nameAr: "الحزام الأصفر (+2 كل الستات)", kr: "노란색 허리띠", copyKr: "허리띠", icon: "assets/items/belt_dojo_white.png", noteAr: "1,800 نقطة دوجو مورينج (+20 دفاع)." },
-        { slotAr: "🥾 جزمة", nameAr: "أيزن + 5 لفات سرعة 100%", kr: "아이젠 · 신이속 100%", copyKr: "아이젠", icon: "assets/items/shoes_red_snowshoes.png", noteAr: "لفات ميرجيل (44F) بـ 170 ألف — تمنع الزحلقة كمان." },
+        { slotAr: "🥋 حزام #2", nameAr: "الحزام الأصفر (+2 كل الستات)", kr: "노란색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_white.png", noteAr: "🚫 مش في السوق — يُستلم من NPC 소공 في 무릉도장 بـ 1,800 نقطة." },
+        { slotAr: "🥾 جزمة", nameAr: "أيزن (Lv.30) + 5 لفات سرعة 100%", kr: "레드 아이젠", copyKr: "아이젠", icon: "assets/items/shoes_red_snowshoes.png", noteAr: "لفات ميرجيل (44F) بـ 170 ألف — تمنع الزحلقة كمان." },
         { slotAr: "🧤 جوانتي", nameAr: "جوانتي الشغل (+5~6 هجوم)", kr: "노가다 목장갑", copyKr: "노가다 목장갑", icon: "assets/items/gloves_work.png", noteAr: "يرفع ضرر كل رمية فوراً." }
       ]
     },
@@ -1253,47 +1253,49 @@ window.NL_LEVEL_GUIDE = (() => {
     45: {
       titleAr: "الحزام الأزرق من دوجو مورينج (+3 كل الستات ودفاع +30!)",
       kr: "파란색 허리띠",
-      copyKr: "허리띠",
+      copyKr: "",
       icon: "assets/items/belt_dojo_white.png",
-      noteAr: "في لفل 45: رقّي حزامك للأزرق (파란색 허리띠 — 4,000 نقطة دوجو) يديك +3 كل الستات فتوفر نقط DEX وتزود ضررك!",
+      noteAr: "في لفل 45: رقّي حزامك للأزرق من NPC 소공 في 무릉도장 (4,000 نقطة) — مش بيتباع في السوق!",
       items: [
-        { slotAr: "🥋 حزام #3", nameAr: "الحزام الأزرق (+3 كل الستات)", kr: "파란색 허리띠", copyKr: "허리띠", icon: "assets/items/belt_dojo_white.png", noteAr: "4,000 نقطة دوجو مورينج (+30 دفاع)." }
+        { slotAr: "🥋 حزام #3", nameAr: "الحزام الأزرق (+3 كل الستات)", kr: "파란색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_white.png", noteAr: "🚫 مش في السوق — يُستلم من NPC 소공 في 무릉도장 بـ 4,000 نقطة." }
       ]
     },
     50: {
-      titleAr: "سلاح دارك سلاين + جوانتي هوانجوول + كيب المغامر الوردي",
-      kr: "다크 슬레인 · 황월 장갑 · 핑크 모험가의 망토",
+      titleAr: "سلاح دارك سلاين + جوانتي هوانجوول + كيب المغامر + جزمة وحلق 50",
+      kr: "다크 슬레인 · 황월 장갑 · 분홍색 모험가의 망토 · 레드 고니슈즈 · 해골 귀고리",
       copyKr: "슬레인",
       icon: "assets/items/claw_dark_slain.png",
-      noteAr: "في لفل 50: اشتري (다크 슬레인) وطوّره 100% عند ميرجيل، مع جوانتي هجوم!",
+      noteAr: "الأسماء الحقيقية 100% من داتا MapleLand 2.0 (KMS): دور بالاسم الكوري الصح — وبالذات «분홍색 모험가의 망토» مش «핑크»!",
       items: [
-        { slotAr: "🗡️ سلاح", nameAr: "دارك سلاين (90 DEX)", kr: "다크 슬레인", copyKr: "슬레인", icon: "assets/items/claw_dark_slain.png", noteAr: "طوّره بـ 7 لفات 100% عند ميرجيل (44F)." },
-        { slotAr: "🧤 جوانتي", nameAr: "جوانتي هوانجوول (+5~6 هجوم)", kr: "황월 장갑", copyKr: "황월 장갑", icon: "assets/items/gloves_work.png", noteAr: "أرخص وأقوى من جوانتي الشغل العادي." },
-        { slotAr: "🧣 كيب", nameAr: "كيب المغامر الوردي (PAC)", kr: "핑크 모험가의 망토", copyKr: "핑크 모험가의 망토", icon: "assets/items/cape_pink_adv.png", noteAr: "لو ميزو معاك حلو — بيديك هجوم صافي!" }
+        { slotAr: "🗡️ سلاح Lv.50", nameAr: "دارك سلاين (90 DEX · أيضاً 스틸/블러드 슬레인)", kr: "다크 슬레인", copyKr: "슬레인", icon: "assets/items/claw_dark_slain.png", noteAr: "طوّره بـ 7 لفات 100% عند ميرجيل (44F)." },
+        { slotAr: "🧤 جوانتي Lv.50", nameAr: "جوانتي هوانجوول (أو 청월/적월 장갑)", kr: "황월 장갑", copyKr: "황월 장갑", icon: "assets/items/gloves_work.png", noteAr: "بنص سعر جوانتي الشغل (+5~6 هجوم). بديل لبس Lv.50: 청일/적일 (ولد) · 황월/적월 (بنت)." },
+        { slotAr: "🧣 كيب Lv.50", nameAr: "كيب المغامر الوردي (ATT +2)", kr: "분홍색 모험가의 망토", copyKr: "분홍색 모험가의 망토", icon: "assets/items/cape_pink_adv.png", noteAr: "الاسم الكوري الصح في اللعبة هو «분홍색 모험가의 망토»!" },
+        { slotAr: "🥾 جزمة Lv.50", nameAr: "ريد جوني شوز (أو 블루/그린/퍼플 고니슈즈)", kr: "레드 고니슈즈", copyKr: "고니슈즈", icon: "assets/items/shoes_red_snowshoes.png", noteAr: "جزمة لفل 50 الحقيقية في السوق." },
+        { slotAr: "💍 حلق Lv.50", nameAr: "حلق الجمجمة (Lv.50)", kr: "해골 귀고리", copyKr: "해골 귀고리", icon: "assets/items/ear_gold.png", noteAr: "أرخص حلق لفل 50 في السوق لتطوير DEX أو LUK." }
       ]
     },
     55: {
-      titleAr: "ترقية الحلق DEX/LUK + نجوم ستيلي (+25 هجوم)",
-      kr: "귀고리 · 스틸리 표창",
-      copyKr: "스틸리 표창",
+      titleAr: "نجوم الرعد (+25 هجوم · 뇌전 수리검) + حلق كريستال فلاور (Lv.55)",
+      kr: "뇌전 수리검 · 크리스탈 플라워링",
+      copyKr: "뇌전 수리검",
       icon: "assets/items/star_steely.png",
-      noteAr: "في لفل 55: زوّد دقة وحظ الحلق، أو رقّي لنجوم ستيلي (+25 هجوم).",
+      noteAr: "الاسم الصحيح لنجوم Steely (+25 هجوم · 1,000 طلقة) في MapleLand الكورية هو «뇌전 수리검»!",
       items: [
-        { slotAr: "💍 حلق", nameAr: "حلق مطوّر DEX أو LUK", kr: "귀고리", copyKr: "귀고리", icon: "assets/items/ear_blue_moon.png", noteAr: "ارفع الدقة عشان توصل 100 DEX لسلاح لفل 60." },
-        { slotAr: "⭐ نجوم", nameAr: "نجوم ستيلي (+25 هجوم)", kr: "스틸리 표창", copyKr: "스틸리 표창", icon: "assets/items/star_steely.png", noteAr: "نفس هجوم إلبي بـ سعر أقل لو لقيتها رخيصة." }
+        { slotAr: "⭐ نجوم (+25)", nameAr: "نجوم الرعد Steely (1,000 طلقة · +25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_steely.png", noteAr: "الاسم الكوري الحقيقي: «뇌전 수리검» (400–860 ألف ميزو في السوق!)." },
+        { slotAr: "💍 حلق Lv.55", nameAr: "حلق كريستال فلاور (Lv.55)", kr: "크리스탈 플라워링", copyKr: "크리스탈 플라워링", icon: "assets/items/ear_blue_moon.png", noteAr: "الاسم الكوري الحقيقي لحلق لفل 55 — ارفع DEX استعداداً لـ 100 DEX في لفل 60." }
       ]
     },
     60: {
-      titleAr: "الحزام الأحمر + سلاح دارك جيجانتيك + درع سكوربيو + جزمة موس",
-      kr: "빨간색 허리띠 · 다크 기간틱 · 다크 스콜피오 · 모스부츠",
+      titleAr: "الحزام الأحمر (دوجو) + دارك جيجانتيك + دارك سكوربيو + دارك موس بوتس",
+      kr: "빨간색 허리띠 · 다크 기간틱 · 다크 스콜피오 · 다크 모스부츠",
       copyKr: "기간틱",
       icon: "assets/items/claw_gigantic.png",
-      noteAr: "في لفل 60: ترقية ضخمة في الحزام (+4 كل الستات!) وسلاح لفل 60 الصحيح (다크 기간틱 — 100 DEX)!",
+      noteAr: "في لفل 60: ترقية ضخمة في الحزام (+4 كل الستات من NPC 소공) وسلاح لفل 60 الصحيح (다크 기간틱 — 100 DEX)!",
       items: [
-        { slotAr: "🥋 حزام #4", nameAr: "الحزام الأحمر (+4 كل الستات)", kr: "빨간색 허리띠", copyKr: "허리띠", icon: "assets/items/belt_dojo_white.png", noteAr: "9,200 نقطة دوجو مورينج (+40 دفاع!)." },
+        { slotAr: "🥋 حزام #4", nameAr: "الحزام الأحمر (+4 كل الستات)", kr: "빨간색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_white.png", noteAr: "🚫 مش في السوق — يُستلم من NPC 소공 في 무릉도장 بـ 9,200 نقطة!" },
         { slotAr: "🗡️ سلاح Lv.60", nameAr: "دارك جيجانتيك (100 DEX · هجوم 30)", kr: "다크 기간틱", copyKr: "기간틱", icon: "assets/items/claw_gigantic.png", noteAr: "سلاح لفل 60 الصحيح في MapleLand قبل الخنفساء (갑충) في لفل 70!" },
-        { slotAr: "👕 درع", nameAr: "طقم دارك 스콜피오 (أو روب +10)", kr: "다크 스콜피오", copyKr: "스콜피오", icon: "assets/items/top_dark_scorpio.png", noteAr: "لو مش لابس روب +10 DEX، البس طقم لفل 60!" },
-        { slotAr: "🥾 جزمة", nameAr: "جزمة موس بوتس", kr: "모스부츠", copyKr: "모스부츠", icon: "assets/items/shoes_black_snowshoes.png", noteAr: "ترقية دفاع وسرعة فوق أيزن." }
+        { slotAr: "👕 درع Lv.60", nameAr: "طقم دارك سكوربيو (أو روب +10 DEX)", kr: "다크 스콜피오", copyKr: "다크 스콜피오", icon: "assets/items/top_dark_scorpio.png", noteAr: "بديل لو مش لابس روب +10 — ومعاه جوانتي Lv.60 «다크 마누트»." },
+        { slotAr: "🥾 جزمة Lv.60", nameAr: "دارك موس بوتس (أو 골드/블러드 모스부츠)", kr: "다크 모스부츠", copyKr: "모스부츠", icon: "assets/items/shoes_black_snowshoes.png", noteAr: "ترقية دفاع وسرعة فوق أيزن." }
       ]
     },
     69: {
@@ -1309,64 +1311,65 @@ window.NL_LEVEL_GUIDE = (() => {
     },
     70: {
       titleAr: "جابتشونج الخنفساء (Lv.70 ⭐) + 50 حجر للتوأم + نجوم إلبي + درع",
-      kr: "흑갑충 · 소환의 돌 · 뇌전 수리검 · 브라운 스타드",
+      kr: "흑갑충 · 소환의 돌 · 일비 표창 · 브라운 스타드",
       copyKr: "갑충",
       icon: "assets/items/claw_scarab.png",
       noteAr: "في لفل 70: أشهر سلاح للتخصص التالت «갑충» (110 DEX) + حجر (소환의 돌) للتوأم الخفي!",
       items: [
         { slotAr: "🗡️ سلاح Lv.70 ⭐", nameAr: "جابتشونج الخنفساء (110 DEX · هجوم 34)", kr: "흑갑충 / 청갑충", copyKr: "갑충", icon: "assets/items/claw_scarab.png", noteAr: "أشهر سلاح للتخصص التالت في MapleLand!" },
         { slotAr: "🪨 مهم للتوأم", nameAr: "50 حجر استدعاء للتوأم", kr: "소환의 돌", copyKr: "소환의 돌", icon: "assets/items/summoning_rock.png", noteAr: "إجباري عشان مهارة (쉐도우 파트너) تشتغل." },
-        { slotAr: "⭐ نجوم", nameAr: "نجوم إلبي (+25 هجوم)", kr: "뇌전 수리검", copyKr: "뇌전 수리검", icon: "assets/items/star_ilbi.png", noteAr: "رخصت في السوق (~400–860 ألف ميزو)." },
-        { slotAr: "👕 درع", nameAr: "براون 스타드 (ولد) / ريد لوتيد (بنت)", kr: "브라운 스타드", copyKr: "브라운 스타드", icon: "assets/items/top_brown_stud.png", noteAr: "رخيص ومتوفر بكثرة في السوق (거래소)." }
+        { slotAr: "⭐ نجوم (+27)", nameAr: "نجوم إلبي الحقيقية (+27 هجوم · 800 طلقة)", kr: "일비 표창", copyKr: "일비 표창", icon: "assets/items/star_ilbi.png", noteAr: "أو كمّل بـ «뇌전 수리검» (+25 هجوم) لو عايز توفّر ميزو!" },
+        { slotAr: "👕 درع Lv.70", nameAr: "براون 스타드 (ولد) / ريد لوتيد (بنت)", kr: "브라운 스타드", copyKr: "브라운 스타드", icon: "assets/items/top_brown_stud.png", noteAr: "رخيص ومتوفر بكثرة في السوق (البنت: 레드 루티드)." }
       ]
     },
     75: {
-      titleAr: "الحزام الأسود النهائي (+1 هجوم +3 كل الستات!) + حلق LUK",
-      kr: "검은색 허리띠 · 귀고리",
-      copyKr: "허리띠",
+      titleAr: "الحزام الأسود النهائي (دوجو) + حلق هارف (Lv.75)",
+      kr: "검은색 허리띠 · 하프 이어링",
+      copyKr: "하프 이어링",
       icon: "assets/items/belt_dojo_black.png",
-      noteAr: "في لفل 75: أقوى حزام في اللعبة من دوجو مورينج بيفضل معاك لنهاية اللعبة!",
+      noteAr: "في لفل 75: أقوى حزام في اللعبة من NPC 소공 في دوجو مورينج (غير قابل للبيع في السوق) + حلق لفل 75 الحقيقي!",
       items: [
-        { slotAr: "🥋 حزام #5 (النهائي!)", nameAr: "الحزام الأسود (+1 هجوم و+3 كل الستات)", kr: "검은색 허리띠", copyKr: "허리띠", icon: "assets/items/belt_dojo_black.png", noteAr: "17,000 نقطة دوجو مورينج (+50 دفاع — لنهاية اللعبة!)." },
-        { slotAr: "💍 حلق", nameAr: "حلق مطوّر LUK", kr: "귀고리", copyKr: "귀고리", icon: "assets/items/ear_gold.png", noteAr: "ارفع الحظ مع دخولك لفل 80+." }
+        { slotAr: "🥋 حزام #5 (النهائي!)", nameAr: "الحزام الأسود (+1 هجوم و+3 كل الستات)", kr: "검은색 허리띠", copyKr: "", icon: "assets/items/belt_dojo_black.png", noteAr: "🚫 مش في السوق — يُستلم من NPC 소공 في 무릉도장 بـ 17,000 نقطة!" },
+        { slotAr: "💍 حلق Lv.75", nameAr: "حلق هارف (Lv.75)", kr: "하프 이어링", copyKr: "하프 이어링", icon: "assets/items/ear_gold.png", noteAr: "الاسم الكوري الصحيح في السوق — ارفع LUK/DEX لـ 80+." }
       ]
     },
     80: {
-      titleAr: "سلاح كوبرا ستير (Lv.80) + طاقية القراصنة + درع + جوانتي +8",
-      kr: "코브라스티어 · 브라운 피레타햇 · 그린 피라티드 · 노가다 목장갑",
+      titleAr: "سلاح كوبرا ستير (Lv.80) + طاقية القراصنة + درع + جوانتي روفر",
+      kr: "코브라스티어 · 브라운 피레타햇 · 그린 피라테 · 그린 로버",
       copyKr: "코브라스티어",
       icon: "assets/items/claw_mamba.png",
-      noteAr: "في لفل 80: السلاح الصحيح هو (코브라스티어 — 120 DEX) قبل كاسترز في لفل 90!",
+      noteAr: "في لفل 80: السلاح الصحيح هو (코브라스티어 — 120 DEX) والدرع للولد «그린 피라테» وللبنت «그린 피라티드»!",
       items: [
         { slotAr: "🗡️ سلاح Lv.80", nameAr: "كوبرا ستير (120 DEX · هجوم 38)", kr: "코브라스티어", copyKr: "코브라스티어", icon: "assets/items/claw_mamba.png", noteAr: "أساسي من لفل 80 لـ 89 قبل كاسترز 90." },
-        { slotAr: "🎩 طاقية", nameAr: "طاقية القراصنة البني", kr: "브라운 피레타햇", copyKr: "피레타햇", icon: "assets/items/hat_bamboo.png", noteAr: "بديل رخيص بعد ما تسيب الطاقية الخوص." },
-        { slotAr: "👕 درع", nameAr: "درع جرين بايرات (ولد/بنت)", kr: "그린 피라티드", copyKr: "피라티드", icon: "assets/items/top_brown_stud.png", noteAr: "ممتاز ورخيص لحد لفل 100." },
-        { slotAr: "🧤 جوانتي", nameAr: "جوانتي الشغل +8 (أو جرين روفر)", kr: "노가다 목장갑 · 그린 로버", copyKr: "그린 로버", icon: "assets/items/gloves_gold_rover.png", noteAr: "ارفع الهجوم إلى +8 ATT على الأقل." }
+        { slotAr: "🎩 طاقية Lv.80", nameAr: "طاقية القراصنة البني", kr: "브라운 피레타햇", copyKr: "피레타햇", icon: "assets/items/hat_bamboo.png", noteAr: "بديل رخيص بعد ما تسيب الطاقية الخوص." },
+        { slotAr: "👕 درع Lv.80", nameAr: "درع جرين بايرات (ولد: 피라테 / بنت: 피라티드)", kr: "그린 피라테", copyKr: "피라테", icon: "assets/items/top_brown_stud.png", noteAr: "ابحث للولد بـ «그린 피라테» وللبنت بـ «그린 피라티드»." },
+        { slotAr: "🧤 جوانتي Lv.80", nameAr: "جوانتي الشغل +8 أو جرين روفر", kr: "그린 로버", copyKr: "그린 로버", icon: "assets/items/gloves_gold_rover.png", noteAr: "ارفع الهجوم إلى +8 ATT على الأقل." }
       ]
     },
     90: {
-      titleAr: "سلاح كاسترز (Lv.90) + طاقية كانال هود + حلق الورد + شادو بوتس",
-      kr: "캐스터스 · 다크 카날후드 · 로즈 귀고리 · 쉐도우 부츠",
+      titleAr: "سلاح كاسترز (Lv.90) + طاقية شيد هات + حلق الورد + شادو بوتس",
+      kr: "캐스터스 · 그린 쉐이드햇 · 장미꽃 귀고리 · 그린 쉐도우부츠",
       copyKr: "캐스터스",
       icon: "assets/items/claw_casters.png",
-      noteAr: "في لفل 90: سلاح كاسترز الصحيح (130 DEX · هجوم 42) مع ترقية الدروع والإكسسوارات تجهيزاً لقارة ليفري!",
+      noteAr: "الأسماء الحقيقية 100% من داتا KMS لفل 90 (انتبه للمسافات: «쉐도우부츠» بدون مسافة و«장미꽃 귀고리»)!",
       items: [
         { slotAr: "🗡️ سلاح Lv.90", nameAr: "سلاح كاسترز (130 DEX · هجوم 42)", kr: "캐스터스", copyKr: "캐스터스", icon: "assets/items/claw_casters.png", noteAr: "أساسي من لفل 90 لـ 99 قبل ريد كريفن!" },
-        { slotAr: "🎩 طاقية", nameAr: "طاقية دارك كانال هود", kr: "다크 카날후드", copyKr: "다크 카날후드", icon: "assets/items/hat_dark_canal.png", noteAr: "أحسن طاقية سولو قبل لفل 100." },
-        { slotAr: "💍 حلق", nameAr: "حلق الورد (LUK/DEX)", kr: "로즈 귀고리", copyKr: "로즈 귀고리", icon: "assets/items/ear_rose.png", noteAr: "ارفع DEX استعداداً لسلاح 140 DEX في لفل 100." },
-        { slotAr: "🥾 جزمة", nameAr: "جزمة شادو بوتس", kr: "쉐도우 부츠", copyKr: "쉐도우 부츠", icon: "assets/items/shoes_black_snowshoes.png", noteAr: "متوفرة رخيصة في السوق." }
+        { slotAr: "🎩 طاقية Lv.90", nameAr: "جرين / ريد شيد هات (Lv.90)", kr: "그린 쉐이드햇", copyKr: "쉐이드햇", icon: "assets/items/hat_dark_canal.png", noteAr: "طاقية لفل 90 الحقيقية في السوق (كانال هود لفل 100!)." },
+        { slotAr: "💍 حلق Lv.90", nameAr: "حلق زهرة الورد (Lv.90)", kr: "장미꽃 귀고리", copyKr: "장미꽃 귀고리", icon: "assets/items/ear_rose.png", noteAr: "الاسم الكوري الصحيح: «장미꽃 귀고리» — ارفع DEX لـ 140!" },
+        { slotAr: "🥾 جزمة Lv.90", nameAr: "جرين / براون شادو بوتس (بدون مسافة!)", kr: "그린 쉐도우부츠", copyKr: "쉐도우부츠", icon: "assets/items/shoes_black_snowshoes.png", noteAr: "اكتبها بدون مسافة «쉐도우부츠» عشان تطلعلك في السوق." }
       ]
     },
     100: {
-      titleAr: "سلاح ريد كريفن (140 DEX) + جزمة جاتينا + جوانتي أنيلين",
-      kr: "레드 크리븐 · 가티나 부츠 · 아네린",
+      titleAr: "ريد كريفن (140 DEX) + كانال هود + جاتينا بوتس + أنالين",
+      kr: "레드 크리븐 · 다크 카날 후드 · 다크 가티나부츠 · 다크 아날린",
       copyKr: "레드 크리븐",
       icon: "assets/items/claw_red_craven.png",
-      noteAr: "أشهر وأقوى طقم سولو عند لفل 100 في MapleLand — اتأكد إن إجمالي الـ DEX وصل 140!",
+      noteAr: "الأسماء الحقيقية 100% من KMS لفل 100 (انتبه للمسافات: «다크 카날 후드» بمسافة، «가티나부츠» بدون مسافة، «아날린» بدل آ네رين)!",
       items: [
-        { slotAr: "🗡️ سلاح", nameAr: "سلاح ريد كريفن (140 DEX)", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", noteAr: "أقوى سلاح من لفل 100 لـ 119." },
-        { slotAr: "🥾 جزمة", nameAr: "جزمة جاتينا بوتس", kr: "가티나 부츠", copyKr: "가티나 부츠", icon: "assets/items/shoes_katina.png", noteAr: "أفضل بوت سولو لفل 100." },
-        { slotAr: "🧤 جوانتي", nameAr: "جوانتي أنيلين (أو +8~10 هجوم)", kr: "아네린", copyKr: "아네린", icon: "assets/items/gloves_dark_aneline.png", noteAr: "المهم دايماً أعلى +ATT تقدر تجيبه." }
+        { slotAr: "🗡️ سلاح Lv.100", nameAr: "سلاح ريد كريفن (140 DEX)", kr: "레드 크리븐", copyKr: "레드 크리븐", icon: "assets/items/claw_red_craven.png", noteAr: "أقوى سلاح من لفل 100 لـ 119." },
+        { slotAr: "🎩 طاقية Lv.100", nameAr: "طاقية دارك كانال هود (بمسافة!)", kr: "다크 카날 후드", copyKr: "다크 카날 후드", icon: "assets/items/hat_dark_canal.png", noteAr: "طاقية لفل 100 الحقيقية للسولو." },
+        { slotAr: "🥾 جزمة Lv.100", nameAr: "دارك جاتينا بوتس (بدون مسافة!)", kr: "다크 가티나부츠", copyKr: "가티나부츠", icon: "assets/items/shoes_katina.png", noteAr: "اكتبها بدون مسافة «가티나부츠»!" },
+        { slotAr: "🧤 جوانتي Lv.100", nameAr: "دارك أنالين (أو +8~10 هجوم)", kr: "다크 아날린", copyKr: "아날린", icon: "assets/items/gloves_dark_aneline.png", noteAr: "الاسم الكوري الصحيح في السوق هو «다크 아날린»!" }
       ]
     },
     110: {

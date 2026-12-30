@@ -2,13 +2,13 @@ window.NL_GEAR_DATA = {
   budgetEssentials: [
     {
       level: "25/35/45/60/75",
-      slotAr: "الحزام (أهم قطعة رخيصة/مجانية!)",
-      name: "أحزمة دوجو مورينج وأحزمة السوق (무릉도장 허리띠 / 허리띠)",
-      copyKr: "허리띠",
+      slotAr: "الحزام (ببلاش من دوجو مورينج — غير قابل للبيع!)",
+      name: "أحزمة دوجو مورينج (무릉도장 허리띠 — من NPC 소공)",
+      copyKr: "",
       icon: "assets/items/belt_dojo_black.png",
-      priceAr: "ببلاش من دوجو مورينج — أو رخيص جداً في السوق!",
+      priceAr: "🚫 مش في السوق — ببلاش بنقاط دوجو مورينج!",
       statsAr: "أبيض(25): +1 كل الستات · أصفر(35): +2 · أزرق(45): +3 · أحمر(60): +4 · أسود(75): +3 كل الستات +1 هجوم!",
-      tipAr: "المكان ده ناس كتير بتسيبه فاضي! الأحزمة (허리띠) رخيصة جداً في السوق لو فيها ستات أو من إيفنت، والحزام الأسود من دوجو مورينج (17,000 نقطة) بيفضل معاك لنهاية اللعبة!"
+      tipAr: "المكان ده ناس كتير بتسيبه فاضي! الأحزمة (흰색/노란색/파란색/빨간색/검은색 허리띠) بتستلمها من NPC 소공 في 무릉도장 (مش بتتباع في السوق)، والحزام الأسود بيفضل معاك لنهاية اللعبة!"
     },
     {
       level: "25–80",
@@ -21,7 +21,7 @@ window.NL_GEAR_DATA = {
       tipAr: "أحسن وأرخص بديل للعب الفردي لحد لفل 80+ بدل ما تدفع ملايين بدري في خوذة زاكوم."
     },
     {
-      level: "20–30+",
+      level: "30+",
       slotAr: "الأفرول الذهبي للتوفير",
       name: "روب الحمام + 10 لفات دقة 100% (파란색 가운 / 빨간색 가운)",
       copyKr: "파란색 가운",
@@ -61,7 +61,7 @@ window.NL_GEAR_DATA = {
       tipAr: "ناس كتير بتنسى خانة الرقبة فاضية! العقد ده بيزوّدلك DEX و LUK مع بعض بسعر تافه."
     },
     {
-      level: "35+",
+      level: "30+",
       slotAr: "جزمة السرعة ومنع الزحلقة",
       name: "أيزن + 5~7 لفات سرعة 100% (아이젠 + 신이속 100%)",
       copyKr: "아이젠",
@@ -97,7 +97,7 @@ window.NL_GEAR_DATA = {
     { step: 2, goal: "تموّت الوحش في 1–3 ضربات", item: "تطوير سلاح اليد (아대)", rule: "لو الوحش بياخد منك 4 ضربات أو أكتر، غيّر سلاح اليد أو الجوانتي الأول قبل ما تشتري نجوم غالية! واعمل حساب 5% عمولة لما تشتري أو تبيع في السوق (거래소)." },
     { step: 3, goal: "تقوية كل رمية", item: "جوانتي الشغل البني المطور هجوم (노가다 목장갑)", rule: "اشترِ من شاشة السوق (거래소) جوانتي بني عليه +5 هجوم أو أكتر — بيزود ضرر كل نجمة بترمّيها!" },
     { step: 4, goal: "توفير نقط الدقة (DEX)", item: "روب الحمام المطور دقة (가운 + 전민 100%)", rule: "اشترِ روب (파란색 가운 للولد / 빨간색 가운 للبنت) وركّب عليه 10 لفات دقة 100% عند التاجر (툴카스) بـ 350 ألف ميزو يديك +10 DEX مضمونة طول اللعبة!" },
-    { step: 5, goal: "ترقية النجوم", item: "نجوم الرعد القوية (뇌전 수리검 +25 هجوم)", rule: "بعد ما تظبط السلاح والجوانتي، اشتري نجوم (뇌전 수리검) جاهزة من السوق (거래소) بسعر 400–860 ألف ميزو!" },
+    { step: 5, goal: "ترقية النجوم", item: "نجوم الرعد (+25 · 뇌전 수리검) ← ثم إلبي (+27 · 일비 표창)", rule: "بعد ما تظبط السلاح والجوانتي، اشتري نجوم (뇌전 수리검 — +25 هجوم · 1,000 طلقة) جاهزة من السوق بسعر 400–860 ألف ميزو، وبعدها لو معاك ميزو رقّي لـ (일비 표창 — +27 هجوم)!" },
     { step: 6, goal: "التجهيز للفل 120 سولو", item: "تحويش 10 مليون للتحول الرابع + تطوير لفل 100", rule: "الطاقية البني الخوص (갈색 삿갓) أو طواقي الحرامي من السوق بيكفوك سولو 100%! ووفّر 10 مليون ميزو للفة التخصص الرابع السولو (비밀의 주술서)." }
   ],
 
@@ -123,13 +123,12 @@ window.NL_GEAR_DATA = {
   ],
 
   stars: [
-    { level: 10, name: "نجوم البداية سوبي (수비 표창)", copyKr: "수비 표창", att: "+15 هجوم", icon: "assets/items/star_subi.png", advice: "اشترِ 2 أو 3 علب أول ما تتحول لفل 10 من صيدلية كيرنينج عشان متخلصش منك بسرعة." },
-    { level: 15, name: "نجوم كومبي الاقتصادية (금비 표창)", copyKr: "금비 표창", att: "+21 هجوم", icon: "assets/items/star_kumbi.png", advice: "سعرها رخيص جداً في السوق (거래소) وبتزود ضربتك +6 هجوم فرق عن نجوم البداية!" },
-    { level: 35, name: "نجوم توبي المتوسطة (토비 표창)", copyKr: "토비 표창", att: "+23 هجوم", icon: "assets/items/star_tobi.png", advice: "أحسن نجمة عملية ورخيصة تمشي بيها من لفل 30 لحد لفل 70." },
-    { level: 50, name: "نجوم ستيلي (스틸리 표창)", copyKr: "스틸리 표창", att: "+25 هجوم", icon: "assets/items/star_steely.png", advice: "نفس قوة الإلبي (+25) بس بتشيل عدد طلقات أقل شوية." },
-    { level: 70, name: "نجوم الرعد إلبي (뇌전 수리검)", copyKr: "뇌전 수리검", att: "+25 هجوم", icon: "assets/items/star_ilbi.png", advice: "بتقع من وحوش ملاهي ماليزيا (바이크롤라) وسعرها رخص في السوق لـ 400–860 ألف ميزو — اشتريها جاهزة بعد تظبيط السلاح!" },
-    { level: 100, name: "نجوم النار هوابي (화비 표창)", copyKr: "화비 표창", att: "+27 هجوم", icon: "assets/items/star_hwabi.png", advice: "للمستويات العالية بعد لفل 120 — إياك تشتريها وتضيع فلوس تحويشة التخصص الرابع!" },
-    { level: 120, name: "نجوم كريستال إلبي (크리스탈 일비 표창)", copyKr: "크리스탈 일비 표창", att: "+30 هجوم (أقوى نجمة!)", icon: "assets/items/star_ilbi.png", advice: "أضيفت حديثاً عبر التصنيع (Maker) في 27 نوفمبر 2026 — للمحترفين بعد لفل 120، إياك تشتريها قبل ما تخلص التخصص الرابع وسلاحك وجوانتي الهجوم!" }
+    { level: 10, name: "نجوم البداية سوبي (수비 표창)", copyKr: "수비 표창", att: "+15 هجوم · 500 طلقة", icon: "assets/items/star_subi.png", advice: "اشترِ 2 أو 3 علب أول ما تتحول لفل 10 من صيدلية كيرنينج عشان متخلصش منك بسرعة." },
+    { level: 15, name: "نجوم كومبي الاقتصادية (금비 표창)", copyKr: "금비 표창", att: "+21 هجوم · 500 طلقة", icon: "assets/items/star_kumbi.png", advice: "سعرها رخيص جداً في السوق (거래소) وبتزود ضربتك +6 هجوم فرق عن نجوم البداية!" },
+    { level: 30, name: "نجوم توبي المتوسطة (토비 표창)", copyKr: "토비 표창", att: "+23 هجوم · 1,000 طلقة", icon: "assets/items/star_tobi.png", advice: "أحسن نجمة عملية ورخيصة تمشي بيها من لفل 30 لحد لفل 55." },
+    { level: 55, name: "نجوم الرعد Steely (뇌전 수리검)", copyKr: "뇌전 수리검", att: "+25 هجوم · 1,000 طلقة", icon: "assets/items/star_steely.png", advice: "الاسم الكوري الصحيح لنجوم Steely (+25) في MapleLand هو «뇌전 수리검» — سعرها حلو في السوق (400–860 ألف ميزو)!" },
+    { level: 70, name: "نجوم إلبي الحقيقية Ilbi (일비 표창)", copyKr: "일비 표창", att: "+27 هجوم · 800 طلقة", icon: "assets/items/star_ilbi.png", advice: "أقوى نجمة مشهورة لـ Lv.70+ (بتقع من 머쉬맘 و 라이칸스로프) — أو كمّل بـ 뇌전 수리검 (+25) لو عايز توفّر ميزو." },
+    { level: 100, name: "نجوم النار هوابي Hwabi (화비 표창)", copyKr: "화비 표창", att: "+27 هجوم · 1,000 طلقة", icon: "assets/items/star_hwabi.png", advice: "نفس هجوم إلبي (+27) لكن بتشيل 1,000 طلقة بدل 800 — للمستويات العالية بعد لفل 120!" }
   ],
 
   scrollMerchants: [
@@ -185,48 +184,48 @@ window.NL_GEAR_DATA = {
       { level: "10–25", item: "طواقي محل كيرنينج البسيطة", monsters: "شراء جاهز أسهل من الانتظار", source: "محل دروع مدينة كيرنينج (커닝시티 방어구점)" },
       { level: "25–80 (السولو #1!)", item: "الطاقية الخوص البني أو الخضرا (갈색 삿갓 / 초록색 삿갓)", monsters: "أفضل وأرخص طاقية للعب الفردي بدون زعماء!", source: "شاشة السوق (거래소) — بتديك دقة وحظ عالي وتفضل معاك لحد لفل 80+ مستريح!" },
       { level: "40", item: "طاقية الحرامي بيلفر (다크 필퍼 / 그린 필퍼)", monsters: "بتقع من (스텀피 0.07%) و (러스터픽시 0.01%)", source: "السودا للحظ (LUK) والخضرا للدقة (DEX) في السوق (거래소)" },
-      { level: "50 (اختياري لاحقاً)", item: "خوذة زاكوم (자쿰의 투구) أو (다크 아이덴티티)", monsters: "(자쿰 — خدمة لقط 먹자 اختيارية) أو دروب الجولم", source: "مش إجبارية خالص للسولو! الطاقية الخوص (갈색 삿갓) بتغنيك عنها لحد ما تحوش فلوس براحتك." },
+      { level: "50 (اختياري لاحقاً)", item: "خوذة زاكوم (자쿰의 투구) أو طاقية (적 흑일모자 / 청 흑일모자)", monsters: "(자쿰 — خدمة لقط 먹자 اختيارية) أو دروب السوق", source: "مش إجبارية خالص للسولو! الطاقية الخوص (갈색 삿갓) بتغنيك عنها لحد ما تحوش فلوس براحتك." },
       { level: "60–80", item: "طاقية (다크 하이드후드) ثم طاقية القراصنة (브라운 피레타햇)", monsters: "الجولم الأسود / الزومبي / القراصنة", source: "متوفرة رخيصة في شاشة السوق (거래소) للسولو" },
-      { level: "90–100+", item: "طاقية كانال هود (다크 카날후드) أو تارجا (타르가 모자)", monsters: "بتقع من تنانين (스켈레곤) وحراس النسيان", source: "(다크 카날후드) بتتباع في السوق للسولو، و(타르가) اختيارية من زعماء ماليزيا" }
+      { level: "90–100+", item: "طاقية شيد هات (그린 쉐이드햇 · Lv.90) أو كانال هود (다크 카날 후드 · Lv.100)", monsters: "بتقع من تنانين (스켈레곤) وحراس النسيان", source: "(그린 쉐이드햇) لفل 90 و(다크 카날 후드 — بمسافة!) لفل 100 للسولو" }
     ],
     gloves: [
       { level: "10–20", item: "Work Gloves (노가다 목장갑) / Bronze Steal Line", monsters: "Crow (0.006%)", source: "Work Gloves (+5 ATT+) من السوق، أو Bronze Steal Line من كويست Nella Lv.20!" },
       { level: "30–35", item: "Steel Sylvia / Steel Arbion", monsters: "Ligator (0.008%), Jr. Wraith (0.008%), Jr. Cellion", source: "تصنيع JM (Kerning) / Jiroken (Ludi)" },
       { level: "40", item: "Dark / Gold / Red Cleave (클리브)", monsters: "Stumpy (0.07% Dark!), Rolonay, Stone Golem, Hector", source: "Dark Cleave خيار ممتاز بـ LUK في Lv.40" },
       { level: "50", item: "Yellow / Red / Blue Moonlight (황월 장갑)", monsters: "Mix Golem (0.01% Yellow!), Red Drake, Skeleton Officer", source: "Yellow Moonlight (황월) مشهور جداً" },
-      { level: "60", item: "Steel / Bronze / Gold Pau (파우)", monsters: "Malady (0.006%), Croco (0.006%), King Clang (0.07%), Buffy (0.008%)", source: "تصنيع Nebu (Orbis) / JM (Kerning)" },
-      { level: "70", item: "Gold / Bronze / Silver Wyvern (와이어스)", monsters: "Nine-Tailed Fox (0.09% Gold!), Ice Drake (0.005%), Firedog (0.01%)", source: "Gold Wyvern سهل جداً يقع من 구미호" },
-      { level: "80", item: "Green / Purple Rover (로버)", monsters: "Tauromacis (0.006%), Birk (0.01%)", source: "أو استمر بـ ATT Work Gloves (أهم بكتير من الدفاع!)" },
-      { level: "90–100", item: "Mystra (90) / Anelin (100)", monsters: "Shark/Death Teddy (90) | Dark Cornian / Skelegon (100)", source: "المعيار الحقيقي هو +ATT على القفازات!" }
+      { level: "60", item: "Dark / Gold / Steel Manut (다크 마누트 / 골드 마누트 / 스틸 마누트)", monsters: "Malady, Croco, King Clang, Buffy", source: "الاسم الكوري الصحيح لـ Lv.60 في السوق: «마누트»" },
+      { level: "70", item: "Gold Wyvern (골드 와이어스) / Dark Lorin (다크 로린 / 브라운 로린)", monsters: "Nine-Tailed Fox, Ice Drake, Firedog", source: "اسمان حقيقيان متوفران في السوق لفل 70" },
+      { level: "80", item: "Green / Purple Rover (그린 로버 / 퍼플 로버)", monsters: "Tauromacis (0.006%), Birk (0.01%)", source: "أو استمر بـ ATT Work Gloves (أهم بكتير من الدفاع!)" },
+      { level: "90–100", item: "다크 미스트라 (Lv.90) / 다크 아날린 (Lv.100)", monsters: "Shark/Death Teddy (90) | Dark Cornian / Skelegon (100)", source: "الاسم الكوري الصحيح لـ Lv.100 هو «아날린»!" }
     ],
     shoes: [
-      { level: "10–30", item: "متجر Kerning / Iron Chain Shoes (Lv.30)", monsters: "Wild Boar (0.007% Chain)", source: "أو Ponla's Slippers من كويست تايلاند Lv.25" },
-      { level: "35–40", item: "Eisen (아이젠) / Snowshoes + 5–7x Speed 100%", monsters: "تُشترى من El Nath / السوق", source: "سعر التسكيرل عند Mirgel (44F): 170k (5x) أو 238k (7x) — يمنع الزحلقة في El Nath!" },
-      { level: "40–50", item: "Green/Yellow Half Shoes (40) | Purple/Blue Goni Shoes (50)", monsters: "Coolie Zombie, Stumpy (0.07%), Lioner, Luster Pixie", source: "اختار اللي فيه Speed أو LUK/DEX" },
-      { level: "60", item: "Blood / Gold / Dark Moss Boots (모스부츠)", monsters: "Lucidas/Lucinel (0.01%), Dark Jr. Yeti (0.007%), King Clang (0.07%)", source: "تصنيع Gordon في El Nath" },
-      { level: "70–80", item: "Purple Ruteed Shoes (70) / Green Pirate Boots (80)", monsters: "Dark Pepe, Red Drake | Lycanthrope (0.007%), Firedog (0.008%)", source: "تصنيع Gordon (El Nath)" },
-      { level: "90–100", item: "Shadow Boots (90) / Gatina Boots (100)", monsters: "Firedog (0.08%!) | Papulatus (4%) / Skelegon (0.005%)", source: "Gatina Boots أفضل بوت لفل 100" }
+      { level: "10–30", item: "متجر Kerning / 폰라의 슬리퍼 (Lv.30) / Iron Chain Shoes", monsters: "كويست تايلاند (폰라의 슬리퍼 Lv.30) أو Wild Boar", source: "شبشب فونلا بيتلبس من لفل 30 (مش 25!)" },
+      { level: "30–40", item: "레드 아이젠 / 블루 아이젠 (아이젠) + 5–7x Speed 100%", monsters: "تُشترى من El Nath / السوق", source: "سعر التسكيرل عند Mirgel (44F): 170k (5x) أو 238k (7x) — يمنع الزحلقة في El Nath!" },
+      { level: "50", item: "레드 고니슈즈 / 블루 고니슈즈 / 퍼플 고니슈즈 (Lv.50)", monsters: "Coolie Zombie, Lioner, Luster Pixie", source: "الاسم الكوري الصح: «고니슈즈»" },
+      { level: "60", item: "다크 모스부츠 / 골드 모스부츠 / 블러드 모스부츠 (Lv.60)", monsters: "Lucinel, Dark Jr. Yeti, King Clang", source: "تصنيع Gordon في El Nath أو السوق" },
+      { level: "80", item: "그린 피레타부츠 / 레드 피레타부츠 (Lv.80)", monsters: "Lycanthrope, Firedog", source: "الاسم الكوري الصح: «피레타부츠»" },
+      { level: "90–100", item: "그린 쉐도우부츠 (Lv.90) / 다크 가티나부츠 (Lv.100)", monsters: "Firedog (90) | Papulatus / Skelegon (100)", source: "بدون مسافة: «쉐도우부츠» و «가티나부츠»!" }
     ],
     overallsAndSets: [
-      { level: "20–50", item: "Blue / Red Sauna Robe (가운) + 10x Overall DEX 100%", monsters: "كويست Sleepywood Sauna (Lv.30) أو السوق (~100k)", source: "التسكيرل بـ 10 سكرولات من Tulkas = +10 DEX، يفضل معاك لـ Lv.70+ وبيتباع بنفس سعره!" },
+      { level: "30–50", item: "파란색 가운 (ولد) / 빨간색 가운 (بنت) + 10x Overall DEX 100%", monsters: "كويست Sleepywood Sauna (Lv.30) أو السوق (~100k)", source: "يتلبس من لفل 30! التسكيرل بـ 10 سكرولات من Tulkas = +10 DEX يفضل معاك لـ Lv.70+" },
       { level: "40 (M/F)", item: "Dark / Purple / Marine Shadow Top & Bottom", monsters: "Stone Golem, Dark Stone Golem, Red Drake, Cold Eye", source: "للرجالة والبنات مشترك" },
       { level: "50 (M/F)", item: "Blue/Red Il (M: 청일/적일) | Yellow/Red Moon (F: 황월/적월)", monsters: "Wild Cargo, Ice Drake, Mix Golem, Croco", source: "تحقق من الـ DEX/LUK في كل لون" },
       { level: "60 (M/F)", item: "Dark/Light Scorpio (M) | Light Mantis (F)", monsters: "Red Drake (0.007%), Tauromacis (0.008%) | Mix Golem / Dark Pepe (0.008%)", source: "بداية الـ Sets القوية قبل Lv.70" },
       { level: "70 (M/F)", item: "Brown/Blue Stud (M: 브라운 스타드) | Red/Purple Ruteed (F)", monsters: "Coolie Zombie (0.005%), Lucinel (0.008%) | Nine-Tailed Fox (0.09%)", source: "Brown Stud مشهور ورخيص في السوق بسبب Coolie Zombie!" },
-      { level: "80 (M/F)", item: "Green Pirate (M: 그린 피라티드) | Green Pirate (F: 그린 피라테)", monsters: "Werewolf (0.006%) | Firedog (0.008%), Lucinel (0.006%)", source: "بديل ممتاز لحد لفل 100" }
+      { level: "80 (M/F)", item: "Green Pirate (M: 그린 피라테 | F: 그린 피라티드)", monsters: "Werewolf (0.006%) | Firedog (0.008%), Lucinel (0.006%)", source: "بديل ممتاز لحد لفل 100 — انتبه لفرق اسم الولد والبنت!" }
     ],
     capesAndEarrings: [
-      { level: "20–30", item: "Gold Ring / Lightning / Emerald Earrings", monsters: "Alex's Request Quest (Lv.20) أو السوق", source: "وبلو مون Lv.40 من كويست Fairy's Horn (Lisa في Orbis)" },
-      { level: "42", item: "Icarus Cape (이카루스의 망토)", monsters: "كويست Icarus Lv.42 (Kerning Swamp Witchgrass)", source: "أفضل خيار هو +10 Speed (33.3%)" },
-      { level: "50–75", item: "Pink Adventurer Cape / Holly Crossring (55) / Pink Flower (60)", monsters: "Moon Bunny / Dalcom & Fox (0.07%) / Zombie Mushmom (0.06%)", source: "Pink Adventurer Cape (PAC) مع LUK/ATT للـ Funding الأعلى" },
-      { level: "80–90", item: "Metal Heart (80) / Strawberry (85) / Rose Earrings (90)", monsters: "Dual Pirate (0.008%), Dual Birk/Cold Shark (0.01%), Shark/Firedog (0.008%)", source: "ابحث عن اللبس اللي فيه DEX/LUK Scrolls" }
+      { level: "20–35", item: "에메랄드 귀고리 (30) / 별 귀고리 (30) / 사파이어 귀고리 (35)", monsters: "Alex's Request Quest (Lv.20) أو السوق", source: "وبلو مون أو أرخص حلق مطوّر DEX/LUK في السوق" },
+      { level: "42", item: "이카루스의 망토 (Icarus Cape)", monsters: "كويست Icarus Lv.42 (Kerning Swamp Witchgrass)", source: "أفضل خيار هو +10 Speed (33.3%)" },
+      { level: "50–55", item: "분홍색 모험가의 망토 (Lv.50) · 해골 귀고리 (50) · 크리스탈 플라워링 (55)", monsters: "دروب الوحوش / السوق", source: "انتبه للاسم الصح: «분홍색 모험가의 망토» (مش 핑크) و«크리스탈 플라워링»!" },
+      { level: "75–90", item: "하프 이어링 (75) · 골드 에메랄드 이어링 (80) · 장미꽃 귀고리 (90)", monsters: "Dual Pirate / Shark / Firedog", source: "الاسم الكوري الصحيح لـ Lv.90 هو «장미꽃 귀고리»!" }
     ],
     belts: [
-      { level: "25", item: "الحزام الأبيض (흰색 허리띠)", monsters: "ببلاش من دوجو مورينج (200 نقطة)", source: "كل الستات +1 · تفادي +3 · دفاع +10 — أفضل بداية رخيصة!" },
-      { level: "35", item: "الحزام الأصفر (노란색 허리띠)", monsters: "دوجو مورينج (1,800 نقطة)", source: "كل الستات +2 · دفاع +20" },
-      { level: "45", item: "الحزام الأزرق (파란색 허리띠)", monsters: "دوجو مورينج (4,000 نقطة)", source: "كل الستات +3 · دفاع +30" },
-      { level: "60", item: "الحزام الأحمر (빨간색 허리띠)", monsters: "دوجو مورينج (9,200 نقطة)", source: "كل الستات +4 · دفاع +40" },
-      { level: "75 (النهائي!)", item: "الحزام الأسود (검은색 허리띠)", monsters: "دوجو مورينج (17,000 نقطة)", source: "كل الستات +3 · هجوم +1 (ATT +1!) · دفاع +50 — أفضل حزام في اللعبة!" },
+      { level: "25", item: "الحزام الأبيض (흰색 허리띠 — غير قابل للتجارة!)", monsters: "ببلاش من NPC 소공 في 무릉도장 (200 نقطة)", source: "كل الستات +1 · تفادي +3 · دفاع +10 — مش بيتباع في السوق!" },
+      { level: "35", item: "الحزام الأصفر (노란색 허리띠 — غير قابل للتجارة!)", monsters: "NPC 소공 في 무릉도장 (1,800 نقطة)", source: "كل الستات +2 · دفاع +20" },
+      { level: "45", item: "الحزام الأزرق (파란색 허리띠 — غير قابل للتجارة!)", monsters: "NPC 소공 في 무릉도장 (4,000 نقطة)", source: "كل الستات +3 · دفاع +30" },
+      { level: "60", item: "الحزام الأحمر (빨간색 허리띠 — غير قابل للتجارة!)", monsters: "NPC 소공 في 무릉도장 (9,200 نقطة)", source: "كل الستات +4 · دفاع +40" },
+      { level: "75 (النهائي!)", item: "الحزام الأسود (검은색 허리띠 — غير قابل للتجارة!)", monsters: "NPC 소공 في 무릉도장 (17,000 نقطة)", source: "كل الستات +3 · هجوم +1 (ATT +1!) · دفاع +50 — أفضل حزام في اللعبة!" },
       { level: "أي لفل", item: "أحزمة السوق / الإيفنتات (허리띠 / 벨트)", monsters: "شاشة السوق (거래소)", source: "لو مكسل تعمل دوجو بدري، دوّر بكلمة (허리띠) واختار أرخص حزام بيديك DEX/LUK/HP!" }
     ]
   }
