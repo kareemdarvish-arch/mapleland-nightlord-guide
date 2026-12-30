@@ -2,6 +2,13 @@
   "use strict";
 
   const STORAGE_UI_KEY = "nl_ml20_ui_v4";
+  const ASSET_VER = "hd1";
+
+  function assetSrc(src) {
+    if (!src || typeof src !== "string") return "";
+    if (!src.startsWith("assets/") || src.includes("?")) return src;
+    return `${src}?v=${ASSET_VER}`;
+  }
 
   const META_20 = window.NL_META_20 || [];
   const BEGINNER = window.NL_BEGINNER_GUIDE || {};
@@ -716,11 +723,12 @@
 
   function renderFigure(src, caption, alt = "", title = "", extraClass = "", lazy = false) {
     if (!src) return "";
+    const resolvedSrc = assetSrc(src);
     const cls = typeof extraClass === "string" && extraClass.trim() ? ` ${esc(extraClass.trim())}` : "";
     const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : "";
     return `
-      <figure class="zoomable-figure${cls}" data-src="${esc(src)}" data-title="${esc(title || caption || alt)}" data-caption="${esc(caption)}">
-        <img src="${esc(src)}" alt="${esc(alt || caption)}"${lazyAttr} />
+      <figure class="zoomable-figure${cls}" data-src="${esc(resolvedSrc)}" data-title="${esc(title || caption || alt)}" data-caption="${esc(caption)}">
+        <img src="${esc(resolvedSrc)}" alt="${esc(alt || caption)}"${lazyAttr} />
         ${
           caption
             ? `<figcaption><span class="zoom-pill">🔍 تكبير الصورة</span><span>${esc(caption)}</span></figcaption>`
@@ -823,7 +831,7 @@
           </div>
         </div>
         <div class="wm-canvas-wrap" style="aspect-ratio:${esc(wm.width || 640)} / ${esc(wm.height || 470)};" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
-          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" width="${esc(wm.width || 640)}" height="${esc(wm.height || 470)}"${lazyAttr} />
+          <img src="${esc(assetSrc(wm.image))}" alt="${esc(wm.title)}" width="${esc(wm.width || 640)}" height="${esc(wm.height || 470)}"${lazyAttr} />
           ${svgHtml}
           <span class="wm-zoom-hint">🔍 تكبير الخريطة والخطوط</span>
         </div>
@@ -868,14 +876,15 @@
 
   function renderMiniMapThumb(src, prefixLabel, kr, en, portalObj, lazy = false) {
     if (!src) return "";
+    const resolvedSrc = assetSrc(src);
     const portalSvg = buildMinimapPortalSvg(portalObj);
     const noteText = portalObj && portalObj.label ? portalObj.label : "";
     const capText = noteText ? `${kr} · علامة البوابة: ${noteText}` : `${kr} — اضغط للتكبير`;
     const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : "";
     return `
-      <div class="mini-map-thumb" data-src="${esc(src)}" data-title="${esc(prefixLabel)}: ${esc(kr)}" data-caption="${esc(capText)}">
+      <div class="mini-map-thumb" data-src="${esc(resolvedSrc)}" data-title="${esc(prefixLabel)}: ${esc(kr)}" data-caption="${esc(capText)}">
         <div class="mini-map-canvas">
-          <img src="${esc(src)}" alt="${esc(en || kr)}"${lazyAttr} />
+          <img src="${esc(resolvedSrc)}" alt="${esc(en || kr)}"${lazyAttr} />
           ${portalSvg}
         </div>
         <span>${esc(prefixLabel)}: ${esc(kr)} 🔍</span>
@@ -4227,7 +4236,7 @@
     const ttl = document.getElementById("lightboxTitle");
     const cap = document.getElementById("lightboxCaption");
     if (!modal || !host) return;
-    host.innerHTML = `<img class="lightbox-plain-img" src="${esc(src)}" alt="${esc(caption || title || "")}" />`;
+    host.innerHTML = `<img class="lightbox-plain-img" src="${esc(assetSrc(src))}" alt="${esc(caption || title || "")}" />`;
     if (ttl) ttl.textContent = title || "معاينة الصورة";
     if (cap) cap.textContent = caption || "";
     modal.hidden = false;

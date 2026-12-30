@@ -54,8 +54,7 @@ a:hover {
 }
 
 .pixel-art {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  image-rendering: auto;
 }
 
 .mono {
@@ -674,10 +673,10 @@ tr:hover td {
   background: #060913;
 }
 .zoomable-figure.is-pixel-minimap img {
-  min-height: 220px;
-  max-height: 360px;
-  image-rendering: pixelated;
-  padding: 10px;
+  min-height: 280px;
+  max-height: 500px;
+  image-rendering: auto;
+  padding: 6px;
 }
 .zoom-pill {
   float: left;
@@ -780,10 +779,10 @@ tr:hover td {
   flex-shrink: 0;
 }
 .gear-icon-frame img {
-  width: 78px;
-  height: 78px;
+  width: 90px;
+  height: 90px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .gear-info h4 {
   margin: 0 0 3px;
@@ -1113,10 +1112,10 @@ tr:hover td {
   flex-shrink: 0;
 }
 .skill-icon-box img {
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .skill-visual-info h4 {
   margin: 0 0 2px;
@@ -1221,21 +1220,21 @@ tr:hover td {
   overflow: hidden;
 }
 .mob-sprite-box img {
-  max-width: 56px;
-  max-height: 56px;
+  max-width: 76px;
+  max-height: 76px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .mob-chip .mob-sprite-box {
   width: 100%;
-  height: 112px;
+  height: 128px;
 }
 .mob-chip .mob-sprite-box img {
-  max-width: 88px;
-  max-height: 88px;
+  max-width: 104px;
+  max-height: 104px;
   width: auto;
   height: auto;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .mob-info strong {
   display: block;
@@ -1394,10 +1393,10 @@ tr:hover td {
   min-width: 155px;
 }
 .npc-inline-card img {
-  width: 68px;
-  height: 68px;
+  width: 82px;
+  height: 82px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .npc-inline-card strong {
   display: block;
@@ -1571,9 +1570,10 @@ tr:hover td {
   margin-bottom: 6px;
 }
 .skill-ui-row img {
-  width: 30px;
-  height: 30px;
-  image-rendering: pixelated;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: auto;
   flex-shrink: 0;
 }
 .skill-ui-meta {
@@ -1628,10 +1628,10 @@ tr:hover td {
   border: 1px solid rgba(245, 158, 11, 0.4);
 }
 .quickslot-cell img {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .quickslot-label {
   font-size: 0.76rem;
@@ -1736,24 +1736,24 @@ tr:hover td {
   max-height: none;
   margin: 0 auto;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 #lightboxVisualHost .mini-map-canvas {
   display: inline-block;
   width: auto;
   height: auto;
-  max-width: 90vw;
-  max-height: 76vh;
+  max-width: 92vw;
+  max-height: 82vh;
   margin: 0 auto;
   border: 2px solid rgba(245, 158, 11, 0.55);
   border-radius: 8px;
 }
 #lightboxVisualHost .mini-map-canvas img {
-  min-width: min(560px, 84vw);
-  max-height: 75vh;
+  min-width: min(760px, 88vw);
+  max-height: 80vh;
   width: auto;
   height: auto;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .mini-map-thumb span {
   display: block;
@@ -1903,10 +1903,10 @@ tr:hover td {
   padding: 6px;
 }
 .city-npc-sprite img {
-  max-width: 78px;
-  max-height: 78px;
+  max-width: 96px;
+  max-height: 96px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .city-npc-info strong {
   display: block;
@@ -1938,10 +1938,10 @@ tr:hover td {
   flex: 1 1 180px;
 }
 .city-extra-chip img {
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
   flex-shrink: 0;
 }
 .city-extra-chip strong {
@@ -2392,10 +2392,10 @@ tr:hover td {
   padding: 10px;
 }
 .post120-card img {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
   flex-shrink: 0;
 }
 @media (max-width: 640px) {
@@ -2931,10 +2931,10 @@ tr:hover td {
 }
 
 .my-skill-spotlight img {
-  width: 72px;
-  height: 72px;
+  width: 84px;
+  height: 84px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
   flex-shrink: 0;
 }
 
@@ -3553,10 +3553,10 @@ tr:hover td {
 }
 
 .maple-npc-portrait img {
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 
 .maple-npc-portrait span {
@@ -3688,10 +3688,10 @@ tr:hover td {
 }
 
 .job-hub-card img {
-  width: 50px;
-  height: 50px;
+  width: 62px;
+  height: 62px;
   object-fit: contain;
-  image-rendering: pixelated;
+  image-rendering: auto;
   flex-shrink: 0;
 }
 
@@ -5830,4 +5830,104 @@ details.lvl-formula-drawer summary strong {
 
 .btn-next-buy-jump:hover {
   filter: brightness(1.08);
+}
+
+/* ============================================================
+   V18 HD IMAGE CLARITY & ENLARGED VISUAL DISPLAYS
+   ============================================================ */
+img {
+  image-rendering: auto;
+}
+
+.zoomable-figure img {
+  width: 100%;
+  min-height: 300px;
+  max-height: 760px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.zoomable-figure.is-pixel-minimap img {
+  width: 100%;
+  min-height: 300px;
+  max-height: 500px;
+  padding: 6px;
+  image-rendering: auto;
+}
+
+.step-minimap-pair {
+  gap: 10px;
+  padding: 12px;
+}
+
+@media (max-width: 980px) {
+  .step-minimap-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-map-thumb {
+  padding: 10px;
+}
+
+.mini-map-canvas {
+  height: 340px;
+}
+
+.route-all-maps-gallery .mini-map-canvas {
+  height: 390px;
+}
+
+.wm-canvas-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+.wm-canvas-wrap img {
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+.lightbox-dialog {
+  width: min(1360px, 96vw);
+  max-height: 95vh;
+}
+
+.lightbox-body img {
+  max-width: 100%;
+  max-height: 84vh;
+  width: auto;
+  image-rendering: auto;
+}
+
+.lightbox-visual-host .wm-canvas-wrap {
+  max-width: min(1240px, 92vw);
+}
+
+.gear-icon-frame {
+  height: 132px;
+}
+
+.skill-icon-box {
+  height: 108px;
+}
+
+.mob-sprite-box {
+  width: 86px;
+  height: 86px;
+}
+
+.city-npc-sprite {
+  height: 112px;
+}
+
+.maple-npc-portrait {
+  width: 180px;
+}
+
+.buy-item-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
