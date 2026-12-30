@@ -3447,12 +3447,14 @@
     const exactLvlPills = Array.from({ length: br.max - br.min + 1 }, (_, i) => br.min + i)
       .map((l) => {
         const lt = typeof LEVEL_GUIDE.getTimeForLevel === "function" ? LEVEL_GUIDE.getTimeForLevel(l) : null;
+        const hasBuy = Boolean(LEVEL_GUIDE.getBuyMilestoneAtLevel && LEVEL_GUIDE.getBuyMilestoneAtLevel(l));
+        const buyDot = hasBuy ? `<span class="pill-buy-dot" title="في حزام / درع / تجهيز تشتريه في لفل ${l}">🛒</span>` : "";
         if (!lt) {
-          return `<button type="button" class="exact-lvl-pill ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}"><span class="pill-lvl-main">Lv.${l}</span></button>`;
+          return `<button type="button" class="exact-lvl-pill ${hasBuy ? "has-buy" : ""} ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}"><span class="pill-lvl-main">Lv.${l}${buyDot}</span></button>`;
         }
-        return `<button type="button" class="exact-lvl-pill ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}" title="لفل ${l} ← ${l + 1}: ${esc(lt.avgAr)} (بكوبون 2x: ${esc(lt.avg2xAr)})">
+        return `<button type="button" class="exact-lvl-pill ${hasBuy ? "has-buy" : ""} ${l === curLvlInBracket ? "active" : ""}" data-exact-lvl="${l}" title="لفل ${l} ← ${l + 1}: ${esc(lt.avgAr)} (بكوبون 2x: ${esc(lt.avg2xAr)})${hasBuy ? " · 🛒 فيه حزام/دروع/تجهيز!" : ""}">
           <span class="pill-time-top">⏱ ${esc(lt.avgShortAr)}</span>
-          <span class="pill-lvl-main">Lv.${l}</span>
+          <span class="pill-lvl-main">Lv.${l}${buyDot}</span>
           <span class="pill-time-2x">⚡2x: ${esc(lt.avg2xShortAr)}</span>
         </button>`;
       })
@@ -3474,20 +3476,41 @@
     const evDaysLeft = activeWinter ? Math.max(0, Math.floor(Math.max(0, Date.parse(activeWinter.endsAtIso) - Date.now()) / 86400000)) : 0;
     const goldenDaysLeft = activeGolden ? Math.max(0, Math.floor(Math.max(0, Date.parse(activeGolden.endsAtIso) - Date.now()) / 86400000)) : 0;
 
+    const nextBuy = plan.nextBuyMilestone || null;
+    const buyItemsList = buyM && Array.isArray(buyM.items) && buyM.items.length
+      ? buyM.items
+      : buyM
+      ? [{ slotAr: "🛒 تجهيز", nameAr: buyM.titleAr, kr: buyM.kr, copyKr: buyM.copyKr, icon: buyM.icon, noteAr: buyM.noteAr }]
+      : [];
+
     const smartBuyCardHtml = buyM
       ? `
-        <div class="smart-lvl-card is-buy-urgent">
+        <div class="smart-lvl-card is-buy-urgent is-buy-wide">
           <div class="smart-lvl-card-head">
-            <span>${`🔔 شراء مطلوب في لفل ${curLvlInBracket}!`}</span>
-            <span class="kr-tag">${esc(buyM.kr)}</span>
+            <span>🔔 شراء / حزام / دروع لفل ${curLvlInBracket}!</span>
+            <span class="kr-tag">${buyItemsList.length} قطع</span>
           </div>
-          <div class="smart-lvl-card-body">
-            <img src="${esc(buyM.icon)}" alt="${esc(buyM.titleAr)}" class="pixel-art" />
-            <div>
-              <strong>${esc(buyM.titleAr)}</strong>
-              <p>${esc(buyM.noteAr)}</p>
-              ${buyM.copyKr ? `<div style="margin-top:6px;">${renderCopyKrBtn(buyM.copyKr, "انسخ للسوق")}</div>` : ""}
-            </div>
+          <div class="buy-items-list">
+            ${buyItemsList
+              .map(
+                (it) => `
+              <div class="buy-item-row">
+                <img src="${esc(it.icon)}" alt="${esc(it.nameAr)}" class="pixel-art buy-item-icon" />
+                <div class="buy-item-meta">
+                  <div class="buy-item-top">
+                    <span class="buy-slot-tag">${esc(it.slotAr)}</span>
+                    <strong>${esc(it.nameAr)}</strong>
+                  </div>
+                  <div class="buy-item-sub">
+                    <span class="kr-tag" style="font-size:0.72rem;">${esc(it.kr)}</span>
+                    <span>${esc(it.noteAr)}</span>
+                  </div>
+                </div>
+                ${it.copyKr ? `<div class="buy-item-act">${renderCopyKrBtn(it.copyKr, "انسخ")}</div>` : ""}
+              </div>
+            `
+              )
+              .join("")}
           </div>
         </div>
       `
@@ -3514,10 +3537,23 @@
           <div class="smart-lvl-card-body">
             <img src="${esc((wp && wp.icon) || "assets/items/potion_white.png")}" alt="بدون شراء" class="pixel-art" />
             <div>
-              <strong>✅ مفيش سلاح جديد تشتريه في لفل ${curLvlInBracket}</strong>
-              <p>كمّل ضرب عادي بسلاحك الحالي — موفّر فلوسك!</p>
+              <strong>✅ مفيش شراء جديد في لفل ${curLvlInBracket}</strong>
+              <p>كمّل ضرب عادي بسلاحك وحزامك الحاليين — موفّر فلوسك!</p>
             </div>
           </div>
+          ${
+            nextBuy
+              ? `
+            <div class="next-buy-preview">
+              <div class="next-buy-info">
+                <span>⏭️ التجهيز الجاي في <strong>لفل ${nextBuy.lvl}</strong>: ${esc(nextBuy.milestone.titleAr)}</span>
+                <span class="kr-tag" style="font-size:0.71rem;">${esc(nextBuy.milestone.kr)}</span>
+              </div>
+              <button type="button" class="btn-next-buy-jump" data-jump-lvl-spot="${nextBuy.lvl}">شوف لفل ${nextBuy.lvl}</button>
+            </div>
+          `
+              : ""
+          }
         </div>
       `;
 
